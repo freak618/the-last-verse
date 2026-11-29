@@ -1926,7 +1926,7 @@ const STAGES=[
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
- { id:'ritual',name:"The Ritual",img:'ritual',ww:1226,zoom:1.12,full:{scale:1250/2048,feet:1000/1143,p:1,rigid:true},indoor:false,dry:false,wet:true,reflA:.2,ambient:[150, 110, 100],grade:'#2a1414',rim:'rgba(255,130,80,.32)',farTone:'none',shadowL:[{x:1220,y:-200,a:.3}],crowd:{groups:[],front:0},
+ { id:'ritual',name:"The Culling",img:'ritual',ww:1226,zoom:1.12,full:{scale:1250/2048,feet:1000/1143,p:1,rigid:true},indoor:false,dry:false,wet:true,reflA:.2,ambient:[150, 110, 100],grade:'#2a1414',rim:'rgba(255,130,80,.32)',farTone:'none',shadowL:[{x:1220,y:-200,a:.3}],crowd:{groups:[],front:0},
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
@@ -2015,6 +2015,10 @@ const STAGES=[
      const m=.38+.62*L;this.ambient=bk?[70,22,26]:[Math.round(142*m),Math.round(137*m),Math.round(168*m)]},
  },
 ];
+// the stage list, shuffled into one fixed random order (the same for everyone, so online matches agree); new stages go at the end
+const STAGE_ORDER=['cemetery','platform','foresttrail','conservatory','oldmill','soundhouse','studio','alley','moonshine','midway','deadwood','poolbowl','cage','theater','bodega','lowrider','barn','deserthwy','cluballey','clownclub','huntspoint','ritual','dungeon','trailerclearing','velvet','drivein2','pops','swamp','killerbasement','cabin','quietstreet','warehouse','junkyard','backroom','skatepark','bjj','killroom','recordstore','bowling','bonfire','spiritboard','campground','aftermath','nu_studio','bloodmoon','motel','hallowicked','bayou','riverfront','dragonhouse','ghostcarnival','sewer','honkytonk','lookout','marsh','nu_ring','oldschool','monsterarena','juggalette','church','nightpier','jeckel','hellpit','drivein','carnival','neonpark','court','overpass','slaughter','asylum','lakedock','freakoff','chapel','courtyard','club','gravegate','nu_bigtop','attic','barnstage','gathering','logcabin','graveyard','summercamp','motelpool','seminartent','deadacre','afterparty','inferno','popsinside','block','morgue','nashville','dojo','playhouse','backwoods','riddlebox','delray','bonealtar','funhouse','mansion','subway','trailerpark','trainyard','mirrors','laundromat','deadmall','nightstreet','campfire','neontunnel','rooftop','hauntedhouse','tacolot'];
+STAGES.sort((a,b)=>{const x=STAGE_ORDER.indexOf(a.id),y=STAGE_ORDER.indexOf(b.id);return(x<0?1e4:x)-(y<0?1e4:y)});
+
 function getCache(stg,key,make){if(!stg[key])stg[key]=make();return stg[key]}
 function midCanvas(stg){return getCache(stg,'_mid',()=>{const c=document.createElement('canvas');c.width=WW*R;c.height=H*R;const g=c.getContext('2d');g.scale(R,R);stg.build(g);return c})}
 function fgCanvas(stg){return getCache(stg,'_fg',()=>{const c=document.createElement('canvas');c.width=WW*1.4*R;c.height=H*R;const g=c.getContext('2d');const t=document.createElement('canvas');t.width=c.width;t.height=c.height;const tg=t.getContext('2d');tg.scale(R,R);stg.fg(tg);g.filter=`blur(${5*R}px)`;g.drawImage(t,0,0);return c})}
@@ -5956,7 +5960,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='11-28 b17';
+const PADSEEN={};const BUILD='11-28 b18';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
@@ -8094,7 +8098,7 @@ const TEST_API=window.__TEST__={ready:false,
     envState(){return{on:ENV.on,q:ENV.q,cap:ENV.cap,cfg:ENV.cfg,active:ENV.P.filter(p=>p.on).length,kinds:ENV.P.filter(p=>p.on).reduce((a,p)=>(a[p.k]=(a[p.k]||0)+1,a),{}),bats:ENV.bats.length,lights:ENV.lights.map(l=>Math.round(l.lv*100)),spots:ENV.spots.length,envq:S.envq,fx:S.fx}},
     combatAudit(from=0,count=999,ticks=1500,opps=2){G.audit=1;setTimeout(()=>{G.audit=0},0);const P=playable(),out=[],cv=document.createElement('canvas');cv.width=400;cv.height=400;const g=cv.getContext('2d');
       for(const c of P.slice(from,from+count)){for(let o=0;o<opps;o++){const d=P[(P.indexOf(c)+17+o*31)%P.length];
-        G.type='training';startMatch(c,d,{stage:0,ai1:new AI(.8),ai2:new AI(.8)});G.mode='fight';G.lock=0;G.banner=null;
+        G.type='training';startMatch(c,d,{stage:Math.max(0,STAGES.findIndex(x=>x.id==='riverfront')),ai1:new AI(.8),ai2:new AI(.8)});G.mode='fight';G.lock=0;G.banner=null;
         const R={id:c.id,name:c.name,vs:d.id,st:{},issues:[],hits:0,blocks:0,downs:0,impactOK:0,impactBad:0};const run=new Map();
         for(let t=0;t<ticks;t++){tick++;try{update()}catch(e){R.issues.push('update error: '+e);break}
           for(const f of[G.f1,G.f2]){if(!f)continue;const me=f===G.f1,st=stateOf(f);if(me)R.st[st]=(R.st[st]||0)+1;
