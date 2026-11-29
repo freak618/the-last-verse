@@ -1379,6 +1379,7 @@ function drawCastShadow(f,stg,bx,by,alpha,bw=BW,bh=BH){
       ctx.translate(f.x,GROUND+1);ctx.transform(1,0,skew*ln*2.2,ln,0,0);ctx.scale(1,-1);ctx.translate(-f.x,-GROUND);
       ctx.drawImage(sbuf,bx,by+(GROUND-f.y),bw,bh);ctx.restore()}}
 }
+const reflBuf=document.createElement('canvas');
 function drawFighterLit(f,st,alpha=1){
   bg.setTransform(1,0,0,1,0,0);bg.clearRect(0,0,buf.width,buf.height);bg.setTransform(R,0,0,R,0,0);bg.save();bg.translate(BX-f.x,BY-f.y);drawFighter(bg,f,st);bg.restore();
   const stg=STAGES[G.stage],fs=(stg&&stg.fsize)||1,bx=f.x-BX*fs,by=f.y-BY*fs,bw=BW*fs,bh=BH*fs;
@@ -1392,7 +1393,13 @@ function drawFighterLit(f,st,alpha=1){
     ctx.translate(f.x,GROUND+2);ctx.transform(1,0,-skew*len*2.2,-len,0,0);ctx.translate(-f.x,-f.y);
     ctx.drawImage(buf,bx,by,bw,bh);ctx.restore();
   }
-  if(stg.wet||stg.mirror){ctx.save();ctx.beginPath();ctx.rect(-200,GROUND-4,WW+400,H);ctx.clip();ctx.globalAlpha=(stg.reflA||.2)*alpha;ctx.translate(0,2*(GROUND-4));ctx.scale(1,-1);ctx.drawImage(buf,bx,by,bw,bh);ctx.restore()}
+  const RM=stg.reflMask,RMI=RM&&STIMG[RM.mask],RMR=RMI&&RMI.ok&&fullRect(stg);
+  if(RMR){// only the puddles reflect: mirror the fighter into a scratch canvas and keep just the part that falls on a puddle
+    const y0=GROUND-4,hh=Math.max(1,y0-by),s=2,cw=Math.ceil(bw*s),ch=Math.ceil(hh*s),c=reflBuf;if(c.width<cw)c.width=cw;if(c.height<ch)c.height=ch;const q=c.getContext('2d');
+    q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='source-over';q.clearRect(0,0,c.width,c.height);q.setTransform(s,0,0,s,-bx*s,-y0*s);q.save();q.translate(0,2*y0);q.scale(1,-1);q.drawImage(buf,bx,by,bw,bh);q.restore();
+    q.globalCompositeOperation='destination-in';const sc=RMI.width/RM.W;q.drawImage(RMI,RMR.x,RMR.y+RM.top*RMR.k,RM.W*RMR.k,RMI.height/sc*RMR.k);q.globalCompositeOperation='source-over';q.setTransform(1,0,0,1,0,0);
+    ctx.save();ctx.globalAlpha=(stg.reflA||.2)*alpha;ctx.drawImage(c,0,0,cw,ch,bx,y0,cw/s,ch/s);ctx.restore()}
+  else if(stg.wet||stg.mirror){ctx.save();ctx.beginPath();ctx.rect(-200,GROUND-4,WW+400,H);ctx.clip();ctx.globalAlpha=(stg.reflA||.2)*alpha;ctx.translate(0,2*(GROUND-4));ctx.scale(1,-1);ctx.drawImage(buf,bx,by,bw,bh);ctx.restore()}
   ctx.save();ctx.globalAlpha=alpha;ctx.drawImage(buf,bx,by,bw,bh);ctx.restore();
 }
 
@@ -1979,7 +1986,15 @@ const STAGES=[
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
- { id:'slaughter',name:'The Slaughterhouse',img:'slaughter',full:{scale:0.4263,feet:1250/1664,p:.15,floor:1130,bands:[[0,1130,.16]],pNear:1.06},indoor:true,dry:true,wet:false,ambient:[120,80,76],grade:'#6a2a24',rim:'rgba(255,190,150,.40)',farTone:'none',shadowL:[{x:520,y:-300,a:.3},{x:1250,y:-300,a:.34},{x:1980,y:-300,a:.3}],crowd:{groups:[],front:0},
+ /* The Slaughterhouse: one painting of the kill floor, drawn rigid at the fighters' depth. The hanging carcasses are cut out on their
+    own layer so they can swing on their hooks; the fan, lamps, warning light, steam, drips and flies are drawn live by ALIVE_FX.meatfx. */
+ { id:'slaughter',name:'The Slaughterhouse',img:'slaughterhouse',extra:['slaughterhouse_meat','slaughterhouse_puddles'],ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.607,feet:0.86,p:1,rigid:true},indoor:true,dry:true,wet:true,reflA:.55,reflMask:{mask:'slaughterhouse_puddles',W:2048,top:900},ambient:[180,170,120],grade:'#262010',rim:'rgba(240,225,150,.38)',farTone:'none',shadowL:[{x:1567,y:-200,a:.32},{x:1811,y:-200,a:.26}],crowd:{groups:[],front:0},
+   setup(){return{props:[],pend:[],puddles:[],throws:[]}},
+   build(g){},fg(g){},lights(){},
+ },
+ /* The Slayhouse: one painting of a blood-soaked kill floor, drawn rigid at the fighters' depth. The hanging carcasses are cut out on
+    their own layer so they can swing on their hooks; the fan, lamps, steam, drips and flies are drawn live by ALIVE_FX.meatfx. */
+ { id:'slayhouse',name:'The Slayhouse',img:'slayhouse',extra:['slayhouse_meat','slayhouse_puddles'],ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.607,feet:0.86,p:1,rigid:true},indoor:true,dry:true,wet:true,reflA:.55,reflMask:{mask:'slayhouse_puddles',W:2048,top:900},ambient:[170,185,140],grade:'#1c2614',rim:'rgba(225,240,150,.38)',farTone:'none',shadowL:[{x:1480,y:-200,a:.32},{x:1950,y:-200,a:.26}],crowd:{groups:[],front:0},
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
@@ -2016,109 +2031,17 @@ const STAGES=[
  },
 ];
 // the stage list, shuffled into one fixed random order (the same for everyone, so online matches agree); new stages go at the end
-const STAGE_ORDER=['cemetery','platform','foresttrail','conservatory','oldmill','soundhouse','studio','alley','moonshine','midway','deadwood','poolbowl','cage','theater','bodega','lowrider','barn','deserthwy','cluballey','clownclub','huntspoint','ritual','dungeon','trailerclearing','velvet','drivein2','pops','swamp','killerbasement','cabin','quietstreet','warehouse','junkyard','backroom','skatepark','bjj','killroom','recordstore','bowling','bonfire','spiritboard','campground','aftermath','nu_studio','bloodmoon','motel','hallowicked','bayou','riverfront','dragonhouse','ghostcarnival','sewer','honkytonk','lookout','marsh','nu_ring','oldschool','monsterarena','juggalette','church','nightpier','jeckel','hellpit','drivein','carnival','neonpark','court','overpass','slaughter','asylum','lakedock','freakoff','chapel','courtyard','club','gravegate','nu_bigtop','attic','barnstage','gathering','logcabin','graveyard','summercamp','motelpool','seminartent','deadacre','afterparty','inferno','popsinside','block','morgue','nashville','dojo','playhouse','backwoods','riddlebox','delray','bonealtar','funhouse','mansion','subway','trailerpark','trainyard','mirrors','laundromat','deadmall','nightstreet','campfire','neontunnel','rooftop','hauntedhouse','tacolot'];
+const STAGE_ORDER=['cemetery','platform','foresttrail','conservatory','oldmill','soundhouse','studio','alley','moonshine','midway','deadwood','poolbowl','cage','theater','bodega','lowrider','barn','deserthwy','cluballey','clownclub','huntspoint','ritual','dungeon','trailerclearing','velvet','drivein2','pops','swamp','killerbasement','cabin','quietstreet','warehouse','junkyard','backroom','skatepark','bjj','killroom','recordstore','bowling','bonfire','spiritboard','slayhouse','campground','aftermath','nu_studio','bloodmoon','motel','hallowicked','bayou','riverfront','dragonhouse','ghostcarnival','sewer','honkytonk','lookout','marsh','nu_ring','oldschool','monsterarena','juggalette','church','nightpier','jeckel','hellpit','drivein','carnival','neonpark','court','overpass','slaughter','asylum','lakedock','freakoff','chapel','courtyard','club','gravegate','nu_bigtop','attic','barnstage','gathering','logcabin','graveyard','summercamp','motelpool','seminartent','deadacre','afterparty','inferno','popsinside','block','morgue','nashville','dojo','playhouse','backwoods','riddlebox','delray','bonealtar','funhouse','mansion','subway','trailerpark','trainyard','mirrors','laundromat','deadmall','nightstreet','campfire','neontunnel','rooftop','hauntedhouse','tacolot'];
 STAGES.sort((a,b)=>{const x=STAGE_ORDER.indexOf(a.id),y=STAGE_ORDER.indexOf(b.id);return(x<0?1e4:x)-(y<0?1e4:y)});
 
 function getCache(stg,key,make){if(!stg[key])stg[key]=make();return stg[key]}
 function midCanvas(stg){return getCache(stg,'_mid',()=>{const c=document.createElement('canvas');c.width=WW*R;c.height=H*R;const g=c.getContext('2d');g.scale(R,R);stg.build(g);return c})}
 function fgCanvas(stg){return getCache(stg,'_fg',()=>{const c=document.createElement('canvas');c.width=WW*1.4*R;c.height=H*R;const g=c.getContext('2d');const t=document.createElement('canvas');t.width=c.width;t.height=c.height;const tg=t.getContext('2d');tg.scale(R,R);stg.fg(tg);g.filter=`blur(${5*R}px)`;g.drawImage(t,0,0);return c})}
-/* ---------- The Slaughterhouse: a stage built entirely in code ----------
-   The static picture (2496x1664, floor line 1130) holds only what never moves:
-   concrete, pipes, the rail, the sliding door, machinery, signs and the floor.
-   Everything that moves (chains, hooks, fans, belt, lights, steam, shadows) is
-   drawn live on top by ALIVE_FX.slaughterhouse so it can sway, spin and react. */
+/* The Slaughterhouse's lamp and steam timing, shared by the meat stages' live effects and their sound so the buzz and hiss match what you see */
+const MEATFX={hits:[],ko:-1e9};
 const SLH={FL:1130,rail:300,fixtures:[[430,372],[1250,372],[2070,372]],hooks:[[230,0],[560,1],[760,2],[930,0],[1460,1],[1620,2],[1820,1],[2260,0],[2400,2]],
   chains:[[120,420],[350,300],[690,360],[1120,250],[1380,330],[1990,380],[2160,280]],fan:[1050,560,92],belt:[760,920,1720,968],panel:[2130,610,2330,900],
   door:[170,560,700,1130],warn:[[436,520],[2232,560]],steam:[[1560,330,1],[2040,330,-1],[860,420,1]],grinder:[1730,700,2050,1130]};
-function paintSlaughterhouse(){
-  const W0=2496,H0=1664,FL=SLH.FL,cv=document.createElement('canvas');cv.width=W0;cv.height=H0;const g=cv.getContext('2d');
-  let sd=1984;const R=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
-  const INK='#0a0707';
-  const ink=(w=6)=>{g.lineWidth=w;g.strokeStyle=INK;g.lineJoin='round';g.lineCap='round';g.stroke()};
-  const rect=(x,y,w,h,fill,lw=5)=>{g.beginPath();g.rect(x,y,w,h);if(fill){g.fillStyle=fill;g.fill()}if(lw)ink(lw)};
-  const lin=(x0,y0,x1,y1,st)=>{const gr=g.createLinearGradient(x0,y0,x1,y1);st.forEach(([o,c])=>gr.addColorStop(o,c));return gr};
-  const rad=(x,y,r,st)=>{const gr=g.createRadialGradient(x,y,0,x,y,r);st.forEach(([o,c])=>gr.addColorStop(o,c));return gr};
-  const stain=(x,y,w,h,c,a)=>{g.fillStyle=`rgba(${c},${a})`;g.beginPath();g.ellipse(x,y,w,h,0,0,7);g.fill()};
-  const splat=(x,y,s,a=.8)=>{g.fillStyle=`rgba(${60+R()*40|0},6,6,${a})`;g.beginPath();g.ellipse(x,y,s,s*.8,R()*3,0,7);g.fill();for(let i=0;i<8;i++){const an=R()*6.28,d=s*(.9+R()*1.3),r=s*(.06+R()*.2);g.beginPath();g.ellipse(x+Math.cos(an)*d,y+Math.sin(an)*d*.8,r,r,0,0,7);g.fill()}};
-  const drips=(x,y,w,n,len,a=.85)=>{for(let i=0;i<n;i++){const dx=x+R()*w,L=len*(.3+R()),dw=3+R()*5;g.fillStyle=`rgba(${60+R()*40|0},8,8,${a})`;g.fillRect(dx,y,dw,L);g.beginPath();g.ellipse(dx+dw/2,y+L,dw*.7,dw,0,0,7);g.fill()}};
-  // ---- concrete walls: poured panels, form-tie holes, water stains, rust bleeding from pipes
-  g.fillStyle=lin(0,0,0,FL,[[0,'#2a2724'],[.4,'#4a463e'],[1,'#3a352d']]);g.fillRect(0,0,W0,FL);
-  for(let x=0;x<W0;x+=312){g.fillStyle=`rgba(${R()<.5?0:255},${R()<.5?0:255},${R()<.5?0:255},.025)`;g.fillRect(x,300,312,FL-300);g.beginPath();g.moveTo(x,300);g.lineTo(x,FL);g.strokeStyle='rgba(10,8,6,.45)';g.lineWidth=4;g.stroke()}
-  for(let y=520;y<FL;y+=260){g.beginPath();g.moveTo(0,y);g.lineTo(W0,y);g.strokeStyle='rgba(10,8,6,.3)';g.lineWidth=3;g.stroke()}
-  for(let x=60;x<W0;x+=104)for(let y=410;y<FL-60;y+=130){g.fillStyle='rgba(8,6,4,.5)';g.beginPath();g.arc(x+(y%260?52:0),y,5,0,7);g.fill()}
-  for(let i=0;i<140;i++)stain(R()*W0,330+R()*(FL-330),20+R()*120,10+R()*60,R()<.5?'30,26,14':'60,52,30',.08+R()*.18);
-  for(let i=0;i<40;i++){const x=R()*W0,y=330+R()*200;g.fillStyle=lin(0,y,0,y+400,[[0,'rgba(110,50,20,.35)'],[1,'rgba(110,50,20,0)']]);g.fillRect(x,y,6+R()*16,250+R()*350)}
-  // grime band and blood along the base of the wall
-  g.fillStyle=lin(0,FL-240,0,FL,[[0,'rgba(40,8,6,0)'],[1,'rgba(50,8,6,.7)']]);g.fillRect(0,FL-240,W0,240);drips(0,FL-320,W0,60,200,.6);
-  // ---- ceiling: dark, ribbed, with pipe runs and the hook rail
-  g.fillStyle=lin(0,0,0,330,[[0,'#060505'],[1,'#1a1614']]);g.fillRect(0,0,W0,330);
-  for(let x=0;x<W0;x+=180){g.fillStyle='#141110';g.fillRect(x,0,26,320);rect(x,0,26,320,null,3)}
-  const pipe=(y,h,c0,c1)=>{g.fillStyle=lin(0,y,0,y+h,[[0,c0],[.45,c1],[1,c0]]);g.fillRect(0,y,W0,h);rect(0,y,W0,h,null,4);for(let x=140;x<W0;x+=420){rect(x,y-6,22,h+12,'#2a2420',3)}};
-  pipe(196,34,'#2c241e','#6e5a48');pipe(246,22,'#2a1e18','#7a4a32');
-  for(const[x,y]of SLH.steam){g.fillStyle=lin(x-14,0,x+14,0,[[0,'#2c241e'],[.5,'#6e5a48'],[1,'#2c241e']]);g.fillRect(x-14,230,28,y+120-230);rect(x-14,230,28,y+120-230,null,4);rect(x-24,y+90,48,24,'#3a302a',4)}
-  g.fillStyle='#262120';g.fillRect(0,SLH.rail,W0,24);rect(0,SLH.rail,W0,24,null,6);
-  for(let x=100;x<W0;x+=300){rect(x,230,14,SLH.rail-230,'#262120',3)}
-  // ---- broken high windows: night sky and distant machinery silhouettes
-  for(const[x0,x1]of[[800,1180],[1320,1700]]){rect(x0,360,x1-x0,120,lin(0,360,0,480,[[0,'#0c1220'],[1,'#1c2638']]),6);
-    g.save();g.beginPath();g.rect(x0,360,x1-x0,120);g.clip();g.fillStyle='#05070b';
-    for(let i=0;i<6;i++){const x=x0+R()*(x1-x0),w=40+R()*90,h=30+R()*70;g.fillRect(x,480-h,w,h);if(R()<.5)g.fillRect(x+w*.3,480-h-50,12,50)}
-    g.fillStyle='#05070b';g.beginPath();g.moveTo(x0+40,480);g.lineTo(x0+90,420);g.lineTo(x0+140,480);g.fill();
-    g.restore();for(let x=x0;x<x1;x+=95){g.beginPath();g.moveTo(x,360);g.lineTo(x,480);ink(4)}g.beginPath();g.moveTo(x0,420);g.lineTo(x1,420);ink(3);
-    g.fillStyle='rgba(180,200,230,.12)';g.beginPath();g.moveTo(x0+130,360);g.lineTo(x0+190,360);g.lineTo(x0+150,420);g.fill()}
-  // ---- big sliding door, half open onto darkness
-  {const[x0,y0,x1,y1]=SLH.door;g.fillStyle='#040303';g.fillRect(x0,y0,x1-x0,y1-y0);
-    g.fillStyle=lin(0,y0,0,y1,[[0,'rgba(20,16,14,0)'],[1,'rgba(30,24,20,.5)']]);g.fillRect(x0,y0,x1-x0,y1-y0);
-    rect(x0-30,y0-40,x1-x0+260,30,'#2a2420',5);for(let x=x0;x<x1+220;x+=60){g.fillStyle='#4a3e34';g.beginPath();g.arc(x,y0-25,9,0,7);g.fill()}
-    const dx=x0+(x1-x0)*.55;rect(dx,y0,(x1-x0)*.65,y1-y0,lin(dx,0,dx+(x1-x0)*.65,0,[[0,'#3a2c22'],[.5,'#5a4430'],[1,'#2e231b']]),6);
-    for(let y=y0+40;y<y1;y+=70){g.beginPath();g.moveTo(dx,y);g.lineTo(dx+(x1-x0)*.65,y);g.strokeStyle='rgba(10,6,4,.6)';g.lineWidth=4;g.stroke()}
-    for(let i=0;i<40;i++)stain(dx+R()*(x1-x0)*.65,y0+R()*(y1-y0),6+R()*30,4+R()*20,'120,60,24',.25+R()*.3);
-    g.beginPath();g.moveTo(dx+(x1-x0)*.65,y0);g.lineTo(dx,y1);g.moveTo(dx,y0);g.lineTo(dx+(x1-x0)*.65,y1);g.strokeStyle='rgba(10,6,4,.5)';g.lineWidth=10;g.stroke();
-    g.save();g.font='bold 46px Impact,"Arial Black",sans-serif';g.textAlign='center';g.fillStyle='rgba(220,200,60,.75)';g.fillText('NO ENTRY',dx+(x1-x0)*.32,y0+200);g.restore();
-    splat(dx+60,y0+330,30);drips(dx+20,y0+330,140,7,160)}
-  // red warning lamp housings (the light itself is live)
-  for(const[x,y]of SLH.warn){rect(x-26,y-30,52,22,'#2a2420',4);g.fillStyle='#4a0a08';g.beginPath();g.arc(x,y,20,Math.PI,0);g.fill();ink(4)}
-  // ---- wall fan housing (blades are live)
-  {const[x,y,r]=SLH.fan;rect(x-r-20,y-r-20,(r+20)*2,(r+20)*2,'#2a2420',6);g.fillStyle='#070505';g.beginPath();g.arc(x,y,r,0,7);g.fill();ink(5)}
-  // ---- conveyor belt frame and the grinder at its end
-  {const[x0,y0,x1,y1]=SLH.belt;for(let x=x0+40;x<x1;x+=160){rect(x,y1,18,FL-y1,'#2a2420',4)}
-    rect(x0-20,y0-14,x1-x0+40,14,'#3a302a',4);rect(x0-20,y1,x1-x0+40,16,'#3a302a',4);g.fillStyle='#120e0c';g.fillRect(x0,y0,x1-x0,y1-y0)}
-  {const[x0,y0,x1,y1]=SLH.grinder;g.fillStyle=lin(x0,0,x1,0,[[0,'#2a2622'],[.5,'#4e4840'],[1,'#22201c']]);g.beginPath();g.moveTo(x0,y1);g.lineTo(x0,y0+120);g.lineTo(x0+60,y0);g.lineTo(x1-40,y0);g.lineTo(x1,y0+80);g.lineTo(x1,y1);g.closePath();g.fill();ink(7);
-    rect(x0+40,y0+200,x1-x0-80,140,'#1a1714',5);for(let i=0;i<12;i++){g.fillStyle='#8a8f92';g.beginPath();g.moveTo(x0+60+i*20,y0+340);g.lineTo(x0+70+i*20,y0+310);g.lineTo(x0+80+i*20,y0+340);g.fill()}
-    for(let i=0;i<30;i++)stain(x0+R()*(x1-x0),y0+R()*(y1-y0),6+R()*28,4+R()*18,'120,50,20',.3);splat(x0+150,y0+330,40);drips(x0+70,y0+340,200,12,200);
-    for(const[bx,by]of[[x0+30,y0+150],[x1-60,y0+150],[x0+30,y1-80],[x1-60,y1-80]]){g.fillStyle='#6a625a';g.beginPath();g.arc(bx,by,8,0,7);g.fill()}
-    rect(x0+120,y0+40,90,60,'#2a2420',4);g.save();g.font='bold 22px Impact,sans-serif';g.fillStyle='rgba(220,200,60,.7)';g.fillText('DANGER',x0+125,y0+80);g.restore()}
-  // ---- electrical panel (lights and sparks are live)
-  {const[x0,y0,x1,y1]=SLH.panel;rect(x0,y0,x1-x0,y1-y0,lin(x0,0,x1,0,[[0,'#3a3e3c'],[1,'#22262a']]),6);rect(x0+16,y0+16,x1-x0-32,y1-y0-32,null,3);
-    for(let i=0;i<6;i++)rect(x0+30+i*25,y0+60,16,60,'#151816',3);rect(x0+40,y0+170,120,80,'#d8d2bf',3);
-    for(let i=0;i<20;i++)stain(x0+R()*(x1-x0),y0+R()*(y1-y0),4+R()*20,3+R()*12,'120,60,24',.3);
-    g.strokeStyle='#1a1a1a';g.lineWidth=6;for(let i=0;i<4;i++){g.beginPath();g.moveTo(x0+40+i*40,y1);g.bezierCurveTo(x0+40+i*40,y1+80,x0+100+i*60,y1+60,x0+120+i*60,FL);g.stroke()}
-    g.save();g.translate(x0+30,y0-60);g.rotate(-.03);rect(0,0,170,44,'#c8b030',4);g.font='bold 26px Impact,sans-serif';g.fillStyle='#120e0a';g.fillText('HIGH VOLTAGE',8,32);g.restore()}
-  // ---- faded safety posters and signs
-  const poster=(x,y,w,h,rot,head,col)=>{g.save();g.translate(x,y);g.rotate(rot);rect(0,0,w,h,'#bdb39a',4);g.fillStyle=col;g.fillRect(8,8,w-16,h*.22);
-    g.font=`bold ${h*.14|0}px Impact,sans-serif`;g.fillStyle='#f0e8d0';g.fillText(head,14,h*.2);g.fillStyle='rgba(40,30,20,.6)';for(let i=0;i<5;i++)g.fillRect(14,h*.36+i*h*.1,(w-28)*(.5+R()*.5),h*.04);
-    g.fillStyle='rgba(60,40,20,.35)';g.fillRect(0,0,w,h);g.fillStyle='rgba(80,10,8,.6)';g.beginPath();g.ellipse(w*.7,h*.7,w*.18,h*.12,0,0,7);g.fill();g.restore()};
-  poster(780,560,150,200,-.04,'SAFETY FIRST','#9a2018');poster(1400,580,140,190,.05,'WASH HANDS','#20406a');poster(2390,640,90,140,-.08,'NO','#9a2018');
-  g.save();g.translate(1210,640);rect(0,0,180,60,'#c8b030',4);g.font='bold 30px Impact,sans-serif';g.fillStyle='#120e0a';g.fillText('KILL FLOOR',10,42);g.restore();
-  // fluorescent fixture housings (tubes are live)
-  for(const[x,y]of SLH.fixtures){g.strokeStyle=INK;g.lineWidth=4;g.beginPath();g.moveTo(x-100,SLH.rail+24);g.lineTo(x-100,y);g.moveTo(x+100,SLH.rail+24);g.lineTo(x+100,y);g.stroke();rect(x-130,y,260,22,'#2a2622',5)}
-  // ---- floor: dirty tile, reflective wet patches, drainage grates
-  g.fillStyle=lin(0,FL,0,H0,[[0,'#3a312a'],[1,'#17120f']]);g.fillRect(0,FL,W0,H0-FL);
-  g.strokeStyle='rgba(8,6,4,.55)';g.lineWidth=3;const VX=W0/2,VY=FL-500;
-  for(let i=-22;i<=22;i++){const x=VX+i*150;g.beginPath();g.moveTo(VX+(x-VX)*.48,FL);g.lineTo(x+(x-VX)*.6,H0);g.stroke()}
-  for(let y=FL,st=20;y<H0;st*=1.2,y+=st){g.beginPath();g.moveTo(0,y);g.lineTo(W0,y);g.stroke()}
-  for(let i=0;i<90;i++)stain(R()*W0,FL+30+R()*(H0-FL-30),20+R()*90,5+R()*20,R()<.4?'60,8,6':'20,16,10',.2+R()*.3);
-  for(const[x,y,w]of[[600,1290,260],[1250,1350,380],[1900,1300,300],[380,1500,300],[2150,1520,260]]){g.fillStyle=lin(0,y-20,0,y+20,[[0,'rgba(150,160,170,.0)'],[.5,'rgba(150,160,170,.18)'],[1,'rgba(150,160,170,0)']]);g.beginPath();g.ellipse(x,y,w,26,0,0,7);g.fill()}
-  for(const[x,y]of[[980,1260],[1560,1260],[1250,1480]]){rect(x-70,y-16,140,32,'#0c0a08',4);for(let i=-60;i<=60;i+=15){g.beginPath();g.moveTo(x+i,y-14);g.lineTo(x+i,y+14);g.strokeStyle='#3a332c';g.lineWidth=4;g.stroke()}}
-  for(const[x,y,s]of[[760,1330,60],[1700,1400,90],[300,1380,50],[2250,1350,70]])splat(x,y,s,.7);
-  g.strokeStyle='rgba(80,10,8,.45)';g.lineWidth=20;g.lineCap='round';g.beginPath();g.moveTo(300,1300);g.bezierCurveTo(700,1360,900,1320,1240,1340);g.stroke();
-  g.beginPath();g.moveTo(0,FL);g.lineTo(W0,FL);ink(7);
-  // ---- comic finish: corner hatching, grain, vignette
-  g.strokeStyle='rgba(0,0,0,.28)';g.lineWidth=2;for(let i=0;i<300;i++){const x=R()<.5?R()*300:W0-R()*300,y=R()*H0;g.beginPath();g.moveTo(x,y);g.lineTo(x+18,y-18);g.stroke()}
-  const id=g.getImageData(0,0,W0,H0),d=id.data;for(let i=0;i<d.length;i+=4){const n=(R()-.5)*22;d[i]+=n;d[i+1]+=n;d[i+2]+=n}g.putImageData(id,0,0);
-  g.fillStyle=rad(W0/2,H0*.5,W0*.72,[[.5,'rgba(0,0,0,0)'],[1,'rgba(0,0,0,.6)']]);g.fillRect(0,0,W0,H0);
-  cv.ok=true;return cv;
-}
-
 /* ---------- The Sewer: a stage built entirely in code ----------
    The static picture holds only what never moves (brick, concrete, pipes, ladders,
    the tunnel mouth, walkway). The sludge, the pour, bubbles, rats, drips, cables,
@@ -2293,10 +2216,10 @@ function stageLoaded(k){const stg=STAGES[k];if(!stg)return true;const ok=im=>!im
 function stageNeed(k){const stg=STAGES[k],im=stg&&STIMG[stg.img];if(im&&!im._go)stageStart(im,true);if(stg&&stg.extra)for(const e of stg.extra){const x=STIMG[e];if(x&&!x._go)stageStart(x,true)}}
 for(const k in ASSET.stages)stagePic(k,ASSET.stages[k]);
 /* newer stage paintings ship as files next to the page instead of inside it */
-const STAGE_FILES={carnival:'jg_carnival',funhouse:'jg_funhouse',delray:'jg_delray',campground:'jg_campground',mansion:'jg_mansion',hellpit:'jg_hellpit',alley:'alley',hauntedhouse:'hauntedhouse',neontunnel:'neontunnel',midway:'midway',warehouse:'warehouse',juggalette:'juggalette',deadmall:'deadmall',mirrors:'mirrors',riddlebox:'riddlebox',motel:'motel_v2',cabin:'cabin',backwoods:'backwoods',backwoods_win:'backwoods_win',jeckel:'jeckel',hallowicked:'hallowicked',hallowicked_win:'hallowicked_win',morgue:'morgue_v2',rooftop:'rooftop',killerbasement:'killerbasement',swamp:'swamp',drivein:'drivein_alive',drivein_sky:'drivein_sky',asylum:'asylum_v2',junkyard:'junkyard',junkyard_parts:'junkyard_parts',subway:'subway',cemetery:'cemetery_v2',cemetery_parts:'cemetery_parts',trailerpark:'trailerpark',barn:'barn',barn_corn:'barn_corn',ghostcarnival:'ghostcarnival',dojo:'dojo',dojo_parts:'dojo_parts',bjj:'bjj',bjj_parts:'bjj_parts',aftermath:'aftermath',aftermath_puddles:'aftermath_puddles',huntspoint:'huntspoint',playhouse:'playhouse',velvet:'velvet',inferno:'inferno',playhouse_parts:'playhouse_parts',huntspoint_puddles:'huntspoint_puddles',dragonhouse:'dragonhouse',dragonhouse_lan:'dragonhouse_lan',afterparty:'afterparty',clownclub:'clownclub',backroom:'backroom',backroom_glow:'backroom_glow',freakoff:'freakoff',freakoff_glow:'freakoff_glow',courtyard:'courtyard',courtyard_puddles:'courtyard_puddles',platform:'platform',platform_puddles:'platform_puddles',nightstreet:'nightstreet',nightstreet_puddles:'nightstreet_puddles',oldmill:'oldmill',trainyard:'trainyard',trainyard_puddles:'trainyard_puddles',cluballey:'cluballey',cluballey_puddles:'cluballey_puddles',chapel:'chapel',tacolot:'tacolot',skatepark:'skatepark',neonpark:'neonpark',neonpark_glow:'neonpark_glow',poolbowl:'poolbowl',honkytonk:'honkytonk',honkytonk_glow:'honkytonk_glow',barnstage:'barnstage',nashville:'nashville',nashville_glow:'nashville_glow',bonfire:'bonfire',lakedock:'lakedock',motelpool:'motelpool',logcabin:'logcabin',bayou:'bayou',moonshine:'moonshine',trailerclearing:'trailerclearing',campfire:'campfire',foresttrail:'foresttrail',lookout:'lookout',deadwood:'deadwood',bloodmoon:'bloodmoon',bonealtar:'bonealtar',gravegate:'gravegate',summercamp:'summercamp',quietstreet:'quietstreet',deadacre:'deadacre',nightpier:'nightpier',deserthwy:'deserthwy',oldschool:'oldschool',laundromat:'laundromat',drivein2:'drivein2',monsterarena:'monsterarena',church:'church',church_pent:'church_pent',ritual:'ritual',dungeon:'dungeon_v2',dungeon_runes:'dungeon_runes',bowling:'bowling_v2',studio:'studio',bodega:'bodega',bodega_cat:'bodega_cat',lowrider:'lowrider',lowrider_parts:'lowrider_parts',block:'block',block_puddles:'block_puddles',block_wins:'block_wins',recordstore:'recordstore',court:'court',court_parts:'court_parts',attic:'attic',attic_parts:'attic_parts',jeckel_parts:'jeckel_parts',motel_parts:'motel_parts',motel_puddles:'motel_puddles',motel_ice:'motel_ice',riddlebox_parts:'riddlebox_parts',nu_ring:'ring_lv',nu_ring_front:'ring_lv_front',killroom:'killroom',killroom_wet:'killroom_wet',killroom_spec:'killroom_spec',killroom_blood:'killroom_blood',nu_bigtop:'nu_bigtop',nu_studio:'nu_studio',theater:'theater',theater_over:'theater_over'};
+const STAGE_FILES={carnival:'jg_carnival',funhouse:'jg_funhouse',delray:'jg_delray',campground:'jg_campground',mansion:'jg_mansion',hellpit:'jg_hellpit',alley:'alley',hauntedhouse:'hauntedhouse',neontunnel:'neontunnel',midway:'midway',warehouse:'warehouse',juggalette:'juggalette',deadmall:'deadmall',mirrors:'mirrors',riddlebox:'riddlebox',motel:'motel_v2',cabin:'cabin',backwoods:'backwoods',backwoods_win:'backwoods_win',jeckel:'jeckel',hallowicked:'hallowicked',hallowicked_win:'hallowicked_win',morgue:'morgue_v2',rooftop:'rooftop',killerbasement:'killerbasement',swamp:'swamp',drivein:'drivein_alive',drivein_sky:'drivein_sky',asylum:'asylum_v2',junkyard:'junkyard',junkyard_parts:'junkyard_parts',subway:'subway',cemetery:'cemetery_v2',cemetery_parts:'cemetery_parts',trailerpark:'trailerpark',barn:'barn',barn_corn:'barn_corn',ghostcarnival:'ghostcarnival',dojo:'dojo',dojo_parts:'dojo_parts',bjj:'bjj',bjj_parts:'bjj_parts',aftermath:'aftermath',aftermath_puddles:'aftermath_puddles',huntspoint:'huntspoint',playhouse:'playhouse',velvet:'velvet',inferno:'inferno',playhouse_parts:'playhouse_parts',huntspoint_puddles:'huntspoint_puddles',dragonhouse:'dragonhouse',dragonhouse_lan:'dragonhouse_lan',afterparty:'afterparty',clownclub:'clownclub',backroom:'backroom',backroom_glow:'backroom_glow',freakoff:'freakoff',freakoff_glow:'freakoff_glow',courtyard:'courtyard',courtyard_puddles:'courtyard_puddles',platform:'platform',platform_puddles:'platform_puddles',nightstreet:'nightstreet',nightstreet_puddles:'nightstreet_puddles',oldmill:'oldmill',trainyard:'trainyard',trainyard_puddles:'trainyard_puddles',cluballey:'cluballey',cluballey_puddles:'cluballey_puddles',chapel:'chapel',tacolot:'tacolot',slaughterhouse:'slaughterhouse',slaughterhouse_meat:'slaughterhouse_meat',slaughterhouse_puddles:'slaughterhouse_puddles',slayhouse:'slayhouse',slayhouse_meat:'slayhouse_meat',slayhouse_puddles:'slayhouse_puddles',skatepark:'skatepark',neonpark:'neonpark',neonpark_glow:'neonpark_glow',poolbowl:'poolbowl',honkytonk:'honkytonk',honkytonk_glow:'honkytonk_glow',barnstage:'barnstage',nashville:'nashville',nashville_glow:'nashville_glow',bonfire:'bonfire',lakedock:'lakedock',motelpool:'motelpool',logcabin:'logcabin',bayou:'bayou',moonshine:'moonshine',trailerclearing:'trailerclearing',campfire:'campfire',foresttrail:'foresttrail',lookout:'lookout',deadwood:'deadwood',bloodmoon:'bloodmoon',bonealtar:'bonealtar',gravegate:'gravegate',summercamp:'summercamp',quietstreet:'quietstreet',deadacre:'deadacre',nightpier:'nightpier',deserthwy:'deserthwy',oldschool:'oldschool',laundromat:'laundromat',drivein2:'drivein2',monsterarena:'monsterarena',church:'church',church_pent:'church_pent',ritual:'ritual',dungeon:'dungeon_v2',dungeon_runes:'dungeon_runes',bowling:'bowling_v2',studio:'studio',bodega:'bodega',bodega_cat:'bodega_cat',lowrider:'lowrider',lowrider_parts:'lowrider_parts',block:'block',block_puddles:'block_puddles',block_wins:'block_wins',recordstore:'recordstore',court:'court',court_parts:'court_parts',attic:'attic',attic_parts:'attic_parts',jeckel_parts:'jeckel_parts',motel_parts:'motel_parts',motel_puddles:'motel_puddles',motel_ice:'motel_ice',riddlebox_parts:'riddlebox_parts',nu_ring:'ring_lv',nu_ring_front:'ring_lv_front',killroom:'killroom',killroom_wet:'killroom_wet',killroom_spec:'killroom_spec',killroom_blood:'killroom_blood',nu_bigtop:'nu_bigtop',nu_studio:'nu_studio',theater:'theater',theater_over:'theater_over'};
 /* these four stages used to be painted in code every time the game opened (several seconds on a phone);
    the same pictures now ship as files, and the painting code only runs if a file can't load */
-for(const[k,f,paint]of[['slaughter','p_slaughter',()=>paintSlaughterhouse()],['sewer','p_sewer',()=>paintSewer()],['cage','p_cage',()=>paintCage()],['club','p_club',()=>paintClub()]]){
+for(const[k,f,paint]of[['sewer','p_sewer',()=>paintSewer()],['cage','p_cage',()=>paintCage()],['club','p_club',()=>paintClub()]]){
   const im=stagePic(k,'stages/'+f+'.webp');im.addEventListener('error',()=>{try{const cv=paint();if(STIMG[k]===im)STIMG[k]=cv}catch(e){}},{once:true})}
 for(const k in STAGE_FILES)if(!STIMG[k])stagePic(k,'stages/'+STAGE_FILES[k]+'.webp');
 /* stages now load only when needed (picked for a fight, or stopped on in stage select); nothing is fetched ahead in the background */
@@ -2641,6 +2564,7 @@ function confetti(n){const m=camT(1),x0=-m[4]/m[0],w=W/m[0];const cols=['#ff3a5a
 function ceilingDebris(n){const m=camT(1),x0=-m[4]/m[0],w=W/m[0];for(let i=0;i<n;i++)sfxAdd({k:'deb',x:x0+fxR()*w,y:-10-fxR()*120,vx:(fxR()-.5),vy:fxR()*2,r:1+fxR()*2.6,life:160,max:160,col:'#4a4640',rot:fxR()*6,vr:(fxR()-.5)*.3})}
 /* how each stage answers the big moments */
 const STAGE_KO={
+  slaughter(){MEATFX.ko=tick},slayhouse(){MEATFX.ko=tick},
   riverfront(){if(S.fx)light=1;setTimeout(()=>SFX.thunder&&SFX.thunder(),220)},
   pops(x){for(let i=0;i<3;i++)sparksAt(x-300+i*300,40+fxR()*60,14,'255,90,70');CROWD.flash=1},
   conservatory(x){sparksAt(x,GROUND-30,30,'255,170,90');confetti(40)},
@@ -3917,16 +3841,17 @@ Object.assign(ALIVE_FX,{
       g.save();g.translate(X(x),Y(y));g.rotate(rot);g.scale(1,.25+.75*Math.abs(fl));g.globalAlpha=.92;g.drawImage(sp,-sp.width*sz/2,-sp.height*sz/2,sp.width*sz,sp.height*sz);
       if(fl<0){g.fillStyle='rgba(0,0,0,.25)';g.fillRect(-sp.width*sz/2,-sp.height*sz/2,sp.width*sz,sp.height*sz)}g.restore()}
     g.restore()},
-  puddletint(g,rc,t,o){const M=STIMG[o.mask];if(!M||!M.ok)return;const k=rc.k,sc=M.width/o.W;if(!o._c){const c=dmCv(M.width,M.height),q=c.getContext('2d');q.drawImage(M,0,0);q.globalCompositeOperation='source-in';q.fillStyle='rgb(6,8,18)';q.fillRect(0,0,c.width,c.height);o._c=c}
+  puddletint(g,rc,t,o){const M=STIMG[o.mask];if(!M||!M.ok)return;const k=rc.k,sc=M.width/o.W;if(!o._c){const c=dmCv(M.width,M.height),q=c.getContext('2d');q.drawImage(M,0,0);q.globalCompositeOperation='source-in';q.fillStyle=o.rgb?`rgb(${o.rgb})`:'rgb(6,8,18)';q.fillRect(0,0,c.width,c.height);o._c=c}
     g.save();g.globalAlpha=o.a;g.drawImage(o._c,rc.x,rc.y+o.top*k,o.W*k,M.height/sc*k);g.restore()},
   puddlemirror(g,rc,t,o){const im=rc.im,M=STIMG[o.mask];if(!im||!M||!M.ok)return;const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k;
     if(!o._c){try{const sc=M.width/o.W,w=M.width,h=M.height,c=document.createElement('canvas');c.width=w;c.height=h;const q=c.getContext('2d'),ax=o.axis*sc,tp=o.top*sc;
         q.save();q.translate(0,ax*2-tp);q.scale(1,-1);q.filter='blur(.6px) brightness(1.15) saturate(1.2)';q.drawImage(im,0,0,w,o.H*sc);q.restore();q.filter='none';
         q.globalCompositeOperation='destination-in';q.drawImage(M,0,0);
+        if(o.blood){q.globalCompositeOperation='source-atop';q.fillStyle=`rgba(${o.blood},.42)`;q.fillRect(0,0,w,h)}
         q.globalCompositeOperation='destination-in';const gr=q.createLinearGradient(0,0,0,h);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(1,'rgba(0,0,0,.7)');q.fillStyle=gr;q.fillRect(0,0,w,h);o._c=c;o._s=sc}catch(e){o._c=1}}
     if(o._c===1)return;const c=o._c,sc=o._s;g.save();g.globalCompositeOperation='source-over';g.globalAlpha=o.a;
     const step=6;for(let y=0;y<c.height;y+=step){const wy=o.top+y/sc,dx=Math.sin(t*.11+y*.7)*1.2+Math.sin(t*.043+y*.13)*1.6;g.drawImage(c,0,y,c.width,step,X(dx),Y(wy),o.W*k,step/sc*k+.5)}
-    g.globalAlpha=1;g.globalCompositeOperation='lighter';for(let i=0;i<16;i++){const per=36+aH(i)*30,cc=Math.floor((t+aH(i*7)*per)/per),u=((t+aH(i*7)*per)%per)/per,x=aH(cc*1.3+i)*o.W,y=o.top+20+aH(cc*2.1+i)*(o.H-o.top-40);
+    g.globalAlpha=1;g.globalCompositeOperation='lighter';if(!o.still)for(let i=0;i<16;i++){const per=36+aH(i)*30,cc=Math.floor((t+aH(i*7)*per)/per),u=((t+aH(i*7)*per)%per)/per,x=aH(cc*1.3+i)*o.W,y=o.top+20+aH(cc*2.1+i)*(o.H-o.top-40);
       if(aH(cc*3.1+i)>.6)continue;g.strokeStyle=`rgba(200,215,245,${.4*(1-u)})`;g.lineWidth=1.2*k;g.beginPath();g.ellipse(X(x),Y(y),(2+u*22)*k,(1+u*6)*k,0,0,7);g.stroke()}
     g.restore()},
   // the ICE sign on top of the machine is lit from behind: a cold white panel that hums and now and then stutters
@@ -4312,6 +4237,63 @@ Object.assign(ALIVE_FX,{
     if(o.crows)for(let i=0;i<3;i++){const per=900+i*310,c=Math.floor((t+i*277)/per),u=((t+i*277)%per)/160;if(u>1)continue;const dir=hs(c,i)<.5?1:-1,x=dir>0?-60+u*2170:2110-u*2170,y=150+i*70+Math.sin(u*8+i)*25,fl=Math.sin(t*.7+i*2)*9;
       g.fillStyle='rgba(10,10,14,.95)';g.beginPath();g.moveTo(X(x-18),Y(y-fl));g.quadraticCurveTo(X(x-6),Y(y-4),X(x),Y(y));g.quadraticCurveTo(X(x+6),Y(y-4),X(x+18),Y(y-fl));g.lineTo(X(x+6),Y(y+2));g.lineTo(X(x-6),Y(y+2));g.closePath();g.fill()}
     if(o.birds)for(let i=0;i<4;i++){const per=1500+i*260,u=((t+i*411)%per)/per,x=2110-u*2170,y=110+i*34+Math.sin(u*9+i)*10,fl=Math.sin(t*.5+i*2)*5;g.strokeStyle='rgba(40,25,20,.75)';g.lineWidth=2*k;g.beginPath();g.moveTo(X(x-9),Y(y-fl));g.quadraticCurveTo(X(x-4),Y(y-3),X(x),Y(y));g.quadraticCurveTo(X(x+4),Y(y-3),X(x+9),Y(y-fl));g.stroke()}
+    g.restore()},
+  // The Slayhouse and the Slaughterhouse: the carcasses swing on their hooks (harder after a big hit) and drip blood, flies circle the meat,
+  // the wall fan turns, the work lamps buzz and stutter in time with the stage's hum, light spills from the first lamp and steam curls off the pipes
+  meatfx(g,rc,t,o){const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k,im=rc.im,M=STIMG[o.layer],hs=(a,b)=>aH(a*12.9898+b*78.233);g.save();
+    if(!o._sp)o._sp={};
+    const spr=(c,x,y,rx,a,ry)=>{if(a<=0)return;if(!o._sp[c]){const cv=dmCv(64,64),q=cv.getContext('2d'),gr=q.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,`rgba(${c},1)`);gr.addColorStop(1,`rgba(${c},0)`);q.fillStyle=gr;q.fillRect(0,0,64,64);o._sp[c]=cv}
+      g.globalAlpha=Math.min(1,a);g.drawImage(o._sp[c],X(x-rx),Y(y-(ry||rx)),2*rx*k,2*(ry||rx)*k);g.globalAlpha=1};
+    const E=typeof ENV!=='undefined'&&ENV.on&&ENV.stg&&ENV.stg.id===o.stage?ENV:{power:1,late:0,flick:0,kick:0},lamp=i=>Math.min(1,slhTube(i,t,E));
+    // shadows close in at the edges and up in the rafters
+    {const gr=g.createRadialGradient(X(1024),Y(700),300*k,X(1024),Y(640),1250*k);gr.addColorStop(0,'rgba(6,10,4,0)');gr.addColorStop(1,'rgba(6,10,4,.55)');g.fillStyle=gr;g.fillRect(X(0),Y(0),2048*k,1152*k)}
+    // the wall fan
+    if(im&&im.width&&o.fan){const s=im.width/2048,[cx,cy,r]=o.fan,ang=t*.09;g.save();g.beginPath();g.arc(X(cx),Y(cy),r*k,0,6.2832);g.clip();g.translate(X(cx),Y(cy));g.rotate(ang);g.drawImage(im,(cx-r)*s,(cy-r)*s,2*r*s,2*r*s,-r*k,-r*k,2*r*k,2*r*k);g.restore()}
+    // every carcass and hook is a pendulum: a hit close by shoves it, it swings back and forth and slowly settles; a big hit sets the
+    // whole row going. The clean wall goes down under each carcass first so the meat never leaves a ghost of itself behind.
+    const P=o._p||(o._p={}),pend=(id,mass)=>P[id]||(P[id]={a:(hs(id.length,id.charCodeAt(1))-.5)*.02,v:0,m:mass}),hits=MEATFX.hits.splice(0),step=Math.max(0,Math.min(4,t-(o._lt??t)));o._lt=t;
+    const swing=(q,wx,i,w2,damp)=>{for(const ht of hits){const d=wx-ht.x,f=Math.max(0,1-Math.abs(d)/(ht.big?700:380));if(f>0)q.v+=(d>=0?1:-1)*f*(ht.big?.05:ht.heavy?.032:.014)/q.m}
+      for(let n=0;n<step;n++){q.v+=-q.a*w2-q.v*damp+Math.sin(t*.017+i*2.3)*.00003;q.a=Math.max(-.45,Math.min(.45,q.a+q.v))}return q.a};
+    if(M&&M.ok&&M.width){const s=M.width/2048,hh=1152*s;const ang=o.meat.map(([x0,y0,x1,y1,cx],i)=>swing(pend('m'+i,1+(x1-x0)*(y1-y0)/40000),X(cx),i,.0042,.007));
+      o.meat.forEach(([x0,y0,x1,y1],i)=>g.drawImage(M,x0*s,hh+y0*s,(x1-x0)*s,(y1-y0)*s,X(x0),Y(y0),(x1-x0)*k,(y1-y0)*k));
+      o.meat.forEach(([x0,y0,x1,y1,cx],i)=>{g.save();g.translate(X(cx),Y(y0));g.rotate(ang[i]);g.drawImage(M,x0*s,y0*s,(x1-x0)*s,(y1-y0)*s,(x0-cx)*k,0,(x1-x0)*k,(y1-y0)*k);g.restore()});
+      // blood drips off the bottom of the meat and splashes on the floor by the back wall
+      o.meat.forEach(([x0,y0,x1,y1,cx,bx,by],i)=>{const per=150+hs(i,2)*170,u=((t+i*61)%per)/per,fall=.42,a=ang[i],dx=cx+(bx-cx)*Math.cos(a)-(by-y0)*Math.sin(a),dy=y0+(by-y0)*Math.cos(a)+(bx-cx)*Math.sin(a);
+        if(u<.2){const d=u/.2;g.fillStyle='rgba(110,8,6,.9)';g.beginPath();g.ellipse(X(dx),Y(dy+2+d*3),(1.6+d)*k,(2+d*2.2)*k,0,0,6.2832);g.fill()}
+        else if(u<.2+fall){const d=(u-.2)/fall,y=dy+6+d*d*(o.drip-dy);g.fillStyle='rgba(120,10,8,.9)';g.fillRect(X(dx)-1.3*k,Y(y),2.6*k,7*k)}
+        else if(u<.2+fall+.12){const d=(u-.2-fall)/.12;g.strokeStyle=`rgba(120,12,8,${.7*(1-d)})`;g.lineWidth=1.3*k;g.beginPath();g.ellipse(X(dx),Y(o.drip),(3+d*14)*k,(1+d*3)*k,0,0,6.2832);g.stroke()}})}
+    // empty meat hooks on chains hang off the rail and swing the same way
+    (o.hooks||[]).forEach(([hx,hy,len],i)=>{const a=swing(pend('h'+i,.55),X(hx),i+9,.007,.011);g.save();g.translate(X(hx),Y(hy));g.rotate(a);g.scale(k,k);g.lineJoin='round';
+      for(let y=0,n=0;y<len;y+=13,n++){g.lineWidth=5;g.strokeStyle='#120c08';g.beginPath();n%2?g.ellipse(0,y+7,2.2,7.5,0,0,6.2832):g.ellipse(0,y+7,5.5,7.5,0,0,6.2832);g.stroke();
+        g.lineWidth=2.4;g.strokeStyle=n%3?'#7a4423':'#9a5a2e';g.stroke()}
+      g.translate(0,len+4);const hook=()=>{g.beginPath();g.moveTo(0,-6);g.lineTo(0,20);g.bezierCurveTo(0,44,-30,44,-30,22);g.lineTo(-25,12)};
+      g.lineCap='round';g.lineWidth=9;g.strokeStyle='#120c08';hook();g.stroke();g.lineWidth=5;g.strokeStyle='#8f8a7c';hook();g.stroke();g.lineWidth=1.6;g.strokeStyle='rgba(230,225,210,.7)';g.beginPath();g.moveTo(1.5,-4);g.lineTo(1.5,22);g.stroke();
+      if(i%2===0){g.fillStyle='rgba(120,8,6,.85)';g.beginPath();g.ellipse(-27,17,3,5,0,0,6.2832);g.fill()}g.restore()});
+    // flies buzzing round the meat
+    g.fillStyle='rgba(12,14,8,.9)';o.flies.forEach(([mx,my],j)=>{for(let i=0;i<5;i++){const a=t*(.09+.03*i)+i*1.3+j,r=26+14*Math.sin(t*.05+i*2+j),x=mx+Math.cos(a)*r,y=my+Math.sin(a*1.4)*r*.7;g.fillRect(X(x),Y(y),2.2*k,1.7*k)}});
+    // steam off the pipes and the grinder, puffing when the hiss sounds
+    o.steam.forEach(([sx,sy],j)=>{const st=slhSteam(j%3,t),burst=st.on?Math.max(0,1-st.f/140):0;for(let i=0;i<9;i++){const u=((t*.35+i*29+j*50)%170)/170,x=sx+u*60*(j===2?-1:1)+Math.sin(u*5+i+j)*18,y=sy-u*260,r=16+u*70;
+      spr('200,212,195',x,y,r,(.07+.12*burst)*Math.sin(u*Math.PI))}});
+    g.globalCompositeOperation='lighter';
+    // a red warning light over the door blinks
+    if(o.red){const on=Math.floor(t/45)%2===0?1:.15;spr('255,40,30',o.red[0],o.red[1],70,.35*on);spr('255,150,130',o.red[0],o.red[1],14,.6*on)}
+    // the work lamps buzz and stutter with the stage's hum; the ceiling lamp throws a cone of light down the back wall
+    (o.lamps||[]).forEach(([x,y,r,i])=>{const lv=lamp(i);spr("255,236,130",x,y,r,.3*lv);spr("255,250,210",x,y,r*.16,.7*lv);if(i===0){
+      for(let n=0;n<5;n++){const ang=Math.PI/2+(n-2)*.13+Math.sin(t*.004+n)*.015,w=.035,len=620,a=(.05+.025*Math.sin(t*.012+n*1.7))*lv;const gr=g.createLinearGradient(X(x),Y(y),X(x+Math.cos(ang)*len),Y(y+Math.sin(ang)*len));
+        gr.addColorStop(0,`rgba(255,240,160,${a})`);gr.addColorStop(1,'rgba(255,240,160,0)');g.fillStyle=gr;g.beginPath();g.moveTo(X(x),Y(y));g.lineTo(X(x+Math.cos(ang-w)*len),Y(y+Math.sin(ang-w)*len));g.lineTo(X(x+Math.cos(ang+w)*len),Y(y+Math.sin(ang+w)*len));g.closePath();g.fill()}
+      for(let n=0;n<34;n++){const u=(hs(n,1)+t*.00025*(1+hs(n,2)))%1,yy=y+60+u*560,xx=x+(hs(n,3)-.5)*(80+u*360)+Math.sin(t*.01+n)*10,a=(.2+.4*Math.max(0,Math.sin(t*.03+n*1.7)))*lv;g.fillStyle=`rgba(255,240,180,${a})`;const z=(.9+hs(n,4)*1.4)*k;g.fillRect(X(xx),Y(yy),z,z)}}});
+    g.globalCompositeOperation='source-over';
+    // a cold mist hangs low over the floor
+    for(let i=0;i<7;i++){const x=((hs(i,1)*2600+t*(.12+.08*hs(i,2)))%2600)-280,y=760+hs(i,3)*260,r=260+hs(i,4)*160;spr('170,190,160',x,y,r,.06,r*.25)}
+    // horror-movie lightning: every so often the whole room strobes blood red, twice, then thunder rolls; a KO sets it off at once
+    {const LP=540,lc=Math.floor(t/LP),f=t%LP-Math.floor(60+aH(lc*3.1)*300),ko=t-MEATFX.ko;let v=0;
+      const shape=f=>f<0?0:f<5?1:f<9?.25:f<14?.9:f<70?.9*Math.exp(-(f-14)/11):0;
+      if(aH(lc*5.3)>.2)v=shape(f);if(ko>=0&&ko<90)v=Math.max(v,shape(ko));
+      const live=E===ENV&&G.mode==='fight'&&!G.demo;
+      if(live&&v>0&&o._th!==lc*1e4+(ko<90?MEATFX.ko:0)){o._th=lc*1e4+(ko<90?MEATFX.ko:0);if(typeof SFX!=='undefined'&&SFX.thunder)setTimeout(()=>{try{SFX.thunder()}catch(e){}},200+aH(lc)*500)}
+      if(v>.01){g.globalCompositeOperation='multiply';g.fillStyle=`rgba(255,45,35,${.65*v})`;g.fillRect(X(0),Y(0),2048*k,1152*k);g.globalCompositeOperation='lighter';const gr=g.createLinearGradient(0,Y(0),0,Y(1152));gr.addColorStop(0,`rgba(255,30,20,${.55*v})`);gr.addColorStop(.6,`rgba(220,20,14,${.3*v})`);gr.addColorStop(1,`rgba(200,15,10,${.18*v})`);
+        g.fillStyle=gr;g.fillRect(X(0),Y(0),2048*k,1152*k);g.globalCompositeOperation='source-over';
+        if(E===ENV){ENV.flash=Math.max(ENV.flash,.55*v);ENV.flashCol='255,35,25';ENV.flashMul=1}}}
     g.restore()},
   // Barn Concert: the string lights twinkle, the sun glows through the open doors, the wheat field ripples in the breeze,
   // hay dust floats in the warm light and a swallow darts through the rafters
@@ -5601,7 +5583,12 @@ Object.assign(ALIVE,{
       [1050,760,160,90,'255,80,150',.04],[1040,780,330,120,'200,215,255',.35,'flash']]}]],
   club:[['club',{}]],
   theater:[['gspeakers',{at:[[140,964,1],[2106,964,-1]],s:1}],['beams',{at:[[634,96,'255,40,30'],[952,96,'255,60,40'],[1548,96,'255,60,40'],[1863,96,'255,40,30']],len:850,w:220,a:.06,swing:.14}],['neon',{at:[[149,381,70,90,'255,90,50'],[2347,381,70,90,'255,90,50']],a:.32,every:160,burst:.5,dead:.12}],['motes',{x0:400,x1:2100,y0:150,y1:900,n:26,size:5,rgb:'255,200,180',a:.35}],['smoke',{x:1248,y:960,n:10,spread:2000,rise:160,size:150,a:.1,rate:.002,wind:.2,rgb:'120,40,40'}]],
-  slaughter:[['slaughterhouse',{}],['ripple',{x0:150,x1:2400,y0:1240,y1:1620,amp:1,sp:.03,glints:18,rgb:'230,240,220',ga:.22}]],
+  slaughter:[['puddletint',{mask:'slaughterhouse_puddles',W:2048,top:900,a:.84,rgb:'58,2,2'}],['puddlemirror',{mask:'slaughterhouse_puddles',W:2048,H:1152,axis:890,top:900,a:.62,blood:'160,0,0',still:1}],
+    ['meatfx',{"hooks":[[380,262,170],[520,262,230],[950,262,150],[1460,262,210],[1690,262,170],[1950,262,240]],"layer":"slaughterhouse_meat","stage":"slaughter","meat":[[696,269,891,578,804,762,571],[1086,290,1154,522,1127,1126,515],[1191,265,1308,575,1277,1260,568],[1283,267,1386,555,1335,1315,548]],
+    "fan":[1033,487,58],"lamps":[[1567,340,200,0],[1811,344,170,1]],"red":[287,349],"steam":[[1740,467],[1860,500],[187,253]],"drip":890,"flies":[[800,427],[1247,440],[1340,427]]}]],
+  slayhouse:[['puddletint',{mask:'slayhouse_puddles',W:2048,top:900,a:.84,rgb:'58,2,2'}],['puddlemirror',{mask:'slayhouse_puddles',W:2048,H:1152,axis:735,top:900,a:.62,blood:'160,0,0',still:1}],
+    ['meatfx',{"hooks":[[330,150,200],[545,150,250],[940,150,190],[1110,150,270],[1560,150,230],[1710,150,280],[1860,150,170]],"layer":"slayhouse_meat","stage":"slayhouse","flies":[[1212,470],[455,390],[830,410]],"meat":[[412,272,508,520,467,487,514],[597,364,671,518,631,611,512],[741,356,782,504,767,764,498],[791,340,867,496,839,823,490],[1179,379,1245,585,1223,1214,579],[1277,378,1319,512,1298,1305,506],[1388,352,1455,511,1428,1425,505]],
+    "fan":[1034,471,78],"lamps":[[1480,240,230,0],[1951,352,170,1],[696,352,80,2]],"steam":[[1787,430],[1761,250],[575,300]],"drip":735}]],
   neontunnel:[
     ['rings',{clip:[0,0,2496,1000],hole:[1150,580,1325,1000],cx:1240,cy:720,rx0:110,ry0:200,rx1:1500,ry1:1000,n:4,sp:.0028,a:.11,cols:['255,40,200','60,255,160','120,80,255','40,220,255','255,140,40']}],
     ['blink',{x0:0,x1:2496,y0:0,y1:960,n:90,size:30,sp:.03,a:1,cols:['80,255,140','255,60,220','255,220,60','80,200,255','255,255,255']}],
@@ -5960,7 +5947,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='11-28 b20';
+const PADSEEN={};const BUILD='11-29 b21';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
@@ -7390,7 +7377,7 @@ const ENV_STAGE={
   delray:['city',{smoke:.8,sparks:.4,storm:.6,flyers:1.3,news:1,debris:1}], campground:['festival',{fwSound:1,lowFw:1,fireworks:3,embers:1,bats:0,birds:.6,crowdFlash:.5,eq:0,spot:0}],
   mansion:['cemetery',{fog:.5,lightning:0,bats:0}], hellpit:['hell',{bats:0,skyBats:1}], overpass:['city',{sparks:.35,ripples:.6}],
   alley:['city',{ripples:.5,drips:.5,bats:4}], hauntedhouse:['cemetery',{bats:4,fog:1.6}], neontunnel:['neon',{sparks:1.4,power:1.2,lights:1.8}], midway:['carnival',{ripples:.4}],
-  warehouse:['industrial'], club:['venue',{spot:.5,smoke:.7,dust:.6,eq:0,lights:0,crowdFlash:.35,power:.15}], theater:['venue',{spot:.8,smoke:.6,dust:.7,eq:0,lights:0,crowdFlash:.2,power:.2}], cage:['venue',{spot:1,crowdFlash:0,smoke:.6,dust:.7,lights:0,eq:0,power:.35}], sewer:['quiet',{dust:.5,mist:1,fog:1.1,lights:0,power:.8,ripples:.4,drips:.4}], slaughter:['industrial',{sparks:.25,spot:0,smoke:.6,dust:.9,lights:0,power:1.3,fog:.8,debris:.35}], juggalette:['venue',{fireworks:.5}], nu_ring:['festival',{eq:0,spot:0,crowdFlash:0,bats:.4,fireworks:0,embers:0}],
+  warehouse:['industrial'], club:['venue',{spot:.5,smoke:.7,dust:.6,eq:0,lights:0,crowdFlash:.35,power:.15}], theater:['venue',{spot:.8,smoke:.6,dust:.7,eq:0,lights:0,crowdFlash:.2,power:.2}], cage:['venue',{spot:1,crowdFlash:0,smoke:.6,dust:.7,lights:0,eq:0,power:.35}], sewer:['quiet',{dust:.5,mist:1,fog:1.1,lights:0,power:.8,ripples:.4,drips:.4}], slayhouse:['industrial',{sparks:0,spot:0,smoke:.3,dust:.5,lights:0,power:1,fog:.45,debris:.15}], slaughter:['industrial',{sparks:0,spot:0,smoke:.3,dust:.5,lights:0,power:1,fog:.45,debris:.15}], juggalette:['venue',{fireworks:.5}], nu_ring:['festival',{eq:0,spot:0,crowdFlash:0,bats:.4,fireworks:0,embers:0}],
   nu_bigtop:['carnival',{fireworks:0,bats:0,spot:1}], nu_studio:['venue',{spot:0,smoke:.5,crowdFlash:0,eq:0}], swamp:['city',{spot:0,fireworks:0,storm:.3,flyers:0,debris:0,lightning:0,thunder:0,flashes:0,fog:.15,ripples:.35,bats:0,dust:0,lights:0,smoke:0,mist:.35}],drivein:['quiet',{dust:0,mist:0.2,lights:0,lightCol:['170,210,255', '255,120,120'],power:.5}],asylum:['quiet',{dust:0.35,mist:0,lights:0,lightCol:['200,235,225', '190,220,255'],power:.5}],junkyard:['city',{spot:0,fireworks:0,storm:1.2,flyers:0,debris:.8,lightning:1.3,thunder:1,flashes:0,fog:.15,ripples:.7,bats:0,dust:0,lights:0,smoke:0}],subway:['quiet',{dust:0.4,mist:0,lights:0,lightCol:['255,220,150', '255,200,120'],power:.5}],cemetery:['city',{spot:0,fireworks:0,storm:.7,flyers:0,debris:0,lightning:0,thunder:0,flashes:0,fog:.2,ripples:.6,bats:0,dust:0,lights:0,smoke:0,mist:.4}],attic:['quiet',{dust:0.3,mist:0.08,lights:0,lightCol:['200,220,255', '255,200,140'],power:.5}],court:['quiet',{dust:0.1,mist:0.08,lights:0,lightCol:['255,210,140', '255,120,100'],power:.5}],recordstore:['quiet',{dust:0.25,mist:0,lights:0,lightCol:['255,90,200', '90,220,255'],power:.5}],block:['city',{spot:0,fireworks:0,storm:1.1,flyers:0,debris:.4,lightning:0,thunder:0,flashes:0,fog:.15,ripples:.9,bats:0,dust:0,lights:0,smoke:0}],lowrider:['quiet',{dust:0.15,mist:0,lights:0,lightCol:['255,170,100', '255,120,180'],power:.5}],bodega:['city',{spot:0,fireworks:0,storm:1,flyers:0,debris:.3,lightning:0,thunder:0,flashes:0,fog:.15,ripples:.8,bats:0,dust:0,lights:0,smoke:0}],studio:['quiet',{dust:0.15,mist:0,lights:0,lightCol:['200,120,255', '90,200,255'],power:.5}],bowling:['quiet',{dust:0.25,mist:0,lights:0,lightCol:['190,110,255', '110,255,140'],power:.5}],dungeon:['quiet',{dust:0.2,mist:0.1,lights:0,lightCol:['255,140,70', '190,120,255'],power:.5}],ritual:['city',{spot:0,fireworks:0,storm:1.4,flyers:0,debris:.6,lightning:1.4,thunder:1,flashes:0,fog:.3,ripples:.8,bats:0,dust:0,lights:0,smoke:0,mist:.25}],church:['quiet',{dust:0.2,mist:0.08,lights:0,lightCol:['255,80,60', '255,170,90'],power:.5}],dragonhouse:['quiet',{dust:0.35,mist:0.1,lights:0,lightCol:['255,170,90', '255,120,60'],power:.5}],freakoff:['quiet',{dust:0.25,mist:0.2,lights:0,lightCol:['255,80,210', '140,110,255'],power:.5}],backroom:['quiet',{dust:0.25,mist:0.22,lights:0,lightCol:['255,80,220', '150,100,255'],power:.5}],clownclub:['quiet',{dust:0.25,mist:0.18,lights:0,lightCol:['255,90,220', '150,110,255'],power:.5}],afterparty:['quiet',{dust:0.35,mist:0.1,lights:0,lightCol:['255,190,110', '255,140,70'],power:.5}],velvet:['quiet',{dust:0.3,mist:0.15,lights:0,lightCol:['255,120,220', '190,120,255'],power:.5}],inferno:['quiet',{dust:0.35,mist:0.15,lights:0,lightCol:['255,120,60', '255,60,40'],power:.5}],playhouse:['quiet',{dust:0.3,mist:0.12,lights:0,lightCol:['210,140,255', '170,120,255'],power:.5}],neonpark:['quiet',{dust:0.15,mist:0,lights:0,lightCol:['150,140,255', '255,110,220'],power:.5}],poolbowl:['quiet',{dust:0.2,mist:0,lights:0,lightCol:['255,170,130', '255,200,140'],power:.5}],barnstage:['quiet',{dust:0.45,mist:0.1,lights:0,lightCol:['255,200,120', '255,170,90'],power:.5}],monsterarena:['quiet',{dust:0.6,mist:0.15,lights:0,lightCol:['255,210,140', '235,235,225'],power:.5}],laundromat:['quiet',{dust:0.3,mist:0,lights:0,lightCol:['255,205,140', '200,210,230'],power:.5}],drivein2:['quiet',{dust:0.15,mist:0.1,lights:0,lightCol:['225,230,245', '255,200,130'],power:.5}],deserthwy:['quiet',{dust:0.2,mist:0,lights:0,lightCol:['255,200,130', '230,235,255'],power:.5}],oldschool:['quiet',{dust:0.4,mist:0.1,lights:0,lightCol:['255,200,130', '170,200,255'],power:.5}],nightpier:['quiet',{dust:0.1,mist:0.25,lights:0,lightCol:['210,220,245', '255,210,140'],power:.5}],summercamp:['quiet',{dust:0.1,mist:0.4,lights:0,lightCol:['210,215,235', '255,170,90'],power:.5}],quietstreet:['quiet',{dust:0.1,mist:0.45,lights:0,lightCol:['220,225,240', '200,210,230'],power:.5}],deadacre:['quiet',{dust:0.1,mist:0.45,lights:0,lightCol:['255,110,90', '200,200,215'],power:.5}],bonealtar:['quiet',{dust:0.1,mist:0.45,lights:0,lightCol:['255,190,130', '255,90,70'],power:.5}],gravegate:['quiet',{dust:0.1,mist:0.5,lights:0,lightCol:['200,210,235', '180,190,215'],power:.5}],deadwood:['quiet',{dust:0.1,mist:0.45,lights:0,lightCol:['200,215,255', '170,190,230'],power:.5}],bloodmoon:['quiet',{dust:0.1,mist:0.45,lights:0,lightCol:['255,110,90', '255,200,140'],power:.5}],foresttrail:['quiet',{dust:0.4,mist:0.25,lights:0,lightCol:['255,230,170', '220,240,200'],power:.5}],lookout:['quiet',{dust:0.2,mist:0,lights:0,lightCol:['255,170,100', '255,210,150'],power:.5}],moonshine:['quiet',{dust:0.15,mist:0.4,lights:0,lightCol:['255,170,90', '170,200,255'],power:.5}],trailerclearing:['quiet',{dust:0.15,mist:0.3,lights:0,lightCol:['255,170,110', '255,200,150'],power:.5}],campfire:['quiet',{dust:0.15,mist:0.1,lights:0,lightCol:['255,170,90', '220,230,255'],power:.5}],bonfire:['quiet',{dust:0.2,mist:0,lights:0,lightCol:['255,170,90', '255,210,140'],power:.5}],lakedock:['quiet',{dust:0.15,mist:0.1,lights:0,lightCol:['255,160,110', '255,200,140'],power:.5}],motelpool:['city',{spot:0,fireworks:0,storm:.3,flyers:0,debris:.2,lightning:0,thunder:0,flashes:0,fog:.15,ripples:.5,bats:0,dust:0,lights:0,smoke:0}],logcabin:['quiet',{dust:0.1,mist:0.35,lights:0,lightCol:['255,200,130', '170,190,255'],power:.5}],bayou:['quiet',{dust:0.15,mist:0.45,lights:0,lightCol:['255,170,110', '255,210,160'],power:.5}],nashville:['quiet',{dust:0.1,mist:0.1,lights:0,lightCol:['255,100,220', '90,160,255'],power:.5}],honkytonk:['quiet',{dust:0.35,mist:0.15,lights:0,lightCol:['255,200,130', '255,150,90'],power:.5}],skatepark:['quiet',{dust:0.25,mist:0,lights:0,lightCol:['255,170,150', '255,200,140'],power:.5}],tacolot:['quiet',{dust:0.3,mist:0,lights:0,lightCol:['255,200,120', '255,160,90'],power:.5}],chapel:['quiet',{dust:0.4,mist:0.25,lights:0,lightCol:['180,205,255', '255,210,150'],power:.5}],cluballey:['city',{spot:0,fireworks:0,storm:.2,flyers:0,debris:.2,lightning:0,thunder:0,flashes:0,fog:.15,ripples:.6,bats:0,dust:0,lights:0,smoke:0}],trainyard:['city',{spot:0,fireworks:0,storm:.4,flyers:0,debris:.2,lightning:0,thunder:0,flashes:0,fog:.2,ripples:.6,bats:0,dust:0,lights:0,smoke:0}],oldmill:['quiet',{dust:0.5,mist:0.2,lights:0,lightCol:['255,230,180', '255,210,150'],power:.5}],platform:['quiet',{dust:0.35,mist:0.15,lights:0,lightCol:['210,235,255', '170,200,220'],power:.5}],nightstreet:['city',{spot:0,fireworks:0,storm:.45,flyers:0,debris:.25,lightning:0,thunder:0,flashes:0,fog:.12,ripples:.6,bats:0,dust:0,lights:0,smoke:0}],courtyard:['city',{spot:0,fireworks:0,storm:1.3,flyers:0,debris:.3,lightning:3,thunder:1,flashes:0,fog:.18,ripples:.9,bats:0,dust:0,lights:0,smoke:0}],huntspoint:['city',{spot:0,fireworks:0,storm:1.3,flyers:0,debris:.35,lightning:3,thunder:1,flashes:0,fog:.15,ripples:.9,bats:0,dust:0,lights:0,smoke:0}],aftermath:['city',{spot:0,fireworks:0,storm:1.3,flyers:0,debris:.35,lightning:3,thunder:1,flashes:0,fog:.15,ripples:.9,bats:0,dust:0,lights:0,smoke:0}],bjj:['quiet',{dust:0.2,mist:0,lights:0,lightCol:['230,240,255', '200,220,255'],power:.5}],dojo:['quiet',{dust:0.25,mist:0,lights:0,lightCol:['220,235,255', '150,200,255'],power:.5}],ghostcarnival:['quiet',{dust:0.15,mist:0.3,lights:0,lightCol:['255,210,140', '200,215,255'],power:.5}],barn:['quiet',{dust:0.15,mist:0.25,lights:0,lightCol:['255,120,90', '255,200,120'],power:.5}],trailerpark:['city',{spot:0,fireworks:0,storm:1,flyers:0,debris:.9,lightning:1,thunder:1,flashes:0,fog:.1,ripples:.6,bats:0,dust:0}],killerbasement:['quiet',{dust:.5,mist:0,lights:0,lightCol:['255,220,150','255,200,120'],power:.5}],rooftop:['quiet',{dust:0,mist:0,lights:0,lightCol:['255,220,150','255,200,120'],power:.5}],morgue:['quiet',{dust:0,mist:0,lights:0,lightCol:['200,235,215','180,220,200'],power:.5}],hallowicked:['city',{spot:0,fireworks:0,storm:1,flyers:0,debris:.6,lightning:1,thunder:1,flashes:0,fog:.15,ripples:.9,bats:0,dust:0}],jeckel:['quiet',{dust:0,mist:.12,lights:0,lightCol:['255,190,120','255,150,90'],power:.5}],backwoods:['quiet',{dust:0,mist:.3,lights:0,lightCol:['255,170,90','255,140,60'],power:.5}],cabin:['quiet',{dust:0,mist:.12,lights:.25,lightCol:['255,170,90','255,140,60'],power:.5}],motel:['city',{spot:0,fireworks:0,storm:1,flyers:0,debris:.3,lightning:0,thunder:0,flashes:0,fog:.35,ripples:.9,bats:0,dust:0}],riddlebox:['quiet',{dust:.45,mist:.3,lights:.35,lightCol:['255,190,110','255,150,80'],power:.5}],mirrors:['quiet',{dust:.55,mist:.25,lights:.45,lightCol:['255,200,120','255,170,90'],power:.5}],deadmall:['quiet',{dust:.6,mist:.4,lights:.5,lightCol:['255,40,140','60,255,120','255,60,60'],power:.4}], killroom:['quiet',{dust:.35,mist:0,fog:0,lights:0,power:.3,ripples:0}]
 };
 function envConfig(stg){const e=ENV_STAGE[stg.id]||[stg.indoor?'quiet':'city'],c={...ENV_PRESET[e[0]],...(e[1]||{})};
@@ -7408,7 +7395,7 @@ const ENVTX=(()=>{const mk=(w,h,fn)=>{const c=document.createElement('canvas');c
 const ENV={on:false,cfg:{},q:0,stg:null,P:[],free:[],bats:[],lights:[],spots:[],bursts:[],acc:{},t:0,last:0,dt:1,heat:0,power:1,powerT:0,flash:0,flashCol:'200,215,255',sky:0,skyX:0,bolt:null,flick:0,
   reset(stg){this.stg=stg;this.cfg=envConfig(stg);const qn=envqNow();this.q=ENV_Q[qn]??.7;this.cap=ENV_CAP[qn]??240;this.on=this.q>0&&S.fx!==false;
     this.P.length=0;this.free.length=0;for(let i=0;i<this.cap;i++){const p={on:false};this.P.push(p);this.free.push(p)}
-    this.bats=[];this.bursts=[];this.acc={};this.heat=0;this.power=1;this.powerT=0;this.flash=0;this.sky=0;this.bolt=null;this.flick=0;this.last=performance.now();
+    this.bats=[];this.bursts=[];this.acc={};this.heat=0;this.power=1;this.powerT=0;this.flash=0;this.flashCol='200,215,255';this.flashMul=0;this.sky=0;this.bolt=null;this.flick=0;this.last=performance.now();
     const c=this.cfg,n=Math.round((c.lights||0)*4),cols=c.lightCol||['255,220,180'];this.lights=[];
     for(let i=0;i<n;i++)this.lights.push({x:WW*(.08+.84*(i+.5)/n)+(REAL_RANDOM()-.5)*120,y:GROUND-(c.lantern?110+REAL_RANDOM()*60:200+REAL_RANDOM()*110),col:cols[i%cols.length],lv:1,state:'on',t:0,next:120+REAL_RANDOM()*600,phase:REAL_RANDOM()*9});
     const ns=c.spot?Math.max(2,Math.round(c.spot*4)):0;this.spots=[];
@@ -7457,9 +7444,9 @@ const ENV={on:false,cfg:{},q:0,stg:null,P:[],free:[],bats:[],lights:[],spots:[],
   flock(n,big,kind){const R=REAL_RANDOM,sky=this.cfg.skyBats,depth=sky?.1+R()*.12:kind==='demon'?.2+R()*.2:big?.12+R()*.8:.15+R()*.55,cap=Math.round((big?70:16)*(.4+.6*this.q)),dir=R()<.5?1:-1,v=this.view(depth),y=sky?160+R()*90:kind==='demon'?GROUND-330+R()*110:v.y0+40+R()*(GROUND-(big?200:260)-v.y0),sp=(1.3+R()*1.6)*(.5+depth);
     for(let i=0;i<n&&this.bats.length<cap;i++)this.bats.push({kind,par:depth,x:(dir>0?v.x0-30:v.x1+30)-dir*i*(12+R()*26),y:y+(R()-.5)*(big?110:50),vx:dir*sp*(.85+R()*.3)*(big?.8:1)*(kind==='demon'?.7:1)*(sky?2:1),ph:R()*7,fs:kind==='demon'?.09+R()*.03:.32+R()*.12,s:sky?13+R()*6:kind==='demon'?60+R()*40:(big?9+R()*9:6+R()*5)*(.5+depth),bob:R()*7,life:0})},
   /* ---- reactions to the fight ---- */
-  onHit(x,y,heavy){if(!this.on||(typeof NET!=='undefined'&&NET.resim))return;this.heat=Math.min(1,this.heat+(heavy?.2:.07));this.kick=Math.min(2,(this.kick||0)+(heavy?.7:.2));if(heavy&&this.stg&&this.stg.id==='slaughter'&&REAL_RANDOM()<.5)SLHA.ev('chain',.8);if(heavy&&this.stg&&this.stg.id==='cage')cageReact(.35);if(heavy&&this.stg&&this.stg.id==='club')clubReact(.35);if(heavy&&this.stg&&STAGE_CROWD[this.stg.id])scReact(.35);
+  onHit(x,y,heavy){if(this.stg&&(this.stg.id==='slaughter'||this.stg.id==='slayhouse')&&!(typeof NET!=='undefined'&&NET.resim)&&MEATFX.hits.length<20)MEATFX.hits.push({x,heavy:!!heavy});if(!this.on||(typeof NET!=='undefined'&&NET.resim))return;this.heat=Math.min(1,this.heat+(heavy?.2:.07));this.kick=Math.min(2,(this.kick||0)+(heavy?.7:.2));if(heavy&&this.stg&&(this.stg.id==='slaughter'||this.stg.id==='slayhouse')&&REAL_RANDOM()<.5)SLHA.ev('chain',.8);if(heavy&&this.stg&&this.stg.id==='cage')cageReact(.35);if(heavy&&this.stg&&this.stg.id==='club')clubReact(.35);if(heavy&&this.stg&&STAGE_CROWD[this.stg.id])scReact(.35);
     if(heavy){const R=REAL_RANDOM;for(let j=4+(R()*5|0);j--;)this.spawn('spark',{x,y,vx:(R()-.5)*5,vy:-R()*4,ay:.25,max:24+R()*16,s:1,a:1,c:'255,220,150'});if(R()<.35)this.flick=10}},
-  onBig(x,amt=1){if(!this.on||(typeof NET!=='undefined'&&NET.resim))return;this.heat=1;this.kick=2;if(this.stg&&this.stg.id==='cage')cageReact(Math.min(1,amt));if(this.stg&&this.stg.id==='club')clubReact(Math.min(1,amt));if(this.stg&&STAGE_CROWD[this.stg.id])scReact(Math.min(1,amt));if(this.stg&&this.stg.id==='slaughter'){SLHA.ev('bang',1);SLHA.ev('chain',1)}this.flick=Math.max(this.flick,Math.round(18*amt));for(const s of this.spots)s.aim=x;
+  onBig(x,amt=1){if(this.stg&&(this.stg.id==='slaughter'||this.stg.id==='slayhouse')&&!(typeof NET!=='undefined'&&NET.resim)&&MEATFX.hits.length<20)MEATFX.hits.push({x,heavy:true,big:amt>=.9});if(!this.on||(typeof NET!=='undefined'&&NET.resim))return;this.heat=1;this.kick=2;if(this.stg&&this.stg.id==='cage')cageReact(Math.min(1,amt));if(this.stg&&this.stg.id==='club')clubReact(Math.min(1,amt));if(this.stg&&STAGE_CROWD[this.stg.id])scReact(Math.min(1,amt));if(this.stg&&(this.stg.id==='slaughter'||this.stg.id==='slayhouse')){SLHA.ev('bang',1);SLHA.ev('chain',1)}this.flick=Math.max(this.flick,Math.round(18*amt));for(const s of this.spots)s.aim=x;
     if(this.cfg.fireworks&&!this.stg.indoor)for(let i=0;i<2;i++)this.firework();if(this.cfg.power&&REAL_RANDOM()<.5*amt)this.powerT=10},
   onLand(x){if(!this.on||this.stg.wet||(typeof NET!=='undefined'&&NET.resim))return;const R=REAL_RANDOM;for(let i=0;i<7;i++)this.spawn('smoke',{x:x+(R()-.5)*50,y:GROUND-8,vx:(R()-.5)*1.4,vy:-.3-R()*.4,max:50+R()*30,s:30+R()*30,a:.16,c:'200,190,170'})},
   /* ---- per frame ---- */
@@ -7575,6 +7562,7 @@ const ENV={on:false,cfg:{},q:0,stg:null,P:[],free:[],bats:[],lights:[],spots:[],
     g.globalAlpha=1;g.restore()},
   /* whole-screen moments: firework light, lightning, power dips, hell heat, hit flicker */
   drawScreen(){if(!this.on)return;const g=ctx;screenT();g.save();
+    if(this.flash>.01&&this.flashMul){g.globalCompositeOperation='multiply';g.fillStyle=`rgba(255,55,45,${Math.min(.6,this.flash*1.1)})`;g.fillRect(0,0,W,H)}
     if(this.flash>.01){g.globalCompositeOperation='lighter';g.fillStyle=`rgba(${this.flashCol},${this.flash*.5})`;g.fillRect(0,0,W,H)}
     g.globalCompositeOperation='source-over';
     if(this.power<1){g.fillStyle=`rgba(0,0,0,${(1-this.power)*.55})`;g.fillRect(0,0,W,H)}
@@ -7583,68 +7571,9 @@ const ENV={on:false,cfg:{},q:0,stg:null,P:[],free:[],bats:[],lights:[],spots:[],
     g.restore()}
 };
 
-/* ---------- The Slaughterhouse: everything that moves, drawn live over the picture ---------- */
 function slhSteam(i,t){const per=300+i*97,c=Math.floor((t+i*131)/per),f=(t+i*131)%per;return{on:aH(c*2.7+i)<.55,f}}
 function slhTube(i,t,E){const c=Math.floor(t/6),dead=Math.floor(t/400+i*1.3),out=aH(dead*3.1+i)<.12&&(t%400)<120+aH(dead+i)*140;
   let lv=out?0:1;if(!out&&aH(c*1.9+i*7)<(.06+(E.late||0)*.12))lv=aH(c+i)<.5?.1:.5;if(E.flick>0&&aH(Math.floor(t/2)+i)<.6)lv*=.1;return lv*E.power}
-ALIVE_FX.slaughterhouse=function(g,rc,t,o){
-  const k=rc.k,E=envK(),kick=E.kick||0,P=(x,y)=>[rc.x+x*k,rc.y+y*k];
-  g.save();
-  // --- fan in the wall spins; a heavy hit makes it shudder
-  {const[x,y,r]=SLH.fan,[px,py]=P(x,y),a=t*.12+Math.sin(t*.9)*kick*.2;g.save();g.translate(px+(aH(Math.floor(t))-.5)*kick*4*k,py);g.rotate(a);g.fillStyle='#2e2824';g.strokeStyle='#0a0707';g.lineWidth=4*k;
-    for(let i=0;i<4;i++){g.rotate(Math.PI/2);g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(r*.5*k,-r*.35*k,r*.92*k,-r*.1*k);g.lineTo(r*.92*k,r*.15*k);g.quadraticCurveTo(r*.4*k,r*.2*k,0,0);g.fill();g.stroke()}
-    g.fillStyle='#4a4038';g.beginPath();g.arc(0,0,14*k,0,7);g.fill();g.stroke();g.restore();
-    g.strokeStyle='rgba(20,16,14,.9)';g.lineWidth=3*k;for(let i=-3;i<=3;i++){g.beginPath();g.moveTo(px+i*r/3.5*k,py-r*k);g.lineTo(px+i*r/3.5*k,py+r*k);g.stroke()}}
-  // --- conveyor belt creeps along
-  {const[x0,y0,x1,y1]=SLH.belt,[a,b]=P(x0,y0),[c,d]=P(x1,y1),off=(t*.6)%40;g.save();g.beginPath();g.rect(a,b,c-a,d-b);g.clip();g.fillStyle='#1a1512';g.fillRect(a,b,c-a,d-b);
-    g.strokeStyle='#3a312a';g.lineWidth=5*k;for(let x=x0-40+off;x<x1+40;x+=40){const[p]=P(x,0);g.beginPath();g.moveTo(p,b);g.lineTo(p,d);g.stroke()}
-    g.fillStyle='rgba(90,10,8,.55)';for(let i=0;i<5;i++){const x=x0+((i*230+t*.6)%(x1-x0)),[p,q]=P(x,y0+10);g.beginPath();g.ellipse(p,q,30*k,8*k,0,0,7);g.fill()}g.restore();
-    for(let x=x0;x<=x1;x+=120){const[p,q]=P(x,y1+6);g.fillStyle='#4a4038';g.beginPath();g.arc(p,q,9*k,0,7);g.fill();g.strokeStyle='#0a0707';g.lineWidth=2*k;g.beginPath();g.moveTo(p,q);g.lineTo(p+Math.cos(t*.15+x)*8*k,q+Math.sin(t*.15+x)*8*k);g.stroke()}}
-  // --- grinder hums: its picture shivers, harder after heavy hits
-  {const[x0,y0,x1,y1]=SLH.grinder,j=(.6+kick*3+(E.late||0)*.6),dx=(aH(Math.floor(t))-.5)*j,dy=(aH(Math.floor(t)+.5)-.5)*j*.6;g.drawImage(rc.im,x0,y0,x1-x0,y1-y0,rc.x+(x0+dx)*k,rc.y+(y0+dy)*k,(x1-x0)*k,(y1-y0)*k)}
-  // --- the shadow that sometimes crosses the dark doorway
-  {const[x0,y0,x1,y1]=SLH.door,per=900,c=Math.floor(t/per),f=t%per;if(aH(c+.77)<.6&&f<260){const u=f/260,x=x0+20+(x1-x0)*.5*u,[a,b]=P(x0,y0),[cc,d]=P(x0+(x1-x0)*.55,y1);
-    g.save();g.beginPath();g.rect(a,b,cc-a,d-b);g.clip();const[px,py]=P(x,y1-20),s=k*(1+.05*Math.sin(u*40));g.fillStyle='rgba(0,0,0,.85)';
-    g.beginPath();g.ellipse(px,py-300*s,26*s,32*s,0,0,7);g.fill();g.beginPath();g.moveTo(px-55*s,py-260*s);g.lineTo(px+55*s,py-260*s);g.lineTo(px+40*s,py-90*s);g.lineTo(px+30*s+Math.sin(u*40)*14*s,py);g.lineTo(px-30*s-Math.sin(u*40)*14*s,py);g.lineTo(px-40*s,py-90*s);g.closePath();g.fill();
-    g.fillStyle='rgba(160,170,180,.5)';g.fillRect(px+40*s,py-200*s,8*s,90*s);g.restore()}}
-  // --- chains and hooks swing from the rail; impacts set them rocking
-  const sw=(i,amp)=>Math.sin(t*(.022+aH(i)*.012)+aH(i+.4)*9)*amp+Math.sin(t*.13+i)*kick*.09;
-  g.strokeStyle='#4e4a46';g.lineCap='round';
-  for(let i=0;i<SLH.chains.length;i++){const[x,len]=SLH.chains[i],a=sw(i,.035),[px,py]=P(x,SLH.rail+24);g.lineWidth=5*k;g.beginPath();
-    for(let s=0;s<=len;s+=18){const xx=px+Math.sin(a)*s*k,yy=py+Math.cos(a)*s*k;g.moveTo(xx-4*k,yy);g.lineTo(xx+4*k,yy+9*k)}g.stroke();
-    const ex=px+Math.sin(a)*len*k,ey=py+Math.cos(a)*len*k;g.lineWidth=6*k;g.beginPath();g.arc(ex-8*k,ey+14*k,14*k,-1.2,2.6);g.stroke()}
-  for(let i=0;i<SLH.hooks.length;i++){const[x,kind]=SLH.hooks[i],a=sw(i+20,kind===1?.02:.04),[px,py]=P(x,SLH.rail+24),L=kind===1?80:60+aH(i)*80;
-    g.save();g.translate(px,py);g.rotate(-a);g.strokeStyle='#6a6662';g.lineWidth=6*k;g.beginPath();g.moveTo(0,0);g.lineTo(0,L*k);g.stroke();
-    g.strokeStyle='#8a8580';g.lineWidth=7*k;g.beginPath();g.arc(-12*k,(L+16)*k,16*k,-1.4,2.7);g.stroke();
-    if(kind===1){g.translate(0,(L+24)*k);const s=k*.62,body=()=>{g.beginPath();g.moveTo(-22*s,-10*s);g.lineTo(-30*s,40*s);g.bezierCurveTo(-120*s,80*s,-125*s,230*s,-95*s,330*s);g.bezierCurveTo(-80*s,400*s,-55*s,450*s,-20*s,470*s);g.lineTo(20*s,470*s);g.bezierCurveTo(55*s,450*s,80*s,400*s,95*s,330*s);g.bezierCurveTo(125*s,230*s,120*s,80*s,30*s,40*s);g.lineTo(22*s,-10*s);g.closePath()};
-      body();const gr=g.createLinearGradient(-110*s,0,110*s,0);gr.addColorStop(0,'#2a0506');gr.addColorStop(.3,'#6e1c1a');gr.addColorStop(.5,'#94463a');gr.addColorStop(.7,'#6e1c1a');gr.addColorStop(1,'#1e0304');g.fillStyle=gr;g.fill();
-      g.save();body();g.clip();g.strokeStyle='rgba(220,195,170,.45)';g.lineWidth=5*s;for(let r=0;r<6;r++){const y=(150+r*38)*s;g.beginPath();g.moveTo(-85*s,y);g.quadraticCurveTo(-30*s,y+18*s,-8*s,y+6*s);g.moveTo(85*s,y);g.quadraticCurveTo(30*s,y+18*s,8*s,y+6*s);g.stroke()}
-      g.fillStyle='rgba(15,0,0,.55)';g.fillRect(-9*s,40*s,18*s,430*s);g.restore();body();g.strokeStyle='#0a0707';g.lineWidth=6*s;g.stroke();
-      if(aH(Math.floor(t/50)+i)<.5){const f=t%50;g.fillStyle='rgba(110,8,8,.9)';g.fillRect(-3*s,470*s+f*f*.04*s,4*s,8*s)}}
-    else if(kind===2){g.translate(0,(L+30)*k);g.strokeStyle='#3a3632';g.lineWidth=5*k;g.beginPath();g.moveTo(0,0);g.lineTo(-30*k,50*k);g.moveTo(0,0);g.lineTo(30*k,50*k);g.stroke();g.fillStyle='#4a3e34';g.fillRect(-36*k,50*k,72*k,14*k)}
-    g.restore()}
-  // --- steam escapes the pipe valves now and then
-  g.globalCompositeOperation='screen';
-  for(let i=0;i<SLH.steam.length;i++){const[x,y,dir]=SLH.steam[i],s=slhSteam(i,t);if(!s.on||s.f>120)continue;const u=s.f/120;
-    for(let j=0;j<10;j++){const v=Math.min(1,u*1.6-j*.05);if(v<=0)continue;const px=x+dir*(20+v*220)+Math.sin(j*2.1+t*.05)*20,py=y+100-v*120-j*6,r=(20+v*90)*(.7+aH(j+i)*.6),a=.22*(1-u)*Math.min(1,v*4);
-      const[qx,qy]=P(px,py);glow(g,qx,qy,r*k,'210,215,220',a)}}
-  // --- red warning lamps pulse slowly
-  g.globalCompositeOperation='lighter';
-  for(let i=0;i<SLH.warn.length;i++){const[x,y]=SLH.warn[i],lv=(.55+.45*Math.sin(t*.035+i*2))*E.power*(1+(E.late||0)*.6),[px,py]=P(x,y);
-    glow(g,px,py,260*k,'255,30,20',.18*lv);glow(g,px,py,40*k,'255,90,70',.8*lv)}
-  // --- fluorescent tubes: buzz, stutter, sometimes die for a while; light cones and dust in the beams
-  for(let i=0;i<SLH.fixtures.length;i++){const[x,y]=SLH.fixtures[i],lv=slhTube(i,t,E),[px,py]=P(x,y+22);
-    g.fillStyle=lv>.2?`rgba(235,245,225,${.95*lv})`:'rgba(70,74,70,.9)';g.fillRect(px-115*k,py,230*k,10*k);
-    if(lv<=.05)continue;
-    const gr=g.createLinearGradient(0,py,0,py+800*k);gr.addColorStop(0,`rgba(215,235,200,${.26*lv})`);gr.addColorStop(1,'rgba(215,235,200,0)');g.fillStyle=gr;
-    g.beginPath();g.moveTo(px-120*k,py);g.lineTo(px+120*k,py);g.lineTo(px+420*k,py+820*k);g.lineTo(px-420*k,py+820*k);g.closePath();g.fill();
-    glow(g,px,py+5*k,200*k,'220,240,210',.3*lv);
-    for(let j=0;j<14;j++){const u=(t*.002*(1+aH(j+i))+aH(j*3+i))%1,dx=(aH(j+i*.3)-.5)*2*(120+u*300),[mx,my]=P(x+dx+Math.sin(t*.01+j)*12,y+40+u*760);g.fillStyle=`rgba(255,250,230,${.5*lv*Math.sin(u*Math.PI)})`;g.fillRect(mx,my,2.5*k+1,2.5*k+1)}}
-  // --- electrical panel: indicator LEDs blink and it spits sparks; worse late in the fight
-  {const[x0,y0]=SLH.panel;for(let i=0;i<6;i++){const on=aH(Math.floor(t/(8+i*3))+i)<.6,[px,py]=P(x0+38+i*25,y0+40);glow(g,px,py,10*k,i%3?'80,255,80':'255,60,40',on?.9:.1)}
-    ALIVE_FX.sparks(g,rc,t,{at:[[x0+100,y0+130],[1250,384],[2070,384]],every:Math.round(180-(E.late||0)*90),chance:.3+kick*.3,n:12,rgb:'200,230,255'})}
-  g.restore();
-};
 /* ---------- 1980s film look for this stage: fade, grain, aberration, tracking, flicker ---------- */
 const FILM={tiles:null,tmp:null,trk:-1};
 function filmPass(amt){if(!amt)return;const cvs=ctx.canvas;
@@ -7689,7 +7618,7 @@ const SLHA={on:false,nodes:null,
       o.frequency.setValueAtTime(70+REAL_RANDOM()*40,t0);o.frequency.linearRampToValueAtTime(40+REAL_RANDOM()*30,t0+1.4);o.connect(f).connect(g).connect(out);o.start(t0);o.stop(t0+1.5)}
     else if(kind==='hiss'){const s=AC.createBufferSource();s.buffer=noiseBuf(2,0);const f=AC.createBiquadFilter();f.type='highpass';f.frequency.value=3000;const g=AC.createGain();g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.06,t0+.15);g.gain.linearRampToValueAtTime(0,t0+1.9);s.connect(f).connect(g).connect(out);s.start(t0)}
     else if(kind==='zap'){nz(.12,5000,'highpass',.06);nz(.08,1200,'bandpass',.05,.05,3)}},
-  step(E){const active=G.mode==='fight'&&!G.demo&&!G.paused&&E.on&&E.stg&&E.stg.id==='slaughter';
+  step(E){const active=G.mode==='fight'&&!G.demo&&!G.paused&&E.on&&E.stg&&(E.stg.id==='slaughter'||E.stg.id==='slayhouse');
     if(!active){if(this.nodes)this.nodes.out.gain.setTargetAtTime(0,AC.currentTime,.25);return}
     if(!this.nodes)this.start();const n=this.nodes;if(!n)return;const late=E.late||0;n.out.gain.setTargetAtTime(.7+late*.5,AC.currentTime,.5);
     const lv=slhTube(1,tick,E);n.bg.gain.setTargetAtTime(.004+.014*lv,AC.currentTime,.02);n.dg.gain.setTargetAtTime(.02+.03*late+.01*Math.sin(tick*.01),AC.currentTime,.4);
@@ -8033,7 +7962,7 @@ function render(){
     if(G.fin)drawFin();
     if(G.superFlash)drawSuper();
     postPass(stg);ENV.drawScreen();
-    if((stg.id==='slaughter'||stg.id==='sewer')&&S.fx!==false){const a={off:0,low:.4,medium:.7,high:1}[S.filmFx||'medium']*(stg.id==='sewer'?.55:1);if(a)filmPass(a)}
+    if(stg.id==='sewer'&&S.fx!==false){const a={off:0,low:.4,medium:.7,high:1}[S.filmFx||'medium']*.55;if(a)filmPass(a)}
   }else{ctx.fillStyle='#07070a';ctx.fillRect(0,0,W,H)}
   weather(stg);
   screenT();
@@ -8157,7 +8086,7 @@ function cap(s){return s.split(' ').map(w=>w.charAt(0)+w.slice(1).toLowerCase())
 
 /* the CPU fight that plays behind the menus skips the stages that cost the most to draw (timed with the menu up),
    so menus stay smooth whichever stage it lands on */
-const DEMO_HEAVY=new Set(['dragonhouse','slaughter','sewer','morgue','bodega','trailerpark','rooftop','overpass','lowrider']);
+const DEMO_HEAVY=new Set(['dragonhouse','sewer','morgue','bodega','trailerpark','rooftop','overpass','lowrider']);
 function demoStage(){const ok=[];STAGES.forEach((s,i)=>{if(!DEMO_HEAVY.has(s.id))ok.push(i)});return ok.length?ok[Math.random()*ok.length|0]:rndStage()}
 function startDemo(){
   const P=playable(),a=rnd(P);let b=rnd(P);while(b===a)b=rnd(P);
@@ -8469,8 +8398,8 @@ function stageThumb(k,w=480){
 }
 /* stage-select thumbnails: one small sheet with every stage on it (240x135 each), so the menu never has to load
    all the full stage pictures just to show their thumbnails. A stage missing from the sheet falls back to the old way. */
-var SS_TH={im:null,map:{"riverfront":[0,0],"pops":[240,0],"conservatory":[480,0],"popsinside":[720,0],"soundhouse":[960,0],"gathering":[1200,0],"spiritboard":[1440,0],"graveyard":[1680,0],"seminartent":[1920,0],"marsh":[2160,0],"carnival":[0,135],"funhouse":[240,135],"delray":[480,135],"campground":[720,135],"mansion":[960,135],"hellpit":[1200,135],"overpass":[1440,135],"img00":[1680,135],"img18":[1920,135],"alley":[2160,135],"hauntedhouse":[0,270],"neontunnel":[240,270],"midway":[480,270],"warehouse":[720,270],"juggalette":[960,270],"deadmall":[1200,270],"mirrors":[1440,270],"riddlebox":[1680,270],"motel":[1920,270],"cabin":[2160,270],"backwoods":[0,405],"jeckel":[240,405],"hallowicked":[480,405],"morgue":[720,405],"rooftop":[960,405],"killerbasement":[1200,405],"swamp":[1440,405],"drivein":[1680,405],"asylum":[1920,405],"junkyard":[2160,405],"subway":[0,540],"cemetery":[240,540],"trailerpark":[480,540],"barn":[720,540],"ghostcarnival":[960,540],"dojo":[1200,540],"bjj":[1440,540],"aftermath":[1680,540],"huntspoint":[1920,540],"playhouse":[2160,540],"velvet":[0,675],"inferno":[240,675],"dragonhouse":[480,675],"church":[720,675],"ritual":[960,675],"dungeon":[1200,675],"bowling":[1440,675],"studio":[1680,675],"bodega":[1920,675],"lowrider":[2160,675],"block":[0,810],"recordstore":[240,810],"court":[480,810],"attic":[720,810],"nu_ring":[960,810],"nu_bigtop":[1200,810],"nu_studio":[1440,810],"slaughter":[1680,810],"sewer":[1920,810],"cage":[2160,810],"club":[0,945],"theater":[240,945],"killroom":[480,945],"afterparty":[720,945],"clownclub":[960,945],"backroom":[1200,945],"freakoff":[1440,945],"courtyard":[1680,945],"platform":[1920,945],"nightstreet":[2160,945],"oldmill":[0,1080],"trainyard":[240,1080],"cluballey":[480,1080],"chapel":[720,1080],"tacolot":[960,1080],"skatepark":[1200,1080],"neonpark":[1440,1080],"poolbowl":[1680,1080],"honkytonk":[1920,1080],"barnstage":[2160,1080],"nashville":[0,1215],"bonfire":[240,1215],"lakedock":[480,1215],"motelpool":[720,1215],"logcabin":[960,1215],"bayou":[1200,1215],"moonshine":[1440,1215],"trailerclearing":[1680,1215],"campfire":[1920,1215],"foresttrail":[2160,1215],"lookout":[0,1350],"deadwood":[240,1350],"bloodmoon":[480,1350],"bonealtar":[720,1350],"gravegate":[960,1350],"summercamp":[1200,1350],"quietstreet":[1440,1350],"deadacre":[1680,1350],"nightpier":[1920,1350],"deserthwy":[2160,1350],"oldschool":[0,1485],"laundromat":[240,1485],"drivein2":[480,1485],"monsterarena":[720,1485]}};
-function ssThumbs(){if(!SS_TH.im){SS_TH.im=new Image();SS_TH.im.onerror=()=>{SS_TH.err=1};SS_TH.im.src='stages/thumbs-6d02c50e.webp'}return SS_TH.im}
+var SS_TH={im:null,map:{"riverfront":[0,0],"pops":[240,0],"conservatory":[480,0],"popsinside":[720,0],"soundhouse":[960,0],"gathering":[1200,0],"spiritboard":[1440,0],"graveyard":[1680,0],"seminartent":[1920,0],"marsh":[2160,0],"carnival":[0,135],"funhouse":[240,135],"delray":[480,135],"campground":[720,135],"mansion":[960,135],"hellpit":[1200,135],"overpass":[1440,135],"img00":[1680,135],"img18":[1920,135],"alley":[2160,135],"hauntedhouse":[0,270],"neontunnel":[240,270],"midway":[480,270],"warehouse":[720,270],"juggalette":[960,270],"deadmall":[1200,270],"mirrors":[1440,270],"riddlebox":[1680,270],"motel":[1920,270],"cabin":[2160,270],"backwoods":[0,405],"jeckel":[240,405],"hallowicked":[480,405],"morgue":[720,405],"rooftop":[960,405],"killerbasement":[1200,405],"swamp":[1440,405],"drivein":[1680,405],"asylum":[1920,405],"junkyard":[2160,405],"subway":[0,540],"cemetery":[240,540],"trailerpark":[480,540],"barn":[720,540],"ghostcarnival":[960,540],"dojo":[1200,540],"bjj":[1440,540],"aftermath":[1680,540],"huntspoint":[1920,540],"playhouse":[2160,540],"velvet":[0,675],"inferno":[240,675],"dragonhouse":[480,675],"church":[720,675],"ritual":[960,675],"dungeon":[1200,675],"bowling":[1440,675],"studio":[1680,675],"bodega":[1920,675],"lowrider":[2160,675],"block":[0,810],"recordstore":[240,810],"court":[480,810],"attic":[720,810],"nu_ring":[960,810],"nu_bigtop":[1200,810],"nu_studio":[1440,810],"slaughter":[1680,810],"sewer":[1920,810],"cage":[2160,810],"club":[0,945],"theater":[240,945],"killroom":[480,945],"afterparty":[720,945],"clownclub":[960,945],"backroom":[1200,945],"freakoff":[1440,945],"courtyard":[1680,945],"platform":[1920,945],"nightstreet":[2160,945],"oldmill":[0,1080],"trainyard":[240,1080],"cluballey":[480,1080],"chapel":[720,1080],"tacolot":[960,1080],"skatepark":[1200,1080],"neonpark":[1440,1080],"poolbowl":[1680,1080],"honkytonk":[1920,1080],"barnstage":[2160,1080],"nashville":[0,1215],"bonfire":[240,1215],"lakedock":[480,1215],"motelpool":[720,1215],"logcabin":[960,1215],"bayou":[1200,1215],"moonshine":[1440,1215],"trailerclearing":[1680,1215],"campfire":[1920,1215],"foresttrail":[2160,1215],"lookout":[0,1350],"deadwood":[240,1350],"bloodmoon":[480,1350],"bonealtar":[720,1350],"gravegate":[960,1350],"summercamp":[1200,1350],"quietstreet":[1440,1350],"deadacre":[1680,1350],"nightpier":[1920,1350],"deserthwy":[2160,1350],"oldschool":[0,1485],"laundromat":[240,1485],"drivein2":[480,1485],"monsterarena":[720,1485],"slayhouse":[960,1485]}};
+function ssThumbs(){if(!SS_TH.im){SS_TH.im=new Image();SS_TH.im.onerror=()=>{SS_TH.err=1};SS_TH.im.src='stages/thumbs-03e5921c.webp'}return SS_TH.im}
 ssThumbs();
 function ssThumbDraw(id,c){const p=SS_TH.map[id],im=ssThumbs();if(!p)return false;const g=c.getContext('2d');
   const go=()=>{c._sheet=1;g.drawImage(im,p[0],p[1],240,135,0,0,c.width,c.height)};
