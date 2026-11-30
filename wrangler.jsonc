@@ -1,6 +1,13 @@
-// Cloudflare deploy settings: publish this folder as a static site.
+// Cloudflare deploy settings: publish this folder as a static site, plus the online lobby.
+// Game files are served straight from the folder (the script below never runs for them);
+// worker.js only answers /lobby and /lobby/health.
 {
   "name": "the-last-verse",
+  "main": "worker.js",
   "compatibility_date": "2026-11-18",
-  "assets": { "directory": "." }
+  "assets": { "directory": ".", "binding": "ASSETS" },
+  "durable_objects": {
+    "bindings": [{ "name": "LOBBY", "class_name": "Lobby" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Lobby"] }]
 }

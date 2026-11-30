@@ -112,13 +112,24 @@ kbd{font-family:var(--body);font-weight:700;font-size:13px;background:#1f1e24;co
 .cf label{display:flex;flex-direction:column;gap:.25em;font-size:max(11px,1.45cqw);color:var(--mist);text-transform:uppercase;letter-spacing:.1em;font-weight:700}
 .cf input,.cf select{font-family:var(--body);font-size:max(14px,1.9cqw);text-transform:none;letter-spacing:0;background:#141317;color:var(--bone);border:1px solid var(--ash);border-radius:2px;padding:.3em .5em;min-width:0}
 .cf input:focus-visible,.cf select:focus-visible{outline:2px solid var(--bone);outline-offset:2px}
-.lvchat{display:flex;flex-direction:column;gap:.5em;width:min(92%,640px);margin:0 auto;text-align:left}
-.lvchat .log{height:min(40cqh,320px);overflow-y:auto;background:rgba(10,9,12,.82);border:2px solid var(--ash);border-radius:3px;padding:.5em .7em;font-size:max(13px,1.6cqw);line-height:1.35;color:#eee6d8}
-.lvchat.sm .log{height:min(24cqh,180px)}
-.lvchat .msg{margin:.15em 0;overflow-wrap:anywhere}.lvchat .msg b{cursor:pointer;margin-right:.35em}.lvchat .msg small{opacity:.5;margin-left:.4em;font-size:.8em}
-.lvchat .msg.sys{opacity:.65;font-style:italic}
-.lvchat form{display:flex;gap:.4em}.lvchat input{flex:1;min-width:0;background:#141317;color:#fff3d6;border:2px solid var(--ash);border-radius:2px;padding:.35em .5em;font-size:max(14px,1.6cqw)}
-.lvchat input.nm{flex:0 0 9em}.lvchat .row2{display:flex;gap:.4em;align-items:center;font-size:max(12px,1.4cqw);opacity:.8}
+.mchat{position:absolute;left:1.4%;bottom:17%;width:min(40%,440px);z-index:40;display:flex;flex-direction:column;align-items:flex-start;gap:.3em;font-size:max(12px,1.45cqw);pointer-events:none}
+.mchat .log{display:flex;flex-direction:column;gap:.18em;width:100%}
+.mchat .msg{color:#fff3d6;background:rgba(10,9,12,.62);padding:.15em .5em;border-radius:2px;overflow-wrap:anywhere;text-shadow:0 1px 2px #000;transition:opacity .8s}
+.mchat .msg b{margin-right:.4em}.mchat .msg.old{opacity:0}.mchat.open .msg.old{opacity:.85}
+.mchat form{display:none;width:100%;pointer-events:auto}.mchat.open form{display:flex}
+.mchat input{flex:1;min-width:0;background:#141317;color:#fff3d6;border:2px solid #ffd21a;border-radius:2px;padding:.3em .5em;font-size:max(14px,1.6cqw)}
+.mchat .mtog{pointer-events:auto;background:rgba(10,9,12,.7);border:2px solid var(--ash);border-radius:2px;color:#fff;font-size:max(14px,1.6cqw);padding:.1em .4em;cursor:pointer}
+.lb-spin{animation:lbspin 1.6s linear infinite;font-size:6cqw}@keyframes lbspin{to{transform:rotate(360deg)}}
+.lb-list{width:min(94%,760px);max-height:38cqh;overflow-y:auto;display:flex;flex-direction:column;gap:.35em}
+.lb-row{display:grid;grid-template-columns:1fr 7em 3.5em 3em 7.5em auto;gap:.5em;align-items:center;background:rgba(10,9,12,.8);border:2px solid var(--ash);border-radius:3px;padding:.3em .6em;font-size:max(12px,1.5cqw);color:#fff3d6;text-align:left}
+.lb-row b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lb-st.open{color:#7dff9a}.lb-st.live{color:#ffd21a}.lb-st.done{color:#ffb0b0}
+.lb-make{display:flex;gap:.4em;flex-wrap:wrap;justify-content:center}.lb-make input,.lb-make select{background:#141317;color:#fff3d6;border:2px solid var(--ash);border-radius:2px;padding:.3em .5em;font-size:max(13px,1.5cqw)}
+.lb-br{display:flex;gap:1.2em;overflow-x:auto;max-width:96%;padding:.3em}.lb-col{display:flex;flex-direction:column;justify-content:space-around;gap:.5em;min-width:9em}
+.lb-col h4{margin:0;color:#ffd21a;font-size:max(11px,1.3cqw);letter-spacing:.08em;text-transform:uppercase}
+.lb-m{display:flex;flex-direction:column;background:rgba(10,9,12,.85);border:2px solid var(--ash);border-radius:3px;padding:.2em .45em;font-size:max(12px,1.4cqw);color:#fff3d6;text-align:left}
+.lb-m span{padding:.05em 0}.lb-m .w{color:#ffd21a;font-weight:700}.lb-m .l{opacity:.45;text-decoration:line-through}.lb-m .me{text-shadow:0 0 6px #ff4040}.lb-m .tbd{opacity:.4}
+.lb-m i{font-size:.85em;color:#7dff9a}.lb-m i.bad{color:#ff7a7a}.lb-fix{display:flex;gap:.3em;align-items:center;font-size:.85em;flex-wrap:wrap}.btn.sm{padding:.1em .45em;font-size:.9em}
+.lb-ps{display:flex;flex-wrap:wrap;gap:.4em;justify-content:center;max-width:90%}.lb-ps span{background:rgba(10,9,12,.8);border:2px solid var(--ash);border-radius:3px;padding:.2em .6em;color:#fff3d6;opacity:.6}.lb-ps span.on{opacity:1}.lb-ps .me{border-color:#ffd21a}
 .netcode{font-family:var(--gothic);font-size:max(22px,4cqw);letter-spacing:.2em;text-transform:uppercase;width:6.2em;text-align:center;background:#141317;color:#ffd21a;border:2px solid var(--ash);border-radius:2px;padding:.1em .3em}
 .netcode:focus-visible{outline:2px solid var(--bone);outline-offset:2px}
 .vtbl select,.vtbl input{font-family:var(--body);font-size:max(13px,1.7cqw);background:#141317;color:var(--bone);border:1px solid var(--ash);border-radius:2px;padding:.15em .35em;max-width:100%}
@@ -7100,7 +7111,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='11-30 b35';
+const PADSEEN={};const BUILD='11-30 b36';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
@@ -9693,7 +9704,7 @@ Object.assign(ACT,{
   next(){showLadderCard()},
   rematch(){const st=G.stage;feVS({c1:G.c1,c2:G.c2,stage:st,codes:G.type==='pvp',go:()=>{startMatch(G.c1,G.c2,{ai1:G.type==='watch'?new AI(CPU_LVL[S.cpu]||.6):null,ai2:G.type==='cpu'||G.type==='watch'?new AI(CPU_LVL[S.cpu]||.6):null,stage:st,need:S.need||2});beginFight()}})},
   reselect(){G.pick=[];G.crew=[null,null];showSelect()},
-  title(){if(NET.room||N4.room)netLeave();showTitle()},
+  title(){if(NET.room||N4.room)netLeave();if(NET.lobby){const L=NET.lobby;NET.lobby=null;if(L.kind==='tour'&&!L.reported)lbReport(L,'opp')}lbClose();showTitle()},
   resume(){togglePause()},
   moves(d){showMoves(d.c)},
   settings(){showSettings()},
@@ -9929,60 +9940,23 @@ function setPres(patch){Object.assign(NET.pres,patch);for(const k in patch)if(pa
   if(NET.room)NET.room.presence(patch).catch(()=>{})}
 
 /* --- menus --- */
-/* ---------- live chat: one room for everyone, plus a room inside each online lobby ----------
-   Messages go through a free Firebase Realtime Database. Paste its URL here to switch chat on. */
-const CHAT_DB='https://the-last-verse-default-rtdb.firebaseio.com';
-const CHAT={subs:new Set(),last:0};
+/* ---------- player names and the word filter (match chat, lobby and 2v2 rooms) ---------- */
 const CHAT_BAD=/n+[i1!]+g+[g3]+|f+[a@]+g+|r+[e3]+t+[a@]+r+d|k+[i1]+k+[e3]|c+h+[i1]+n+k|t+r+[a@]+n+n+y/gi;
 const chatClean=t=>String(t).replace(CHAT_BAD,m=>'*'.repeat(m.length));
 const chatName=()=>{if(!S.chatName){S.chatName='Juggalo'+(1000+Math.floor(Math.random()*9000));saveS()}return S.chatName};
 const chatCol=n=>{let h=0;for(const c of String(n))h=(h*31+c.charCodeAt(0))>>>0;return`hsl(${h%360},80%,66%)`};
-function chatMount(el,ch,opt={}){
-  if(!el)return;
-  if(window.claude){el.innerHTML=`<p class="ov-small">Chat works in the itch.io version: freak618.itch.io/the-last-verse</p>`;return}
-  if(!CHAT_DB){el.innerHTML=`<p class="ov-small">Chat is being set up. Check back soon.</p>`;return}
-  el.innerHTML=`<div class="lvchat${opt.small?' sm':''}"><div class="log" aria-live="polite"></div>
-    <form><input class="nm" maxlength="16" aria-label="Your chat name" value="${esc(chatName())}"><input class="tx" maxlength="200" placeholder="${esc(opt.ph||'Say something…')}" aria-label="Message" autocomplete="off"><button class="btn red" type="submit">Send</button></form>
-    <div class="row2">Tap a name to mute or unmute them. Be cool.</div></div>`;
-  const log=el.querySelector('.log'),fm=el.querySelector('form'),tx=el.querySelector('.tx'),nm=el.querySelector('.nm'),msgs=new Map();
-  const mute=()=>Array.isArray(S.chatMute)?S.chatMute:(S.chatMute=[]);
-  const draw=()=>{const near=log.scrollHeight-log.scrollTop-log.clientHeight<40;
-    const L=[...msgs.entries()].sort((a,b)=>a[0]<b[0]?-1:1).filter(([,m])=>m&&!mute().includes(m.n));
-    log.innerHTML=L.length?L.map(([,m])=>`<div class="msg"><b style="color:${chatCol(m.n)}" data-n="${esc(m.n)}">${esc(m.n)}</b>${esc(chatClean(m.m))}<small>${m.ts?new Date(m.ts).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):''}</small></div>`).join(''):`<div class="msg sys">No messages yet. Say what up.</div>`;
-    if(near)log.scrollTop=log.scrollHeight};
-  log.onclick=e=>{const b=e.target.closest('b[data-n]');if(!b)return;const n=b.dataset.n,M=mute(),i=M.indexOf(n);if(n===chatName())return;if(i>=0)M.splice(i,1);else M.push(n);saveS();draw()};
-  nm.onchange=()=>{const v=chatClean(nm.value.trim().replace(/\s+/g,' ')).slice(0,16);if(v.length>=2){S.chatName=v;saveS()}nm.value=chatName()};
-  fm.onsubmit=e=>{e.preventDefault();const m=tx.value.trim().slice(0,200);if(!m)return;const now=Date.now();
-    if(now-CHAT.last<1500){log.insertAdjacentHTML('beforeend','<div class="msg sys">Slow down a little.</div>');log.scrollTop=log.scrollHeight;return}
-    CHAT.last=now;tx.value='';
-    fetch(`${CHAT_DB}/chat/${ch}.json`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({n:chatName(),m:chatClean(m),ts:{'.sv':'timestamp'}})})
-      .then(r=>{if(!r.ok)throw 0}).catch(()=>{log.insertAdjacentHTML('beforeend','<div class="msg sys">That didn’t send. Check your connection.</div>')})};
-  let es=null;
-  try{es=new EventSource(`${CHAT_DB}/chat/${ch}.json?orderBy=%22$key%22&limitToLast=${opt.keep||60}`)}catch(e){}
-  if(!es){log.innerHTML='<div class="msg sys">Chat couldn’t connect.</div>';return}
-  const on=ev=>{let d;try{d=JSON.parse(ev.data)}catch(_){return}if(!d)return;
-    if(d.path==='/'){if(ev.type==='put')msgs.clear();if(d.data&&typeof d.data==='object')for(const k in d.data)msgs.set(k,d.data[k])}
-    else{const k=d.path.replace(/^\//,'').split('/')[0];if(d.data===null)msgs.delete(k);else msgs.set(k,d.data)}
-    while(msgs.size>(opt.keep||60))msgs.delete([...msgs.keys()].sort()[0]);draw()};
-  es.addEventListener('put',on);es.addEventListener('patch',on);
-  es.onerror=()=>{if(!msgs.size)log.innerHTML='<div class="msg sys">Connecting…</div>'};
-  const sub={es};CHAT.subs.add(sub);
-  const watch=setInterval(()=>{if(!el.isConnected||!log.isConnected){clearInterval(watch);try{es.close()}catch(_){}CHAT.subs.delete(sub)}},1500);
-  draw();if(opt.focus)tx.focus({preventScroll:true});
-}
-function feChat(){
-  feShow(`<div class="fe fe-panel">${feEmbers(10)}<h2 class="fe-h">Chat</h2><p class="ov-small">One room for everyone playing The Last Verse.</p><div id="chatBox"></div><div class="row"><button class="btn" data-back data-act="title">Back</button></div>${feBar([['back','Back']])}</div>`);
-  chatMount(document.getElementById('chatBox'),'global',{focus:false});
-}
 function showNetMenu(msg){
   G.mode='select';G.type='online';G.importOpen=false;
   showOv(`<h2 class="ov-h">Online</h2>
     <p class="ov-small">${window.claude?'Fight a friend over the internet. You both need this game open in Claude and signed in, so invite them from the Share menu first. Two tabs of your own work for testing.':'Fight friends over the internet. Host a 1v1 and send the four-letter code, or host a 2v2 tag-team room for up to four players (five-letter code; the CPU fills any open spot). Friends pick Online and type the code in.'}</p>
     <div class="row"><button class="btn red" data-act="nethost">Host 1v1</button><button class="btn red" data-act="net4host">Host 2v2 (4 players)</button><button class="btn" data-act="netjoinform">Join with a code</button><button class="btn" data-act="title">Back</button></div>
+    ${lbOn()?`<div class="row"><button class="btn red" data-act="lbfind">Find Match</button><button class="btn red" data-act="lbtours">Tournaments</button></div><p class="ov-small" id="lbCount">Connecting to the lobby…</p>`:''}
     <div class="row" id="netJoinRow" hidden><input id="netCode" class="netcode" maxlength="5" autocomplete="off" spellcheck="false" placeholder="CODE" aria-label="Room code"><button class="btn red" data-act="netjoin">Join</button></div>
     <p class="ov-p" id="netStatus" aria-live="polite">${msg||''}</p>`);
+  if(lbOn()){lbView('menu');if(!LB.replaced)lbConnect();lbRedraw(LB.replaced?'The lobby is open in another tab. Press Find Match or Tournaments to use it here.':null)}
 }
 function showNetLobby(){
+  if(NET.lobby){showOv(`<h2 class="ov-h">${NET.lobby.kind==='tour'?esc(NET.lobby.tname||'Tournament'):'Quick match'}</h2><p class="ov-p">vs ${esc(NET.lobby.opp||'')}</p><p class="ov-p" id="netStatus" aria-live="polite">Connecting…</p><div class="row"><button class="btn" data-act="title">Cancel</button></div>`);return}
   showOv(`<h2 class="ov-h">${NET.role==='host'?'Your room':'Joining'}</h2>
     <p class="ov-logo" style="font-size:9cqw;letter-spacing:.12em">${esc(NET.code)}</p>
     <p class="ov-p" id="netStatus" aria-live="polite">${NET.role==='host'?'Send this code to your friend. Waiting for them to join…':'Looking for the host…'}</p>
@@ -9992,14 +9966,15 @@ function netLeavePrompt(){
   showOv(`<h2 class="ov-h">Leave the match?</h2><p class="ov-small">The fight keeps going while this is open.</p>
     <div class="row"><button class="btn red" data-act="netstay">Keep fighting</button><button class="btn" data-act="title">Leave</button></div>`,true);
 }
-async function netOpen(role,code){
-  netLeave();
+async function netOpen(role,code,lb){
+  netLeave();NET.lobby=lb||null;if(lb){G.mode='select';G.type='online';G.importOpen=false}
   const api=await netApi();
   if(!api){showNetMenu(window.claude?'Online play works when this game is opened in Claude while you’re signed in. Open it from its claude.ai link and try again.':'Couldn’t reach the online server. Check your internet connection and try again.');return}
   NET.role=role;NET.code=code;NET.leaving=false;NET.noRTC=typeof RTCPeerConnection==='undefined';NET.pres={};NET.oppPres={};NET.opp=null;NET.mseq=0;NET.started=0;NET.myPick=null;NET.pending=null;NET.link='none';
   showNetLobby();
   let room=null;
   try{room=await api.join('lv-'+code.toLowerCase(),role)}catch(e){room=null}
+  if((room==='taken'||!room&&api.sig)&&NET.lobby){const L=NET.lobby;netLeave();G.type='online';if(L.kind==='tour')lbSend({t:'tfail',tid:L.tid,r:L.r,i:L.i,code:L.code});else lbSend({t:'fail',code:L.code});NET.lobby=L;lbAfter('Couldn’t open the match room. Trying again…');return}
   if(room==='taken'){if(role==='host'&&!NET.leaving){ACT.nethost();return}room=null}
   if(!room&&api.sig){if(!NET.leaving)showNetMenu('Couldn’t reach the matchmaking server. Check your connection and try again.');return}
   if(!room){room=api}  // named rooms unavailable: share the lobby and filter by code
@@ -10008,8 +9983,9 @@ async function netOpen(role,code){
   NET.unsub.push(room.onPeers(ch=>{
     for(const p of[...ch.joined,...ch.updated])if(!p.sameTab)netOnPres(p);
     for(const p of ch.left)if(p.peer===NET.opp)netOppLeft();
-  },e=>{if(NET.leaving)return;const c=e&&e.code;netLeave();G.type='online';showNetMenu(c==='missing'?'No match found with that code. Check the four letters and try again.':c==='full'?'That match already has two players.':c==='closed'?'Lost the connection to the online server. Try again.':'The online room closed ('+c+'). Try again.')}));
+  },e=>{if(NET.leaving)return;const c=e&&e.code,L=NET.lobby;netLeave();G.type='online';if(L){NET.lobby=L;lbAfter(c==='missing'?'Couldn’t reach your opponent’s room.':'Lost the match room.');return}showNetMenu(c==='missing'?'No match found with that code. Check the four letters and try again.':c==='full'?'That match already has two players.':c==='closed'?'Lost the connection to the online server. Try again.':'The online room closed ('+c+'). Try again.')}));
   setPres({lv:1,code:NET.code,role});
+  if(role==='host'&&NET.lobby){const L=NET.lobby;lbSend(L.kind==='tour'?{t:'tready',tid:L.tid,r:L.r,i:L.i,code:L.code}:{t:'ready',code:L.code})}
   const hb=setInterval(()=>{if(!NET.room){clearInterval(hb);return}if(!NET.live)setPres({hb:(Date.now()/1000|0)%100000})},1000);
   NET.unsub.push(()=>clearInterval(hb));
   for(const p of(room.peers?room.peers():[]))if(!p.sameTab)netOnPres(p);
@@ -10019,13 +9995,15 @@ function netLeave(){
   NET.leaving=true;NET.live=false;
   NET.unsub.forEach(u=>{try{u()}catch(e){}});NET.unsub=[];
   try{if(NET.dc)NET.dc.close()}catch(e){}try{if(NET.pc)NET.pc.close()}catch(e){}NET.dc=NET.pc=null;
-  if(NET.room){const r=NET.room;NET.room=null;try{r.presence({lv:null,code:null,role:null,offer:null,answer:null,pick:null,start:null,ack:null,inp:null}).catch(()=>{})}catch(e){}
+  if(NET.room){const r=NET.room;NET.room=null;try{r.presence({lv:null,code:null,role:null,offer:null,answer:null,pick:null,start:null,ack:null,inp:null,chat:null}).catch(()=>{})}catch(e){}
     try{if(r.leave)r.leave().catch(()=>{})}catch(e){}}
-  NET.opp=null;NET.link='none';
+  NET.opp=null;NET.link='none';mchatReset();
   if(G.type==='online'&&G.mode!=='title')G.type='cpu';
 }
 function netOppLeft(){
-  const wasLive=NET.live;netLeave();G.type='online';
+  const wasLive=NET.live,L=NET.lobby;
+  if(L){if(L.kind==='tour'&&!NET.ended)lbReport(L,'me');netLeave();G.type='online';NET.lobby=L;lbAfter(wasLive?'Your opponent left the match.':'Your opponent left the room.');return}
+  netLeave();G.type='online';
   showNetMenu(wasLive?'Your opponent left the match.':'Your opponent left the room.');
 }
 /* --- presence: the handshake, picks, match start and (when no direct link) inputs --- */
@@ -10035,6 +10013,7 @@ function netOnPres(p){
   if(NET.opp&&p.peer!==NET.opp)return;
   if(!NET.opp){NET.opp=p.peer;NET.connT=performance.now();NET.lastHeard=performance.now();netConnected()}
   NET.oppPres=s;NET.lastHeard=performance.now();
+  if(s.chat)mchatOnPres(p.peer,s.chat);
   if(NET.role==='host'){
     if(!NET.pc&&!NET.noRTC&&!NETQ.relayOnly)netMakeOffer();
     if(s.answer&&NET.pc&&NET.answered!==s.answer.join('\n')){NET.answered=s.answer.join('\n');NET.pc.setRemoteDescription({type:'answer',sdp:NET.answered+'\r\n'}).catch(()=>{})}
@@ -10197,12 +10176,20 @@ function netStep(){
   if(NET.tickN%60===0)netChStatus();
   if(G.netOver&&!NET.ended)netMatchOver(G.netOver.w);
 }
+function netOverBtns(draw,mine){const L=NET.lobby;
+  const plain=`<div class="row"><button class="btn red" data-act="netrematch">Rematch</button><button class="btn" data-act="netrepick">Change fighters</button>${L?`<button class="btn" data-act="lbagain">Find another</button>`:''}<button class="btn" data-act="title">Leave</button></div>`;
+  if(!L||L.kind!=='tour')return plain;
+  const sc=L.score=L.score||[0,0];if(!draw)sc[mine?0:1]++;const need=Math.ceil((L.bo||1)/2),done=sc[0]>=need||sc[1]>=need;
+  if(done&&!L.reported){L.reported=1;lbReport(L,sc[0]>=need?'me':'opp')}
+  const line=(L.bo||1)>1?`<p class="ov-p">Series ${sc[0]}–${sc[1]} (first to ${need})</p>`:'';
+  return line+(done?`<div class="row"><button class="btn red" data-act="lbtback">Back to the bracket</button></div>`
+    :`<div class="row"><button class="btn red" data-act="lbnext">${draw?'Replay':'Next game'}</button><button class="btn" data-act="netrepick">Change fighter</button><button class="btn" data-act="lbtquit">Quit (forfeit)</button></div>`)}
 function netMatchOver(w){
   NET.ended=true;NET.live=false;G.mode='result';pauseBtn.hidden=true;setPres({inp:null});
   G.toast=null;
   const draw=G.wins[0]===G.wins[1],mine=w===NET.side,winner=w===0?G.c1:G.c2;
   showOv(`<h2 class="ov-h">${draw?'Draw':mine?'You win':'You lose'}</h2><p class="ov-p">${draw?`Nobody took the match. ${G.wins[0]}–${G.wins[1]} after ${G.round} rounds.`:`${esc(winner.name)} takes the match ${Math.max(...G.wins)}–${Math.min(...G.wins)}.`}</p>
-    <div class="row"><button class="btn red" data-act="netrematch">Rematch</button><button class="btn" data-act="netrepick">Change fighters</button><button class="btn" data-act="title">Leave</button></div>
+    ${netOverBtns(draw,mine)}
     <p class="ov-small">${NET.rollbacks} rollbacks${NET.maxDepth?`, deepest ${NET.maxDepth} frames`:''}${NET.desync?` · ${NET.desync} sync warnings`:''}</p>`,true);
 }
 Object.assign(ACT,{
@@ -10222,6 +10209,161 @@ Object.assign(ACT,{
   vidbuild(){vidBuild()},
   vidback(){showImport()},
 });
+/* =====================================================================
+   ONLINE LOBBY: random matchmaking and player-made tournaments.
+   The lobby lives on Cloudflare (worker.js). It only pairs players and runs
+   brackets: once two players are matched it hands them a room code and the
+   usual 1v1 room code takes over, so fights never pass through it.
+   LOBBY_ON puts it in the menu for everyone; until then ?lobby turns it on.
+   ===================================================================== */
+const LOBBY_ON=false;
+const lbOn=()=>!window.claude&&typeof WebSocket!=='undefined'&&(LOBBY_ON||QS.has('lobby'));
+const LOBBY_URL=(()=>{const q=QS.get('lobby');if(q&&/^wss?:\/\//.test(q))return q;
+  return /\.workers\.dev$/.test(location.host)?`wss://${location.host}/lobby`:'wss://the-last-verse.zachjohnson618.workers.dev/lobby'})();
+const LB={me:'',ws:null,ok:false,online:0,queued:0,tours:[],tour:null,view:'',note:'',tries:0,want:false,quick:false,score:null};
+function lbPid(){const t=QS.get('lobbyid');if(t)return('test'+t.replace(/[^a-z0-9]/gi,'')+'00000000').slice(0,24);   // test-only: lets two tabs be two players
+  if(!S.lobbyPid||S.lobbyPid.length<8){S.lobbyPid='p'+Math.floor(REAL_RANDOM()*1e12).toString(36)+Date.now().toString(36);saveS()}return S.lobbyPid}
+function lbView(v){if(LB.view!==v){LB.view=v;lbSend({t:'view',v})}}
+function lbSend(m){if(LB.ws&&LB.ws.readyState===1)try{LB.ws.send(JSON.stringify(m))}catch(e){}}
+function lbConnect(){
+  if(LB.ws&&LB.ws.readyState<=1)return;
+  let ws;try{ws=new WebSocket(LOBBY_URL)}catch(e){LB.ok=false;lbRedraw('The lobby is offline right now. Host or join by code still works.');return}
+  LB.ws=ws;
+  ws.onopen=()=>{LB.tries=0;lbSend({t:'hi',pid:lbPid(),name:chatName()});if(LB.view)lbSend({t:'view',v:LB.view})};
+  ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(_){return}lbMsg(m)};
+  ws.onclose=()=>{if(LB.ws!==ws)return;LB.ws=null;LB.ok=false;
+    // stay connected while someone is in a queue or a tournament; otherwise just show it's offline
+    if(LB.want&&LB.tries<6){LB.tries++;setTimeout(()=>{if(LB.want&&!LB.ws)lbConnect()},1500*LB.tries)}
+    lbRedraw(LB.tries>=6?'Lost the lobby. Check your connection and try again.':'Reconnecting to the lobby…')};
+  ws.onerror=()=>{};
+}
+function lbClose(){LB.want=false;LB.quick=false;LB.view='';if(LB.ws){const w=LB.ws;LB.ws=null;try{w.close()}catch(e){}}LB.ok=false}
+const lbBusy=()=>!!(NET.room||N4.room);
+function lbMsg(m){
+  if(m.t==='welcome'||m.t==='lobby'){if(m.t==='welcome'){LB.ok=true;LB.me=m.me||'';if(LB.quick)lbSend({t:'find'})}LB.online=m.online;LB.queued=m.queued;LB.tours=m.tours||[];lbRedraw();return}
+  if(m.t==='searching'){if(NET.lobby&&NET.lobby.kind==='quick'&&NET.room){netLeave();G.type='online'}LB.quick=true;LB.note=m.note||'';if(LB.view==='find'||LB.view==='found')lbFind();return}
+  if(m.t==='found'){lbView('found');showOv(`<h2 class="ov-h">Opponent found</h2><p class="ov-p">${esc(m.opp)} is setting up the room…</p><div class="row"><button class="btn" data-act="lbcancel">Cancel</button></div>`);return}
+  if(m.t==='match'){LB.quick=false;lbView('');netOpen(m.role,m.code,{kind:'quick',code:m.code,opp:m.opp});return}
+  if(m.t==='idle'){LB.quick=false;return}
+  if(m.t==='oppgone'){if(NET.lobby&&NET.lobby.kind==='quick'){netLeave();G.type='online'}LB.note='Your opponent left before the fight. Searching again…';lbSend({t:'find'});lbFind();return}
+  if(m.t==='tour'){if(!LB.tour||LB.tour.id===m.tour.id||LB.view!=='tour')LB.tour=m.tour;if(LB.view==='tour'&&LB.tour.id===m.tour.id)lbTourDraw();return}
+  if(m.t==='tclosed'){if(LB.tour&&LB.tour.id===m.id){LB.tour=null;if(LB.view==='tour')lbTours(m.m)}return}
+  if(m.t==='tmatch'){
+    if(NET.room&&NET.lobby&&NET.lobby.code===m.code)return;           // already in this match
+    if(lbBusy())return;                                               // the lobby sends it again when they come back
+    lbView('');netOpen(m.role,m.code,{kind:'tour',tid:m.tid,r:m.r,i:m.i,code:m.code,opp:m.opp,bo:m.bo,tname:m.tname});return}
+  if(m.t==='err'){LB.note=m.m;lbRedraw();return}
+  if(m.t==='replaced'){LB.want=false;LB.ws=null;LB.replaced=true;if(LB.view&&!NET.room)showNetMenu();return}
+}
+function lbRedraw(note){if(note!=null)LB.note=note;
+  const c=document.getElementById('lbCount');if(c)c.textContent=LB.ok?`${LB.online} online${LB.queued?` · ${LB.queued} searching`:''}`:'Connecting to the lobby…';
+  const n=document.getElementById('lbNote');if(n)n.textContent=LB.note||'';
+  if(LB.view==='tours')lbListDraw();
+}
+/* --- quick match --- */
+function lbFind(){lbView('find');LB.want=true;
+  showOv(`<h2 class="ov-h">Finding an opponent</h2><p class="ov-logo lb-spin" aria-hidden="true">◉</p>
+    <p class="ov-p" id="lbCount" aria-live="polite"></p><p class="ov-small" id="lbNote" aria-live="polite"></p>
+    <div class="row"><button class="btn" data-act="lbcancel">Cancel</button></div>`);
+  lbRedraw();
+}
+/* --- tournaments --- */
+function lbTours(note){lbView('tours');LB.want=true;if(note!=null)LB.note=note;
+  showOv(`<h2 class="ov-h">Tournaments</h2><p class="ov-small" id="lbCount"></p>
+    <div class="lb-list" id="lbList"></div>
+    <div class="lb-make"><input id="lbTName" maxlength="24" placeholder="Tournament name" aria-label="Tournament name" autocomplete="off">
+      <select id="lbTSize" aria-label="Players"><option value="4">4 players</option><option value="8" selected>8 players</option><option value="16">16 players</option></select>
+      <select id="lbTBo" aria-label="Match length"><option value="1">Best of 1</option><option value="3">Best of 3</option></select>
+      <button class="btn red" data-act="lbtcreate">Create</button></div>
+    <p class="ov-small" id="lbNote" aria-live="polite"></p>
+    <div class="row"><button class="btn" data-act="lbback">Back</button></div>`);
+  lbListDraw();lbRedraw();
+}
+function lbListDraw(){const el=document.getElementById('lbList');if(!el)return;
+  const L=LB.tours||[];
+  el.innerHTML=L.length?L.map(t=>`<div class="lb-row"><b>${esc(t.name)}</b><span>${esc(t.hostName)}</span><span>${t.n}/${t.size}</span><span>Bo${t.bo}</span>
+    <span class="lb-st ${t.state}">${t.state==='open'?'Open':t.state==='live'?'Playing':'Won by '+esc(t.champ||'?')}</span>
+    <button class="btn" data-act="lbtopen" data-id="${esc(t.id)}">${t.state==='open'?'Join':'View'}</button></div>`).join('')
+    :`<p class="ov-small">${LB.ok?'No tournaments yet. Make one below.':'Connecting…'}</p>`}
+function lbTour(id){lbView('tour');LB.want=true;lbSend({t:'watch',id});if(!LB.tour||LB.tour.id!==id)LB.tour={id,name:'…',players:[],rounds:[],state:'open',size:0,bo:1};lbTourDraw()}
+function lbTourDraw(){const t=LB.tour;if(!t)return;
+  const me=LB.me,inIt=t.players.some(p=>p.pid===me),host=t.host===me,out=(t.rounds||[]).some(R=>R.some(x=>x.st==='done'&&x.w&&x.w!==me&&(x.a===me||x.b===me))),nm=pid=>{const p=t.players.find(p=>p.pid===pid);return p?esc(p.name):''};
+  const R=t.rounds||[],rName=(r,n)=>r===n-1?'Final':r===n-2?'Semifinals':r===n-3?'Quarterfinals':'Round '+(r+1);
+  const bracket=R.length?`<div class="lb-br">${R.map((ms,r)=>`<div class="lb-col"><h4>${rName(r,R.length)}</h4>${ms.map((x,i)=>{
+      const cell=pid=>pid?`<span class="${x.w===pid?'w':x.w?'l':''}${pid===me?' me':''}">${nm(pid)}</span>`:`<span class="tbd">${x.st==='done'&&r===0?'bye':'—'}</span>`;
+      const st=x.st==='host'||x.st==='play'?'<i>playing</i>':x.st==='disp'?'<i class="bad">disputed</i>':'';
+      const fix=host&&t.state==='live'&&x.a&&x.b&&x.st!=='done'&&x.st!=='wait'?`<span class="lb-fix">Set winner: <button class="btn sm" data-act="lbtset" data-r="${r}" data-i="${i}" data-w="${esc(x.a)}">${nm(x.a)}</button><button class="btn sm" data-act="lbtset" data-r="${r}" data-i="${i}" data-w="${esc(x.b)}">${nm(x.b)}</button></span>`:'';
+      return `<div class="lb-m">${cell(x.a)}${cell(x.b)}${st}${fix}</div>`}).join('')}</div>`).join('')}</div>`
+    :`<div class="lb-ps">${t.players.map(p=>`<span class="${p.on?'on':''}${p.pid===me?' me':''}">${esc(p.name)}${p.pid===t.host?' ★':''}</span>`).join('')}</div>`;
+  const head=t.state==='done'?`🏆 ${nm(t.champ)} wins!`:t.state==='live'?(inIt&&!out?'Playing — your match starts by itself when it’s your turn.':inIt?'You’re out. Stick around and watch the bracket.':'Playing now.'):`${t.players.length} of ${t.size} players · Best of ${t.bo}${t.players.length<t.size?' · starts when full or when the host starts it':''}`;
+  const btns=[
+    t.state==='open'&&!inIt?`<button class="btn red" data-act="lbtjoin" data-id="${esc(t.id)}">Join</button>`:'',
+    t.state==='open'&&host?`<button class="btn red" data-act="lbtstart"${t.players.length<2?' disabled':''}>Start now</button>`:'',
+    inIt&&t.state!=='done'&&!out?`<button class="btn" data-act="lbtleave">${host&&t.state==='open'?'Close tournament':t.state==='live'?'Quit (forfeit)':'Leave'}</button>`:'',
+    `<button class="btn" data-act="lbtours">All tournaments</button>`].join('');
+  showOv(`<h2 class="ov-h">${esc(t.name)}</h2><p class="ov-p">${head}</p>${bracket}<p class="ov-small" id="lbNote" aria-live="polite">${esc(LB.note||'')}</p><div class="row">${btns}</div>`);
+}
+/* --- a lobby match ended or fell apart --- */
+function lbAfter(msg){
+  const L=NET.lobby;NET.lobby=null;
+  if(L&&L.kind==='tour'){LB.score=null;lbTour(L.tid);if(msg)LB.note=msg;lbRedraw();return}
+  showNetMenu(msg);
+}
+function lbReport(L,win){if(L&&L.kind==='tour')lbSend({t:'tres',tid:L.tid,r:L.r,i:L.i,code:L.code,win})}
+Object.assign(ACT,{
+  lbfind(){LB.replaced=false;LB.quick=true;LB.note='';lbConnect();if(LB.ok)lbSend({t:'find'});lbFind()},
+  lbcancel(){LB.quick=false;lbSend({t:'cancel'});showNetMenu()},
+  lbtours(){LB.replaced=false;LB.note='';lbConnect();lbTours()},
+  lbback(){showNetMenu()},
+  lbtcreate(){const n=(document.getElementById('lbTName')||{}).value||'',size=+(document.getElementById('lbTSize')||{}).value||8,bo=+(document.getElementById('lbTBo')||{}).value||1;
+    LB.note='';lbSend({t:'tcreate',name:chatClean(n.trim()),size,bo});lbView('tour');LB.tour=null},
+  lbtopen(d){LB.note='';if((LB.tours.find(t=>t.id===d.id)||{}).state==='open')lbSend({t:'tjoin',id:d.id});lbTour(d.id)},
+  lbtjoin(d){LB.note='';lbSend({t:'tjoin',id:d.id})},
+  lbtstart(){if(LB.tour)lbSend({t:'tstart',id:LB.tour.id})},
+  lbtleave(){if(LB.tour)lbSend({t:'tleave',id:LB.tour.id});LB.tour=null;lbTours('')},
+  lbtset(d){if(LB.tour)lbSend({t:'tset',tid:LB.tour.id,r:+d.r,i:+d.i,w:d.w})},
+  lbnext(){const c=byId(NET.myPick);if(c)netPick(c);else netToSelect()},
+  lbagain(){netLeave();G.type='online';NET.lobby=null;ACT.lbfind()},
+  lbtback(){netLeave();G.type='online';lbAfter('')},
+  lbtquit(){const L=NET.lobby;if(L&&!L.reported){L.reported=1;lbReport(L,'opp')}netLeave();G.type='online';lbAfter('')},
+});
+
+/* ---------- match chat: only inside an online match, only the players in it see it ----------
+   Messages ride along on the room's own presence notes, so nothing goes through a server we keep. */
+const MCHAT={el:null,mine:[],seq:0,seen:new Map(),open:false,shown:false};
+const mchatOn=()=>!window.claude&&!!((NET.room&&NET.opp)||(N4.room&&N4.peers&&N4.peers.size));
+function mchatEl(){if(MCHAT.el&&MCHAT.el.isConnected)return MCHAT.el;
+  const d=document.createElement('div');d.className='mchat';d.hidden=true;
+  d.innerHTML=`<div class="log" aria-live="polite"></div><form><input maxlength="120" placeholder="Say something · Enter sends · Esc closes" aria-label="Match chat" autocomplete="off"></form><button type="button" class="mtog" aria-label="Chat">💬</button>`;
+  ov.parentNode.appendChild(d);MCHAT.el=d;
+  const f=d.querySelector('form'),i=d.querySelector('input');
+  d.querySelector('.mtog').onclick=()=>mchatOpen(!MCHAT.open);
+  f.onsubmit=e=>{e.preventDefault();mchatSend(i.value);i.value='';if(G.mode==='fight')mchatOpen(false)};
+  i.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();mchatOpen(false)}};
+  i.onkeyup=e=>e.stopPropagation();
+  return d}
+function mchatOpen(on){const d=mchatEl();MCHAT.open=!!on;d.classList.toggle('open',MCHAT.open);
+  const i=d.querySelector('input');if(MCHAT.open){for(const k in keys)keys[k]=false;i.focus({preventScroll:true})}else i.blur()}
+function mchatAdd(who,text,me){const d=mchatEl(),log=d.querySelector('.log'),m=document.createElement('div');
+  m.className='msg'+(me?' me':'');m.innerHTML=`<b style="color:${chatCol(who)}">${esc(who)}</b>${esc(chatClean(text))}`;log.appendChild(m);
+  while(log.children.length>8)log.firstChild.remove();
+  clearTimeout(m._t);m._t=setTimeout(()=>m.classList.add('old'),7000);try{SFX.navtick&&!me&&SFX.navtick()}catch(e){}}
+function mchatSend(t){t=chatClean(String(t||'').trim()).slice(0,120);if(!t||!mchatOn())return;
+  const now=performance.now();if(now-(MCHAT.last||0)<700)return;MCHAT.last=now;
+  MCHAT.mine.push({n:++MCHAT.seq,f:chatName(),m:t});MCHAT.mine=MCHAT.mine.slice(-5);
+  if(N4.room)setPres4({chat:MCHAT.mine.slice()});else setPres({chat:MCHAT.mine.slice()});
+  mchatAdd(chatName(),t,true)}
+function mchatOnPres(peer,arr){if(!Array.isArray(arr))return;const last=MCHAT.seen.get(peer)||0;let top=last;
+  for(const c of arr){if(!c||typeof c.n!=='number'||c.n<=last)continue;top=Math.max(top,c.n);mchatAdd(String(c.f||'Player').slice(0,16),String(c.m||''),false)}
+  MCHAT.seen.set(peer,top)}
+function mchatReset(){MCHAT.mine=[];MCHAT.seq=0;MCHAT.seen.clear();if(MCHAT.el){MCHAT.el.querySelector('.log').innerHTML='';MCHAT.el.hidden=true}MCHAT.open=false;MCHAT.shown=false}
+setInterval(()=>{const on=mchatOn();if(on===MCHAT.shown)return;MCHAT.shown=on;const d=mchatEl();d.hidden=!on;if(!on){MCHAT.open=false;d.classList.remove('open')}},300);
+// Enter opens chat during a fight; on the menus Enter picks things, so T opens it there (the 💬 button works anywhere)
+addEventListener('keydown',e=>{if(!MCHAT.shown||MCHAT.open||e.repeat)return;
+  const want=G.mode==='fight'?'Enter':'KeyT';if(e.code!==want||ACTS.some(a=>S.binds.p1[a]===want))return;
+  const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='SELECT'||t.tagName==='TEXTAREA'))return;
+  e.preventDefault();e.stopPropagation();mchatOpen(true)},true);
+
 /* =====================================================================
    ONLINE 2v2: four players, two tag teams (the co-op rules), rollback.
    Lives beside the 1v1 code and leaves it alone. Slots 0-1 are the left
@@ -10323,7 +10465,7 @@ async function net4Open(role,code){
   net4ShowLobby();
 }
 function net4Leave(){
-  N4.leaving=true;N4.live=false;
+  N4.leaving=true;N4.live=false;mchatReset();
   N4.unsub.forEach(u=>{try{u()}catch(e){}});N4.unsub=[];
   for(const L of N4.links.values()){try{L.dc&&L.dc.close()}catch(e){}try{L.pc&&L.pc.close()}catch(e){}}N4.links=new Map();
   if(N4.room){const r=N4.room;N4.room=null;
@@ -10336,6 +10478,7 @@ function net4Leave(){
 function net4OnPres(p){
   const s=p.presence||{};if(s.lv!==4||s.code!==N4.code)return;
   const q=N4.peers.get(p.peer)||{};q.pres=s;q.heard=performance.now();N4.peers.set(p.peer,q);
+  if(s.chat)mchatOnPres(p.peer,s.chat);
   if(s.role==='host')N4.hostId=p.peer;
   net4Link(p.peer,s);
   if(s.inp)net4OnInputs(s.inp);
@@ -11489,7 +11632,6 @@ function feLaunch(id){
   const opt={'opt-controls':'controls','opt-audio':'audio','opt-video':'video','opt-game':'game'}[id];
   if(opt){showSettings(opt);return}
   if(id==='online'){if(window.claude){try{SFX.back&&SFX.back()}catch(e){}return}showNetMenu();return}
-  if(id==='chat'){if(window.claude){try{SFX.back&&SFX.back()}catch(e){}return}feChat();return}
   if(id==='moves'){showMoves();return}
   if(id==='fighters'){showImport();return}
   if(id==='records'){feRecords();return}
