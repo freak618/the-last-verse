@@ -7111,7 +7111,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='11-30 b37';
+const PADSEEN={};const BUILD='11-30 b38';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
@@ -11106,7 +11106,7 @@ function edPanel(){
       <div class="sted-h"><button data-e="prev" aria-label="Previous stage">◀</button><b>${esc(st.name)}</b><button data-e="next" aria-label="Next stage">▶</button></div>
       ${ED_ROWS.filter(r=>r.all||full).map(r=>{const v=tuneVal(st,r.k);return`<label class="sted-r"><span>${r.l}<em data-v="${r.k}">${r.fmt(v)}</em></span><input type="range" data-k="${r.k}" min="${r.min}" max="${r.max}" step="${r.step}" value="${v}"></label>`}).join('')}
       <div class="sted-h sted-f"><button data-e="fprev" aria-label="Previous fighter">◀</button><b>${esc(G.pick[0].name)}</b><button data-e="fnext" aria-label="Next fighter">▶</button></div>
-      <label class="sted-r"><span>Fighter size<em data-v="csize">× ${charSize(G.pick[0]).toFixed(2)}</em></span><input type="range" data-c="1" min=".6" max="1.5" step=".01" value="${charSize(G.pick[0])}"></label><label class="sted-r"><span>Fighter height<em data-v="cshh">× ${charShape(G.pick[0]).h.toFixed(2)}</em></span><input type="range" data-sh="h" min=".7" max="1.4" step=".01" value="${charShape(G.pick[0]).h}"></label><label class="sted-r"><span>Fighter width<em data-v="cshw">× ${charShape(G.pick[0]).w.toFixed(2)}</em></span><input type="range" data-sh="w" min=".7" max="1.4" step=".01" value="${charShape(G.pick[0]).w}"></label>
+      <label class="sted-r"><span>Fighter size<em data-v="csize">× ${charSize(G.pick[0]).toFixed(2)}</em></span><input type="range" data-c="1" min=".6" max="1.5" step=".01" value="${charSize(G.pick[0])}"></label><label class="sted-r"><span>Fighter height<em data-v="cshh">× ${charShape(G.pick[0]).h.toFixed(2)}</em></span><input type="range" data-sh="h" min=".5" max="1.5" step=".01" value="${charShape(G.pick[0]).h}"></label><label class="sted-r"><span>Fighter width<em data-v="cshw">× ${charShape(G.pick[0]).w.toFixed(2)}</em></span><input type="range" data-sh="w" min=".4" max="1.5" step=".01" value="${charShape(G.pick[0]).w}"></label>
       <div class="sted-m"><div class="sted-h sted-f"><button data-e="dprev" aria-label="Previous dummy fighter">◀</button><b>Dummy: ${esc(G.pick[1].name)}</b><button data-e="dnext" aria-label="Next dummy fighter">▶</button></div>
       <label class="sted-r"><span>Dummy does</span><select data-e="danim">${[['stand','Stand (idle)'],['block','Block'],['jump','Jump'],...Object.entries(DUMMY_TEST),['cpu','Fight back']].map(([k,l])=>`<option value="${k}"${G.dummy===k?' selected':''}>${l}</option>`).join('')}</select></label>
       <label class="sted-r"><span>Game speed</span><select data-e="slow">${[[0,'Normal'],[.5,'Half'],[.25,'Quarter'],[.1,'Super slow']].map(([v,l])=>`<option value="${v}"${(ED.slow||0)==v?' selected':''}>${l}</option>`).join('')}</select></label>
