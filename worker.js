@@ -5,7 +5,7 @@
 // Fights themselves never pass through here: the lobby hands both players a room code and the
 // game connects them the usual way.
 
-const BUILD = 'lobby-1';
+const BUILD = 'lobby-2';
 const MAX_MSG = 2048;            // ignore anything bigger from a client
 const HOST_WAIT = 25000;         // a matched host has this long to open its room
 const T_SIZES = [4, 8, 16];
@@ -72,12 +72,16 @@ export class Lobby {
       case 'tset': changed = await this.tSet(ws, a, m); break;
       case 'tfail': changed = await this.tFail(ws, a, m); break;
       case 'count': this.send(ws, this.summary()); break;
-      case 'view': a.v = ['menu', 'find', 'tours', 'tour'].includes(m.v) ? m.v : ''; this.setAtt(ws, a); if (a.v) this.send(ws, this.summary()); break;
+      case 'view': a.v = ['menu', 'find', 'tours', 'tour', 'title', 'rooms'].includes(m.v) ? m.v : ''; this.setAtt(ws, a);
+        if (a.v === 'title') this.sendCount(ws, true); else if (a.v === 'rooms') this.send(ws, this.roomsMsg()); else if (a.v) this.send(ws, this.summary());
+        changed = true; break;
+      case 'name': changed = this.rename(ws, a, m.name); break;
+      case 'room': changed = this.setRoom(ws, a, m.room); break;
     }
     if (changed) this.broadcast();
   }
 
-  async webSocketClose(ws) { this.fresh(); await this.gone(ws); try { ws.close(1000, 'bye'); } catch (e) {} }
+  async webSocketClose(ws) { this.fresh(); if (this.sentN) this.sentN.delete(ws); await this.gone(ws); try { ws.close(1000, 'bye'); } catch (e) {} }
   async webSocketError(ws) { this.fresh(); await this.gone(ws); }
 
   // a matched player who leaves before the fight sends the other one back to searching
@@ -89,7 +93,7 @@ export class Lobby {
   async gone(ws) {
     const a = this.att(ws); if (!a.pid) return;
     this.release(ws, a);
-    const pid = a.pid; a.q = 0; a.pm = null; a.pid = ''; this.setAtt(ws, a);
+    const pid = a.pid; a.q = 0; a.pm = null; a.pid = ''; a.room = null; this.setAtt(ws, a);
     // note when a tournament player dropped, so a no-show can be forfeited later even after the lobby slept
     let dirty = false, now = Date.now();
     for (const t of Object.values(this.T)) { if (t.state !== 'live' || !t.players.some(p => p.pid === pid)) continue;
@@ -106,10 +110,49 @@ export class Lobby {
     // one socket per player: an older tab of the same player is closed
     const old = this.byPid(pid);
     if (old && old !== ws) { const b = this.att(old); this.release(old, b); b.pid = ''; b.q = 0; b.pm = null; this.setAtt(old, b); this.send(old, { t: 'replaced' }); try { old.close(4000, 'replaced'); } catch (e) {} }
-    a.pid = pid; a.name = clean(m.name, 16) || 'Player'; a.q = 0; a.pm = null; this.setAtt(ws, a);
-    this.send(ws, { ...this.summary(), t: 'welcome', build: BUILD, me: pid });
+    a.pid = pid; a.name = this.freeName(clean(m.name, 16) || 'Player', ws); a.q = 0; a.pm = null; a.room = null; this.setAtt(ws, a);
+    this.send(ws, { ...this.summary(), t: 'welcome', build: BUILD, me: pid, name: a.name });
     this.resume(ws, a);
     this.broadcast(true);
+  }
+
+  // ---- screen names: unique among the people online right now ----
+  nameTaken(n, ws) { const k = n.toLowerCase(); for (const [o, b] of this.cache()) if (o !== ws && b.pid && (b.name || '').toLowerCase() === k) return true; return false; }
+  freeName(n, ws) { if (!this.nameTaken(n, ws)) return n; for (let i = 2; i < 999; i++) { const c = n.slice(0, 13) + i; if (!this.nameTaken(c, ws)) return c; } return n; }
+  rename(ws, a, raw) {
+    const n = clean(raw, 16);
+    if (n.length < 2) { this.send(ws, { t: 'named', name: a.name, err: 'Pick a name with at least 2 letters.' }); return false; }
+    if (this.nameTaken(n, ws)) { this.send(ws, { t: 'named', name: a.name, err: 'Someone online is already using that name.' }); return false; }
+    a.name = n; this.setAtt(ws, a); this.send(ws, { t: 'named', name: n });
+    // keep tournament entries in step
+    let dirty = false; for (const t of Object.values(this.T)) { for (const p of t.players) if (p.pid === a.pid && p.name !== n) { p.name = n; dirty = true; } if (t.host === a.pid && t.hostName !== n) { t.hostName = n; dirty = true; } }
+    if (dirty) this.state.storage.put('T', this.T);
+    return true;
+  }
+  // ---- public rooms: a host lists its 1v1 or 2v2 room so anyone can join it ----
+  setRoom(ws, a, r) {
+    if (!r) { if (!a.room) return false; a.room = null; this.setAtt(ws, a); return true; }
+    const code = String(r.code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (code.length < 4 || code.length > 6) return false;
+    const kind = r.kind === '2v2' ? '2v2' : '1v1', max = kind === '2v2' ? 4 : 2, n = Math.max(1, Math.min(max, +r.n || 1));
+    const st = ['open', 'full', 'fight'].includes(r.st) ? r.st : 'open', title = clean(r.title, 24);
+    a.room = { code, kind, n, max, st, title, since: (a.room && a.room.code === code && a.room.since) || Date.now() }; this.setAtt(ws, a); return true;
+  }
+  roomsMsg() {
+    const rooms = [], people = []; let online = 0;
+    for (const a of this.cache().values()) { if (!a.pid) continue; online++;
+      if (a.room) rooms.push({ ...a.room, host: a.name });
+      if (people.length < 150) people.push({ name: a.name, st: a.room ? (a.room.st === 'fight' ? 'fighting' : 'hosting') : a.q || a.pm ? 'searching' : a.v === '' ? 'playing' : 'menus' }); }
+    rooms.sort((x, y) => (x.st === 'open' ? 0 : 1) - (y.st === 'open' ? 0 : 1) || x.since - y.since);
+    people.sort((x, y) => x.name.localeCompare(y.name));
+    return { t: 'rooms', online, rooms: rooms.slice(0, 100), people };
+  }
+  // ---- the live player count on everyone's main menu: sent sparingly, a few dozen sockets per event at most ----
+  sendCount(ws, now) {
+    let online = 0; for (const a of this.cache().values()) if (a.pid) online++;
+    this.sentN = this.sentN || new Map(); const last = this.sentN.get(ws);
+    if (!now && last && (last.n === online || Date.now() - last.t < 12000)) return false;
+    this.sentN.set(ws, { n: online, t: Date.now() }); this.send(ws, { t: 'n', online }); return true;
   }
 
   // ---- random matchmaking ----
@@ -174,8 +217,13 @@ export class Lobby {
     return { t: 'lobby', online, queued, tours };
   }
   broadcast(force) {
-    // only players looking at a lobby screen get the counts; players mid-fight don't need them
-    const L = []; for (const [ws, a] of this.cache()) if (a.pid && a.v) L.push(ws);
+    // main-menu viewers get just the count, a few at a time; the room list goes to whoever is looking at it
+    const now0 = Date.now();
+    { let sent = 0; for (const [ws, a] of this.cache()) { if (sent >= 40) break; if (a.pid && a.v === 'title' && this.sendCount(ws)) sent++; } }
+    { const R = []; for (const [ws, a] of this.cache()) if (a.pid && a.v === 'rooms') R.push(ws);
+      if (R.length && (force || R.length <= 40 || now0 - (this.lastR || 0) > 1500)) { const str = JSON.stringify(this.roomsMsg()); if (str !== this.lastRs || now0 - (this.lastR || 0) > 15000) { this.lastR = now0; this.lastRs = str; for (const ws of R) this.send(ws, str); } } }
+    // players looking at the other lobby screens get the counts and tournaments; players mid-fight don't need them
+    const L = []; for (const [ws, a] of this.cache()) if (a.pid && a.v && a.v !== 'title' && a.v !== 'rooms') L.push(ws);
     const now = Date.now(); if (!L.length) return;
     if (!force && L.length > 40 && now - this.lastB < 1500) return;   // busy: the next event sends it
     const str = JSON.stringify(this.summary()); if (str === this.lastSum && now - this.lastB < 15000) return;

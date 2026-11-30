@@ -119,6 +119,16 @@ kbd{font-family:var(--body);font-weight:700;font-size:13px;background:#1f1e24;co
 .mchat form{display:none;width:100%;pointer-events:auto}.mchat.open form{display:flex}
 .mchat input{flex:1;min-width:0;background:#141317;color:#fff3d6;border:2px solid #ffd21a;border-radius:2px;padding:.3em .5em;font-size:max(14px,1.6cqw)}
 .mchat .mtog{pointer-events:auto;background:rgba(10,9,12,.7);border:2px solid var(--ash);border-radius:2px;color:#fff;font-size:max(14px,1.6cqw);padding:.1em .4em;cursor:pointer}
+.fe-main .fe-live{position:absolute;top:3%;right:3%;left:auto;width:auto;justify-self:end;z-index:5;display:flex;align-items:center;gap:.45em;background:rgba(10,9,12,.72);border:2px solid rgba(255,255,255,.18);border-radius:999px;padding:.3em .9em;font:700 max(12px,1.5cqw) var(--body);color:#fff3d6;letter-spacing:.04em}
+.fe-live b{font-size:1.15em;color:#7dff9a}.fe-live i{font-style:normal;opacity:.8;text-transform:uppercase;font-size:.8em;letter-spacing:.1em}
+.fe-live .dot{width:.6em;height:.6em;border-radius:50%;background:#3fe08a;box-shadow:0 0 8px #3fe08a;animation:lbdot 1.6s ease-in-out infinite}@keyframes lbdot{50%{opacity:.35}}
+.lb-name{align-items:center;gap:.5em}.lb-name label{color:#ffd21a;font:700 max(12px,1.4cqw) var(--body);text-transform:uppercase;letter-spacing:.08em}
+.lb-name input{background:#141317;color:#fff3d6;border:2px solid var(--ash);border-radius:2px;padding:.3em .5em;font-size:max(14px,1.6cqw);width:12em}
+.lb-pub{display:flex;gap:.4em;align-items:center;color:#cfc6b4;font-size:max(12px,1.3cqw)}
+.lb-rooms{display:grid;grid-template-columns:1.6fr 1fr;gap:1em;width:min(96%,900px);text-align:left}.lb-rooms h4{margin:0 0 .3em;color:#ffd21a;font-size:max(11px,1.3cqw);letter-spacing:.08em;text-transform:uppercase}
+.lb-row.lb-room{grid-template-columns:minmax(7em,1fr) 2.6em 2.6em 5em auto}.lb-room b{white-space:normal;overflow-wrap:anywhere}
+.lb-people{display:flex;flex-wrap:wrap;gap:.3em;max-height:38cqh;overflow-y:auto;align-content:flex-start}
+.lb-p{background:rgba(10,9,12,.8);border:1px solid var(--ash);border-radius:3px;padding:.15em .5em;color:#fff3d6;font-size:max(11px,1.3cqw)}.lb-p.menus{opacity:.65}.lb-p.fighting{border-color:#ffd21a}.lb-p.hosting{border-color:#7dff9a}
 .lb-spin{animation:lbspin 1.6s linear infinite;font-size:6cqw}@keyframes lbspin{to{transform:rotate(360deg)}}
 .lb-list{width:min(94%,760px);max-height:38cqh;overflow-y:auto;display:flex;flex-direction:column;gap:.35em}
 .lb-row{display:grid;grid-template-columns:1fr 7em 3.5em 3em 7.5em auto;gap:.5em;align-items:center;background:rgba(10,9,12,.8);border:2px solid var(--ash);border-radius:3px;padding:.3em .6em;font-size:max(12px,1.5cqw);color:#fff3d6;text-align:left}
@@ -245,7 +255,7 @@ kbd{font-family:var(--body);font-weight:700;font-size:13px;background:#1f1e24;co
 .fe-emb{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 .fe-emb i{position:absolute;bottom:-3%;border-radius:50%;background:#ffb040;box-shadow:0 0 .7cqw #ff6a10;opacity:0;animation:feEmber linear infinite}
 @keyframes feEmber{0%{transform:translate(0,0);opacity:0}12%{opacity:.95}70%{opacity:.6}100%{transform:translate(5cqw,-62cqw);opacity:0}}
-.fe>*:not(.fe-emb):not(.fe-bgvid):not(.fe-selfx):not(.fe-bgtint){position:relative;z-index:1}
+.fe>*:not(.fe-emb):not(.fe-bgvid):not(.fe-selfx):not(.fe-bgtint):not(.fe-live){position:relative;z-index:1}
 .fe-bar{position:absolute!important;left:0;right:0;bottom:0;display:flex;gap:2.2cqw;justify-content:flex-end;align-items:center;flex-wrap:wrap;padding:.75cqw 2.4cqw;
   background:linear-gradient(90deg,rgba(0,0,0,.15),rgba(0,0,0,.78));border-top:.12cqw solid rgba(216,162,74,.35);font-size:max(10px,1.3cqw);text-transform:uppercase;letter-spacing:.12em;color:#d8c8a8;z-index:5}
 .fe-pr{display:inline-flex;align-items:center;gap:.35em;white-space:nowrap}
@@ -496,6 +506,13 @@ body.phone .rotate{display:none}
 .sted{position:absolute;top:8px;right:8px;z-index:60;width:min(290px,44%);max-height:calc(100% - 16px);overflow:auto;display:none;
   background:rgba(10,8,12,.86);border:1px solid #4a3622;border-radius:8px;color:#e9dcc0;font:13px/1.3 var(--body);padding:8px 10px;box-sizing:border-box}
 .sted.on{display:block}
+.sted-tabs{display:flex;gap:4px;margin:0 0 8px}.sted-tabs button{flex:1}.sted-tabs button.on{background:#c7182a;border-color:#ff5a5a}
+.lf-s{border:1px solid #3a2c22;border-radius:6px;margin:6px 0;padding:2px 8px;background:rgba(0,0,0,.25)}
+.lf-s summary{cursor:pointer;font:700 12px var(--body);text-transform:uppercase;letter-spacing:.06em;color:#ffb040;padding:6px 0}
+.lf-col{display:flex;align-items:center;justify-content:space-between;gap:8px}.lf-col input{width:46px;height:26px;padding:0;border:1px solid #555;background:none}
+.lf-tod button{flex:1 1 30%}.sted button.lf-on{background:#c7182a;border-color:#ffd21a;animation:lfp 1s ease-in-out infinite}@keyframes lfp{50%{opacity:.7}}
+.lf-own{max-height:170px;overflow:auto;border:1px solid #333;border-radius:4px;padding:2px 6px}.lf-own .lf-cur{color:#ffd21a;text-decoration:underline}.lf-own span{cursor:pointer}
+.lf-t{display:block;margin:6px 0 2px;color:#ffd21a;font-size:12px;text-transform:uppercase}.lf-o{border-left:2px solid #5a4028;padding-left:6px;margin:4px 0}
 .sted button{font:700 12px var(--body);letter-spacing:.04em;color:#f3e7cc;background:#1c1512;border:1px solid #5a4028;border-radius:5px;padding:5px 8px;cursor:pointer}
 .sted button:hover{border-color:#ffb040}
 .sted-tab{width:100%;margin-bottom:6px}
@@ -2388,7 +2405,8 @@ function drawStageBack(stg,t){
       if(F.rigid){useCam(1);ctx.save();Object.assign(rcb,{x:rc.x,p:1});if(F.sx&&F.sx!==1){const cx=rc.x+w/2;ctx.translate(cx,0);ctx.scale(F.sx,1);ctx.translate(-cx,0)}}else if(F.legacyFloor){useCam(F.p);ctx.save();Object.assign(rcb,{x:rc.x,p:rc.p})}else{useCam(bp);ctx.save();ctx.translate(bx,0);ctx.scale(wsb/w,1);ctx.translate(-rcb.x,0)}
       if(stg.screen||(S.screenTune&&S.screenTune[stg.id]))try{drawScreen(stg,ctx,rcb,t)}catch(e){}
       if(fx&&S.fx!==false&&!MENU_LITE){fx(ctx,rcb,t,'back');fx(ctx,rcb,t,'front')}
-      if(S.fx!==false&&ALIVE[stg.id]&&!MENU_LITE)aliveDraw(ALIVE[stg.id],ctx,rcb,t);
+      if(G.edit){SLF.rc=rcb;SLF.m=ctx.getTransform();SLF.sid=stg.id}
+      if(S.fx!==false&&(ALIVE[stg.id]||lifeOf(stg.id))&&!MENU_LITE)aliveDraw(lifeList(stg),ctx,rcb,t);
       ctx.restore();useCam(F.p);
       drawBackCrowd(stg,t);useCam(F.p)}
     useCam(1);ctx.drawImage(midCanvas(stg),0,0,WW,H);
@@ -2429,11 +2447,13 @@ const stormDrops=Array.from({length:230},()=>({x:Math.random()*W*1.2,y:Math.rand
 let splashes=[],light=0,tick=0;
 function weather(stg){
   screenT();
-  if(!stg.indoor&&!stg.dry&&S.fxRain!==false){
-    const storm=typeof ENV!=='undefined'&&ENV.on&&ENV.cfg.storm,slant=storm?ENV.wind*1.1+.05:stg.wind?.32:.18;
+  const RN=lifeRain(stg);
+  if(RN.on&&RN.n>0){
+    const storm=typeof ENV!=='undefined'&&ENV.on&&ENV.cfg.storm,slant=RN.slant!=null?RN.slant:storm?ENV.wind*1.1+.05:stg.wind?.32:.18;
+    const pool=storm||RN.n>1?drops.concat(stormDrops):drops,rainL=pool.slice(0,Math.round(Math.min(pool.length,(storm?pool.length:drops.length)*RN.n)));
     ctx.lineWidth=1.2;
     for(const layer of[0,1]){ctx.strokeStyle=layer?'rgba(200,210,235,.36)':'rgba(170,180,210,.18)';ctx.beginPath();
-      for(const d of storm?drops.concat(stormDrops):drops){if((d.z>.5)!==!!layer)continue;if(!reduceMotion||tick%3===0){d.x-=d.v*slant;d.y+=d.v*(layer?1:.7)}
+      for(const d of rainL){if((d.z>.5)!==!!layer)continue;if(!reduceMotion||tick%3===0){d.x-=d.v*slant;d.y+=d.v*(layer?1:.7)}
         if(d.y>GROUND+Math.random()*70){if(layer)splashes.push({x:d.x,y:d.y,t:0});d.y=-20-Math.random()*60;d.x=-W*.3+Math.random()*W*1.6}
         ctx.moveTo(d.x,d.y);ctx.lineTo(d.x+d.l*slant,d.y-d.l*(layer?1:.6))}
       ctx.stroke()}
@@ -7111,7 +7131,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='11-30 b38';
+const PADSEEN={};const BUILD='11-30 b39';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
@@ -8553,6 +8573,7 @@ const ENV_STAGE={
 function envConfig(stg){const e=ENV_STAGE[stg.id]||[stg.indoor?'quiet':'city'],c={...ENV_PRESET[e[0]],...(e[1]||{})};
   if(stg.indoor){c.fireworks=0;c.shooting=0;c.lightning=0;c.bats=c.bats?c.bats*.4:0;c.flashes=0}
   if(stg.wet){c.ripples=c.ripples||.5}else if(!stg.indoor&&!stg.dry){c.ripples=c.ripples||.35}
+  {const L=lifeOf(stg.id);if(L&&L.env)Object.assign(c,L.env)}
   if(S.envTune&&S.envTune[stg.id])Object.assign(c,S.envTune[stg.id]);
   if(S.fxLightning===false){c.lightning=0;c.flashes=0}if(S.fxCritters===false){c.bats=0;c.fireflies=0;c.flyers=0}if(S.fxSmoke===false){c.smoke=0;c.fog=0;c.mist=0;c.dust=0}if(S.fxRain===false){c.storm=0;c.drips=0}if(S.fxPuddles===false)c.ripples=0;if(S.fxFire===false){c.embers=0}if(S.fxLights===false){c.lights=0;c.spot=0}
   return c}
@@ -9123,7 +9144,7 @@ function drawWorld(stg){
   const order=(G.f2.atk&&!G.f1.atk)?[G.f1,G.f2]:[G.f2,G.f1];
   for(const f of order){drawFighterLit(f,stateOf(f));useCam(1);drawHeld(f)}
   if(stg.full&&stg.full.rigid)drawRigidFront(stg);
-  edObjMark();
+  edObjMark();lifeMark();
   for(const p of G.projs)drawProj(ctx,p);
   drawParts(ctx);
   drawThrows(true);
@@ -9154,6 +9175,7 @@ function render(){
   weather(stg);
   /* the power cuts out: on stages that ask for it, now and then everything (fighters too) drops to black for about a second,
      stuttering back on like a failing light */
+  lifeApply(stg);
   if(stg.blackout&&G.f1&&G.mode==='fight'&&!G.demo&&S.fx!==false&&!G.paused){const B=stg.blackout;BLK.n++;const per=B.every||900,c=Math.floor(BLK.n/per),u=BLK.n%per-Math.floor(aH(c*1.7)*per*.5);
     if(u>=0&&u<(B.dur||60)&&aH(c*3.3)<.85){const f=Math.floor(u/3),on=u<6?(f%2):u>(B.dur||60)-12?(aH(f+c)<.5):1;if(on){screenT();ctx.fillStyle='#000';ctx.fillRect(0,0,W,H)}}}
   screenT();
@@ -9704,7 +9726,7 @@ Object.assign(ACT,{
   next(){showLadderCard()},
   rematch(){const st=G.stage;feVS({c1:G.c1,c2:G.c2,stage:st,codes:G.type==='pvp',go:()=>{startMatch(G.c1,G.c2,{ai1:G.type==='watch'?new AI(CPU_LVL[S.cpu]||.6):null,ai2:G.type==='cpu'||G.type==='watch'?new AI(CPU_LVL[S.cpu]||.6):null,stage:st,need:S.need||2});beginFight()}})},
   reselect(){G.pick=[];G.crew=[null,null];showSelect()},
-  title(){if(NET.room||N4.room)netLeave();if(NET.lobby){const L=NET.lobby;NET.lobby=null;if(L.kind==='tour'&&!L.reported)lbReport(L,'opp')}lbClose();showTitle()},
+  title(){if(NET.room||N4.room)netLeave();if(NET.lobby){const L=NET.lobby;NET.lobby=null;if(L.kind==='tour'&&!L.reported)lbReport(L,'opp')}if(LB.quick){LB.quick=false;lbSend({t:'cancel'})}if(LB.view&&LB.view!=='title')lbView('');showTitle()},
   resume(){togglePause()},
   moves(d){showMoves(d.c)},
   settings(){showSettings()},
@@ -9950,7 +9972,10 @@ function showNetMenu(msg){
   showOv(`<h2 class="ov-h">Online</h2>
     <p class="ov-small">${window.claude?'Fight a friend over the internet. You both need this game open in Claude and signed in, so invite them from the Share menu first. Two tabs of your own work for testing.':'Fight friends over the internet. Host a 1v1 and send the four-letter code, or host a 2v2 tag-team room for up to four players (five-letter code; the CPU fills any open spot). Friends pick Online and type the code in.'}</p>
     <div class="row"><button class="btn red" data-act="nethost">Host 1v1</button><button class="btn red" data-act="net4host">Host 2v2 (4 players)</button><button class="btn" data-act="netjoinform">Join with a code</button><button class="btn" data-act="title">Back</button></div>
-    ${lbOn()?`<div class="row"><button class="btn red" data-act="lbfind">Find Match</button><button class="btn red" data-act="lbtours">Tournaments</button></div><p class="ov-small" id="lbCount">Connecting to the lobby…</p>`:''}
+    ${lbOn()?`<div class="row lb-name"><label for="lbName">Screen name</label><input id="lbName" maxlength="16" value="${esc(chatName())}" autocomplete="off" spellcheck="false"><button class="btn" data-act="lbname">Save</button></div>
+    <div class="row"><button class="btn red" data-act="lbfind">Find Match</button><button class="btn red" data-act="lbrooms">Rooms</button><button class="btn red" data-act="lbtours">Tournaments</button></div>
+    <label class="lb-pub"><input type="checkbox" id="lbPub"${S.roomPublic===false?'':' checked'}> Show rooms I host in the room list</label>
+    <p class="ov-small" id="lbCount">Connecting to the lobby…</p>`:''}
     <div class="row" id="netJoinRow" hidden><input id="netCode" class="netcode" maxlength="5" autocomplete="off" spellcheck="false" placeholder="CODE" aria-label="Room code"><button class="btn red" data-act="netjoin">Join</button></div>
     <p class="ov-p" id="netStatus" aria-live="polite">${msg||''}</p>`);
   if(lbOn()){lbView('menu');if(!LB.replaced)lbConnect();lbRedraw(LB.replaced?'The lobby is open in another tab. Press Find Match or Tournaments to use it here.':null)}
@@ -10233,14 +10258,43 @@ function lbConnect(){
   ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(_){return}lbMsg(m)};
   ws.onclose=()=>{if(LB.ws!==ws)return;LB.ws=null;LB.ok=false;
     // stay connected while someone is in a queue or a tournament; otherwise just show it's offline
-    if(LB.want&&LB.tries<6){LB.tries++;setTimeout(()=>{if(LB.want&&!LB.ws)lbConnect()},1500*LB.tries)}
-    lbRedraw(LB.tries>=6?'Lost the lobby. Check your connection and try again.':'Reconnecting to the lobby…')};
+    lbLive();if(LB.want){LB.tries++;LB.tryAt=1;setTimeout(()=>{LB.tryAt=0;if(LB.want&&!LB.ws)lbConnect()},Math.min(60000,1500*Math.pow(1.8,LB.tries)))}
+    if(LB.view&&LB.view!=='title')lbRedraw(LB.tries>4?'Can’t reach the lobby right now. Host or join by code still works.':'Reconnecting to the lobby…')};
   ws.onerror=()=>{};
 }
+/* ---------- rooms anyone can join, a screen name, and the live player count ---------- */
+function lbRooms(){lbView('rooms');LB.want=true;LB.note='';
+  showOv(`<h2 class="ov-h">Rooms</h2><p class="ov-small" id="lbCount"></p>
+    <div class="lb-rooms"><div><h4>Open rooms</h4><div class="lb-list" id="lbRoomList"></div></div><div><h4>Online now</h4><div class="lb-people" id="lbPeople"></div><p class="ov-small lb-key">🏠 hosting · ⚔️ fighting · 🔎 searching · 🎮 playing</p></div></div>
+    <p class="ov-small" id="lbNote" aria-live="polite"></p>
+    <div class="row"><button class="btn red" data-act="nethost">Host 1v1</button><button class="btn red" data-act="net4host">Host 2v2</button><button class="btn" data-act="lbback">Back</button></div>`);
+  lbRoomsDraw();lbRedraw()}
+function lbRoomsDraw(){const el=document.getElementById('lbRoomList'),pe=document.getElementById('lbPeople');if(!el)return;const R=LB.rooms||{rooms:[],people:[]};
+  const st={open:'Waiting',full:'Full',fight:'Fighting'};
+  el.innerHTML=R.rooms.length?R.rooms.map(r=>`<div class="lb-row lb-room"><b>${esc(r.host)}</b><span>${r.kind}</span><span>${r.n}/${r.max}</span><span class="lb-st ${r.st==='open'?'open':'live'}">${st[r.st]||''}</span>
+      ${r.st==='open'&&!(NET.room&&NET.code===r.code)&&!(N4.room&&N4.code===r.code)?`<button class="btn" data-act="lbrjoin" data-code="${esc(r.code)}">Join</button>`:'<span></span>'}</div>`).join('')
+    :`<p class="ov-small">${LB.ok?'No open rooms right now. Host one below and it shows up here for everyone.':'Connecting…'}</p>`;
+  if(pe){const ic={hosting:'🏠',fighting:'⚔️',searching:'🔎',playing:'🎮',menus:'·'},lab={hosting:'hosting',fighting:'fighting',searching:'searching',playing:'playing',menus:'in menus'};
+    pe.innerHTML=(R.people||[]).map(p=>`<span class="lb-p ${p.st}" title="${lab[p.st]||''}">${ic[p.st]||''} ${esc(p.name)}${p.name===chatName()?' (you)':''}</span>`).join('')||''}}
+/* the room I'm hosting, as the lobby should list it */
+function lbMyRoom(){if(S.roomPublic===false)return null;
+  if(NET.room&&NET.role==='host'&&!NET.lobby&&NET.code)return{code:NET.code,kind:'1v1',n:NET.opp?2:1,st:G.mode==='fight'?'fight':NET.opp?'full':'open'};
+  if(N4.room&&N4.role==='host'&&N4.code){const n=1+(N4.peers?N4.peers.size:0);return{code:N4.code,kind:'2v2',n,st:N4.live?'fight':n>=4?'full':'open'}}
+  return null}
+/* what the lobby is told about this tab: which screen (main menu gets the live count) and the room it hosts */
+setInterval(()=>{if(!lbOn()||LB.replaced)return;
+  if(!LB.ws&&!LB.tryAt){LB.want=true;lbConnect()}
+  if(!LB.ok)return;
+  if(LB.view===''||LB.view==='title'){const onMain=G.mode==='title'&&!ov.hidden&&!!ov.querySelector('.fe-main');lbView(onMain?'title':'')}
+  const r=lbMyRoom(),k=r?JSON.stringify(r):'';if(k!==LB.roomKey){LB.roomKey=k;lbSend({t:'room',room:r})}},1000);
+function lbLive(){const e=document.getElementById('feLive');if(!e)return;if(!lbOn()||!LB.ok||!LB.online){e.hidden=true;return}e.hidden=false;e.querySelector('b').textContent=LB.online;e.querySelector('i').textContent=LB.online===1?'player online':'players online'}
 function lbClose(){LB.want=false;LB.quick=false;LB.view='';if(LB.ws){const w=LB.ws;LB.ws=null;try{w.close()}catch(e){}}LB.ok=false}
 const lbBusy=()=>!!(NET.room||N4.room);
 function lbMsg(m){
-  if(m.t==='welcome'||m.t==='lobby'){if(m.t==='welcome'){LB.ok=true;LB.me=m.me||'';if(LB.quick)lbSend({t:'find'})}LB.online=m.online;LB.queued=m.queued;LB.tours=m.tours||[];lbRedraw();return}
+  if(m.t==='n'){LB.online=m.online;lbLive();return}
+  if(m.t==='rooms'){LB.rooms=m;LB.online=m.online;lbLive();if(LB.view==='rooms'){lbRoomsDraw();lbRedraw()}return}
+  if(m.t==='named'){if(m.err){LB.note=m.err;const i=document.getElementById('lbName');if(i)i.value=m.name}else{S.chatName=m.name;saveS();LB.note='Saved. You’re “'+m.name+'”.'}lbRedraw();return}
+  if(m.t==='welcome'||m.t==='lobby'){if(m.t==='welcome'){LB.ok=true;LB.me=m.me||'';LB.roomKey=null;if(m.name&&m.name!==S.chatName){S.chatName=m.name;saveS();const i=document.getElementById('lbName');if(i)i.value=m.name}if(LB.quick)lbSend({t:'find'})}LB.online=m.online;LB.queued=m.queued;LB.tours=m.tours||[];lbLive();lbRedraw();return}
   if(m.t==='searching'){if(NET.lobby&&NET.lobby.kind==='quick'&&NET.room){netLeave();G.type='online'}LB.quick=true;LB.note=m.note||'';if(LB.view==='find'||LB.view==='found')lbFind();return}
   if(m.t==='found'){lbView('found');showOv(`<h2 class="ov-h">Opponent found</h2><p class="ov-p">${esc(m.opp)} is setting up the room…</p><div class="row"><button class="btn" data-act="lbcancel">Cancel</button></div>`);return}
   if(m.t==='match'){LB.quick=false;lbView('');netOpen(m.role,m.code,{kind:'quick',code:m.code,opp:m.opp});return}
@@ -10255,6 +10309,8 @@ function lbMsg(m){
   if(m.t==='err'){LB.note=m.m;lbRedraw();return}
   if(m.t==='replaced'){LB.want=false;LB.ws=null;LB.replaced=true;if(LB.view&&!NET.room)showNetMenu();return}
 }
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='lbPub'){S.roomPublic=e.target.checked;saveS()}});
+document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='lbName'){e.stopPropagation();if(e.key==='Enter'){e.preventDefault();ACT.lbname()}}},true);
 function lbRedraw(note){if(note!=null)LB.note=note;
   const c=document.getElementById('lbCount');if(c)c.textContent=LB.ok?`${LB.online} online${LB.queued?` · ${LB.queued} searching`:''}`:'Connecting to the lobby…';
   const n=document.getElementById('lbNote');if(n)n.textContent=LB.note||'';
@@ -10315,6 +10371,10 @@ Object.assign(ACT,{
   lbcancel(){LB.quick=false;lbSend({t:'cancel'});showNetMenu()},
   lbtours(){LB.replaced=false;LB.note='';lbConnect();lbTours()},
   lbback(){showNetMenu()},
+  lbrooms(){LB.replaced=false;lbConnect();lbRooms()},
+  lbrjoin(d){const c=String(d.code||'').toUpperCase();if(!c)return;lbView('');if(c.length===5)net4Open('guest',c);else netOpen('guest',c)},
+  lbname(){const i=document.getElementById('lbName');const n=chatClean(String(i&&i.value||'').trim()).slice(0,16);if(n.length<2){LB.note='Pick a name with at least 2 letters.';lbRedraw();return}
+    if(LB.ok)lbSend({t:'name',name:n});else{S.chatName=n;saveS();LB.note='Saved.';lbRedraw()}},
   lbtcreate(){const n=(document.getElementById('lbTName')||{}).value||'',size=+(document.getElementById('lbTSize')||{}).value||8,bo=+(document.getElementById('lbTBo')||{}).value||1;
     LB.note='';lbSend({t:'tcreate',name:chatClean(n.trim()),size,bo});lbView('tour');LB.tour=null},
   lbtopen(d){LB.note='';if((LB.tours.find(t=>t.id===d.id)||{}).state==='open')lbSend({t:'tjoin',id:d.id});lbTour(d.id)},
@@ -11101,10 +11161,13 @@ function edPanel(){
       else if(a==='exit'){G.edit=false;G.edSweep=false;P.classList.remove('on');feMain()}
       else if(a==='lock'){FE.devOK=false;G.edit=false;G.edSweep=false;P.classList.remove('on');feMain()}})}
   const st=STAGES[ED.si],full=!!(st.full&&tuneBase(st).F);
+  lifeBind(P);
   P.innerHTML=`<button class="sted-tab" data-e="fold">${ED.open?'Hide editor ▸':'◂ Stage editor'}</button>
     <div class="sted-body"${ED.open?'':' hidden'}>
       <div class="sted-h"><button data-e="prev" aria-label="Previous stage">◀</button><b>${esc(st.name)}</b><button data-e="next" aria-label="Next stage">▶</button></div>
-      ${ED_ROWS.filter(r=>r.all||full).map(r=>{const v=tuneVal(st,r.k);return`<label class="sted-r"><span>${r.l}<em data-v="${r.k}">${r.fmt(v)}</em></span><input type="range" data-k="${r.k}" min="${r.min}" max="${r.max}" step="${r.step}" value="${v}"></label>`}).join('')}
+      <div class="sted-tabs" role="tablist"><button data-le="tab" data-k="layout" role="tab" aria-selected="${ED.tab!=='life'}" class="${ED.tab!=='life'?'on':''}">Layout</button><button data-le="tab" data-k="life" role="tab" aria-selected="${ED.tab==='life'}" class="${ED.tab==='life'?'on':''}">Life</button></div>
+      ${ED.tab==='life'?lifeHTML()+'<textarea id="edOut" readonly hidden></textarea><div class="sted-b"><button data-e="exit">Exit</button></div></div>':''}
+      ${ED.tab==='life'?'':`${ED_ROWS.filter(r=>r.all||full).map(r=>{const v=tuneVal(st,r.k);return`<label class="sted-r"><span>${r.l}<em data-v="${r.k}">${r.fmt(v)}</em></span><input type="range" data-k="${r.k}" min="${r.min}" max="${r.max}" step="${r.step}" value="${v}"></label>`}).join('')}
       <div class="sted-h sted-f"><button data-e="fprev" aria-label="Previous fighter">◀</button><b>${esc(G.pick[0].name)}</b><button data-e="fnext" aria-label="Next fighter">▶</button></div>
       <label class="sted-r"><span>Fighter size<em data-v="csize">× ${charSize(G.pick[0]).toFixed(2)}</em></span><input type="range" data-c="1" min=".6" max="1.5" step=".01" value="${charSize(G.pick[0])}"></label><label class="sted-r"><span>Fighter height<em data-v="cshh">× ${charShape(G.pick[0]).h.toFixed(2)}</em></span><input type="range" data-sh="h" min=".5" max="1.5" step=".01" value="${charShape(G.pick[0]).h}"></label><label class="sted-r"><span>Fighter width<em data-v="cshw">× ${charShape(G.pick[0]).w.toFixed(2)}</em></span><input type="range" data-sh="w" min=".4" max="1.5" step=".01" value="${charShape(G.pick[0]).w}"></label>
       <div class="sted-m"><div class="sted-h sted-f"><button data-e="dprev" aria-label="Previous dummy fighter">◀</button><b>Dummy: ${esc(G.pick[1].name)}</b><button data-e="dnext" aria-label="Next dummy fighter">▶</button></div>
@@ -11120,7 +11183,7 @@ function edPanel(){
       <p class="sted-i" id="edInfo"></p>
       <div class="sted-b"><button data-e="reset">Reset stage + fighter</button><button data-e="copy">Copy settings</button><button data-e="spck">Sprite checker</button><button data-e="scm">Screen manager</button><button data-e="exit">Exit</button><button data-e="lock">Lock &amp; exit</button></div>
       <textarea id="edOut" readonly hidden></textarea>
-    </div>`;
+    </div>`}`;
   edInfo();
 }
 function edSet(k,v){const st=STAGES[ED.si];S.stageTune=S.stageTune||{};const t=S.stageTune[st.id]=S.stageTune[st.id]||{};t[k]=v;
@@ -11143,6 +11206,224 @@ function edObjMark(){if(!G.edit||!G.env)return;const L=edObjs(),o=L[ED.oi||0];if
   ctx.globalAlpha=.35;ctx.fillRect(x-1,y+22,2,GROUND-y-22);ctx.globalAlpha=1}
 function edShape(k,v){const c=G.pick[0];S.charShape=S.charShape||{};const z=S.charShape[c.id]=S.charShape[c.id]||{...charShape(c)};z[k]=v;saveS();const e=document.querySelector('#stEd [data-v="csh'+k+'"]');if(e)e.textContent='× '+v.toFixed(2)}
 function edSize(v){const c=G.pick[0];S.charTune=S.charTune||{};S.charTune[c.id]=v;saveS();const e=document.querySelector('#stEd [data-v="csize"]');if(e)e.textContent='× '+v.toFixed(2)}
+/* =====================================================================
+   STAGE LIFE (dev mode → Stage editor → Life tab)
+   Weather, light, time of day, glitches and placed effects for any stage,
+   built from the effects the stages already use. Edits are kept per stage on
+   this device (S.life); "Export" gives text to send to Claude, who pastes it
+   into STAGE_LIFE below so everyone gets it.
+   ===================================================================== */
+const STAGE_LIFE={};
+const SLF={v:0,cache:new Map(),rc:null,m:null,sid:'',place:false,sel:0,applied:''};
+const lifeOf=id=>(S.life&&S.life[id])||STAGE_LIFE[id]||null;
+const lfClone=o=>JSON.parse(JSON.stringify(o==null?{}:o,(k,v)=>k&&k[0]==='_'?undefined:v));
+function lifeEdit(id){S.life=S.life||{};if(!S.life[id])S.life[id]=lfClone(STAGE_LIFE[id]||{});return S.life[id]}
+function lifeSave(){saveS();SLF.v++;SLF.cache.clear();SLF.applied=''}
+/* the effect list a stage draws: its own (minus any switched off or retuned) plus the ones placed in the editor */
+function lifeList(stg){const L=lifeOf(stg.id),base=ALIVE[stg.id]||[];if(!L)return base;
+  let c=SLF.cache.get(stg.id);if(c)return c;
+  const off=new Set(L.off||[]),mod=L.mod||{};
+  // drawing works on copies, so the effects' own scratch data never ends up in the saved settings
+  c=base.map((e,i)=>off.has(i)?null:mod[i]?[e[0],lfClone(mod[i])]:e).filter(Boolean);
+  for(const f of L.fx||[])if(!f.off)c.push(['lifefx',{...f,o:lfClone(f.o)}]);
+  if(L.look&&lookActive(L.look))c.push(['lifegrade',L.look]);
+  SLF.cache.set(stg.id,c);return c}
+/* stage light, fighter lighting and glitches follow the stage's life */
+function lifeApply(stg){const key=stg.id+':'+SLF.v;if(SLF.applied===key)return;SLF.applied=key;
+  if(!stg._lifeB)stg._lifeB={ambient:stg.ambient,rim:stg.rim,grade:stg.grade,blackout:stg.blackout};
+  const B=stg._lifeB,L=lifeOf(stg.id)||{},lt=L.light||{},gl=L.glitch||{};
+  stg.ambient=lt.amb?lt.amb.slice():B.ambient;stg.rim=lt.rim||B.rim;stg.grade=lt.grade||B.grade;
+  stg.blackout=gl.every?{every:gl.every,dur:gl.dur||40}:gl.every===0?null:B.blackout}
+function lifeRain(stg){const L=lifeOf(stg.id),r=L&&L.rain;
+  const on=r&&r.on!=null?!!r.on:(!stg.indoor&&!stg.dry);return{on:on&&S.fxRain!==false,n:r&&r.n!=null?r.n:1,slant:r&&r.slant!=null?r.slant:null}}
+const lookActive=l=>!!(l.tintA||l.dark||l.desat||l.vig||l.haze);
+const lfRGB=h=>{const m=/^#?([0-9a-f]{6})$/i.exec(h||'');if(!m)return[0,0,0];const n=parseInt(m[1],16);return[n>>16&255,n>>8&255,n&255]};
+const lfHex=c=>'#'+(Array.isArray(c)?c:String(c).split(',').map(Number)).map(v=>Math.max(0,Math.min(255,v|0)).toString(16).padStart(2,'0')).join('');
+Object.assign(ALIVE_FX,{
+  // a placed effect: the original effect drawn moved and resized from where it was first made
+  lifefx(g,rc,t,o){const f=ALIVE_FX[o.n];if(!f)return;const grp=FX_GROUP[o.n];if(grp&&S[grp]===false)return;
+    const k=rc.k,ax=rc.x+(o.ax||0)*k,ay=rc.y+(o.ay||0)*k,s=o.s||1;
+    g.save();g.translate(ax+(o.dx||0)*k,ay+(o.dy||0)*k);if(o.fl)g.scale(-s,s);else g.scale(s,s);g.translate(-ax,-ay);
+    try{f(g,rc,t,o.n==='ambfx'?ambFiltered(o.o):o.o)}catch(e){}g.restore()},
+  // the Life tab's colour grade: tint, darkness, colour drain, vignette and low haze, over the whole picture
+  lifegrade(g,rc,t,o){const x=rc.x,y=rc.y,w=rc.w||(rc.im?rc.im.width*rc.k:W),h=rc.h||(rc.im?rc.im.height*rc.k:H);
+    const X0=Math.min(x,-W),Y0=Math.min(y,-H),X1=Math.max(x+w,WW+W*2),Y1=Math.max(y+h,H*2);g.save();
+    if(o.desat){g.globalCompositeOperation='saturation';g.fillStyle=`rgba(128,128,128,${Math.min(1,o.desat)})`;g.fillRect(X0,Y0,X1-X0,Y1-Y0)}
+    if(o.tintA){const c=lfRGB(o.tint);g.globalCompositeOperation='multiply';g.fillStyle=rgba(c.map(v=>255-(255-v)*o.tintA),1);g.fillRect(X0,Y0,X1-X0,Y1-Y0)}
+    if(o.dark){const c=lfRGB(o.darkCol||'#000000');g.globalCompositeOperation='source-over';g.fillStyle=rgba(c,Math.min(.92,o.dark));g.fillRect(X0,Y0,X1-X0,Y1-Y0)}
+    if(o.haze){const c=lfRGB(o.hazeCol||'#b4b4c8'),top=y+h*.55,gr=g.createLinearGradient(0,top,0,y+h);gr.addColorStop(0,rgba(c,0));gr.addColorStop(1,rgba(c,Math.min(.8,o.haze)));
+      g.globalCompositeOperation='screen';g.fillStyle=gr;g.fillRect(X0,top,X1-X0,Y1-top)}
+    if(o.vig){g.globalCompositeOperation='source-over';const cx=x+w/2,cy=y+h*.48,gr=g.createRadialGradient(cx,cy,Math.min(w,h)*.3,cx,cy,Math.max(w,h)*.7);
+      gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,`rgba(0,0,0,${Math.min(.95,o.vig)})`);g.fillStyle=gr;g.fillRect(X0,Y0,X1-X0,Y1-Y0)}
+    g.restore()},
+});
+/* ---- catalogue of every effect the stages use, with each stage's version as a starting style ---- */
+const LIFE_SKIP=/(^cageswing$|^bellswing$|^patch$|^chains$|^killroom$|^cameo$)/;      // these need a stage's own cut-out pictures
+const LIFE_NAMES={rain:'Rain',rainpane:'Rain on a window',lightning:'Lightning',stormfx:'Storm',skyflash:'Sky flashes',cemrain:'Rain (graveyard)',bloodrain:'Blood rain',
+  fogsheet:'Fog sheet',fogband:'Fog band',smoke:'Smoke',firesmoke:'Fire smoke',stormsmoke:'Storm smoke',cauldronsmoke:'Cauldron steam',heat:'Heat shimmer',
+  fire:'Fire',flame:'Flame',pfire:'Particle fire',candlefx:'Candles',bonfirefx:'Bonfire',firebreath:'Fire breath',embers:'Embers',sparks:'Sparks',
+  lamps:'Lamps / glows',bulb:'Light bulb',tube:'Fluorescent tube',tubes:'Tubes',neon:'Neon',litsign:'Lit sign',leddots:'LED outline',ledstrip:'LED strip',roundbulbs:'Marquee bulbs',
+  streetlamp:'Street lamp',followspot:'Follow spot',beams:'Light beams',lasers:'Lasers',strobe:'Strobe',discofx:'Disco lights',mirrorball:'Mirror ball',blink:'Blinking light',
+  headlights:'Headlights',windows:'Lit windows',floorglow:'Floor glow',portal:'Portal',lavapulse:'Lava glow',iceglow:'Ice glow',
+  tvstatic:'TV static',tvtoon:'Cartoon TV',arcade:'Arcade screen',shortout:'Shorting light',dim:'Dimmer',
+  puddlemirror:'Puddle reflections',puddletint:'Puddle tint',ripple:'Ripples',wave:'Waves',flow:'Flowing water',cascade:'Waterfall',spray:'Spray',drip:'Drips',bubbles:'Bubbles',swampwater:'Swamp water',
+  bats:'Bats',moonbats:'Moon bats',flock:'Birds',moths:'Moths',bugs:'Bugs',roaches:'Roaches',buzz:'Flies',zombies:'Zombies',eyesfx:'Eyes in the dark',redeyes:'Red eyes',
+  leaves:'Falling leaves',motes:'Dust motes',drift:'Drifting bits',stars:'Stars',clouddrift:'Moving clouds',fireworks:'Fireworks',ufobeam:'UFO beam',
+  fanspin:'Ceiling fan',hangswing:'Swinging lamp',cloth:'Flapping cloth',gear:'Spinning gear',rings:'Rings',woofer:'Speaker woofer',thump:'Bass thump',gspeakers:'Speakers',
+  cinefx:'Colour grade (movie look)',nightfx:'Night',ambfx:'Ambient life',millrays:'God rays',kickdust:'Kick dust'};
+let LIFE_CAT=null;
+function lifeCat(){if(LIFE_CAT)return LIFE_CAT;const m=new Map();
+  for(const [sid,list] of Object.entries(ALIVE))(list||[]).forEach((e,i)=>{const n=e[0];if(!ALIVE_FX[n]||LIFE_SKIP.test(n)||n==='lifefx'||n==='lifegrade')return;
+    if(/fx$/.test(n)&&!LIFE_NAMES[n]&&n!=='ambfx')return;                     // a stage's own bundle of effects: tied to that picture
+    if(!m.has(n))m.set(n,[]);m.get(n).push([sid,i])});
+  LIFE_CAT=[...m.entries()].map(([n,from])=>({n,label:LIFE_NAMES[n]||n.replace(/([a-z])([A-Z])/g,'$1 $2'),from})).sort((a,b)=>a.label.localeCompare(b.label));return LIFE_CAT}
+const lfStage=id=>(STAGES.find(s=>s.id===id)||{}).name||id;
+/* where an effect draws, found by drawing it once off-screen: placing then means "put its middle here" */
+function lifeAnchor(n,o){const rc=SLF.rc;if(!rc)return null;const cw=480,ch=270,c=document.createElement('canvas');c.width=cw;c.height=ch;const g=c.getContext('2d');
+  const sx=cw/W,sy=ch/H;g.setTransform(sx,0,0,sy,0,0);let a=0,X0=1e9,Y0=1e9,X1=-1e9,Y1=-1e9;
+  const oc=lfClone(o);for(const t of [600,1700,2900]){try{ALIVE_FX[n](g,rc,t,oc)}catch(e){}}
+  const d=g.getImageData(0,0,cw,ch).data;for(let y=0;y<ch;y++)for(let x=0;x<cw;x++)if(d[(y*cw+x)*4+3]>8){a++;if(x<X0)X0=x;if(x>X1)X1=x;if(y<Y0)Y0=y;if(y>Y1)Y1=y}
+  if(!a)return{ax:0,ay:0,full:true};
+  const full=(X1-X0)>cw*.8&&(Y1-Y0)>ch*.6,cx=(X0+X1)/2/sx,cy=(Y0+Y1)/2/sy;return{ax:(cx-rc.x)/rc.k,ay:(cy-rc.y)/rc.k,full}}
+/* screen tap → picture coordinates of the current stage */
+function lifePt(e){const cv=document.getElementById('game');if(!cv||!SLF.rc||!SLF.m)return null;const r=cv.getBoundingClientRect();
+  const px=(e.clientX-r.left)/r.width*cv.width,py=(e.clientY-r.top)/r.height*cv.height,p=SLF.m.inverse().transformPoint(new DOMPoint(px,py));
+  return{x:(p.x-SLF.rc.x)/SLF.rc.k,y:(p.y-SLF.rc.y)/SLF.rc.k}}
+/* ---- time of day presets ---- */
+const LIFE_TOD={
+  dawn:{look:{tint:'#ffc7a8',tintA:.35,dark:.08,darkCol:'#2a1830',desat:.1,vig:.35,haze:.25,hazeCol:'#ffd7c2'},light:{amb:[205,170,175],rim:'rgba(255,190,150,.45)'}},
+  day:{look:{tint:'#fff4e0',tintA:.12,dark:0,desat:0,vig:.15,haze:.12,hazeCol:'#e8f0ff'},light:{amb:[235,232,225],rim:'rgba(255,250,235,.35)'}},
+  dusk:{look:{tint:'#ff9a6a',tintA:.45,dark:.18,darkCol:'#2a0f30',desat:.12,vig:.45,haze:.2,hazeCol:'#ff9e7a'},light:{amb:[200,140,130],rim:'rgba(255,140,90,.5)'}},
+  night:{look:{tint:'#5d7ad0',tintA:.55,dark:.3,darkCol:'#050a1c',desat:.35,vig:.6,haze:.1,hazeCol:'#6c86c8'},light:{amb:[120,135,190],rim:'rgba(140,170,255,.5)'}},
+  bloodmoon:{look:{tint:'#e0504a',tintA:.55,dark:.28,darkCol:'#1c0204',desat:.4,vig:.65,haze:.15,hazeCol:'#b02020'},light:{amb:[200,95,88],rim:'rgba(255,60,45,.5)'}},
+  horror:{look:{tint:'#d86a62',tintA:.6,dark:.38,darkCol:'#140202',desat:.55,vig:.8,haze:.18,hazeCol:'#8a1010'},light:{amb:[190,90,85],rim:'rgba(255,50,40,.48)'}},
+  neon:{look:{tint:'#b66cff',tintA:.35,dark:.2,darkCol:'#0a0220',desat:0,vig:.55,haze:.2,hazeCol:'#ff40c0'},light:{amb:[190,140,230],rim:'rgba(255,70,220,.5)'}},
+};
+/* ambience sliders (the same particle system every stage uses) */
+const LIFE_ENV=[['storm','Storm (wind + heavy rain)',0,2],['lightning','Lightning',0,2],['flashes','Sky flashes',0,2],['thunder','Thunder sound',0,1],['fog','Fog',0,2],['mist','Mist',0,2],['smoke','Smoke',0,2],
+  ['dust','Dust',0,2],['embers','Embers',0,2],['ash','Ash',0,2],['sparks','Sparks',0,2],['heat','Heat shimmer',0,2],['drips','Drips',0,2],['ripples','Puddle ripples',0,2],
+  ['bats','Bats',0,2],['skyBats','Bats in the sky',0,2],['fireflies','Fireflies',0,2],['flyers','Flying bugs',0,2],['debris','Blowing debris',0,2],['fireworks','Fireworks',0,2],['shooting','Shooting stars',0,2],
+  ['lights','Background lights',0,2],['spot','Searchlights',0,2],['power','Power flicker',0,2],['crowdFlash','Camera flashes',0,2],['eq','Music pulse',0,1]];
+function lifeEnvBase(stg){const keep=S.life;S.life=null;let c;try{c=envConfig(stg)}finally{S.life=keep}return c}
+/* ---------- the Life tab ---------- */
+function lifeHTML(){const st=STAGES[ED.si];if(!st)return'';const L=lifeOf(st.id)||{},full=!!(st.full&&ALIVE);
+  const sec=(id,title,body)=>`<details class="lf-s" data-sec="${id}"${(ED.lsec||'look')===id?' open':''}><summary>${title}</summary>${body}</details>`;
+  const sl=(path,label,min,max,step,val,fmt)=>`<label class="sted-r"><span>${label}<em data-lv="${path}">${fmt?fmt(val):(+val).toFixed(2)}</em></span><input type="range" data-l="${path}" min="${min}" max="${max}" step="${step}" value="${val}"></label>`;
+  const col=(path,label,val)=>`<label class="sted-r lf-col"><span>${label}</span><input type="color" data-l="${path}" value="${val}"></label>`;
+  const lk=L.look||{},lt=L.light||{},rn=L.rain||{},gl=L.glitch||{},env=lifeEnvBase(st),eo=L.env||{};
+  const tod=`<div class="sted-b lf-tod">${Object.keys(LIFE_TOD).map(k=>`<button data-le="tod" data-k="${k}">${k==='bloodmoon'?'Blood moon':cap(k)}</button>`).join('')}<button data-le="tod" data-k="">Clear</button></div>`;
+  const look=tod+col('look.tint','Tint colour',lk.tint||'#ffffff')+sl('look.tintA','Tint strength',0,1,.01,lk.tintA||0)+col('look.darkCol','Darkness colour',lk.darkCol||'#000000')+sl('look.dark','Darkness',0,.9,.01,lk.dark||0)
+    +sl('look.desat','Drain colour',0,1,.01,lk.desat||0)+sl('look.vig','Dark edges',0,1,.01,lk.vig||0)+col('look.hazeCol','Low haze colour',lk.hazeCol||'#b4b4c8')+sl('look.haze','Low haze',0,.8,.01,lk.haze||0);
+  const amb=lt.amb||st._lifeB&&st._lifeB.ambient||st.ambient||[150,150,160],rimC=hexA(lt.rim||st.rim),rimA=+(/,\s*([\d.]+)\)/.exec(lt.rim||st.rim||'')||[0,.4])[1];
+  const light=col('light.amb','Light on fighters',lfHex(amb))+col('light.rimC','Rim glow colour',lfHex(rimC))+sl('light.rimA','Rim glow',0,1,.01,rimA)+`<div class="sted-b"><button data-le="lreset">Back to the stage's own</button></div>`;
+  const rainOn=rn.on!=null?!!rn.on:(!st.indoor&&!st.dry);
+  const weather=`<label class="sted-c"><input type="checkbox" data-l="rain.on"${rainOn?' checked':''}> Rain</label>`+sl('rain.n','Rain amount',0,2,.05,rn.n!=null?rn.n:1)+sl('rain.slant','Rain slant',-.8,.8,.02,rn.slant!=null?rn.slant:.18)
+    +LIFE_ENV.slice(0,14).map(([k,l,a,b])=>sl('env.'+k,l,a,b,.05,eo[k]!=null?eo[k]:(+env[k]||0))).join('');
+  const crit=LIFE_ENV.slice(14).map(([k,l,a,b])=>sl('env.'+k,l,a,b,.05,eo[k]!=null?eo[k]:(+env[k]||0))).join('');
+  const glitch=sl('glitch.every','Blackout every',0,3000,20,gl.every!=null?gl.every:(st._lifeB&&st._lifeB.blackout||st.blackout||{}).every||0,v=>+v?(v/60).toFixed(0)+' s':'never')
+    +sl('glitch.dur','Blackout length',6,180,2,gl.dur||(st.blackout||{}).dur||40,v=>(v/60).toFixed(2)+' s')+sl('env.power','Power flicker',0,2,.05,eo.power!=null?eo.power:(+env.power||0))
+    +`<p class="sted-i">More glitches (shorting lights, TV static, strobes) are in “Place effects”.</p>`;
+  // placed effects
+  const fx=L.fx||[],cat=lifeCat(),si=Math.min(SLF.sel||0,Math.max(0,fx.length-1)),f=fx[si];SLF.sel=si;
+  const pick=ED.lpick||(cat[0]&&cat[0].n),pc=cat.find(c=>c.n===pick)||cat[0],fromI=Math.min(ED.lfrom||0,pc?pc.from.length-1:0);
+  const place=full?`<label class="sted-r"><span>Effect</span><select data-le="lpick" class="sted-sel">${cat.map(c=>`<option value="${c.n}"${c.n===pick?' selected':''}>${esc(c.label)} (${c.from.length})</option>`).join('')}</select></label>
+    ${pc&&pc.from.length>1?`<label class="sted-r"><span>Style from</span><select data-le="lfrom" class="sted-sel">${pc.from.map(([sid,i],j)=>`<option value="${j}"${j===fromI?' selected':''}>${esc(lfStage(sid))}${pc.from.filter(x=>x[0]===sid).length>1?' #'+(i+1):''}</option>`).join('')}</select></label>`:''}
+    <div class="sted-b"><button data-le="ladd" class="${SLF.place==='add'?'lf-on':''}">${SLF.place==='add'?(SLF.adding!=null?'Adding spots… tap here when done':'Tap the stage to drop it…'):'Add: tap the stage to place'}</button></div>
+    <div class="sted-h sted-f"><button data-le="fprev" aria-label="Previous placed effect">◀</button><b>${f?`${si+1}/${fx.length} · ${esc((cat.find(c=>c.n===f.n)||{label:f.n}).label)}`:'Nothing placed yet'}</b><button data-le="fnext" aria-label="Next placed effect">▶</button></div>
+    ${f?`<div class="sted-b"><button data-le="lmove" class="${SLF.place==='move'?'lf-on':''}">${SLF.place==='move'?'Tap where it goes…':'Move: tap the stage'}</button><button data-le="lflip">Flip</button><button data-le="ldup">Copy</button><button data-le="ldel">Delete</button>${f.lk&&f.o[f.lk]&&f.o[f.lk].length>1?'<button data-le="lpop">Remove last spot</button>':''}</div>
+      ${sl('fx.s','Size',.2,3,.02,f.s||1,v=>'× '+(+v).toFixed(2))}${lifeOptsHTML('fx.o',f.o,f.colm)}`:''}`:`<p class="sted-i">This stage isn't drawn from a picture, so effects can't be placed on it. Weather and light still work.</p>`;
+  // the stage's own effects
+  const base=ALIVE[st.id]||[],off=new Set(L.off||[]),bi=Math.min(ED.lbi||0,Math.max(0,base.length-1));ED.lbi=bi;
+  const own=base.length?`<div class="lf-own">${base.map((e,i)=>`<label class="sted-c"><input type="checkbox" data-lo="${i}"${off.has(i)?'':' checked'}> <span data-le="lbsel" data-i="${i}" class="${i===bi?'lf-cur':''}">${esc(LIFE_NAMES[e[0]]||e[0])}</span></label>`).join('')}</div>
+    <p class="sted-i">Untick to switch one off. Tap a name to tune it:</p><b class="lf-t">${esc(LIFE_NAMES[base[bi][0]]||base[bi][0])}</b>${lifeOptsHTML('mod.'+bi,(L.mod&&L.mod[bi])||base[bi][1],(L.modm&&L.modm[bi])||{})}
+    <div class="sted-b"><button data-le="lbreset">Undo changes to this one</button></div>`:`<p class="sted-i">This stage has no effects of its own yet.</p>`;
+  return`<div class="lf">${sec('look','Time of day &amp; colour',look)}${sec('light','Fighter lighting',light)}${sec('weather','Weather &amp; air',weather)}${sec('critters','Critters &amp; sky',crit)}${sec('glitch','Glitches',glitch)}
+    ${sec('place','Place effects',place)}${sec('own','This stage’s own effects',own)}
+    <div class="sted-b"><button data-le="lexport">Export life</button><button data-le="lclear">Reset this stage's life</button></div></div>`}
+/* auto-built controls for any effect's settings: numbers become sliders, colours become colour pickers */
+const LIFE_COL={at:['x','y','width','height','colour','brightness','flicker style'],d:['x','y']};
+function lifeOptsHTML(path,o,colm){colm=colm||{};if(!o||typeof o!=='object')return'';const rows=[];
+  const num=(p,k,v)=>{const a=Math.abs(v),max=a<=1?Math.max(1,a*3):a<=10?a*3:a*2.5,step=a<=1?.01:a<=10?.05:1;
+    rows.push(`<label class="sted-r"><span>${esc(k)}<em data-lv="${p}">${+v.toFixed(3)}</em></span><input type="range" data-l="${p}" min="${v<0?-max:0}" max="${max}" step="${step}" value="${v}"></label>`)};
+  const walk=(obj,p,depth)=>{for(const [k,v] of Object.entries(obj)){if(k[0]==='_'||rows.length>40)continue;const q=p+'.'+k;
+    if(typeof v==='number'&&!/^(W|H)$/.test(k))num(q,k,v);
+    else if(typeof v==='string'&&/^\d{1,3},\s*\d{1,3},\s*\d{1,3}$/.test(v))rows.push(`<label class="sted-r lf-col"><span>${esc(k)}</span><input type="color" data-l="${q}" data-rgb="1" value="${lfHex(v)}"></label>`);
+    else if(typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v))rows.push(`<label class="sted-r lf-col"><span>${esc(k)}</span><input type="color" data-l="${q}" value="${v}"></label>`);
+    else if(Array.isArray(v)&&v.length&&v.every(r=>Array.isArray(r))&&depth===0){const w=Math.max(...v.map(r=>r.length));
+      const coord=c=>v.every(r=>typeof r[c]==='number')&&Math.max(...v.map(r=>Math.abs(r[c])))>40&&c<2;
+      for(let c=0;c<w;c++){if(coord(c))continue;const s=v.find(r=>r[c]!=null);if(!s)continue;const x=s[c],lab=`${esc(k)} · ${LIFE_COL[k]&&LIFE_COL[k][c]||'part '+(c+1)}${v.length>1?' (all '+v.length+')':''}`;
+        if(typeof x==='number')rows.push(`<label class="sted-r"><span>${lab}<em data-lv="${p}.@${k}.${c}">× ${(+(colm[k+'.'+c]||1)).toFixed(2)}</em></span><input type="range" data-l="${p}.@${k}.${c}" min="0" max="3" step=".02" value="${colm[k+'.'+c]||1}"></label>`);
+        else if(typeof x==='string'&&/^\d{1,3},\s*\d{1,3},\s*\d{1,3}$/.test(x))rows.push(`<label class="sted-r lf-col"><span>${lab}</span><input type="color" data-l="${p}.@${k}.${c}" data-rgb="1" value="${lfHex(x)}"></label>`)}}
+    else if(v&&typeof v==='object'&&!Array.isArray(v)&&depth<2)walk(v,q,depth+1)}};
+  walk(o,path,0);return rows.length?`<div class="lf-o">${rows.join('')}</div>`:'<p class="sted-i">No simple settings on this one; use Size and Move.</p>'}
+/* write one edited value into the stage's life */
+function lifeSet(path,raw,el){const st=STAGES[ED.si],L=lifeEdit(st.id),p=path.split('.'),head=p[0];let v=raw;
+  if(head==='look'){L.look=L.look||{};L.look[p[1]]=v}
+  else if(head==='light'){L.light=L.light||{};if(p[1]==='amb')L.light.amb=lfRGB(v);
+    else{const c=p[1]==='rimC'?lfRGB(v):hexA(L.light.rim||st.rim),a=p[1]==='rimA'?v:+(/,\s*([\d.]+)\)/.exec(L.light.rim||st.rim||'')||[0,.4])[1];L.light.rim=`rgba(${c.join(',')},${(+a).toFixed(2)})`}}
+  else if(head==='rain'){L.rain=L.rain||{};L.rain[p[1]]=v}
+  else if(head==='env'){L.env=L.env||{};L.env[p[1]]=v;ENV.reset(st)}
+  else if(head==='glitch'){L.glitch=L.glitch||{};L.glitch[p[1]]=v}
+  else if(head==='fx'){const f=(L.fx||[])[SLF.sel||0];if(!f)return;if(p[1]==='s')f.s=v;else if(p[2]&&p[2][0]==='@'){if(!f.base)f.base=lfClone(f.o);f.colm=f.colm||{};lifeCol(f.o,f.base,f.colm,p[2].slice(1),+p[3],v,el)}else lfPath(f.o,p.slice(2),el&&el.dataset.rgb?lfRGB(v).join(','):v)}
+  else if(head==='mod'){const i=+p[1],base=(ALIVE[st.id]||[])[i];if(!base)return;L.mod=L.mod||{};if(!L.mod[i])L.mod[i]=lfClone(base[1]);
+    if(p[2]&&p[2][0]==='@'){L.modm=L.modm||{};L.modm[i]=L.modm[i]||{};lifeCol(L.mod[i],base[1],L.modm[i],p[2].slice(1),+p[3],v,el)}else lfPath(L.mod[i],p.slice(2),el&&el.dataset.rgb?lfRGB(v).join(','):v)}
+  lifeSave();lifeApply(st);const e=document.querySelector(`#stEd [data-lv="${path}"]`);if(e&&typeof v==='number')e.textContent=/\.@/.test(path)?'× '+v.toFixed(2):/every$/.test(path)?(v?(v/60).toFixed(0)+' s':'never'):/dur$/.test(path)?(v/60).toFixed(2)+' s':/^fx\.s$/.test(path)?'× '+v.toFixed(2):+v.toFixed(3)}
+function lifeCol(o,base,colm,key,c,v,el){const A=o[key],B=base[key];if(!Array.isArray(A))return;colm[key+'.'+c]=v;
+  A.forEach((r,i)=>{if(!Array.isArray(r))return;if(el&&el.dataset.rgb)r[c]=lfRGB(v).join(',');else{const ref=B&&(B[i]||B[0]);if(ref&&typeof ref[c]==='number')r[c]=ref[c]*v}})}
+function lfPath(o,ks,v){let q=o;for(let i=0;i<ks.length-1;i++){q=q[ks[i]];if(!q)return}q[ks[ks.length-1]]=v}
+function lifeAct(a,d){const st=STAGES[ED.si],L=()=>lifeEdit(st.id);
+  if(a==='tod'){const T=LIFE_TOD[d.k],l=L();if(T){l.look={...T.look};l.light={...T.light,amb:T.light.amb.slice()}}else{delete l.look;delete l.light}lifeSave();lifeApply(st);edPanel();return}
+  if(a==='lreset'){delete L().light;lifeSave();lifeApply(st);edPanel();return}
+  if(a==='ladd'||a==='lmove'){SLF.place=SLF.place===(a==='ladd'?'add':'move')?false:(a==='ladd'?'add':'move');SLF.adding=null;edPanel();return}
+  if(a==='fprev'||a==='fnext'){const n=(L().fx||[]).length;if(n){SLF.sel=((SLF.sel||0)+(a==='fnext'?1:-1)+n)%n}edPanel();return}
+  if(a==='ldel'){const l=L();(l.fx||[]).splice(SLF.sel||0,1);SLF.sel=Math.max(0,(SLF.sel||0)-1);lifeSave();edPanel();return}
+  if(a==='ldup'){const l=L(),f=(l.fx||[])[SLF.sel||0];if(f){const c=lfClone(f);c.dx=(c.dx||0)+40;l.fx.push(c);SLF.sel=l.fx.length-1;lifeSave();edPanel()}return}
+  if(a==='lpop'){const f=(L().fx||[])[SLF.sel||0];if(f&&f.lk&&f.o[f.lk].length>1){f.o[f.lk].pop();lifeSave();edPanel()}return}
+  if(a==='lflip'){const f=(L().fx||[])[SLF.sel||0];if(f){f.fl=!f.fl;lifeSave()}return}
+  if(a==='lbsel'){ED.lbi=+d.i;edPanel();return}
+  if(a==='lbreset'){const l=L();if(l.mod){delete l.mod[ED.lbi||0]}lifeSave();edPanel();return}
+  if(a==='lclear'){if(S.life)delete S.life[st.id];lifeSave();lifeApply(st);ENV.reset(st);SLF.sel=0;edPanel();return}
+  if(a==='lexport'){const out={};for(const [id,v] of Object.entries(S.life||{}))out[id]=lfClone(v);const txt='Stage life for The Last Verse: '+JSON.stringify(out);
+    const o=document.getElementById('edOut');o.hidden=false;o.value=txt;o.focus();o.select();
+    try{navigator.clipboard.writeText(txt).then(()=>{G.toast={text:'Copied. Send it to Claude to make it permanent.',t:0}},()=>{G.toast={text:'Select the text and copy it.',t:0}})}catch(e){G.toast={text:'Select the text and copy it.',t:0}}return}
+}
+/* tapping the stage while placing or moving */
+function lifeTap(e){if(!G.edit||!SLF.place||ED.tab!=='life')return false;const pt=lifePt(e);if(!pt)return false;const st=STAGES[ED.si],l=lifeEdit(st.id);
+  if(SLF.place==='add'){const cat=lifeCat(),pc=cat.find(c=>c.n===(ED.lpick||cat[0].n));if(!pc)return false;const [sid,i]=pc.from[Math.min(ED.lfrom||0,pc.from.length-1)];
+    const o=lfClone(ALIVE[sid][i][1]),lk=lifeListKey(o);
+    // effects made of a list of spots (lamps, candles, LED outlines…): each tap adds one more spot
+    if(lk){const cur=SLF.adding!=null&&l.fx&&l.fx[SLF.adding];
+      if(cur&&cur.n===pc.n&&cur.src===sid){const A=cur.o[lk],last=A[A.length-1],nx=Math.round(pt.x-(cur.dx||0)),ny=Math.round(pt.y-(cur.dy||0));
+        const steps=pc.n==='leddots'?Math.max(1,Math.round(Math.hypot(nx-last[0],ny-last[1])/7.5)):1;
+        for(let j=1;j<=steps;j++){const tpl=last.slice();tpl[0]=Math.round(last[0]+(nx-last[0])*j/steps);tpl[1]=Math.round(last[1]+(ny-last[1])*j/steps);A.push(tpl)}lifeSave();edPanel();return true}
+      const it=o[lk][0].slice();it[0]=Math.round(pt.x);it[1]=Math.round(pt.y);o[lk]=[it];
+      const f={n:pc.n,o,ax:it[0],ay:it[1],dx:0,dy:0,s:1,src:sid,lk};l.fx=l.fx||[];l.fx.push(f);SLF.sel=SLF.adding=l.fx.length-1;
+      G.toast={text:'Tap more spots to add more. Press the button again when done.',t:0};lifeSave();edPanel();return true}
+    const A=lifeAnchor(pc.n,o)||{ax:0,ay:0,full:true};
+    const f={n:pc.n,o,ax:A.ax,ay:A.ay,dx:A.full?0:pt.x-A.ax,dy:A.full?0:pt.y-A.ay,s:1,src:sid};l.fx=l.fx||[];l.fx.push(f);SLF.sel=l.fx.length-1;
+    if(A.full)G.toast={text:'That one covers the whole stage, so it stays put.',t:0}}
+  else{const f=(l.fx||[])[SLF.sel||0];if(f){f.dx=pt.x-(f.ax||0);f.dy=pt.y-(f.ay||0)}}
+  SLF.place=false;SLF.adding=null;lifeSave();edPanel();return true}
+function lifeListKey(o){for(const [k,v] of Object.entries(o||{}))if(Array.isArray(v)&&v.length&&v.every(r=>Array.isArray(r)&&typeof r[0]==='number'&&typeof r[1]==='number')&&Math.max(...v.map(r=>Math.abs(r[0])))>40)return k;return null}
+/* the selected placed effect gets a marker so you can see which one you're tuning */
+function lifeMark(){if(!G.edit||ED.tab!=='life'||!SLF.rc||!SLF.m)return;const st=STAGES[ED.si],L=lifeOf(st.id),f=L&&L.fx&&L.fx[SLF.sel||0];if(!f)return;
+  const rc=SLF.rc,p=SLF.m.transformPoint(new DOMPoint(rc.x+((f.ax||0)+(f.dx||0))*rc.k,rc.y+((f.ay||0)+(f.dy||0))*rc.k)),t=performance.now()/180;
+  ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.strokeStyle='#ffb040';ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.beginPath();ctx.arc(p.x,p.y,16+Math.sin(t)*3,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#ffb040';ctx.fillRect(p.x-1,p.y-6,2,12);ctx.fillRect(p.x-6,p.y-1,12,2);ctx.restore()}
+
+function lifeBind(P){if(P._life)return;P._life=1;
+  P.addEventListener('input',e=>{const el=e.target;if(!el.dataset||!el.dataset.l)return;e.stopPropagation();
+    lifeSet(el.dataset.l,el.type==='range'?+el.value:el.type==='checkbox'?(el.checked?1:0):el.value,el)},true);
+  P.addEventListener('change',e=>{const el=e.target;if(!el.dataset)return;
+    if(el.dataset.l&&el.type==='checkbox'){e.stopPropagation();lifeSet(el.dataset.l,el.checked?1:0,el);return}
+    if(el.dataset.lo!=null){e.stopPropagation();const st=STAGES[ED.si],l=lifeEdit(st.id),i=+el.dataset.lo,o=new Set(l.off||[]);if(el.checked)o.delete(i);else o.add(i);l.off=[...o];lifeSave();return}
+    if(el.dataset.le==='lpick'){ED.lpick=el.value;ED.lfrom=0;edPanel();return}
+    if(el.dataset.le==='lfrom'){ED.lfrom=+el.value;return}},true);
+  P.addEventListener('click',e=>{const b=e.target.closest('[data-le]');if(!b||b.tagName==='SELECT')return;e.stopPropagation();
+    if(b.dataset.le==='tab'){ED.tab=b.dataset.k;SLF.place=false;edPanel();return}lifeAct(b.dataset.le,b.dataset)},true);
+  P.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.sec&&d.open)ED.lsec=d.dataset.sec},true);
+  frameEl.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('#stEd'))return;if(lifeTap(e)){e.preventDefault();e.stopPropagation()}},true);
+}
 function edInfo(){const el=document.getElementById('edInfo');if(!el)return;const st=STAGES[ED.si],F=st.full,im=F&&STIMG[st.img];
   let t=`Camera travels ${WW-W} px across the arena.`;
   if(F&&im&&im.ok){const pb=Math.max(...(F.bands||[[0,0,F.p]]).map(b=>b[2])),need=W+(WW-W)*pb+80,w=im.width*F.scale*(F.sx||1),str=Math.max(0,need/w-1)+((F.sx||1)-1);
@@ -11587,6 +11868,7 @@ function feMain(){
   G.mode='title';G.paused=false;ensureDemo();chEl.textContent='Rust City · Main menu';
   const cats=FE_CATS();FE.cat=clamp(FE.cat,0,cats.length-1);
   feShow(`<div class="fe fe-main">${feEmbers(18)}
+      <div class="fe-live" id="feLive" hidden aria-live="polite"><span class="dot"></span><b>0</b><i>players online</i></div>
       <div class="fe-mlogo"><div class="fe-tlogo sm"><span class="the">The</span><span>Last</span><span>Verse</span></div></div>
       <nav class="fe-cats" id="feCats">${cats.map((c,i)=>`<button class="fe-cat${c.id==='secret'?' sec':''}" data-ci="${i}" data-nav>${esc(c.name)}</button>`).join('')}</nav>
       <div class="fe-modes" id="feModes"></div>
@@ -11645,6 +11927,7 @@ function feRecords(){
   feShow(`<div class="fe fe-panel">${feEmbers(10)}<h2 class="fe-h">Records</h2>${recTable()}<div class="row"><button class="btn" data-back data-act="title">Back</button></div>${feBar([['back','Back']])}</div>`);
 }
 function showTitle(){feMain()}
+const _feMain=feMain;feMain=function(){_feMain.apply(this,arguments);try{lbLive()}catch(e){}};
 
 /* ---------- fighter select: one grid, two cursors ---------- */
 function showSelect(){
