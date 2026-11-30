@@ -1697,7 +1697,7 @@ const STAGES=[
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
- { id:'morgue',name:'City Morgue',img:'morgue',ww:1226,zoom:1.12,full:{scale:1250/1024,feet:490/572,p:1,rigid:true},indoor:true,dry:true,ambient:[110,130,120],grade:'#14201c',rim:'rgba(200,235,215,.3)',farTone:'none',shadowL:[{x:594,y:-200,a:.32}],crowd:{groups:[],front:0},
+ { id:'morgue',name:'City Morgue',img:'morgue',ww:1226,zoom:1.12,fsize:1.32,full:{scale:1250/1024,feet:490/572,p:1,rigid:true},indoor:true,dry:true,ambient:[110,130,120],grade:'#14201c',rim:'rgba(200,235,215,.3)',farTone:'none',shadowL:[{x:594,y:-200,a:.32}],crowd:{groups:[],front:0},
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
@@ -1733,7 +1733,7 @@ const STAGES=[
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
- { id:'trailerpark',name:"The Trailer Park",img:'trailerpark',ww:1226,fsize:1.2,zoom:1.07,full:{scale:1250/1024,feet:480/559,p:1,rigid:true},indoor:false,dry:false,wet:true,reflA:.12,ambient:[100, 130, 110],grade:'#16221a',rim:'rgba(190,255,200,.3)',farTone:'none',shadowL:[{x:953,y:-200,a:.3}],crowd:{groups:[],front:0},
+ { id:'trailerpark',name:"The Trailer Park",img:'trailerpark',extra:['trailerpark_sky'],ww:1226,fsize:1.2,zoom:1.07,full:{scale:1250/1024,feet:480/559,p:1,rigid:true},indoor:false,dry:false,wet:true,reflA:.12,ambient:[100, 130, 110],grade:'#16221a',rim:'rgba(190,255,200,.3)',farTone:'none',shadowL:[{x:953,y:-200,a:.3}],crowd:{groups:[],front:0},
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
@@ -1845,7 +1845,7 @@ const STAGES=[
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
- { id:'nashville',name:"Broadway Strip",img:'nashville',extra:['nashville_glow'],ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8735,sx:1.08,p:1,rigid:true},indoor:false,dry:false,wet:true,reflA:.3,mirror:true,ambient:[150, 135, 190],grade:'#0c0a20',rim:'rgba(200,150,255,.38)',farTone:'none',shadowL:[{x:1024,y:-200,a:.3}],crowd:{groups:[],front:0},
+ { id:'nashville',name:"Broadway Strip",img:'nashville',extra:['nashville_glow','nashville_puddles'],ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8735,sx:1.08,p:1,rigid:true},indoor:false,dry:false,wet:true,reflA:.3,mirror:true,ambient:[150, 135, 190],grade:'#0c0a20',rim:'rgba(200,150,255,.38)',farTone:'none',shadowL:[{x:1024,y:-200,a:.3}],crowd:{groups:[],front:0},
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
@@ -1881,11 +1881,11 @@ const STAGES=[
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
- { id:'foresttrail',name:"Forest Trail",img:'foresttrail',ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8735,sx:1.08,p:1,rigid:true},indoor:false,dry:true,ambient:[120, 140, 190],grade:'#0a1020',rim:'rgba(170,200,255,.4)',farTone:'none',shadowL:[{x:1024,y:-200,a:.3}],crowd:{groups:[],front:0},
+ { id:'foresttrail',name:"Forest Trail",img:'foresttrail',extra:['foresttrail_puddles'],ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8735,sx:1.08,p:1,rigid:true},indoor:false,dry:false,wet:true,noBolt:true,reflA:.5,reflMask:{mask:'foresttrail_puddles',W:2048,top:900,gather:2400},ambient:[120, 140, 190],grade:'#0a1020',rim:'rgba(170,200,255,.4)',farTone:'none',shadowL:[{x:1024,y:-200,a:.3}],crowd:{groups:[],front:0},
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
- { id:'lookout',name:"Ranger Lookout",img:'lookout',ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8735,sx:1.08,p:1,rigid:true},indoor:false,dry:true,ambient:[235, 180, 140],grade:'#2a1408',rim:'rgba(255,170,100,.4)',farTone:'none',shadowL:[{x:1024,y:-200,a:.3}],crowd:{groups:[],front:0},
+ { id:'lookout',name:"Ranger Lookout",img:'lookout',extra:['lookout_win'],ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8735,sx:1.08,p:1,rigid:true},indoor:false,dry:true,ambient:[235, 180, 140],grade:'#2a1408',rim:'rgba(255,170,100,.4)',farTone:'none',shadowL:[{x:1024,y:-200,a:.3}],crowd:{groups:[],front:0},
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
@@ -1905,7 +1905,7 @@ const STAGES=[
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
- { id:'summercamp',name:"Summer Camp",img:'summercamp',ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8735,sx:1.08,p:1,rigid:true},indoor:false,dry:false,noBolt:true,ambient:[150, 155, 170],grade:'#0a0c12',rim:'rgba(210,215,235,.34)',farTone:'none',shadowL:[{x:1024,y:-200,a:.3}],crowd:{groups:[],front:0},
+ { id:'summercamp',name:"Summer Camp",img:'summercamp',extra:['summercamp_wins'],ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8735,sx:1.08,p:1,rigid:true},indoor:false,dry:false,noBolt:true,ambient:[150, 155, 170],grade:'#0a0c12',rim:'rgba(210,215,235,.34)',farTone:'none',shadowL:[{x:1024,y:-200,a:.3}],crowd:{groups:[],front:0},
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
@@ -2056,7 +2056,7 @@ function getCache(stg,key,make){if(!stg[key])stg[key]=make();return stg[key]}
 function midCanvas(stg){return getCache(stg,'_mid',()=>{const c=document.createElement('canvas');c.width=WW*R;c.height=H*R;const g=c.getContext('2d');g.scale(R,R);stg.build(g);return c})}
 function fgCanvas(stg){return getCache(stg,'_fg',()=>{const c=document.createElement('canvas');c.width=WW*1.4*R;c.height=H*R;const g=c.getContext('2d');const t=document.createElement('canvas');t.width=c.width;t.height=c.height;const tg=t.getContext('2d');tg.scale(R,R);stg.fg(tg);g.filter=`blur(${5*R}px)`;g.drawImage(t,0,0);return c})}
 /* The Slaughterhouse's lamp and steam timing, shared by the meat stages' live effects and their sound so the buzz and hiss match what you see */
-const MEATFX={hits:[],ko:-1e9};
+const MEATFX={hits:[],ko:-1e9},PFIRE={};
 const SLH={FL:1130,rail:300,fixtures:[[430,372],[1250,372],[2070,372]],hooks:[[230,0],[560,1],[760,2],[930,0],[1460,1],[1620,2],[1820,1],[2260,0],[2400,2]],
   chains:[[120,420],[350,300],[690,360],[1120,250],[1380,330],[1990,380],[2160,280]],fan:[1050,560,92],belt:[760,920,1720,968],panel:[2130,610,2330,900],
   door:[170,560,700,1130],warn:[[436,520],[2232,560]],steam:[[1560,330,1],[2040,330,-1],[860,420,1]],grinder:[1730,700,2050,1130]};
@@ -2138,7 +2138,7 @@ function paintSewer(){
    Live: the roster itself as the crowd (their real sprites and win poses), the
    chain-link cage in front of them, neon, lights. The cage's side walls stand at the
    ends of the arena in world space, exactly where fighters stop. */
-const CAGE={cache:new Map(),queue:[],FL:1100,rows:[[790,.40,'#1c1a1e'],[880,.47,'#232026'],[970,.55,'#2a262c']],fence:[300,1100],posts:[120,560,1000,1496,1936,2376],gate:[1110,1386],
+const CAGE={cache:new Map(),queue:[],FL:1100,rows:[[790,.42,'#1c1a1e'],[880,.46,'#232026'],[970,.50,'#2a262c']],fence:[300,1100],posts:[120,560,1000,1496,1936,2376],gate:[1110,1386],
   lights:[[420,250],[1250,220],[2080,250]],fans:[],key:'',hype:0,sync:0,syncT:900,lastT:0};
 function paintCage(){
   const W0=2496,H0=1664,FL=CAGE.FL,cv=document.createElement('canvas');cv.width=W0;cv.height=H0;const g=cv.getContext('2d');
@@ -2234,7 +2234,7 @@ function stageLoaded(k){const stg=STAGES[k];if(!stg)return true;const ok=im=>!im
 function stageNeed(k){const stg=STAGES[k],im=stg&&STIMG[stg.img];if(im&&!im._go)stageStart(im,true);if(stg&&stg.extra)for(const e of stg.extra){const x=STIMG[e];if(x&&!x._go)stageStart(x,true)}}
 for(const k in ASSET.stages)stagePic(k,ASSET.stages[k]);
 /* newer stage paintings ship as files next to the page instead of inside it */
-const STAGE_FILES={delray_puddles:'delray_puddles',deadacre_puddles:'deadacre_puddles',bonealtar_puddles:'bonealtar_puddles',campfire_puddles:'campfire_puddles',moonshine_puddles:'moonshine_puddles',deadwood_puddles:'deadwood_puddles',deserthwy_puddles:'deserthwy_puddles',trailerclearing_puddles:'trailerclearing_puddles',drivein2_puddles:'drivein2_puddles',quietstreet_puddles:'quietstreet_puddles',bloodmoon_puddles:'bloodmoon_puddles',bayou_puddles:'bayou_puddles',ghostcarnival_puddles:'ghostcarnival_puddles',gravegate_puddles:'gravegate_puddles',nightpier_puddles:'nightpier_puddles',court_puddles:'court_puddles',neonpark_puddles:'neonpark_puddles',carnival:'jg_carnival',funhouse:'jg_funhouse',delray:'jg_delray',campground:'jg_campground',mansion:'jg_mansion',hellpit:'jg_hellpit',alley:'alley',hauntedhouse:'hauntedhouse',neontunnel:'neontunnel',midway:'midway',warehouse:'warehouse',juggalette:'juggalette',deadmall:'deadmall',mirrors:'mirrors',riddlebox:'riddlebox',motel:'motel_v2',cabin:'cabin',backwoods:'backwoods',backwoods_win:'backwoods_win',jeckel:'jeckel',hallowicked:'hallowicked',hallowicked_win:'hallowicked_win',morgue:'morgue_v2',rooftop:'rooftop',killerbasement:'killerbasement',swamp:'swamp',drivein:'drivein_alive',drivein_sky:'drivein_sky',asylum:'asylum_v2',junkyard:'junkyard',junkyard_parts:'junkyard_parts',subway:'subway',cemetery:'cemetery_v2',cemetery_parts:'cemetery_parts',trailerpark:'trailerpark',barn:'barn',barn_corn:'barn_corn',ghostcarnival:'ghostcarnival',dojo:'dojo',dojo_parts:'dojo_parts',bjj:'bjj',bjj_parts:'bjj_parts',aftermath:'aftermath',aftermath_puddles:'aftermath_puddles',huntspoint:'huntspoint',playhouse:'playhouse',velvet:'velvet',inferno:'inferno',playhouse_parts:'playhouse_parts',huntspoint_puddles:'huntspoint_puddles',dragonhouse:'dragonhouse',dragonhouse_lan:'dragonhouse_lan',afterparty:'afterparty',clownclub:'clownclub',backroom:'backroom',backroom_glow:'backroom_glow',freakoff:'freakoff',freakoff_glow:'freakoff_glow',courtyard:'courtyard',courtyard_puddles:'courtyard_puddles',platform:'platform',platform_puddles:'platform_puddles',nightstreet:'nightstreet',nightstreet_puddles:'nightstreet_puddles',oldmill:'oldmill',trainyard:'trainyard',trainyard_puddles:'trainyard_puddles',cluballey:'cluballey',cluballey_puddles:'cluballey_puddles',chapel:'chapel',tacolot:'tacolot',slaughterhouse:'slaughterhouse',slaughterhouse_meat:'slaughterhouse_meat',slaughterhouse_puddles:'slaughterhouse_puddles',redroom:'redroom',slayhouse:'slayhouse',slayhouse_meat:'slayhouse_meat',slayhouse_puddles:'slayhouse_puddles',skatepark:'skatepark',neonpark:'neonpark',neonpark_glow:'neonpark_glow',poolbowl:'poolbowl',honkytonk:'honkytonk',honkytonk_glow:'honkytonk_glow',barnstage:'barnstage',nashville:'nashville',nashville_glow:'nashville_glow',bonfire:'bonfire',lakedock:'lakedock',motelpool:'motelpool',logcabin:'logcabin',bayou:'bayou',moonshine:'moonshine',trailerclearing:'trailerclearing',campfire:'campfire',foresttrail:'foresttrail',lookout:'lookout',deadwood:'deadwood',bloodmoon:'bloodmoon',bonealtar:'bonealtar',gravegate:'gravegate',summercamp:'summercamp',quietstreet:'quietstreet',deadacre:'deadacre',nightpier:'nightpier',deserthwy:'deserthwy',oldschool:'oldschool',laundromat:'laundromat',drivein2:'drivein2',monsterarena:'monsterarena',church:'church',church_pent:'church_pent',ritual:'ritual',dungeon:'dungeon_v2',dungeon_runes:'dungeon_runes',bowling:'bowling_v2',studio:'studio',bodega:'bodega',bodega_cat:'bodega_cat',lowrider:'lowrider',lowrider_parts:'lowrider_parts',block:'block',block_puddles:'block_puddles',block_wins:'block_wins',recordstore:'recordstore',court:'court',court_parts:'court_parts',attic:'attic',attic_parts:'attic_parts',jeckel_parts:'jeckel_parts',motel_parts:'motel_parts',motel_puddles:'motel_puddles',motel_ice:'motel_ice',riddlebox_parts:'riddlebox_parts',nu_ring:'ring_lv',nu_ring_front:'ring_lv_front',killroom:'killroom',killroom_wet:'killroom_wet',killroom_spec:'killroom_spec',killroom_blood:'killroom_blood',nu_bigtop:'nu_bigtop',nu_studio:'nu_studio',theater:'theater',theater_over:'theater_over'};
+const STAGE_FILES={lookout_win:'lookout_win',foresttrail_puddles:'foresttrail_puddles',trailerpark_sky:'trailerpark_sky',nashville_puddles:'nashville_puddles',summercamp_wins:'summercamp_wins',delray_puddles:'delray_puddles',deadacre_puddles:'deadacre_puddles',bonealtar_puddles:'bonealtar_puddles',campfire_puddles:'campfire_puddles',moonshine_puddles:'moonshine_puddles',deadwood_puddles:'deadwood_puddles',deserthwy_puddles:'deserthwy_puddles',trailerclearing_puddles:'trailerclearing_puddles',drivein2_puddles:'drivein2_puddles',quietstreet_puddles:'quietstreet_puddles',bloodmoon_puddles:'bloodmoon_puddles',bayou_puddles:'bayou_puddles',ghostcarnival_puddles:'ghostcarnival_puddles',gravegate_puddles:'gravegate_puddles',nightpier_puddles:'nightpier_puddles',court_puddles:'court_puddles',neonpark_puddles:'neonpark_puddles',carnival:'jg_carnival',funhouse:'jg_funhouse',delray:'jg_delray',campground:'jg_campground',mansion:'jg_mansion',hellpit:'jg_hellpit',alley:'alley',hauntedhouse:'hauntedhouse',neontunnel:'neontunnel',midway:'midway',warehouse:'warehouse',juggalette:'juggalette',deadmall:'deadmall',mirrors:'mirrors',riddlebox:'riddlebox',motel:'motel_v2',cabin:'cabin',backwoods:'backwoods',backwoods_win:'backwoods_win',jeckel:'jeckel',hallowicked:'hallowicked',hallowicked_win:'hallowicked_win',morgue:'morgue_v2',rooftop:'rooftop',killerbasement:'killerbasement',swamp:'swamp',drivein:'drivein_alive',drivein_sky:'drivein_sky',asylum:'asylum_v2',junkyard:'junkyard',junkyard_parts:'junkyard_parts',subway:'subway',cemetery:'cemetery_v2',cemetery_parts:'cemetery_parts',trailerpark:'trailerpark',barn:'barn',barn_corn:'barn_corn',ghostcarnival:'ghostcarnival',dojo:'dojo',dojo_parts:'dojo_parts',bjj:'bjj',bjj_parts:'bjj_parts',aftermath:'aftermath',aftermath_puddles:'aftermath_puddles',huntspoint:'huntspoint',playhouse:'playhouse',velvet:'velvet',inferno:'inferno',playhouse_parts:'playhouse_parts',huntspoint_puddles:'huntspoint_puddles',dragonhouse:'dragonhouse',dragonhouse_lan:'dragonhouse_lan',afterparty:'afterparty',clownclub:'clownclub',backroom:'backroom',backroom_glow:'backroom_glow',freakoff:'freakoff',freakoff_glow:'freakoff_glow',courtyard:'courtyard',courtyard_puddles:'courtyard_puddles',platform:'platform',platform_puddles:'platform_puddles',nightstreet:'nightstreet',nightstreet_puddles:'nightstreet_puddles',oldmill:'oldmill',trainyard:'trainyard',trainyard_puddles:'trainyard_puddles',cluballey:'cluballey',cluballey_puddles:'cluballey_puddles',chapel:'chapel',tacolot:'tacolot',slaughterhouse:'slaughterhouse',slaughterhouse_meat:'slaughterhouse_meat',slaughterhouse_puddles:'slaughterhouse_puddles',redroom:'redroom',slayhouse:'slayhouse',slayhouse_meat:'slayhouse_meat',slayhouse_puddles:'slayhouse_puddles',skatepark:'skatepark',neonpark:'neonpark',neonpark_glow:'neonpark_glow',poolbowl:'poolbowl',honkytonk:'honkytonk',honkytonk_glow:'honkytonk_glow',barnstage:'barnstage',nashville:'nashville',nashville_glow:'nashville_glow',bonfire:'bonfire',lakedock:'lakedock',motelpool:'motelpool',logcabin:'logcabin',bayou:'bayou',moonshine:'moonshine',trailerclearing:'trailerclearing',campfire:'campfire',foresttrail:'foresttrail',lookout:'lookout',deadwood:'deadwood',bloodmoon:'bloodmoon',bonealtar:'bonealtar',gravegate:'gravegate',summercamp:'summercamp',quietstreet:'quietstreet',deadacre:'deadacre',nightpier:'nightpier',deserthwy:'deserthwy',oldschool:'oldschool',laundromat:'laundromat',drivein2:'drivein2',monsterarena:'monsterarena',church:'church',church_pent:'church_pent',ritual:'ritual',dungeon:'dungeon_v2',dungeon_runes:'dungeon_runes',bowling:'bowling_v2',studio:'studio',bodega:'bodega',bodega_cat:'bodega_cat',lowrider:'lowrider',lowrider_parts:'lowrider_parts',block:'block',block_puddles:'block_puddles',block_wins:'block_wins',recordstore:'recordstore',court:'court',court_parts:'court_parts',attic:'attic',attic_parts:'attic_parts',jeckel_parts:'jeckel_parts',motel_parts:'motel_parts',motel_puddles:'motel_puddles',motel_ice:'motel_ice',riddlebox_parts:'riddlebox_parts',nu_ring:'ring_lv',nu_ring_front:'ring_lv_front',killroom:'killroom',killroom_wet:'killroom_wet',killroom_spec:'killroom_spec',killroom_blood:'killroom_blood',nu_bigtop:'nu_bigtop',nu_studio:'nu_studio',theater:'theater',theater_over:'theater_over'};
 /* these four stages used to be painted in code every time the game opened (several seconds on a phone);
    the same pictures now ship as files, and the painting code only runs if a file can't load */
 for(const[k,f,paint]of[['sewer','p_sewer',()=>paintSewer()],['cage','p_cage',()=>paintCage()],['club','p_club',()=>paintClub()]]){
@@ -3506,9 +3506,6 @@ Object.assign(ALIVE_FX,{
   // the laundry on the lines sways, the moon glows, antenna lights blink, and the raccoon in the dumpster sniffs and blinks
   blockfx(g,rc,t,o){const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k,im=rc.im,rnd=(a,b)=>aH(a*12.9898+b*78.233);g.save();
     // 3 a.m.: the whole block sinks into deep blue night; only the lamps, a few windows and the moon hold out
-    g.globalCompositeOperation='multiply';g.fillStyle='rgb(105,110,160)';g.fillRect(X(0),Y(0),2048*k,1143*k);
-    {const gr=g.createRadialGradient(X(1024),Y(700),300*k,X(1024),Y(700),1300*k);gr.addColorStop(0,'rgb(255,255,255)');gr.addColorStop(1,'rgb(120,120,150)');g.fillStyle=gr;g.fillRect(X(0),Y(0),2048*k,1143*k)}
-    g.globalCompositeOperation='source-over';
     if(im){g.globalCompositeOperation='source-over';const wind=.7+.3*Math.sin(t*.005)+.4*Math.max(0,Math.sin(t*.0021+1));
       for(const L of [o.laundry,o.laundry2]){const[lx,ly,lw,lh]=L;for(let y=4;y<lh;y+=3){const f=y/lh,dx=(Math.sin(t*.03+y*.04)*1.4+Math.sin(t*.011)*1)*wind*f;if(Math.abs(dx)<.1)continue;
         g.drawImage(im,lx,ly+y,lw,3,X(lx+dx),Y(ly+y),lw*k,3.1*k)}}
@@ -3516,13 +3513,17 @@ Object.assign(ALIVE_FX,{
       {const[rx,ry,rw,rh]=o.rac,sn=Math.floor(t/500),su=t%500;let up=0;if(aH(sn*2.1)<.7&&su<80)up=Math.abs(Math.sin(su/80*Math.PI*3))*2.5;
         if(up>.1){g.save();g.beginPath();g.rect(X(rx-6),Y(ry-10),(rw+12)*k,(o.rim-ry+10)*k);g.clip();g.drawImage(im,rx,ry,rw,o.rim-ry,X(rx),Y(ry-up),rw*k,(o.rim-ry)*k);g.restore()}
         const bc=(t+90)%260;if(bc<8){o.eyes.forEach(([x,y])=>{g.fillStyle='#3a3230';g.beginPath();g.ellipse(X(x),Y(y-up),8*k,7*k,0,0,7);g.fill();g.strokeStyle='#111';g.lineWidth=1.4*k;g.beginPath();g.moveTo(X(x-7),Y(y-up+1));g.quadraticCurveTo(X(x),Y(y-up+4),X(x+7),Y(y-up+1));g.stroke()})}}}
+    // 3 a.m. darkness goes on after the laundry and raccoon are redrawn, so the moving pieces sink into the night with everything else
+    g.globalCompositeOperation='multiply';g.fillStyle='rgb(105,110,160)';g.fillRect(X(0),Y(0),2048*k,1143*k);
+    {const gr=g.createRadialGradient(X(1024),Y(700),300*k,X(1024),Y(700),1300*k);gr.addColorStop(0,'rgb(255,255,255)');gr.addColorStop(1,'rgb(120,120,150)');g.fillStyle=gr;g.fillRect(X(0),Y(0),2048*k,1143*k)}
+    g.globalCompositeOperation='source-over';
     // every lit window lives its own life: lights go out and come back, some flicker blue from a TV, some dim like a lamp being turned down.
     // Each change uses that window's own painted shape, so nothing spills onto the brick.
     {const A=STIMG.block_wins;if(A&&A.ok){if(!o._wd){const mk=(col)=>{const c=document.createElement('canvas');c.width=A.width;c.height=A.height;const q=c.getContext('2d');q.drawImage(A,0,0);q.globalCompositeOperation='source-in';q.fillStyle=col;q.fillRect(0,0,c.width,c.height);return c};
         o._wd=mk('rgb(26,24,40)');o._wb=mk('rgb(90,140,255)');o._ww=mk('rgb(255,200,120)')}
-      o.wt.forEach(([sx,sy,tw,th,ax,ay],i)=>{const per=500+aH(i*1.3)*1400,c=Math.floor((t+aH(i*4.1)*per)/per),r=aH(c*3.3+i*.7);
+      o.wt.forEach(([sx,sy,tw,th,ax,ay],i)=>{if(tw<14||th<14||th>tw*4)return;const per=500+aH(i*1.3)*1400,c=Math.floor((t+aH(i*4.1)*per)/per),r=aH(c*3.3+i*.7);
         if(r<.3){g.globalCompositeOperation='source-over';g.globalAlpha=.94;g.drawImage(o._wd,ax,ay,tw,th,X(sx),Y(sy),tw*k,th*k)}
-        else if(i%9===4){g.globalCompositeOperation='source-over';g.globalAlpha=.75;g.drawImage(o._wd,ax,ay,tw,th,X(sx),Y(sy),tw*k,th*k);g.globalCompositeOperation='lighter';g.globalAlpha=.35+.45*rnd(Math.floor(t/4),i);g.drawImage(o._wb,ax,ay,tw,th,X(sx),Y(sy),tw*k,th*k)}
+        else if(i%9===4&&tw>=16&&th>=20){g.globalCompositeOperation='source-over';g.globalAlpha=.75;g.drawImage(o._wd,ax,ay,tw,th,X(sx),Y(sy),tw*k,th*k);g.globalCompositeOperation='lighter';g.globalAlpha=.35+.45*rnd(Math.floor(t/4),i);g.drawImage(o._wb,ax,ay,tw,th,X(sx),Y(sy),tw*k,th*k)}
         else if(r<.42){g.globalCompositeOperation='source-over';g.globalAlpha=.5;g.drawImage(o._wd,ax,ay,tw,th,X(sx),Y(sy),tw*k,th*k)}
         else{g.globalCompositeOperation='lighter';g.globalAlpha=.12+.08*Math.sin(t*.02+i);g.drawImage(o._ww,ax,ay,tw,th,X(sx),Y(sy),tw*k,th*k)}});g.globalAlpha=1}}
     g.globalCompositeOperation='lighter';
@@ -4027,7 +4028,11 @@ Object.assign(ALIVE_FX,{
         for(let i=0;i<16;i++){const vx=(aH(bc*7+i)-.5)*3.2,vy=-aH(bc*5+i*3)*1.6,u2=bu*(.7+aH(i*9.1)*.6),x=lx-6+vx*u2,y=ly+4+vy*u2+.045*u2*u2,a=Math.max(0,1-u2/(30+aH(i)*25));if(a<=0||y>880)continue;
           g.strokeStyle=`rgba(255,235,170,${a})`;g.lineWidth=1.4*k;g.beginPath();g.moveTo(X(x),Y(y));g.lineTo(X(x-vx*2.2),Y(y-(vy+.09*u2)*2.2));g.stroke();glow(g,X(x),Y(y),4*k,'255,190,90',.5*a)}}}
     // squad car lights off-screen: red on the left, blue on the right, in quick double flashes
-    {const ph=t%60,a=ph<7?1-ph/9:(ph>=12&&ph<19)?1-(ph-12)/9:0,red=Math.floor(t/60)%2===0;if(a>0){glow(g,red?X(120):X(1930),Y(560),1150*k,red?'255,40,50':'60,110,255',.2*a);glow(g,red?X(420):X(1630),Y(880),560*k,red?'255,50,60':'70,120,255',.1*a)}}
+    {const ph=t%40,a=ph<6?1-ph/8:(ph>=10&&ph<16)?1-(ph-10)/8:0,red=Math.floor(t/40)%2===0,b=1-a*.6;
+      if(a>0){glow(g,red?X(120):X(1930),Y(560),1300*k,red?'255,30,40':'50,100,255',.5*a);glow(g,red?X(420):X(1630),Y(880),700*k,red?'255,40,50':'60,110,255',.32*a);glow(g,red?X(60):X(1990),Y(520),260*k,red?'255,120,120':'150,190,255',.7*a)}
+      // the light bars throw sweeping beams across the street and walls
+      for(const[sx,col,ph0]of[[60,'255,40,50',0],[1990,'60,120,255',Math.PI]]){const ang=t*.11+ph0;for(const off of[0,Math.PI]){const aa=ang+off,dx=Math.cos(aa);if(dx*(sx<1000?1:-1)<.1)continue;const len=1300*Math.abs(dx),gr=g.createLinearGradient(X(sx),0,X(sx+dx*len),0);
+        gr.addColorStop(0,`rgba(${col},.32)`);gr.addColorStop(1,`rgba(${col},0)`);g.fillStyle=gr;g.beginPath();g.moveTo(X(sx),Y(520));g.lineTo(X(sx+dx*len),Y(520-180*Math.sin(aa)-110));g.lineTo(X(sx+dx*len),Y(520-180*Math.sin(aa)+170));g.closePath();g.fill()}}}
     // broken glass catches the light
     {const c=Math.floor(t/50),u=t%50;if(u<14){const gl=o.glass[Math.floor(aH(c*1.9)*o.glass.length)],x=gl[0]+aH(c*3.7)*(gl[2]-gl[0]),y=gl[1]+aH(c*4.3)*(gl[3]-gl[1]),e=Math.sin(u/14*Math.PI),L=12*e;
       glow(g,X(x),Y(y),4*k,'230,235,255',.9*e);g.strokeStyle=`rgba(235,240,255,${.75*e})`;g.lineWidth=1.1*k;g.beginPath();g.moveTo(X(x-L),Y(y));g.lineTo(X(x+L),Y(y));g.moveTo(X(x),Y(y-L));g.lineTo(X(x),Y(y+L));g.stroke()}}
@@ -4397,7 +4402,6 @@ Object.assign(ALIVE_FX,{
       g.beginPath();g.moveTo(X(sx),Y(sy));g.lineTo(X(sx+Math.cos(a-w)*len),Y(sy+Math.sin(a-w)*len));g.lineTo(X(sx+Math.cos(a+w)*len),Y(sy+Math.sin(a+w)*len));g.closePath();g.fill()}
     for(let r=0;r<6;r++){const x0=sx-500+r*190,a=.04+.02*Math.sin(t*.008+r),gr=g.createLinearGradient(X(sx),Y(sy),X(x0-300),Y(1100));gr.addColorStop(0,`rgba(255,170,90,${a})`);gr.addColorStop(1,'rgba(255,150,80,0)');g.fillStyle=gr;
       g.beginPath();g.moveTo(X(sx),Y(sy));g.lineTo(X(x0-420),Y(1156));g.lineTo(X(x0-330),Y(1156));g.closePath();g.fill()}
-    {const[wx,wy,ww,wh]=o.win,l=realFlame(t*.5,3).lv;g.fillStyle=`rgba(255,180,90,${.5*l})`;g.fillRect(X(wx),Y(wy),ww*k,wh*k);spr('255,170,80',wx+ww/2,wy+wh/2,ww*1.6,.3*l,wh*1.2)}
     {const[fx,fy]=o.fire,l=realFlame(t,1).lv;spr('255,120,40',fx,fy+40,520,.22*l,170);spr('255,170,70',fx,fy,180,.3*l,110)}
     g.restore()},
   // Monster Truck Arena: the floodlight banks blaze with real bloom and a soft flicker, each throws a hazy cone full of drifting dust,
@@ -4416,7 +4420,7 @@ Object.assign(ALIVE_FX,{
       g.beginPath();g.moveTo(X(bx-50),Y(by+20));g.lineTo(X(bx+50),Y(by+20));g.lineTo(X(cx+260),Y(gy));g.lineTo(X(cx-260),Y(gy));g.closePath();g.fill();spr('255,220,160',cx,gy,300,.1*l,50);
       for(let n=0;n<26;n++){const u=(hs(n,i)+t*.0007*(.5+hs(n,i+1)))%1,y=by+30+u*(gy-by-30),x=bx+(cx-bx)*u+(hs(n,i+2)-.5)*(100+u*480),a=(.35+.4*Math.sin(t*.05+n))*Math.sin(u*Math.PI)*l;g.fillStyle=`rgba(255,235,200,${a})`;const z=(1+hs(n,i+3)*1.6)*k;g.fillRect(X(x),Y(y),z,z)}
       // a follow spot on whichever fighter this bank is tracking
-      const T=tgt.length?tgt[i%tgt.length]:(1020+Math.sin(t*.01+i*2)*400);o._a=o._a||[];o._a[i]=o._a[i]==null?T:o._a[i]+(T-o._a[i])*.08;const ax=o._a[i],fy=1000;
+      const srt=tgt.slice().sort((a,b)=>a-b),T=srt.length?(i===0?srt[0]:i===2?srt[srt.length-1]:srt[Math.floor(t/240)%srt.length]):(1020+Math.sin(t*.01+i*2)*400);o._a=o._a||[];o._a[i]=o._a[i]==null?T:o._a[i]+(T-o._a[i])*.15;const ax=o._a[i],fy=1000;
       const g2=g.createLinearGradient(X(bx),Y(by),X(ax),Y(fy));g2.addColorStop(0,`rgba(255,245,220,${.32*l})`);g2.addColorStop(1,`rgba(255,240,210,${.12*l})`);g.fillStyle=g2;
       g.beginPath();g.moveTo(X(bx-14),Y(by+10));g.lineTo(X(bx+14),Y(by+10));g.lineTo(X(ax+110),Y(fy));g.lineTo(X(ax-110),Y(fy));g.closePath();g.fill();
       spr('255,245,220',ax,fy,190,.42*l,42);spr('255,255,240',ax,fy,90,.3*l,20);
@@ -4428,7 +4432,7 @@ Object.assign(ALIVE_FX,{
   // a real-looking campfire: the layered flame sprites lick and gutter, the heart glows white-hot and the light pulses on the ground
   campfirefx(g,rc,t,o){const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k,[fx,fy,s]=o.fire,l=.8+.1*Math.sin(t*.17)+.07*Math.sin(t*.53+1)+.05*aH(Math.floor(t/2));g.save();
     glow(g,X(fx),Y(fy-60*s),170*s*k,'255,150,60',.16*l);glow(g,X(fx),Y(fy+20),330*s*k,'255,120,50',.1*l);
-    fxFire(g,rc,t,fx,fy,s);fxFire(g,rc,t+37,fx-26*s,fy+4,s*.66);fxFire(g,rc,t+71,fx+28*s,fy+4,s*.6);
+    ALIVE_FX.pfire(g,rc,t,{x:fx,y:fy,w:62*s,h:120*s,n:Math.round(60+30*s),sparks:Math.round(12*s)});
     g.globalCompositeOperation='lighter';glow(g,X(fx),Y(fy-8),40*s*k,'255,230,170',.5*l);g.restore()},
   // a living city: windows across the skyline click on and off at their own pace, red aircraft beacons blink on the rooftops, two
   // searchlights sweep the clouds, traffic streams along the far road and a train of lit carriages slides past now and then
@@ -4463,14 +4467,14 @@ Object.assign(ALIVE_FX,{
     const ctr=y=>{const u=(y-top)/(bot-top);return cx+Math.sin(t*.008+u*2.6)*9*u+Math.sin(t*.021+u*5)*3*u+u*10},wid=y=>{const u=(y-top)/(bot-top);return w0+(w1-w0)*Math.pow(u,.55)};
     // wall cloud: dark lumps turning slowly round the top of the funnel
     for(let i=0;i<14;i++){const a=t*.006+i/14*6.283,x=cx+Math.cos(a)*(o.wall*(.5+hs(i,1)*.5)),y=top-8+Math.sin(a)*10,r=26+hs(i,2)*22;
-      const gr=g.createRadialGradient(X(x),Y(y),0,X(x),Y(y),r*k);gr.addColorStop(0,'rgba(38,42,46,.55)');gr.addColorStop(1,'rgba(38,42,46,0)');g.fillStyle=gr;g.fillRect(X(x-r),Y(y-r),2*r*k,2*r*k)}
+      const gr=g.createRadialGradient(X(x),Y(y),0,X(x),Y(y),r*k);gr.addColorStop(0,'rgba(34,38,42,.75)');gr.addColorStop(1,'rgba(34,38,42,0)');g.fillStyle=gr;g.fillRect(X(x-r),Y(y-r),2*r*k,2*r*k)}
     // funnel body
     for(let y=top;y<bot;y+=2){const c=ctr(y),w=wid(y),u=(y-top)/(bot-top),gr=g.createLinearGradient(X(c-w),0,X(c+w),0);
-      gr.addColorStop(0,'rgba(70,75,80,0)');gr.addColorStop(.25,`rgba(85,90,95,${.42-.1*u})`);gr.addColorStop(.55,`rgba(130,135,138,${.5-.12*u})`);gr.addColorStop(.85,`rgba(60,64,70,${.45-.1*u})`);gr.addColorStop(1,'rgba(60,64,70,0)');
+      gr.addColorStop(0,'rgba(60,66,68,0)');gr.addColorStop(.18,`rgba(70,76,78,${.8-.15*u})`);gr.addColorStop(.5,`rgba(120,128,128,${.9-.15*u})`);gr.addColorStop(.82,`rgba(48,52,58,${.85-.15*u})`);gr.addColorStop(1,'rgba(48,52,58,0)');
       g.fillStyle=gr;g.fillRect(X(c-w),Y(y),2*w*k,2.4*k)}
     // condensation bands wrapping round as it spins
     g.lineCap='round';for(let b=0;b<22;b++){const y=top+hs(b,3)*(bot-top-6),c=ctr(y),w=wid(y),ph=(t*.09+hs(b,4)*6.283)%6.283,front=Math.sin(ph);if(front<-.2)continue;
-      const x=c+Math.cos(ph)*w*.85;g.strokeStyle=`rgba(${front>0?'175,180,182':'60,64,68'},${.32*Math.abs(front)})`;g.lineWidth=(1.2+hs(b,5)*1.6)*k;g.beginPath();g.moveTo(X(x-w*.35),Y(y-1.5));g.quadraticCurveTo(X(x),Y(y+2),X(x+w*.35),Y(y+3));g.stroke()}
+      const x=c+Math.cos(ph)*w*.85;g.strokeStyle=`rgba(${front>0?'185,192,190':'40,44,48'},${.55*Math.abs(front)})`;g.lineWidth=(1.2+hs(b,5)*1.6)*k;g.beginPath();g.moveTo(X(x-w*.35),Y(y-1.5));g.quadraticCurveTo(X(x),Y(y+2),X(x+w*.35),Y(y+3));g.stroke()}
     // debris cloud at the base
     for(let i=0;i<16;i++){const a=t*.05+i/16*6.283,rr=(18+hs(i,6)*30)*(1+.15*Math.sin(t*.03+i)),x=ctr(bot)+Math.cos(a)*rr,y=bot-6+Math.sin(a)*rr*.3-hs(i,7)*18,r=16+hs(i,8)*16;
       const gr=g.createRadialGradient(X(x),Y(y),0,X(x),Y(y),r*k);gr.addColorStop(0,'rgba(90,72,55,.42)');gr.addColorStop(1,'rgba(90,72,55,0)');g.fillStyle=gr;g.fillRect(X(x-r),Y(y-r),2*r*k,2*r*k)}
@@ -4514,6 +4518,93 @@ Object.assign(ALIVE_FX,{
       g.beginPath();g.moveTo(X(x0),Y(my));g.lineTo(X(x0+30),Y(my));g.lineTo(X(x0+30+(x0-mx)*.9+60),Y(1100));g.lineTo(X(x0+(x0-mx)*.9-40),Y(1100));g.closePath();g.fill()}
     o.shrooms.forEach(([x,y,r],i)=>{const a=.55+.45*Math.sin(t*.03+i*1.9);glow(g,X(x),Y(y),r*3*k,'110,255,220',.22*a);glow(g,X(x),Y(y),r*k,'180,255,240',.45*a)});
     g.restore()},
+  // LED strips: rows of little lights run along a frame, a light chases along each strip, colours drift, and a hit makes them all flash
+  ledstrip(g,rc,t,o){const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k;g.save();g.globalCompositeOperation='lighter';if(!o._sp)o._sp={};
+    const spr=(c,x,y,rx,a)=>{if(a<=0)return;if(!o._sp[c]){const cv=dmCv(32,32),q=cv.getContext('2d'),gr=q.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,`rgba(${c},1)`);gr.addColorStop(1,`rgba(${c},0)`);q.fillStyle=gr;q.fillRect(0,0,32,32);o._sp[c]=cv}
+      g.globalAlpha=Math.min(1,a);g.drawImage(o._sp[c],X(x-rx),Y(y-rx),2*rx*k,2*rx*k);g.globalAlpha=1};
+    const hits=MEATFX.hits.splice(0);for(const ht of hits)o.fl=Math.min(1,(o.fl||0)+(ht.big?.9:ht.heavy?.5:.2));o.fl=(o.fl||0)*.93;
+    let n=0;const gap=o.gap||18;
+    for(const[x0,y0,x1,y1,col]of o.seg){const L=Math.hypot(x1-x0,y1-y0),m=Math.max(1,Math.round(L/gap));
+      for(let j=0;j<=m;j++){const u=j/m,x=x0+(x1-x0)*u,y=y0+(y1-y0)*u,run=Math.max(0,Math.sin(t*.14-n*.35)),b=Math.min(1,.5+.5*run+o.fl);n++;
+        const c=col==='rainbow'?['255,60,60','255,170,40','255,240,80','80,255,120','60,180,255','190,90,255'][(n+Math.floor(t/10))%6]:col;
+        spr(c,x,y,(o.r||9)*1.8,.35*b);spr(c,x,y,o.r||9,.7*b);spr('255,255,245',x,y,(o.r||9)*.35,.9*b)}}
+    g.restore()},
+  // real candle flames: each wick burns with its own flickering, leaning, guttering flame, a soft halo and a warm pool of light
+  candlefx(g,rc,t,o){const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k;g.save();
+    o.c.forEach(([x,y,H],i)=>{const l=realFlame(t,i*3.3+1);g.globalCompositeOperation='lighter';glow(g,X(x+l.sw*.4),Y(y-H*.45),H*1.6*k,'255,150,60',.22*l.lv);glow(g,X(x),Y(y+H*.6),H*3.2*k,'255,120,50',.08*l.lv);
+      g.globalCompositeOperation='source-over';drawRealFlame(g,X(x),Y(y),H*k*.95,l)});
+    g.restore()},
+  // patch: a cleaned-up piece of the painting laid back over it (used to paint out something the live effects replace)
+  patch(g,rc,t,o){const L=STIMG[o.layer];if(!L||!L.ok)return;const k=rc.k,s=o.s||1;g.drawImage(L,rc.x+o.at[0]*k,rc.y+o.at[1]*k,L.width*s*k,L.height*s*k)},
+  // storm smoke: big soft clouds of dark vapour churn slowly round a point (the tornado), thick near it and thinning out
+  stormsmoke(g,rc,t,o){const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k,hs=(a,b)=>aH(a*12.9898+b*78.233),[cx,cy]=o.c;g.save();
+    for(let i=0;i<(o.n||40);i++){const rr=o.r*(.25+hs(i,1)*.9),a=t*(.004+.004*hs(i,2))*(i%2?1:-1)*.6+i,x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr*o.flat+(hs(i,3)-.5)*o.dy,r=(o.size||70)*(.6+hs(i,4)*.8),
+      col=o.cols[i%o.cols.length],al=(o.a||.5)*(1-rr/(o.r*1.2))*(.7+.3*Math.sin(t*.01+i));if(al<=0)continue;
+      const gr=g.createRadialGradient(X(x),Y(y),0,X(x),Y(y),r*k);gr.addColorStop(0,`rgba(${col},${al})`);gr.addColorStop(.6,`rgba(${col},${al*.5})`);gr.addColorStop(1,`rgba(${col},0)`);g.fillStyle=gr;g.fillRect(X(x-r),Y(y-r),2*r*k,2*r*k)}
+    g.restore()},
+  // round bulbs: each lamp glows as a soft round halo with a hot core, flickers on its own and now and then stutters out and back
+  roundbulbs(g,rc,t,o){const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k;g.save();g.globalCompositeOperation='lighter';
+    o.b.forEach(([x,y],i)=>{const per=380+i*53,c=Math.floor((t+i*97)/per),u=(t+i*97)%per;let lv=.85+.1*Math.sin(t*.9+i*2)+.05*aH(Math.floor(t/2)+i);
+      if(aH(c*3.7+i)<.18&&u<40)lv=aH(Math.floor(t/3)+i*7)<.5?.15:1;const r=o.r||16;
+      glow(g,X(x),Y(y),r*6*k,'255,170,80',.13*lv);glow(g,X(x),Y(y),r*2.4*k,'255,200,120',.38*lv);glow(g,X(x),Y(y),r*.9*k,'255,245,215',.9*lv)});
+    g.restore()},
+  // disco: the mirror ball spins with glints sliding across it, coloured light spots wheel round the walls and floor, and beams rotate out of it
+  discofx(g,rc,t,o){const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k,[bx,by,br]=o.ball,cols=['255,60,200','80,180,255','255,240,120','160,90,255','80,255,200','255,120,60'];g.save();g.globalCompositeOperation='lighter';
+    for(let i=0;i<8;i++){const a=t*.012+i*Math.PI/4,len=1400,w=.025,c=cols[i%6],gr=g.createLinearGradient(X(bx),Y(by),X(bx+Math.cos(a)*len),Y(by+Math.sin(a)*len*.6));gr.addColorStop(0,`rgba(${c},.22)`);gr.addColorStop(1,`rgba(${c},0)`);
+      g.fillStyle=gr;g.beginPath();g.moveTo(X(bx),Y(by));g.lineTo(X(bx+Math.cos(a-w)*len),Y(by+Math.sin(a-w)*len*.6));g.lineTo(X(bx+Math.cos(a+w)*len),Y(by+Math.sin(a+w)*len*.6));g.closePath();g.fill()}
+    for(let i=0;i<46;i++){const a=t*.008+i*2.39,rr=300+aH(i)*800,x=bx+Math.cos(a)*rr,y=by+300+Math.sin(a)*rr*.45,c=cols[i%6];if(y<0||y>1156)continue;glow(g,X(x),Y(y),(16+aH(i*3)*14)*k,c,.35)}
+    for(let i=0;i<26;i++){const a=t*.05+i*2.4,la=Math.sin(a),lb=Math.cos(i*1.7);if(la<0)continue;const x=bx+la*br*.85,y=by+lb*br*.85;glow(g,X(x),Y(y),5*k,'255,255,255',.8*la)}
+    glow(g,X(bx),Y(by),br*2.4*k,'230,200,255',.18+.06*Math.sin(t*.2));
+    g.restore()},
+  // a street lamp that reads as real: the glass glows with a hot core, a cone of light falls to the street with rain sparkling through
+  // it, a pool of light sits on the wet ground, the bulb hums and dips now and then, and moths circle the glass
+  streetlamp(g,rc,t,o){const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k,[x,y,gy]=o.at,c=o.rgb||'255,236,190';g.save();
+    let lv=.94+.04*Math.sin(t*1.7)+.02*aH(Math.floor(t/2));const cc=Math.floor(t/700),u=t%700;if(aH(cc*2.9)<.35&&u<40)lv=aH(Math.floor(t/3)+cc)<.5?.35:1;
+    g.globalCompositeOperation='lighter';
+    {const gr=g.createLinearGradient(0,Y(y),0,Y(gy));gr.addColorStop(0,`rgba(${c},${.26*lv})`);gr.addColorStop(1,`rgba(${c},${.05*lv})`);g.fillStyle=gr;g.beginPath();g.moveTo(X(x-16),Y(y+8));g.lineTo(X(x+16),Y(y+8));g.lineTo(X(x+o.w),Y(gy));g.lineTo(X(x-o.w),Y(gy));g.closePath();g.fill()}
+    glow(g,X(x),Y(gy),o.w*1.3*k,c,.16*lv);
+    g.save();g.beginPath();g.moveTo(X(x-16),Y(y+8));g.lineTo(X(x+16),Y(y+8));g.lineTo(X(x+o.w),Y(gy));g.lineTo(X(x-o.w),Y(gy));g.closePath();g.clip();
+      g.strokeStyle=`rgba(255,250,235,${.55*lv})`;g.lineWidth=1.2*k;for(let i=0;i<40;i++){const ph=((t*(.025+aH(i)*.02))+aH(i+.3))%1,rx=x-o.w+aH(i+.6)*o.w*2,ry=y+ph*(gy-y);g.beginPath();g.moveTo(X(rx),Y(ry));g.lineTo(X(rx-2),Y(ry+14));g.stroke()}g.restore();
+    glow(g,X(x),Y(y),90*k,c,.22*lv);glow(g,X(x),Y(y),34*k,c,.5*lv);glow(g,X(x),Y(y),12*k,'255,255,250',.95*lv);
+    g.globalCompositeOperation='source-over';g.fillStyle='rgba(30,25,20,.9)';for(let m=0;m<4;m++){const a=t*(.12+m*.03)+m*2.1,mx=x+Math.cos(a)*(20+m*7),my=y+Math.sin(a*1.7)*(12+m*4);g.fillRect(X(mx),Y(my),2*k,1.6*k)}
+    g.restore()},
+  // chains: plain iron chains hung between two points (drawn link by link so they match the painting)
+  chains(g,rc,t,o){const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k;g.save();g.lineJoin='round';
+    o.c.forEach(([x0,y0,x1,y1])=>{const L=Math.hypot(x1-x0,y1-y0),a=Math.atan2(x1-x0,y1-y0);g.save();g.translate(X(x0),Y(y0));g.rotate(-a);g.scale(k,k);
+      for(let y=0,n=0;y<L;y+=13,n++){g.lineWidth=5.5;g.strokeStyle='#08060a';g.beginPath();n%2?g.ellipse(0,y+7,2.4,7.6,0,0,6.2832):g.ellipse(0,y+7,5.6,7.6,0,0,6.2832);g.stroke();g.lineWidth=2.6;g.strokeStyle=n%3?'#5a5560':'#7c7682';g.stroke();
+        g.lineWidth=1;g.strokeStyle='rgba(230,150,255,.45)';g.beginPath();g.arc(-2,y+5,4,3.6,4.6);g.stroke()}g.restore()});g.restore()},
+  // late-night bonfire: the sky and field sink deep into the small hours, the painted fire drops back to a hot glow and real flames
+  // roar up out of the log pile; every bulb flickers like its own candle, the light breathes on the ground and the trucks' headlights burn
+  bonfirefx(g,rc,t,o){const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k,[fx,fy]=o.fire;g.save();
+    g.globalCompositeOperation='multiply';g.fillStyle='rgb(62,68,118)';g.fillRect(X(0),Y(0),2048*k,1156*k);
+    {const gr=g.createRadialGradient(X(fx),Y(fy-120),40*k,X(fx),Y(fy-120),820*k);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.35,'rgba(255,210,170,.85)');gr.addColorStop(1,'rgba(255,255,255,0)');g.globalCompositeOperation='lighter';g.globalAlpha=.55;g.fillStyle=gr;g.fillRect(X(fx-820),Y(fy-940),1640*k,1640*k);g.globalAlpha=1}
+    g.globalCompositeOperation='multiply';{const gr=g.createRadialGradient(X(fx),Y(fy-260),20*k,X(fx),Y(fy-260),300*k);gr.addColorStop(0,'rgba(90,30,10,1)');gr.addColorStop(.65,'rgba(140,60,30,1)');gr.addColorStop(1,'rgba(255,255,255,1)');g.fillStyle=gr;g.fillRect(X(fx-300),Y(fy-560),600*k,600*k)}
+    g.globalCompositeOperation='source-over';const l=.82+.1*Math.sin(t*.17)+.06*Math.sin(t*.53+1)+.05*aH(Math.floor(t/2));
+    glow(g,X(fx),Y(fy-120),420*k,'255,120,40',.18*l);glow(g,X(fx),Y(fy+60),620*k,'255,110,40',.12*l);
+    // the bonfire itself: a tall core of real flames, shorter tongues around it, all licking and guttering on their own
+    ALIVE_FX.pfire(g,rc,t,{x:fx,y:fy-30,w:o.w,h:o.h,n:320,sparks:70});
+    g.globalCompositeOperation='lighter';glow(g,X(fx),Y(fy-20),90*k,'255,230,170',.45*l);
+    for(let i=0;i<60;i++){const u=((t*(.004+aH(i*1.3)*.005))+aH(i*5.1))%1,x=fx+(aH(i*2.7)-.5)*200+Math.sin(t*.05+i)*30*u,y=fy-80-u*620,a=Math.sin(u*Math.PI)*.9;g.fillStyle=`rgba(255,${130+aH(i)*110|0},40,${a})`;const z=(1.6+aH(i*3)*1.8)*k;g.fillRect(X(x),Y(y),z,z)}
+    // candle-like string lights with their own warm pools
+    o.bulbs.forEach(([x,y],i)=>{const f=realFlame(t*1.6,i*3.7+1),lv=f.lv*f.lv;glow(g,X(x),Y(y+16),62*k,'255,170,70',.14*lv);glow(g,X(x),Y(y),22*k,'255,200,110',.42*lv);glow(g,X(x+f.sw*.6),Y(y),7*k,'255,245,215',.8*lv)});
+    g.restore()},
+  // particle fire: hundreds of soft glowing licks rise off the fuel, shrinking and cooling from white-yellow to orange to deep red as
+  // they climb and sway, layered additively so it burns like real fire; a hot glow sits at the base and sparks spit out of the top
+  pfire(g,rc,t,o){const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k,{x,y,w,h}=o,n=o.n||160;g.save();
+    if(!PFIRE.sp){PFIRE.sp=[];const cols=[[255,250,220],[255,225,140],[255,170,60],[245,110,30],[190,50,20]];for(const c of cols){const cv=dmCv(64,64),q=cv.getContext('2d'),gr=q.createRadialGradient(32,32,0,32,32,32);
+      gr.addColorStop(0,`rgba(${c},1)`);gr.addColorStop(.45,`rgba(${c},.55)`);gr.addColorStop(1,`rgba(${c},0)`);q.fillStyle=gr;q.fillRect(0,0,64,64);PFIRE.sp.push(cv)}}
+    const fl=.85+.1*Math.sin(t*.21)+.05*aH(Math.floor(t/2)+x);g.globalCompositeOperation='lighter';
+    glow(g,X(x),Y(y-h*.25),w*1.5*k,'255,110,40',.16*fl);glow(g,X(x),Y(y+6),w*.7*k,'255,160,60',.22*fl);
+    for(let i=0;i<n;i++){const sp=.9+aH(i*1.3)*.9,life=55/sp,u=((t+aH(i*7.7)*life)%life)/life,cyc=Math.floor((t+aH(i*7.7)*life)/life),r1=aH(i*3.1+cyc*.37),r2=aH(i*5.3+cyc*.71);
+      const cx=(r1-.5)*w*(1-.65*u),sway=Math.sin(t*.06+i*.9)*w*.05*u+Math.sin(t*.13+i)*w*.03*u*u,px=x+cx+sway,py=y-u*h*(.55+.45*r2)*(1-Math.abs(r1-.5)*.9),
+        rad=(w*.055+r2*w*.05)*(1-u)**.6*(o.s||1)+2,ci=Math.min(4,Math.floor(u*4.2+.6+(Math.abs(r1-.5)>.3?1:0))),a=(u<.08?u/.08:1)*(1-u)*.33*fl;
+      g.globalAlpha=Math.min(1,a);g.drawImage(PFIRE.sp[ci],X(px-rad),Y(py-rad*1.7),2*rad*k,3.4*rad*k)}
+    g.globalAlpha=1;for(let i=0;i<(o.sparks||30);i++){const u=((t*(.006+aH(i*1.9)*.006))+aH(i*4.3))%1,sx=x+(aH(i*2.2)-.5)*w*.8+Math.sin(t*.05+i)*w*.25*u,sy=y-h*.4-u*h*1.3,a=Math.sin(u*Math.PI)*.9;
+      g.fillStyle=`rgba(255,${150+aH(i)*90|0},60,${a})`;const z=(1.3+aH(i*3)*1.6)*k;g.fillRect(X(sx),Y(sy),z,z)}
+    g.restore()},
+  // sink part of the painting back into shadow (a soft multiply), e.g. a painted fire that live flames now replace
+  dim(g,rc,t,o){const k=rc.k,[x,y,r,ry]=o.at;g.save();g.globalCompositeOperation='multiply';g.translate(rc.x+x*k,rc.y+y*k);g.scale(1,ry/r);const gr=g.createRadialGradient(0,0,0,0,0,r*k);
+    gr.addColorStop(0,`rgb(${o.rgb})`);gr.addColorStop(.6,`rgb(${o.rgb})`);gr.addColorStop(1,'rgb(255,255,255)');g.fillStyle=gr;g.fillRect(-r*k,-r*k,2*r*k,2*r*k);g.restore()},
   // lit-up houses and cars: warm windows (a few flicker like a TV or a lamp, now and then one goes dark and comes back), porch
   // lights with moths, and car headlights throwing beams across the ground
   homelitfx(g,rc,t,o){const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k,hs=(a,b)=>aH(a*12.9898+b*78.233);g.save();if(!o._sp)o._sp={};
@@ -4522,12 +4613,13 @@ Object.assign(ALIVE_FX,{
     g.globalCompositeOperation='lighter';
     (o.wins||[]).forEach(([x0,y0,x1,y1,kind],i)=>{const c=Math.floor((t+i*137)/900),off=kind!=='always'&&hs(c,i)<.12&&((t+i*137)%900)<260;if(off)return;
       let lv=.85+.1*Math.sin(t*.02+i),col='255,190,110';if(kind==='tv'){lv=.55+.45*Math.abs(Math.sin(t*.37+i)*Math.sin(t*.11));col='150,180,255'}else if(kind==='lamp'){lv=realFlame(t*.4,i).lv}
-      const w=x1-x0,hh=y1-y0;g.fillStyle=`rgba(${col},${.42*lv})`;g.fillRect(X(x0),Y(y0),w*k,hh*k);spr(col,(x0+x1)/2,(y0+y1)/2,w*1.3,.32*lv,hh*.9)});
+      const w=x1-x0,hh=y1-y0,L=o.layer&&STIMG[o.layer];if(L&&L.ok&&L.width){const s=L.width/2048;g.save();g.globalCompositeOperation='source-over';g.globalAlpha=Math.min(1,lv);g.drawImage(L,x0*s,(y0-o.ly)*s,w*s,hh*s,X(x0),Y(y0),w*k,hh*k);g.restore()}
+      else{g.fillStyle=`rgba(${col},${.42*lv})`;g.fillRect(X(x0),Y(y0),w*k,hh*k)}spr(col,(x0+x1)/2,(y0+y1)/2,w*(o.layer?2:1.3),(o.layer?.22:.32)*lv,hh*(o.layer?1.4:.9))});
     (o.porch||[]).forEach(([x,y,r],i)=>{const lv=.9+.1*Math.sin(t*.5+i*3)*Math.sin(t*.13+i);spr('255,200,120',x,y+r*.25,r*2.3,.22*lv,r*1.8);spr('255,225,160',x,y,r*.7,.55*lv);spr('255,250,230',x,y,r*.22,.9*lv)});
     g.globalCompositeOperation='source-over';
     (o.porch||[]).forEach(([x,y],i)=>{for(let m=0;m<3;m++){const a=t*(.13+m*.03)+i*2+m*2.1,mx=x+Math.cos(a)*(16+m*7),my=y+Math.sin(a*1.7)*(10+m*4);g.fillStyle='rgba(30,25,20,.9)';g.fillRect(X(mx),Y(my),2*k,1.6*k)}});
     g.globalCompositeOperation='lighter';
-    (o.cars||[]).forEach(([x,y,dir,len],i)=>{const lv=.9+.1*Math.sin(t*.3+i),L=len||520,gr=g.createLinearGradient(X(x),0,X(x+dir*L),0);gr.addColorStop(0,`rgba(255,240,200,${.42*lv})`);gr.addColorStop(1,'rgba(255,240,200,0)');
+    (o.cars||[]).forEach(([x,y,dir,len],i)=>{const lv=.9+.1*Math.sin(t*.3+i),L=len||520;if(dir===0){spr('255,30,20',x,y,30,.5*lv,20);spr('255,80,60',x,y,9,.9*lv,6);return}const _=0,gr=g.createLinearGradient(X(x),0,X(x+dir*L),0);gr.addColorStop(0,`rgba(255,240,200,${(o.ba||.42)*lv})`);gr.addColorStop(1,'rgba(255,240,200,0)');
       g.fillStyle=gr;g.beginPath();g.moveTo(X(x),Y(y-6));g.lineTo(X(x+dir*L),Y(y+30));g.lineTo(X(x+dir*L),Y(y+150));g.lineTo(X(x),Y(y+10));g.closePath();g.fill();
       spr('255,240,200',x,y,70,.55*lv,46);spr('255,250,230',x,y,24,.8*lv,18);spr('255,255,245',x,y,10,1)});
     g.restore()},
@@ -5553,22 +5645,7 @@ Object.assign(ALIVE,{
   sewer:[['sewer',{}],['fogband',{y0:1140,y1:1500,ym:1290,a:.94,rgb:'52,96,34',floor:.5}],['fogsheet',{y0:1180,y1:1400,n:24,a:.55,rgb:'90,150,60',sp:.35,ry:60,rx:480}],['fogsheet',{y0:1150,y1:1330,n:16,a:.4,rgb:'40,80,30',sp:-.25,ry:50,rx:420}]],
   cage:[['cage',{}]],
   mirrors:[
-    ['litsign',{every:420,parts:[
-      {r:[545,13,597,87],rgb:'255,214,150',key:'b0',pad:18,flick:0.25,die:0.10,seed:5,a:.3,ha:.5,wall:.08,lo:1,ct:1.05,sat:.85,every:380},
-      {r:[894,201,946,275],rgb:'255,214,150',key:'b1',pad:18,flick:0.33,die:0.16,seed:16,a:.3,ha:.5,wall:.08,lo:1,ct:1.05,sat:.85,every:433},
-      {r:[1241,248,1293,322],rgb:'255,214,150',key:'b2',pad:18,flick:0.41,die:0.22,seed:27,a:.3,ha:.5,wall:.08,lo:1,ct:1.05,sat:.85,every:486},
-      {r:[812,378,864,452],rgb:'255,214,150',key:'b3',pad:18,flick:0.49,die:0.10,seed:38,a:.3,ha:.5,wall:.08,lo:1,ct:1.05,sat:.85,every:539},
-      {r:[950,463,1002,537],rgb:'255,214,150',key:'b4',pad:18,flick:0.25,die:0.16,seed:49,a:.3,ha:.5,wall:.08,lo:1,ct:1.05,sat:.85,every:592},
-      {r:[1123,511,1175,585],rgb:'255,214,150',key:'b5',pad:18,flick:0.33,die:0.22,seed:60,a:.3,ha:.5,wall:.08,lo:1,ct:1.05,sat:.85,every:385},
-      {r:[1209,401,1261,475],rgb:'255,214,150',key:'b6',pad:18,flick:0.41,die:0.10,seed:71,a:.3,ha:.5,wall:.08,lo:1,ct:1.05,sat:.85,every:438},
-      {r:[2146,13,2198,87],rgb:'255,214,150',key:'b7',pad:18,flick:0.49,die:0.16,seed:82,a:.3,ha:.5,wall:.08,lo:1,ct:1.05,sat:.85,every:491},
-      {r:[1854,221,1906,295],rgb:'255,214,150',key:'b8',pad:18,flick:0.25,die:0.22,seed:93,a:.3,ha:.5,wall:.08,lo:1,ct:1.05,sat:.85,every:544},
-      {r:[1565,292,1617,366],rgb:'255,214,150',key:'b9',pad:18,flick:0.33,die:0.10,seed:104,a:.3,ha:.5,wall:.08,lo:1,ct:1.05,sat:.85,every:597},
-      {r:[1496,401,1548,475],rgb:'255,214,150',key:'b10',pad:18,flick:0.41,die:0.16,seed:115,a:.3,ha:.5,wall:.08,lo:1,ct:1.05,sat:.85,every:390},
-      {r:[1508,511,1560,585],rgb:'255,214,150',key:'b11',pad:18,flick:0.49,die:0.22,seed:126,a:.3,ha:.5,wall:.08,lo:1,ct:1.05,sat:.85,every:443},
-      {r:[1630,464,1682,538],rgb:'255,214,150',key:'b12',pad:18,flick:0.25,die:0.10,seed:137,a:.3,ha:.5,wall:.08,lo:1,ct:1.05,sat:.85,every:496},
-      {r:[1706,464,1758,538],rgb:'255,214,150',key:'b13',pad:18,flick:0.33,die:0.16,seed:148,a:.3,ha:.5,wall:.08,lo:1,ct:1.05,sat:.85,every:549},
-      {r:[1854,378,1906,452],rgb:'255,214,150',key:'b14',pad:18,flick:0.41,die:0.22,seed:159,a:.3,ha:.5,wall:.08,lo:1,ct:1.05,sat:.85,every:602}]}],
+    ['roundbulbs',{b:[[571,50],[920,238],[1267,285],[838,415],[976,500],[1149,548],[1235,438],[2172,50],[1880,258],[1591,329],[1522,438],[1534,548],[1656,501],[1732,501],[1880,415]],r:16}],
     ['mirrorfx',{m:[
       {p:[[1262,600],[1438,600],[1438,928],[1262,928]],arch:[1350,560],track:.12,h:.62,mode:'wave'},
       {p:[[1039,630],[1121,630],[1121,936],[1039,936]],track:.1,h:.6,mode:'tall'},
@@ -5612,7 +5689,11 @@ Object.assign(ALIVE,{
     ['fogsheet',{y0:400,y1:520,n:12,a:.14,rgb:'170,185,205',sp:.28,rx:420,ry:30}]],
   trailerpark:[
     ['ripple',{x0:820,x1:970,y0:405,y1:440,amp:1.5,sp:.07,glints:0,rgb:'120,220,255'}],
-    ['tornadofx',{f:[628,165,312,62,9],wall:80}],
+    ['patch',{layer:'trailerpark_sky',at:[360,90]}],
+    ['stormsmoke',{c:[624,140],r:200,flat:.3,dy:50,n:46,size:64,a:.38,cols:['48,56,56','62,72,70','40,42,52','70,66,80']}],
+    ['stormfx',{sky:[380,40,1000,250],every:260,chance:.9,skyA:.22,w:3.5}],
+    ['tornadofx',{f:[624,140,304,74,10],wall:120}],
+    ['stormsmoke',{c:[628,296],r:70,flat:.35,dy:20,n:24,size:34,a:.6,cols:['74,70,62','60,58,54','90,86,76']}],
     ['trailerfx',{zapper:[953,190],window:[103,160,165,245],funnel:[[560,168],[690,168],[650,240],[633,305],[616,305],[606,240]],chimes:[878,150]}]],
   attic:[
     ['atticfx',{"meta":{"c2":[1508,170,77,173,0,0],"c5":[1850,125,97,282,158,0],"c6":[1664,325,87,227,356,0],"c1":[1424,195,127,316,534,0],"c3":[1560,74,151,386,0,318],"c4":[1720,72,131,404,306,318],"m1":[810,165,69,102,572,318],"m2":[1094,161,77,129,714,318],"m3":[1152,165,85,137,0,724],"m4":[1227,232,109,191,174,724],"m5":[610,273,73,151,396,724],"chair":[1542,552,369,384,0,917]},"items":[["c2",1547,172,0.04,0.03,0],["c5",1900,127,0.045,0.027,1.3],["c6",1707,327,0.055,0.036,2.1],["c1",1487,197,0.038,0.029,0.7],["c3",1633,76,0.032,0.025,2.6],["c4",1783,74,0.034,0.026,4],["m1",844,167,0.07,0.04,0.4],["m2",1132,163,0.06,0.034,1.9],["m3",1190,167,0.058,0.032,3.1],["m4",1282,234,0.05,0.03,5],["m5",648,275,0.06,0.036,2.4],["chair",1740,918,0.075,0.047,0]],"eyes":[[1237,21,5],[1274,19,5],[787,56,5],[1738,68,15],[1922,71,14],[1152,86,5],[1690,88,5],[1987,375,13],[1885,459,15],[1293,530,7],[1321,531,5],[1311,597,5],[1186,738,8],[1201,743,13],[1216,739,5],[1122,777,16]],"win":[880,444],"spider":[1010,140]}],
@@ -5628,6 +5709,7 @@ Object.assign(ALIVE,{
     ['recordfx',{"tt":[[893,584,53,10],[1105,584,55,10],[445,612,28,6]],"neon":[790,205,1285,360],"word":[1105,210,1272,292],"spots":[[350,14],[479,102],[574,165],[1737,163]],"mixer":[[952,580],[968,580],[984,580],[1000,580],[1016,580],[1032,580]],"spk":[[1560,712,16],[1645,725,16],[1540,785,17],[1620,800,19],[1665,812,21],[1760,825,23]],"win":[[1505,240],[1880,80],[2048,60],[2048,905],[1860,800],[1505,720]]}]],
   block:[
     ['puddlemirror',{mask:'block_puddles',W:2048,H:1143,axis:818,top:822,a:.8}],
+    ['stormfx',{sky:[1150,0,2048,330],every:330,chance:.85,skyA:.3,w:5}],
     ['blockfx',{"wt":[[630,0,10,16,0,0],[623,3,7,7,11,0],[610,6,10,40,19,0],[620,12,10,32,30,0],[629,20,10,21,41,0],[686,51,7,9,52,0],[379,53,8,26,60,0],[695,54,8,9,69,0],[389,56,19,21,78,0],[684,81,21,17,98,0],[533,85,33,35,120,0],[696,94,7,7,154,0],[789,104,19,39,162,0],[532,107,33,36,182,0],[611,134,29,31,216,0],[531,136,33,29,246,0],[789,142,18,34,280,0],[258,147,8,9,299,0],[610,154,30,30,308,0],[273,158,13,8,339,0],[277,169,31,48,353,0],[267,173,12,7,385,0],[2025,174,7,7,398,0],[2034,174,7,6,406,0],[611,181,6,7,414,0],[610,187,9,25,421,0],[619,186,10,31,431,0],[254,188,17,10,442,0],[628,191,11,32,460,0],[376,203,45,39,472,0],[270,222,17,52,518,0],[253,224,16,44,536,0],[235,229,9,8,553,0],[288,229,17,47,563,0],[376,231,44,37,581,0],[922,237,10,15,626,0],[922,252,10,14,637,0],[974,257,17,19,648,0],[376,260,11,26,666,0],[387,264,32,21,678,0],[974,275,17,20,711,0],[401,280,9,11,729,0],[253,283,36,17,739,0],[288,294,15,11,776,0],[0,296,37,36,792,0],[921,299,11,15,830,0],[922,314,10,14,842,0],[0,331,37,36,853,0],[117,330,57,70,891,0],[0,369,35,33,949,0],[266,377,13,8,985,0],[271,380,35,53,0,71],[254,391,19,11,36,71],[786,392,19,37,56,71],[114,400,53,24,76,71],[372,405,47,31,130,71],[253,407,10,10,178,71],[813,415,8,15,189,71],[152,420,17,49,198,71],[134,423,17,43,216,71],[117,425,17,37,234,71],[785,428,8,8,252,71],[372,430,13,27,261,71],[790,430,14,14,275,71],[777,432,8,14,290,71],[813,433,16,14,299,71],[381,435,29,26,316,71],[266,439,18,24,346,71],[253,440,12,19,365,71],[396,440,22,27,378,71],[789,441,9,10,401,71],[285,444,17,23,411,71],[838,457,11,31,429,71],[829,459,6,7,441,71],[251,463,14,25,448,71],[266,465,18,26,463,71],[1129,464,6,14,482,71],[375,466,7,8,489,71],[285,469,17,26,497,71],[384,469,7,10,515,71],[391,470,13,14,523,71],[372,475,7,9,537,71],[401,474,11,13,545,71],[251,480,7,7,557,71],[1471,482,23,19,565,71],[786,492,11,10,589,71],[762,497,8,6,601,71],[416,503,6,7,610,71],[742,502,25,15,617,71],[1478,503,8,19,643,71],[1485,503,8,19,652,71],[718,511,15,43,661,71],[782,512,35,20,677,71],[831,513,7,6,713,71],[732,519,22,38,721,71],[593,521,7,6,744,71],[825,524,9,8,752,71],[790,530,7,6,762,71],[1191,530,6,7,770,71],[783,534,21,36,777,71],[714,555,8,12,799,71],[724,557,7,10,808,71],[732,559,9,8,816,71],[792,567,14,8,826,71],[733,569,8,8,841,71],[741,568,10,8,850,71],[750,568,6,7,861,71],[784,572,20,23,868,71],[802,577,6,20,889,71],[822,580,11,8,896,71],[805,586,6,8,908,71],[764,589,6,7,915,71],[712,595,21,9,922,71],[1666,597,8,7,944,71],[731,599,36,13,953,71],[1637,606,13,9,990,71],[783,608,33,15,0,125],[742,613,6,7,34,125],[715,614,8,7,41,125],[1617,615,8,7,50,125],[816,630,13,10,59,125],[816,631,22,16,73,125],[651,639,69,25,96,125],[815,643,10,8,166,125],[822,644,6,7,177,125],[825,644,13,9,184,125],[729,652,38,18,198,125],[781,659,36,17,237,125],[753,670,6,49,274,125],[731,672,21,40,281,125],[750,673,6,9,303,125],[805,676,7,13,310,125],[783,681,21,35,318,125],[750,683,6,9,340,125],[805,686,7,49,347,125],[611,701,10,13,355,125],[738,709,11,6,366,125],[747,710,9,8,378,125],[731,714,20,43,388,125],[783,717,21,24,409,125],[805,732,6,7,431,125],[786,739,15,18,438,125]],"wins":[[631,0,637,14],[611,7,617,43],[621,13,627,41],[413,21,420,31],[630,20,636,39],[380,53,385,76],[389,57,414,74],[684,80,703,100],[533,85,563,118],[790,106,805,140],[533,108,563,141],[742,127,753,140],[612,134,637,163],[532,136,562,163],[259,147,265,159],[611,155,637,181],[279,170,305,216],[619,187,626,214],[256,189,267,195],[611,188,616,210],[629,192,636,220],[377,204,418,239],[271,223,284,272],[254,224,266,265],[289,230,302,278],[377,231,418,265],[923,237,929,249],[923,252,929,264],[975,258,988,273],[377,260,384,284],[388,265,416,291],[975,276,988,292],[0,296,34,329],[922,300,929,312],[922,315,929,325],[0,331,34,364],[118,331,172,397],[0,370,32,399],[271,380,303,430],[812,387,834,450],[253,392,270,399],[786,393,802,427],[778,394,782,430],[115,400,166,421],[373,406,416,433],[251,408,261,416],[153,421,166,468],[135,424,148,464],[118,426,131,459],[786,429,802,441],[373,430,415,465],[773,432,783,469],[976,435,983,443],[252,440,262,457],[267,440,281,461],[286,444,299,465],[1760,456,1767,474],[840,458,845,483],[252,464,262,485],[267,466,281,489],[384,469,389,476],[286,470,299,493],[391,470,413,487],[732,478,739,490],[1738,479,1744,496],[1472,483,1491,498],[395,485,401,521],[1729,491,1733,505],[1749,492,1754,514],[441,494,448,500],[733,501,765,515],[405,504,412,529],[1473,504,1490,520],[711,506,754,560],[706,553,710,574],[1550,552,1565,572],[715,555,719,568],[724,557,729,565],[1031,585,1040,595],[531,595,562,616],[1385,616,1402,627],[650,639,718,661],[1358,648,1374,673],[545,653,558,667],[406,672,413,683],[388,696,407,712],[1232,700,1255,716],[1555,701,1564,720],[660,705,666,714],[1319,711,1327,720],[660,716,669,731],[579,729,588,750],[659,740,664,747],[1067,775,1082,788],[901,794,909,820],[706,805,721,811],[725,806,737,813],[844,814,884,820]],"lamps":[[966,526],[1622,494]],"moon":[1461,115],"rac":[1868,730,124,92],"rim":820,"eyes":[[1910,784],[1945,781]],"laundry":[380,435,150,150],"laundry2":[1410,330,90,40],"ant":[[1932,143],[2010,150],[1700,140]]}],
     ['moths',{at:[[966,526],[1622,494]],n:5}]],
   lowrider:[
@@ -5685,7 +5767,7 @@ Object.assign(ALIVE,{
   drivein2:[
     ['puddletint',{mask:'drivein2_puddles',W:2048,top:900,a:.55,rgb:'10,12,18',gather:2400}],['puddlemirror',{mask:'drivein2_puddles',W:2048,H:1156,axis:1010,top:900,a:.75,gather:2400}],
     ['stormfx',{sky:[0,0,2048,300],every:400,chance:.85,skyA:.25}],
-    ['homelitfx',{"cars":[[72,882,-1,300],[481,877,-1,420],[655,862,-1,380],[1137,851,-1,460],[1249,857,-1,520],[1444,877,-1,560],[1679,877,-1,600],[1813,877,-1,600]]}],
+    ['homelitfx',{"cars":[[72,882,0],[481,877,0],[655,862,0],[1137,851,-1,460],[1249,857,-1,520],[1444,877,-1,560],[1679,877,-1,600],[1813,877,-1,600]]}],
     ['ambfx',{"screen":[598,312,1272,664],"glows":[[1450,105,110,"235,240,255",0.12,0],[1765,700,160,"255,200,120",0.2,2]],"moths":[1765,700],"ff":[[0,700,2048,950],6]}]],
   deserthwy:[
     ['puddletint',{mask:'deserthwy_puddles',W:2048,top:880,a:.55,rgb:'10,10,18',gather:2400}],['puddlemirror',{mask:'deserthwy_puddles',W:2048,H:1156,axis:690,top:880,a:.75,gather:2400}],
@@ -5700,27 +5782,31 @@ Object.assign(ALIVE,{
   summercamp:[
     ['ripple',{x0:0,x1:815,y0:594,y1:676,amp:2.6,sp:.07,glints:26,ga:.4,rgb:'210,225,255'}],['ripple',{x0:1180,x1:2048,y0:594,y1:676,amp:2.6,sp:.07,glints:26,ga:.4,rgb:'210,225,255'}],
     ['bogfx',{water:[150,600,800,700],clear:1}],['bogfx',{water:[1190,600,1650,700],clear:1}],
-    ['homelitfx',{"wins":[[445,512,470,540],[495,512,518,540,"lamp"],[840,524,862,546],[1088,530,1110,548,"tv"],[1430,512,1455,540],[1475,512,1500,540,"lamp"]],"porch":[[470,560,10],[1460,560,10]]}],
+    ['homelitfx',{"layer":"summercamp_wins","ly":480,"wins":[[458,508,499,543,"lamp"],[628,521,644,540],[889,550,903,566],[1130,557,1138,580,"lamp"],[1450,525,1489,559]]}],
     ['ambfx',{"glows":[[1023,95,150,"235,240,255",0.14,0],[345,800,110,"255,140,50",0.2,1]],"flames":[[345,815,40],[325,825,28],[368,822,26]],"sparks":[345,790,120],"smoke":[345,720],"ripples":[[420,640,1650,780],8],"fog":[480,700,"180,185,200",0.1],"ff":[[0,600,2048,900],8],"ffc":"200,220,255"}]],
   quietstreet:[
     ['puddletint',{mask:'quietstreet_puddles',W:2048,top:900,a:.55,rgb:'12,14,20',gather:2400}],['puddlemirror',{mask:'quietstreet_puddles',W:2048,H:1156,axis:830,top:900,a:.75,gather:2400}],
     ['stormfx',{sky:[0,0,2048,380],every:360,chance:.9,skyA:.26}],
     ['homelitfx',{"wins":[[900,402,962,496],[1032,402,1094,496,"lamp"],[906,577,962,673,"tv"],[1167,577,1224,673],[53,554,115,640],[268,569,297,648,"lamp"],[1807,554,1843,640],[1946,549,2012,640,"tv"]],"porch":[[1118,603,26],[980,603,22],[188,535,20],[1855,535,20]]}],
     ['smoke',{x:1024,y:860,n:14,rate:.002,spread:2000,rise:220,size:220,a:.16,rgb:'170,175,190',wind:.3}],['smoke',{x:600,y:720,n:8,rate:.0025,spread:900,rise:180,size:160,a:.14,rgb:'160,165,180',wind:-.2}],
-    ['ambfx',{"glows":[[1650,450,160,"240,240,225",0.2,2],[1650,450,26,"255,255,240",0.6,2],[1398,105,110,"235,240,255",0.12,0]],"moths":[1650,450],"fog":[600,860,"190,195,210",0.2],"bats":[1100,170],"crows":1}]],
+    ['streetlamp',{at:[1650,452,880],w:230,rgb:"235,240,225"}],
+    ['ambfx',{"glows":[[1398,105,110,"235,240,255",0.12,0]],"fog":[600,860,"190,195,210",0.2],"bats":[1100,170],"crows":1}]],
   deadacre:[
     ['puddletint',{mask:'deadacre_puddles',W:2048,top:900,a:.55,rgb:'14,10,12',gather:2400}],['puddlemirror',{mask:'deadacre_puddles',W:2048,H:1156,axis:880,top:900,a:.75,gather:2400}],
     ['stormfx',{sky:[0,0,2048,600],every:170,chance:.95,skyA:.28,w:6}],
     ['ambfx',{"glows":[[825,98,150,"255,60,40",0.18,0]],"spin":[1430,282,112,-0.012],"bats":[1000,200],"fog":[600,880,"170,170,180",0.13],"crows":2}],['ambfx',{"bats":[1500,180]}]],
   bonealtar:[
+    ['candlefx',{c:[[888,610,26],[935,586,34],[977,605,24],[1088,600,26],[1113,600,24],[1151,584,34]]}],
     ['puddletint',{mask:'bonealtar_puddles',W:2048,top:900,a:.55,rgb:'14,10,12',gather:2400}],['puddlemirror',{mask:'bonealtar_puddles',W:2048,H:1156,axis:880,top:900,a:.75,gather:2400}],
     ['stormfx',{sky:[0,0,2048,560],every:300,chance:.9,skyA:.25}],
-    ['ambfx',{"glows":[[740,140,140,"255,70,50",0.18,0],[1020,600,200,"255,190,120",0.18,1]],"flames":[[888,605,26],[935,580,34],[977,600,24],[1088,595,26],[1113,595,24],[1151,578,34]],"fog":[620,900,"160,160,170",0.12],"crows":1}]],
+    ['ambfx',{"glows":[[740,140,140,"255,70,50",0.18,0],[1020,600,200,"255,190,120",0.18,1]],"fog":[620,900,"160,160,170",0.12],"crows":1}]],
   gravegate:[
+    ['ambfx',{"bats":[1100,160],"crows":3}],
     ['puddletint',{mask:'gravegate_puddles',W:2048,top:900,a:.6,rgb:'14,16,24',gather:2400}],['puddlemirror',{mask:'gravegate_puddles',W:2048,H:1156,axis:880,top:900,a:.7,gather:2400}],
     ['stormfx',{sky:[0,0,2048,560],every:150,chance:.95,skyA:.32,w:7,flash:.9}],['stormfx',{sky:[300,0,1800,500],every:230,chance:.8,skyA:.2,w:4}],
     ['ambfx',{"glows":[[1168,72,120,"225,230,255",0.14,0]],"fog":[600,950,"185,190,205",0.14],"crows":1,"ff":[[300,640,1800,900],6],"ffc":"150,200,255"}]],
   deadwood:[
+    ['smoke',{x:1024,y:860,n:16,spread:2100,rise:320,size:230,a:.16,rate:.0018,wind:.35,rgb:'150,160,180'}],['smoke',{x:700,y:760,n:10,spread:1400,rise:260,size:180,a:.13,rate:.0022,wind:-.25,rgb:'130,140,160'}],
     ['puddletint',{mask:'deadwood_puddles',W:2048,top:900,a:.55,rgb:'10,12,20',gather:2400}],['puddlemirror',{mask:'deadwood_puddles',W:2048,H:1156,axis:880,top:900,a:.75,gather:2400}],
     ['stormfx',{sky:[0,0,2048,620],every:300,chance:.9,skyA:.24}],
     ['ambfx',{"glows":[[1012,440,330,"220,230,255",0.16,0]],"fog":[650,930,"180,195,225",0.12],"crows":3,"bats":[1012,420]}]],
@@ -5729,296 +5815,32 @@ Object.assign(ALIVE,{
     ['stormfx',{sky:[150,0,1900,420],every:460,chance:.7,skyA:.2,rgb:'255,190,180'}],
     ['ambfx',{"glows":[[805,102,170,"255,60,40",0.2,0],[1210,660,90,"255,200,120",0.4,2],[1210,660,22,"255,240,200",0.7,2]],"fog":[600,900,"170,170,175",0.13],"crows":1,"moths":[1210,660]}]],
   foresttrail:[
+    ['puddletint',{mask:'foresttrail_puddles',W:2048,top:900,a:.5,rgb:'8,10,20',gather:2400}],['puddlemirror',{mask:'foresttrail_puddles',W:2048,H:1156,axis:880,top:900,a:.75,gather:2400}],
+    ['stormfx',{sky:[820,0,1300,300],every:300,chance:.9,skyA:.35,w:5,rgb:'200,215,255'}],
     ['nightfx',{"moon":[1060,70],"sky":[860,0,1260,260],"shrooms":[[1135,845,16],[1210,830,12],[1905,720,18],[1955,700,14],[2010,690,14],[1880,745,12],[150,860,14]]}],
     ['ambfx',{"ff":[[100,250,1950,980],46],"ffc":"200,255,140","bats":[1050,200]}]],
   lookout:[
-    ['lookoutfx',{"sun":[1470,600],"win":[1690,640,38,34],"fire":[968,785]}],
-    ['ambfx',{"glows":[[980,560,360,"255,190,110",0.16,0],[968,780,80,"255,120,40",0.3,1]],"flames":[[968,785,40],[945,790,28],[992,790,28]],"sparks":[968,760,120],"smoke":[1645,420],"birds":1}]],
+    ['lookoutfx',{"sun":[1470,600],"fire":[968,785]}],
+    ['homelitfx',{"layer":"lookout_win","ly":640,"wins":[[1605,655,1656,704,"lamp"]]}],
+    ['campfirefx',{fire:[968,792,1.7]}],
+    ['ambfx',{"glows":[[980,560,360,"255,190,110",0.16,0],[968,780,80,"255,120,40",0.3,1]],"sparks":[968,760,120],"smoke":[1645,420],"birds":1}]],
   moonshine:[
+    ['campfirefx',{fire:[430,706,2.1]}],
     ['puddletint',{mask:'moonshine_puddles',W:2048,top:900,a:.55,rgb:'12,10,10',gather:2400}],['puddlemirror',{mask:'moonshine_puddles',W:2048,H:1156,axis:880,top:900,a:.75,gather:2400}],
     ['stormfx',{sky:[300,0,2048,520],every:340,chance:.85,skyA:.22}],
-    ['ambfx',{"glows":[[410,640,260,"255,140,50",0.24,1],[410,700,380,"255,150,60",0.12,1]],"flames":[[390,640,110],[430,650,90],[370,670,70]],"sparks":[410,560,220],"smoke":[970,350],"ff":[[500,300,2048,800],12]}]],
+    ['ambfx',{"glows":[[410,640,260,"255,140,50",0.24,1],[410,700,380,"255,150,60",0.12,1]],"sparks":[410,560,220],"smoke":[970,350],"ff":[[500,300,2048,800],12]}]],
   trailerclearing:[
     ['puddletint',{mask:'trailerclearing_puddles',W:2048,top:900,a:.55,rgb:'14,12,12',gather:2400}],['puddlemirror',{mask:'trailerclearing_puddles',W:2048,H:1156,axis:610,top:900,a:.75,gather:2400}],
     ['homelitfx',{"wins":[[662,352,775,432],[880,352,968,432,"tv"],[1178,352,1270,432,"lamp"],[1050,360,1090,400]],"porch":[[1135,330,20]]}],
     ['ambfx',{"glows":[[1610,650,90,"255,110,40",0.3,1],[1700,230,260,"255,170,100",0.14,0]],"sparks":[1610,640,120],"smoke":[1610,620],"ff":[[0,400,2048,900],12]}]],
   campfire:[
+    ['dim',{at:[1020,560,250,320],rgb:'120,60,30'}],['campfirefx',{fire:[1020,800,3.6]}],['campfirefx',{fire:[920,808,2.3]}],['campfirefx',{fire:[1120,808,2.3]}],
     ['puddletint',{mask:'campfire_puddles',W:2048,top:900,a:.55,rgb:'12,12,20',gather:2400}],['puddlemirror',{mask:'campfire_puddles',W:2048,H:1156,axis:880,top:900,a:.75,gather:2400}],
-    ['ambfx',{"glows":[[1020,700,340,"255,140,50",0.22,1],[1020,860,460,"255,150,60",0.14,1],[1305,125,110,"255,250,220",0.15,0]],"flames":[[930,780,140],[1020,760,220],[1110,780,140],[980,690,110],[1070,700,110]],"sparks":[1020,620,320],"smoke":[1020,420],"ff":[[0,560,2048,900],10]}]],
+    ['ambfx',{"glows":[[1020,700,340,"255,140,50",0.22,1],[1020,860,460,"255,150,60",0.14,1],[1305,125,110,"255,250,220",0.15,0]],"sparks":[1020,620,320],"smoke":[1020,420],"ff":[[0,560,2048,900],10]}]],
   bonfire:[
-    ['ambfx',{"glows":[[1040,620,320,"255,140,50",0.22,1],[1040,760,420,"255,150,60",0.14,1],[1380,150,90,"255,250,220",0.15,0]],"bulbs":[[566,287],[770,320],[460,265],[668,305],[1583,287],[28,283],[871,330],[1286,332],[1684,263],[1384,321],[268,208],[358,237],[1189,338],[189,230],[1882,199],[1782,233],[1985,159],[341,316],[279,264],[2023,350],[114,263],[412,350],[1482,306],[1950,354],[481,365],[1882,344],[1865,63],[1755,336],[1693,364],[1824,321],[1625,383],[671,351],[544,361],[736,375],[806,393],[1560,387],[1260,397],[1193,407],[1325,382],[597,344],[1500,379],[1450,363],[1386,361],[116,25],[875,404],[1589,141],[620,118],[280,335],[599,63],[858,146],[285,47],[708,236],[1874,271],[155,373]],"flames":[[960,700,120],[1040,690,170],[1120,705,120],[1000,620,90],[1085,630,90]],"sparks":[1040,560,260],"smoke":[1040,420],"ff":[[0,560,2048,760],10]}]],
-  lakedock:[
-    ['ripple',{x0:0,x1:1420,y0:528,y1:606,amp:4.5,sp:.08,glints:46,ga:.5,rgb:'255,210,160'}],['ripple',{x0:1340,x1:1760,y0:600,y1:716,amp:3.5,sp:.07,glints:14,ga:.4,rgb:'255,200,150'}],['ripple',{x0:0,x1:92,y0:610,y1:900,amp:3,sp:.06,glints:8,ga:.4,rgb:'255,200,150'}],
-    ['campfirefx',{fire:[1045,792,1.55]}],
-    ['ambfx',{"glows":[[1045,490,240,"255,190,120",0.2,0],[1045,760,150,"255,150,60",0.22,1]],"sparks":[1045,700,120],"smoke":[1045,600],"shimmer":[1045,545,900,110],"ripples":[[0,560,1000,900],16],"ff":[[1300,560,2048,900],8]}]],
-  motelpool:[
-    ['ambfx',{"neon":[[950,88,1085,88,"255,110,230",1],[150,30,230,50,"255,110,230",0.6]],"ripples":[[400,700,1650,740],6]}]],
-  logcabin:[
-    ['ambfx',{"glows":[[962,505,220,"255,200,120",0.22,2],[962,505,40,"255,240,200",0.6,2],[815,30,120,"220,230,255",0.12,0]],"ff":[[0,450,2048,950],16],"moths":[962,505]}]],
-  bayou:[
-    ['bogfx',{water:[220,598,1660,772]}],
-    ['puddletint',{mask:'bayou_puddles',W:2048,top:900,a:0.6,rgb:'16,14,8',gather:2400}],['puddlemirror',{mask:'bayou_puddles',W:2048,H:1156,axis:860,top:900,a:.7,gather:2400}],
-    ['ambfx',{"glows":[[1100,250,500,"255,180,120",0.12,0]],"ff":[[0,450,2048,950],14],"ripples":[[300,640,1600,800],10],"birds":1}]],
-  nashville:[
-    ['nashfx',{"bulbs":[[1575,15],[571,30],[1498,42],[650,58],[729,78],[1340,86],[456,100],[808,103],[1264,109],[517,119],[881,121],[1185,126],[563,139],[1103,140],[606,154],[1009,157],[1123,165],[659,167],[731,170],[1195,174],[420,177],[1632,180],[1269,181],[781,182],[493,181],[640,184],[712,183],[1341,186],[1486,191],[784,209],[845,223],[1479,236],[907,237],[575,243],[1430,246],[967,249],[1033,256],[1095,263],[1325,261],[1273,265],[1155,265],[1213,263],[629,267],[1308,279],[689,288],[1261,289],[1206,302],[793,308],[1153,311],[845,318],[1099,319],[896,324],[1043,324],[992,327],[945,327],[725,333],[1310,341],[770,343],[1068,346],[1262,345],[816,349],[1118,350],[1167,349],[863,352],[1012,358]],"cans":[[828,410,"255,90,220"],[900,410,"90,160,255"],[965,410,"255,90,220"],[1080,410,"255,90,220"],[1145,410,"90,160,255"],[1218,410,"255,90,220"]],"pink":[0,0,780,700],"blue":[1270,0,2048,700]}]],
-  honkytonk:[
-    ['honkyfx',{"bulbs":[[519,18],[2033,29],[192,36],[1506,37],[393,50],[1437,85],[57,89],[1181,94],[850,101],[1286,108],[1349,110],[1982,126],[1128,134],[902,137],[682,137],[761,145],[971,163],[1057,165],[1273,181],[1895,193],[691,195],[1619,201],[1325,222],[1663,224],[1806,233],[1567,233],[1730,240],[1391,246],[1479,252]],"sign":[100,0,640,320],"star":[900,160,1140,330],"juke":[1720,300,2048,820],"rec":[1838,428]}]],
-  skatepark:[
-    ['skatefx',{"drips":[[1018,602,"20,15,20"],[1046,606,"20,15,20"],[1213,656,"20,15,20"],[1298,630,"235,60,140"],[1334,642,"235,60,140"],[1462,585,"250,200,40"]],"roll":[300,1750,800]}]],
-  tacolot:[
-    ['homelitfx',{"wins":[[150,398,300,505,"always"],[312,404,346,468,"always"]],"porch":[[225,388,24],[150,392,16]]}],
-    ['tacofx',{"sun":[1560,320],"bulbs":[[1447,379],[1457,362],[1476,391],[1478,362],[1494,371],[1518,349],[1544,403],[1548,361],[1569,334],[1596,408],[1608,339],[1671,308],[1681,403],[1745,415],[1751,300],[1752,445],[1757,385],[1821,365],[1832,325],[1843,393],[1844,244],[1868,423],[1916,379],[1917,330],[1922,425],[1957,182],[1967,421],[1985,285],[1990,350],[2043,407]],"vents":[[285,238],[520,288]],"grill":[430,480],"flies":[1840,690]}]],
-  chapel:[
-    ['rainpane',{at:[470,110,220,385],n:34}],['rainpane',{at:[905,110,255,385],n:38}],['rainpane',{at:[1355,110,235,385],n:34}],
-    ['stormfx',{sky:[440,100,1620,500],clip:[[470,110,690,495],[905,110,1160,495],[1355,110,1590,495]],every:380,chance:.9,skyA:.55,w:4,flash:.45,beams:[[470,690,495,900,-.4],[905,1160,495,900,-.4],[1355,1590,495,900,-.4]]}],
-    ['chapelfx',{"wins":[[470,690],[905,1160],[1355,1590]],"wtop":110,"wbot":495,"floor":900,"slant":-0.4,"flames":[[845,548,18],[1195,557,18],[830,606,12],[862,601,12],[1142,624,12],[1170,617,12],[105,408,14],[737,790,16],[716,822,14],[50,838,14],[104,858,18],[150,880,18],[160,916,18],[1902,895,16],[1934,882,18],[1947,908,20],[1900,930,16]]}]],
-  cluballey:[
-    ['puddletint',{mask:'cluballey_puddles',W:2048,top:705,a:.3}],
-    ['puddlemirror',{mask:'cluballey_puddles',W:2048,H:1156,axis:700,top:705,a:.75}],
-    ['cluballeyfx',{"neon":[[340,20],[1545,70],[1660,20],[600,200],[1450,210]],"walk":[260,180,1850,275],"drips":[[480,272,712],[760,268,700],[1010,270,705],[1240,268,700],[1500,272,712],[1700,268,712]],"rat":[180,1850,712]}],
-    ['newsscraps',{W:2048,y0:760,y1:1120,n:2}]],
-  trainyard:[
-    ['puddletint',{mask:'trainyard_puddles',W:2048,top:735,a:.3}],
-    ['puddlemirror',{mask:'trainyard_puddles',W:2048,H:1156,axis:720,top:735,a:.75}],
-    ['yardfx',{"floods":[[200,80],[275,110],[1815,120],[1903,90]],"signals":[[[72,195],[72,230]],[[295,237],[295,274],[295,312]],[[274,420],[274,457]]],"head":[[1517,429],[1517,442]],"ditch":[[1442,575],[1600,580]],"stack":[1610,410]}],
-    ['newsscraps',{W:2048,y0:780,y1:1120,n:2}]],
-  oldmill:[
-    ['millrays',{"bays":[[460,760],[850,1170],[1255,1580],[1675,1760]],"top":228,"floor":870,"slant":-0.45}],['kickdust',{rgb:'215,190,150'}],
-    ['millfx',{"bays":[[460,760],[850,1170],[1255,1580],[1675,1760]],"top":228,"floor":870,"slant":-0.45}]],
-  platform:[
-    ['puddletint',{mask:'platform_puddles',W:2048,top:705,a:.3}],
-    ['puddlemirror',{mask:'platform_puddles',W:2048,H:1156,axis:705,top:705,a:.7}],
-    ['platformfx',{"tubes":[[250,62,550,62],[850,45,1240,45],[1508,45,1867,45],[358,133,642,133],[975,133,1183,133],[1433,133,1700,133]],"bad":4,"tunnels":[[110,470,170,240],[1950,470,170,240]],"drips":[[600,170,735],[1100,160,760],[1500,165,745],[1840,175,720]]}],
-    ['newsscraps',{W:2048,y0:720,y1:1100,n:3}]],
-  nightstreet:[
-    ['puddletint',{mask:'nightstreet_puddles',W:2048,top:820,a:.35}],
-    ['puddlemirror',{mask:'nightstreet_puddles',W:2048,H:1156,axis:770,top:820,a:.75}],
-    ['streetfx',{"lamp":[1125,68],"pink":[[0,219,85,219],[85,219,85,245],[85,245,0,245],[30,150,30,215]],"blue":[[1785,268,2048,268],[1950,250,1950,268]],"steam":[760,840]}],
-    ['newsscraps',{W:2048,y0:830,y1:1120,n:3}]],
-  courtyard:[
-    ['puddletint',{mask:'courtyard_puddles',W:2048,top:735,a:.35}],
-    ['puddlemirror',{mask:'courtyard_puddles',W:2048,H:1156,axis:735,top:735,a:.75}],
-    ['courtyardfx',{"lamp":[1019,52],"tv":[1225,200,1270,272],"drips":[[470,412,772],[560,410,772],[640,414,775],[600,108,772],[1560,386,762],[1640,389,760],[1720,386,758],[1775,384,756]],"spout":[1805,668,762]}],
-    ['newsscraps',{W:2048,y0:780,y1:1120,n:3}]],
-  freakoff:[
-    ['freakfx',{"sign":[720,30,1250,580],"top":[860,60,1110,190],"off":[890,420,1080,520],"bottle":[920,150,1060,440],"dots":[[748,290],[749,275],[749,261],[752,247],[757,231],[763,215],[768,202],[773,190],[780,178],[789,165],[797,154],[805,143],[815,132],[827,121],[835,114],[839,111],[861,95],[873,88],[885,83],[897,78],[908,73],[921,69],[933,66],[946,63],[959,61],[971,61],[984,61],[997,61],[1011,62],[1024,64],[1036,67],[1048,71],[1060,75],[1072,79],[1083,85],[1095,91],[1106,97],[1126,112],[1138,123],[1148,133],[1156,141],[1164,152],[1170,159],[1176,169],[1184,180],[1198,179],[1192,193],[1205,193],[1197,205],[1203,218],[1214,214],[1207,232],[1220,228],[1224,242],[1211,247],[1214,261],[1216,275],[1218,290],[1219,306],[1218,321],[1217,336],[1214,351],[1225,365],[1224,369],[1211,366],[1222,377],[1206,380],[1202,395],[1197,408],[1190,421],[1182,435],[1174,447],[1167,459],[1158,469],[1148,480],[1139,490],[1128,500],[1119,504],[1108,512],[1095,520],[1083,526],[1071,533],[1057,537],[1043,542],[1031,545],[1016,548],[1001,549],[988,550],[974,550],[961,549],[948,548],[934,544],[922,541],[895,533],[882,527],[871,521],[860,514],[849,506],[839,499],[826,489],[816,478],[808,469],[798,458],[791,446],[783,434],[777,421],[770,408],[764,394],[758,380],[754,365],[751,351],[747,335],[747,320],[747,305]],"ring":[985,305],"shelf":[130,230,470,930],"wallL":[460,240,720,900],"wallR":[1240,0,1600,900],"oil":[1580,60,2048,960],"rings":[60,870,220,1030],"drip":[1067,380,470],"alien":[1780,575],"flames":[[312,190,26],[357,186,24],[404,195,24],[14,858,30],[75,835,30],[1596,686,16],[1629,678,18],[1667,684,16]]}]],
-  backroom:[
-    ['backroomfx',{"sign":[700,0,1300,340],"eyes":[[948,175],[1052,175]],"nose":[1000,215],"arch":[690,340,1310,870],"shelf":[0,0,690,1000],"right":[1300,0,2048,1000],"floor":[0,860,2048,1156],"ball":[1000,490,66],"flames":[[16,878,48],[81,948,24],[1337,614,18],[1373,597,20],[1420,590,16],[1946,1002,36],[2040,955,40]]}]],
-  clownclub:[
-    ['clownfx',{"floor":{"xv":1002.6,"yv":606.4,"ref":880,"L":[387,522,648,770,894,1019,1145,1270,1399,1525,1659,1785],"R":[869,902,941.5,992.5,1063,1160]},"ball":[1017,310,58],"pole":[1017,362,721],"neon":[[924,95,922,215,1],[1311,88,1194,224,1],[1761,297,2048,233,1],[1767,228,2048,172,0.5],[1572,458,2048,403,1],[1767,472,2048,441,0.8]],"bulbs":[[642,559],[661,547],[684,532],[698,510],[715,513],[739,531],[761,540],[792,545],[829,541],[859,530],[886,510],[908,515],[922,533],[936,546],[956,556],[977,563],[996,565],[1048,561],[1068,555],[1086,545],[1105,532],[1128,511],[1151,504],[1188,539],[1217,546],[1247,543],[1269,532],[1290,514],[1303,496]],"bulbs2":[[731,467],[741,469],[753,471],[761,470],[776,468],[784,457],[791,456],[815,471],[826,471],[839,471],[863,465],[874,462],[884,456],[924,470],[948,476],[966,472],[976,468],[983,464],[1070,475],[1085,470],[1094,463],[1105,460],[1168,476],[1178,467],[1197,462],[1207,461],[1218,463],[1225,466],[1241,471],[1274,470],[1298,472],[1310,465]],"glasses":[[1723,574,592],[1863,572,592],[1892,577,597],[1946,575,596]]}],
-    ['followspot',{"rgb":"255,110,230","src":[[800,170],[1240,170]],"w":120,"a":.17}]],
-  afterparty:[
-    ['partyfx',{"bulbs":[[166,70],[220,143],[272,175],[325,168],[382,110],[401,52],[451,88],[514,129],[648,190],[717,178],[776,131],[836,221],[840,82],[897,135],[936,160],[981,213],[999,183],[1054,193],[1110,177],[1154,218],[1186,143],[1261,97],[1301,197],[1325,45],[1372,77],[1404,105],[1427,118],[1487,101],[1555,50]],"flick":[6,17,25],"woofers":[[1645,215,52],[1625,470,62],[1660,110,22]],"lamp":[60,680],"drips":[[780,535,615],[1033,515,600],[1183,555,630]]}]],
-  velvet:[
-    ['velvetfx',{"cans":[[694,132,"255,90,210"],[861,110,"190,110,255"],[1205,110,"255,90,210"],[1355,132,"190,110,255"],[889,199,"190,110,255"],[1167,193,"255,90,210"],[672,182,"255,90,210"],[1372,182,"190,110,255"]],"pole":[1022,115,575],"pool":[1022,578],"neon":[[330,272,590,272],[1460,272,1580,272],[1592,262,2048,178]],"barbox":[1618,540,1940,735],"shelf":[1760,300,2048,500],"recs":[[1748,512],[1935,522]],"win":[[740,345],[860,305],[1150,350],[1250,345],[1300,320],[960,335]],"bucket":[370,535],"axis":745,"stage":[760,1290,520,600],"ceil":[[110,30],[300,24],[480,30],[1560,30],[1740,24],[1920,30],[200,60],[1840,60],[400,70],[1640,70],[780,40],[1260,40]],"leds":[[[600,602],[1445,602]],[[600,706],[1445,706]],[[0,750],[2048,750]],[[580,88],[1460,88]],[[160,488],[560,488]],[[587,100],[587,600]],[[1459,100],[1459,600]],[[1600,262],[2048,176]],[[1596,536],[1952,536]],[[1596,536],[1596,674]],[[1596,674],[1952,754]],[[1952,536],[1952,754]],[[1952,522],[2048,522]]]}],
-    ['fogsheet',{y0:300,y1:600,n:12,a:.06,rgb:'220,140,230',sp:.15,rx:420,ry:60}],
-    ['followspot',{rgb:'255,80,200',src:[[300,24],[1740,24]],w:150,a:.2}]],
-  inferno:[
-    ['infernofx',{"eyes":[[956,319],[1087,319]],"braz":[[668,402],[1369,410]],"candles":[[60,385],[95,360],[128,382],[355,400],[385,370],[412,392]],"cage":[1560,1820,0,400,1690],"pent":[1024,642,380,82],"poles":[790,1259],"ceil":[[120,10],[330,18],[520,8],[700,20],[1340,20],[1520,8],[1720,18],[1920,10],[230,40],[1820,40],[880,10],[1160,10]],"leds":[[[306,806],[1735,806]],[[306,806],[0,915]],[[1735,806],[2048,900]],[[1530,515],[2048,530]],[[587,62],[587,622]],[[1459,62],[1459,622]]],"rim":[1020,628,357,66],"rim2":[1020,700,360,70]}],
-    ['fogsheet',{y0:700,y1:900,n:12,a:.08,rgb:'140,70,60',sp:.2,rx:500,ry:40}],
-    ['followspot',{rgb:'255,20,20',src:[[330,18],[1720,18]],w:150,a:.24}]],
-  playhouse:[
-    ['playfx',{"parts":{"xxx":[0,0,600,215,730,55],"tt":[0,217,560,30,760,20],"tb":[0,249,500,28,800,280],"tr":[0,279,180,80,1820,250],"tl":[0,361,250,30,420,50],"trr":[0,393,320,30,1400,50],"tc":[0,425,160,60,1760,0],"shine":[0,489,420,210,640,300,840,420],"cuffs":[0,701,360,600,1420,100]},"toys":[[664,719,312,508,694],[719,765,312,508,744],[765,808,312,508,786],[808,851,312,508,830],[851,894,312,508,872],[894,940,312,508,917],[940,984,312,508,962],[984,1026,312,508,1006],[1026,1068,312,508,1046],[1068,1112,312,508,1090],[1112,1154,312,508,1134],[1154,1196,312,508,1174],[1196,1238,312,508,1218],[1238,1276,312,508,1258],[1276,1312,312,508,1293],[1312,1348,312,508,1330],[1348,1384,312,508,1365],[1384,1416,312,508,1402],[1416,1452,312,508,1430],[675,716,508,705,697],[716,752,508,705,734],[752,786,508,705,770],[786,818,508,705,802],[818,856,508,705,834],[856,899,508,705,878],[899,940,508,705,920],[940,976,508,705,960],[976,1014,508,705,992],[1279,1314,508,705,1301],[1314,1342,508,705,1327],[1342,1368,508,705,1356],[1368,1388,508,705,1380],[1388,1409,508,705,1396],[1409,1444,508,705,1422]],"chains":[[0,150,30,560]],"spots":[[240,6,"255,90,200",-0.18],[640,6,"185,90,255",0.12],[1420,6,"255,90,200",-0.1],[1830,6,"185,90,255",0.2]],"lava":[1262,646],"inc":[1022,640]}],
-    ['fogsheet',{y0:820,y1:1000,n:12,a:.09,rgb:'150,90,200',sp:.18,rx:520,ry:40}]],
-  huntspoint:[
-    ['puddletint',{mask:'huntspoint_puddles',W:2048,top:690,a:.4}],
-    ['puddlemirror',{mask:'huntspoint_puddles',W:2048,H:1156,axis:690,top:690,a:.8}],
-    ['huntsfx',{"bulbs":[[301,1,9],[297,16,25],[1846,12,9],[1849,25,23],[438,51,9],[435,66,24],[1740,56,9],[1743,70,23],[577,97,8],[1618,99,8],[575,111,23],[1621,112,22],[151,119,17],[1935,131,13],[722,146,26],[1482,134,8],[1484,147,21],[1342,157,8],[881,158,7],[426,169,16],[1343,171,23],[880,173,22],[183,174,17],[1052,172,9],[1201,170,8],[1202,184,23],[1052,185,21],[1909,185,17],[490,199,16],[1623,200,13],[562,226,15],[1555,227,14],[1864,227,14],[353,226,11],[1769,237,14],[1809,246,15],[625,247,16],[326,248,13],[1488,250,15],[296,257,15],[695,267,15],[1409,272,15],[777,285,15],[1327,290,17],[664,296,11],[865,299,16],[1241,302,15],[956,309,16],[1153,310,17],[1413,309,10],[1058,314,16],[709,314,12],[1359,328,10],[758,329,11],[811,344,11],[705,345,9],[1301,345,10],[1357,350,8],[867,356,11],[1238,357,11],[750,363,9],[925,365,10],[1176,366,11],[1315,367,8],[987,371,10],[1112,372,11],[274,371,6],[1050,373,11],[264,378,8],[796,378,9],[1273,382,8],[746,384,7],[846,391,10],[1232,392,8],[780,397,6],[895,400,9],[1190,403,12],[946,408,9],[1145,407,8],[815,409,7],[996,411,9],[1096,411,9],[1047,413,9],[1151,415,6],[851,418,7],[1114,422,6],[888,425,6],[1076,427,7],[925,430,7],[1037,432,7],[961,432,6],[999,433,7],[848,446,3],[858,445,3],[983,468,4],[928,469,4]],"glints":[[403,760],[414,767],[848,760],[852,760],[1125,762],[1439,764],[1457,760],[903,762],[1131,763],[1381,766],[441,766],[703,766],[866,765],[1170,767],[567,768],[600,770],[637,768],[450,772],[460,773],[729,774],[669,779],[683,778],[1478,784],[1734,788],[1437,789],[450,787],[762,786],[852,788],[863,788],[592,788],[1638,794],[870,791],[1488,791],[1319,792],[1393,792],[861,794],[1461,798],[1724,796],[1741,795],[667,797],[706,797],[865,798],[1484,803],[1706,801],[872,803],[577,807],[589,806],[601,807],[642,804],[567,808],[1696,807],[594,808],[1645,809],[875,810],[377,814],[534,816],[1206,813],[875,815],[963,818],[1316,818],[625,821],[1212,824],[1634,820],[1641,822],[1162,822],[1171,822],[1319,829],[1613,826],[1629,822],[1051,827],[1169,826],[1635,829],[1170,829],[1529,829],[430,832],[442,832],[1281,831],[1527,831],[467,835],[471,836]],"hook":[878,918,40,380],"heads":[[703,673],[1512,632],[1680,642]],"eyes":[[150,500],[300,640],[1900,600]],"fog":[1050,640]}],
-    ['fogsheet',{y0:600,y1:760,n:12,a:.1,rgb:'130,125,135',sp:.2,rx:500,ry:40}],
-    ['fogsheet',{y0:900,y1:1100,n:10,a:.05,rgb:'130,125,135',sp:.3,rx:500,ry:35}],
-    ['newsscraps',{W:2048,y0:780,y1:1120,n:4}]],
-  dragonhouse:[
-    ['dragonfx',{"eyes":[[377,490],[1690,490]],"deyes":[[995,345],[1055,345]],"inc":[[625,628],[745,632],[1312,635],[1437,662],[2003,680]],"door":[940,560,1120,735],"parts":[[0,0,131,192,104,37,169.5,40],[0,194,115,181,294,148,351.0,151],[0,377,127,162,390,43,453.5,46],[0,541,93,149,446,226,495.0,229],[0,692,86,93,571,266,613.5,269],[0,787,108,167,626,126,677.0,129],[0,956,81,117,683,271,723.5,274],[0,1075,95,107,811,166,860.5,169],[0,1184,97,109,1132,163,1179.5,166],[0,1295,83,113,1280,272,1321.0,275],[0,1410,107,168,1310,128,1364.5,131],[0,1580,84,92,1388,264,1429.5,267],[0,1674,89,100,1502,226,1543.0,229],[0,1776,121,202,1525,46,1585.5,49],[0,1980,121,151,1632,148,1692.0,151],[0,2133,141,230,1800,40,1870.0,43]]}],
-    ['fogsheet',{y0:720,y1:880,n:10,a:.07,rgb:'120,90,80',sp:.18,rx:420,ry:35}]],
-  barn:[
-    ['barnfx',{corn:[660,84],moon:[878,82],eyes:[[740,181],[751,181]],skull:[[511,94],[545,94]],lantern:[170,197],pent:[530,381],
-      flames:[[419,345],[434,328],[457,356],[486,325],[558,363],[589,324],[620,350],[644,337]]}],
-    ['fogsheet',{y0:380,y1:500,n:10,a:.1,rgb:'150,110,110',sp:.2,rx:400,ry:26}]],
-  killerbasement:[
-    ['drip',{at:[[718,96,470],[756,92,470],[903,104,460]],every:110}],
-    ['basementfx',{pivot:[617,66],len:78,furnace:[880,398],grate:[862,368,898,428],floorGlow:[838,482],door:[[219,30],[229,30],[229,250],[219,250]],lock:[296,330,90,92],lid:[244,325,456,357],win:[752,142,858,272]}]],
-  rooftop:[
-    ['rooffx',{win:[[689,325,693,330],[479,307,480,310],[753,297,756,300],[447,323,448,324],[690,262,694,263],[493,333,497,336],[760,268,761,269],[326,261,328,263],[339,275,341,277],[572,334,575,336],[425,349,429,351],[580,290,583,293],[700,322,702,326],[490,328,493,330],[320,283,323,286],[584,256,585,257],[586,244,590,245],[707,331,708,333],[451,269,453,271],[400,301,401,303],[684,308,687,313],[356,248,361,250],[693,318,695,321],[390,308,392,311],[674,275,675,276],[471,301,472,303],[526,316,529,319],[576,253,578,254],[485,292,487,293],[455,269,461,271],[337,257,339,259],[439,288,441,291],[437,304,438,306],[684,317,687,322],[418,339,421,344],[700,284,703,285],[398,290,399,292],[591,244,592,245],[576,316,578,318],[473,322,474,324],[500,328,501,330],[445,288,447,289],[619,196,622,197],[484,322,486,325],[591,324,594,329],[405,290,411,292],[335,334,337,338],[491,310,492,311],[377,305,381,307],[466,297,467,301],[765,287,767,289],[539,328,542,330],[462,273,464,275],[352,257,353,258],[600,290,602,292],[730,266,732,268],[400,272,402,274],[705,339,707,342],[622,189,625,191],[766,264,770,266],[771,264,773,266],[624,260,625,261],[387,273,389,274],[588,270,590,271],[344,247,348,250],[330,247,332,250],[349,314,352,317],[394,240,396,242],[411,233,414,235],[371,310,372,311]],bulb:[291,262],moon:[671,90],fans:[[802,412,25],[927,447,31]]}],
-    ['smoke',{x:795,y:248,n:8,spread:10,rise:170,size:26,a:.2,rate:.004,wind:.35,rgb:'70,68,78'}],
-    ['drip',{at:[[62,228,470],[150,228,468],[221,280,440]],every:95}],
-    ['moths',{at:[[291,268]],n:5}]],
-  morgue:[
-    ['morguefx',{tubes:[{c:[265,34],poly:[[180,10],[350,62],[345,74],[176,22]],zone:[0,0,420,572]},{c:[594,38],poly:[[572,0],[617,0],[612,76],[577,76]],zone:[380,0,700,572]},{c:[872,36],poly:[[808,64],[935,2],[941,12],[814,74]],zone:[660,0,1024,572]}],
-      lamp:[555,163],face:[221,248,57,58],cavity:[219,244,62,62],sheet:[426,311,234,67],feet:[587,312,72,64],head:[426,312,50,32]}]],
-  hallowicked:[
-    ['bats',{x0:860,x1:1376,y0:40,y1:220,n:3,size:18,speed:1.1}],
-    ['fogsheet',{y0:440,y1:530,n:12,a:.14,rgb:'105,95,145',sp:.25,rx:380,ry:34}],
-    ['hallowfx',{vert:[[716,1],[692,9],[649,13],[715,19],[673,22],[691,25],[649,32],[698,32],[715,40],[649,52],[715,60],[648,72],[721,76],[643,87],[668,93],[684,94],[642,98],[722,98],[643,114],[715,118],[699,134],[662,135],[680,140]],marq:[[519,246],[519,230],[519,215],[519,199],[538,190],[559,191],[577,191],[597,192],[614,192],[632,194],[637,179],[649,197],[667,199],[668,186],[690,173],[698,168],[710,170],[703,191],[721,175],[711,196],[748,150],[723,192],[734,177],[760,156],[751,176],[770,166],[777,180],[782,190],[792,195],[801,201],[837,241],[845,249],[843,263],[843,275],[843,287],[843,300],[811,296],[844,317],[830,312],[816,307],[823,310],[806,306],[797,305],[832,325],[840,329],[786,303],[820,321],[775,301],[807,320],[820,329],[826,333],[764,299],[794,321],[805,328],[812,334],[784,316],[751,297],[793,328],[771,313],[802,335],[780,326],[789,334],[740,296],[755,312],[767,323],[726,294],[736,309],[752,328],[739,319],[714,292],[715,305],[728,327],[720,318],[699,290],[706,324],[698,313],[685,288],[686,303],[683,322],[672,313],[658,319],[664,300],[669,286],[646,307],[631,316],[630,297],[617,304],[604,313],[584,307],[596,295],[570,295],[548,296],[526,297],[519,279],[519,262]],lamps:[[345,112],[896,292]],moon:[1000,92],
-      lit:[[1073,161,1081,168],[1074,170,1081,177],[1073,180,1081,187],[1073,188,1082,196],[910,235,912,238],[909,243,913,250],[928,250,930,254],[933,262,937,267],[928,263,931,267],[940,272,943,277],[934,284,937,290],[976,315,978,318],[960,326,963,331],[928,333,932,341],[959,345,963,352],[969,345,973,352],[1004,349,1008,354],[1003,364,1005,369],[995,365,998,370],[1007,379,1010,384]],dark:[[958,277,962,283],[895,225,899,231],[895,251,899,257],[967,316,971,322],[922,225,926,231],[967,303,971,309],[886,238,890,244],[886,212,890,218],[940,238,944,244],[931,225,935,231],[958,303,962,309],[967,277,971,283],[940,303,944,309],[886,251,890,257],[949,290,953,296],[958,290,962,296],[967,264,971,270],[913,225,917,231],[940,251,944,257],[967,290,971,296],[958,264,962,270],[922,238,926,244],[913,212,917,218],[949,264,953,270],[904,212,908,218],[895,212,899,218],[949,277,953,283],[931,238,935,244],[886,225,890,231],[895,238,899,244]],pumpkins:[[15,410],[140,410],[183,447],[230,470],[40,480],[290,512],[350,520],[40,560],[112,545]],mouths:[[15,426,14],[140,423,16],[183,454,12],[232,484,14],[40,496,20],[290,524,16],[350,529,12],[37,575,20],[116,559,18]]}],
-    ['leaves',{y0:500,y1:760,n:22}],
-    ['fogsheet',{y0:575,y1:665,n:12,a:.1,rgb:'110,100,150',sp:.3,rx:420,ry:28}]],
-  jeckel:[
-    ['cloth',{box:[1062,236,1234,446],tile:8,amp:1.4,wave:220,speed:.009}],
-    ['jeckelfx',{M:{"patch":[0,0,454,388,462,112],"left":[456,0,151,351,467,143],"right":[609,0,157,309,753,181],"beam":[0,390,322,92,527,118]},
-      pivot:[688,157],la:[543,152],ra:[831,193],curtain:[[440,120],[940,120],[940,545],[440,545]],
-      hands:[[[478,282],[655,300]],[[722,282],[915,300]]],
-      bulbs:[[47,130],[101,103],[185,83],[227,32],[249,70],[322,46],[325,119],[365,132],[981,8],[1044,115],[1050,48],[1083,93],[1119,73],[1154,23],[1193,86],[1287,101],[1338,124]],
-      candles:[[88,392],[112,410],[133,375],[147,430],[304,412],[974,300],[991,278],[1013,303],[1237,290],[1258,285],[1301,275]]}]],
-  backwoods:[
-    ['bwwins',{w:[[492,294,58,86,0],[834,294,40,88,60],[842,152,36,70,102]]}],
-    ['smoke',{x:518,y:112,n:7,spread:16,rise:150,size:34,a:.13,rate:.0035,wind:.25,rgb:'140,145,165'}],
-    ['bats',{x0:0,x1:1376,y0:50,y1:300,n:4,size:20,speed:1.3}],
-    ['fogsheet',{y0:400,y1:520,n:12,a:.16,rgb:'140,160,195',sp:.25,rx:360,ry:34}],
-    ['backwoodsfx',{lights:[[217,420],[350,415]],beam:[[226,404],[362,398],[640,455],[560,566],[300,520]],barrel:[1072,392],flame:[1070,320],win:[684,297,727,372],moon:[382,69]}],
-    ['fogsheet',{y0:520,y1:620,n:10,a:.12,rgb:'150,170,205',sp:.3,rx:420,ry:30}],
-    ['bwextra',{porch:[[470,298],[632,296]],fire:[1072,402],
-      puddles:[[505,575,95,13],[820,612,125,15],[1120,575,85,11],[285,655,115,15],[980,690,150,18],[640,720,110,14]]}],
-    ['moths',{at:[[470,312],[632,310],[300,420],[1072,330]],n:6}]],
-  cabin:[
-    ['meathooks',{top:206,s:1.15,hooks:[[392,118,1],[468,72,0],[887,96,1]],hl:'255,205,150',lit:.8}],
-    ['rainpane',{at:[742,318,160,186],n:26}],
-    ['rainpane',{at:[1258,284,80,244],n:16}],
-    ['cabinfx',{stove:[1023,550],fireWin:[992,528,1058,574],lamp:[520,275],eyes:[[[262,295],[293,295]],[[1145,281]]],photos:[335,300,690,475],
-      wins:[[742,318,902,504],[1258,284,1338,528]],saw:[[552,452],[600,436],[652,444],[662,466],[760,476],[760,502],[652,506],[552,506]],sawEx:[566,452]}],
-    ['moths',{at:[[520,300]],n:5}],
-    ['floorglow',{at:[[1023,628,150,90,'255,140,60',.05],[520,636,110,80,'255,200,120',.03]]}]],
-  motel:[
-    ['puddlemirror',{mask:'motel_puddles',W:2720,H:1536,axis:930,top:930,a:.85}],
-    ['ripple',{x0:1820,x1:2040,y0:920,y1:1340,amp:2,sp:.05,glints:0,rgb:'255,80,70'}],
-    ['ripple',{x0:1270,x1:1440,y0:905,y1:1180,amp:2,sp:.05,glints:0,rgb:'150,180,255'}],
-    ['motelfx',{no:[0,0,175,120,1940,65],letters:[[1862,1914],[1912,1966],[1964,2012],[2010,2066],[2064,2116],[2114,2160],[2158,2206]],sign:[2032,266],
-      door:[1298,615,1400,885],win:[983,620,1190,790],winR:[2580,645,2720,790],lamp:[2545,148],nrefl:[1840,915,2030,1340],drefl:[1285,895,1425,1185]}],
-    ['moths',{at:[[2030,250]],n:4}],
-    ['iceglow',{at:[1606,638,142,64]}],
-    ['drip',{at:[[260,530,885],[690,528,885],[1160,527,885],[1560,526,885],[1980,524,885],[2290,522,880]],every:64}]],
-  riddlebox:[
-    ['riddlefx',{M:{"pA":[0,0,738,441,760,93],"wheel":[0,443,358,361,783,167],"pL":[360,443,112,232,1556,52],"t5":[474,443,87,223,1393,228],"t2":[563,443,132,203,1201,227],"lant":[697,443,64,197,1579,69],"pC":[763,443,140,187,97,360],"t3":[0,806,128,170,1085,319],"clown":[130,806,94,168,1509,355],"arm":[226,806,128,164,107,372],"t1":[356,806,119,163,1073,117],"t4":[477,806,110,141,1295,324]},wheel:[962,347.5],arm:[218,450],lant:[1611,69],
-      toys:['t1','t2','t3','t4','t5'],eyes:[[12,410],[53,410],[1533,434],[1575,434]],
-      led:{wheel:[962,347],wr:176,wn:32,box:[300,340,677,618],bsp:23,q:[[374,471],[641,479]],nose:[506,468],strip:[770,1405,528],sn:28,masks:[[33,429],[1553,453]]},box:{x:455,clip:[[252,0],[678,0],[678,338],[252,322]],top:188,low:350},spin:780,pop:690}],
-    ['litsign',{every:420,parts:[
-      {r:[21,95,51,131],rgb:'255,200,130',pad:14,flick:0.20,die:0.08,seed:3,a:.35,ha:.55,wall:.1,lo:1,ct:1.1,sat:.9,every:360},
-      {r:[131,98,161,134],rgb:'255,200,130',pad:14,flick:0.28,die:0.13,seed:14,a:.35,ha:.55,wall:.1,lo:1,ct:1.1,sat:.9,every:401},
-      {r:[255,73,285,109],rgb:'255,200,130',pad:14,flick:0.36,die:0.18,seed:25,a:.35,ha:.55,wall:.1,lo:1,ct:1.1,sat:.9,every:442},
-      {r:[338,94,368,130],rgb:'255,200,130',pad:14,flick:0.44,die:0.08,seed:36,a:.35,ha:.55,wall:.1,lo:1,ct:1.1,sat:.9,every:483},
-      {r:[508,100,538,136],rgb:'255,200,130',pad:14,flick:0.20,die:0.13,seed:47,a:.35,ha:.55,wall:.1,lo:1,ct:1.1,sat:.9,every:524},
-      {r:[642,59,672,95],rgb:'255,200,130',pad:14,flick:0.28,die:0.18,seed:58,a:.35,ha:.55,wall:.1,lo:1,ct:1.1,sat:.9,every:565},
-      {r:[703,18,733,54],rgb:'255,200,130',pad:14,flick:0.36,die:0.08,seed:69,a:.35,ha:.55,wall:.1,lo:1,ct:1.1,sat:.9,every:606},
-      {r:[752,41,782,77],rgb:'255,200,130',pad:14,flick:0.44,die:0.13,seed:80,a:.35,ha:.55,wall:.1,lo:1,ct:1.1,sat:.9,every:647},
-      {r:[1130,123,1160,159],rgb:'255,200,130',pad:14,flick:0.20,die:0.18,seed:91,a:.35,ha:.55,wall:.1,lo:1,ct:1.1,sat:.9,every:688},
-      {r:[1266,152,1296,188],rgb:'255,200,130',pad:14,flick:0.28,die:0.08,seed:102,a:.35,ha:.55,wall:.1,lo:1,ct:1.1,sat:.9,every:729},
-      {r:[1386,153,1416,189],rgb:'255,200,130',pad:14,flick:0.36,die:0.13,seed:113,a:.35,ha:.55,wall:.1,lo:1,ct:1.1,sat:.9,every:770},
-      {r:[1496,127,1526,163],rgb:'255,200,130',pad:14,flick:0.44,die:0.18,seed:124,a:.35,ha:.55,wall:.1,lo:1,ct:1.1,sat:.9,every:811},
-      {r:[1329,287,1353,313],rgb:'255,190,110',pad:12,flick:.3,die:.12,seed:211,a:.3,ha:.5,wall:.08,lo:1,ct:1.1,sat:.9,every:470}]}],
-    ['floorglow',{at:[[1611,330,160,70,'255,170,90',.05],[455,700,200,160,'255,190,120',.03]]}]],
-  deadmall:[
-    ['neon',{at:[[88,458,95,30,'255,90,200'],[88,500,130,90,'255,60,170'],[537,545,50,18,'255,200,190'],[537,575,80,70,'255,90,80'],[1607,528,40,16,'235,235,255'],[1607,560,70,60,'210,215,255'],[1945,458,60,18,'240,235,230'],[1945,495,95,70,'230,225,220'],[1925,528,45,16,'240,235,230'],[1925,560,80,60,'230,225,220']],a:.5,every:900,dead:0,burst:0,seed:7}],
-    ['neon',{at:[[175,262,120,60,'255,40,140'],[1890,280,140,70,'60,255,120'],[1680,90,70,60,'210,220,255']],a:.12,every:300,dead:.05,burst:.15}],
-    ['skyflash',{r:[700,0,1400,300],floor:1100,every:480,chance:.65,thunder:1}],
-    ['zombies',{zones:[
-      {x0:815,x1:1285,top:300,clip:[815,438,1285,438],feet:452,h:58,n:2,sp:.2,gap:520,rim:'110,190,210',rimA:.16},
-      {x0:474,x1:640,top:300,clip:[470,391,650,441],feet:428,h:64,n:1,sp:.24,gap:900,rim:'255,60,90',rimA:.24},
-      {x0:1362,x1:1625,top:300,cut:[[1442,1462]],clip:[1354,430,1625,370],feet:428,h:62,n:1,sp:.22,gap:760,rim:'255,60,90',rimA:.24}]}],
-    ['cascade',{r:[900,535,1195,745],lands:[[975,1125,638],[905,1185,740]],sp:2.2,a:.6,mist:'235,215,235'}],
-    ['arcade',{a:.8,at:[
-      {q:[[47,572],[168,575],[160,658],[57,652]],game:'shoot',title:'STAR RAID',rgb:'120,170,255'},
-      {q:[[218,587],[300,590],[297,657],[227,655]],game:'race',title:'NITRO RUN',rgb:'255,110,170'},
-      {q:[[330,605],[390,607],[391,663],[334,661]],game:'fight',title:'BRAWL',rgb:'255,150,90'}]}],
-    ['litsign',{every:420,parts:[
-      {r:[1846,496,1966,566],rgb:'255,40,50',key:'pizza',pad:26,flick:.6,die:.25,seed:3,a:1,ha:1.1,wall:.17},
-      {r:[1990,465,2085,585],rgb:'255,170,50',key:'slice',pad:22,flick:.35,die:.12,seed:9,every:560,a:.95,ha:1,wall:.15},
-      {r:[54,518,100,552],rgb:'255,60,60',key:'mq0',pad:14,flick:.3,die:.1,seed:21,a:.6,wall:.08},
-      {r:[216,538,306,578],rgb:'255,90,40',key:'mq1',pad:14,flick:.2,die:.08,seed:27,a:.6,wall:.08},
-      {r:[336,555,410,592],rgb:'255,90,60',key:'mq2',pad:14,flick:.4,die:.15,seed:33,a:.6,wall:.08}]}],
-    ['drip',{at:[[620,300,1000],[1450,330,1010],[1580,240,990]],every:110}],
-    ['ripple',{x0:60,x1:2040,y0:860,y1:1180,amp:1,sp:.03,glints:14,rgb:'255,150,190',ga:.18}],
-    ['roaches',{box:[70,850,2030,1065],n:140,rad:150,len:8,nests:[[1050,862,110],[300,858,120],[1760,872,80],[1910,885,70],[610,1000,60],[1400,1030,70],[280,1040,60],[860,940,50],[1600,960,55],[1240,905,45],[120,960,50],[2000,1000,50]]}],
-    ['floorglow',{at:[[1915,830,260,70,'255,40,50',.10,'pizza'],[2040,840,220,50,'255,150,50',.08,'slice'],
-      [105,820,150,60,'120,170,255',.08,'arc0'],[262,815,130,45,'255,110,170',.08,'arc1'],[362,815,120,35,'255,150,90',.08,'arc2'],
-      [1050,760,160,90,'255,80,150',.04],[1040,780,330,120,'200,215,255',.35,'flash']]}]],
-  club:[['club',{}]],
-  theater:[['gspeakers',{at:[[140,964,1],[2106,964,-1]],s:1}],['beams',{at:[[634,96,'255,40,30'],[952,96,'255,60,40'],[1548,96,'255,60,40'],[1863,96,'255,40,30']],len:850,w:220,a:.06,swing:.14}],['neon',{at:[[149,381,70,90,'255,90,50'],[2347,381,70,90,'255,90,50']],a:.32,every:160,burst:.5,dead:.12}],['motes',{x0:400,x1:2100,y0:150,y1:900,n:26,size:5,rgb:'255,200,180',a:.35}],['smoke',{x:1248,y:960,n:10,spread:2000,rise:160,size:150,a:.1,rate:.002,wind:.2,rgb:'120,40,40'}]],
-  slaughter:[['puddletint',{mask:'slaughterhouse_puddles',W:2048,top:900,a:.84,rgb:'58,2,2'}],['puddlemirror',{mask:'slaughterhouse_puddles',W:2048,H:1152,axis:890,top:900,a:.62,blood:'160,0,0',still:1}],
-    ['meatfx',{"bloody":1,"hooks":[[300,262,190],[380,262,170],[450,262,280],[520,262,230],[950,262,150],[1010,262,250],[1430,262,300],[1460,262,210],[1600,262,240],[1690,262,170],[1880,262,200],[1950,262,240]],"layer":"slaughterhouse_meat","stage":"slaughter","meat":[[696,269,891,578,804,762,571],[1086,290,1154,522,1127,1126,515],[1191,265,1308,575,1277,1260,568],[1283,267,1386,555,1335,1315,548]],
-    "fan":[1033,487,58],"lamps":[[1567,340,200,0],[1811,344,170,1]],"red":[287,349],"steam":[[1740,467],[1860,500],[187,253]],"drip":890,"flies":[[800,427],[1247,440],[1340,427]]}]],
-  redroom:[['redroomfx',{"curtain":[1439,169,1894,850],"candles":[[655,312],[773,289],[739,415],[773,451],[1254,287],[1313,360],[1286,440],[1352,442]],
-    "glints":[[1952,370],[1985,355],[1905,600],[1960,610],[2010,620]],"chains":[[480,0,470],[900,0,420],[1060,0,520],[1180,0,400],[1460,0,430]],"cuffs":[[61,275],[143,301],[215,323],[292,347]],"sign":[1305,555],"paddle":[806,660],"leds":[[1053,256],[1053,272],[1053,288],[1053,304],[1053,320],[1053,336],[1053,352],[1053,368],[1053,384],[1053,400],[1053,416],[1053,432],[1053,448],[1053,464],[1053,720],[1053,736],[1053,752],[1053,768],[1053,784],[1053,800],[1053,816],[1053,832],[1005,256],[1005,272],[1005,288],[1005,304],[1005,320],[1005,336],[1005,352],[1005,368],[1005,384],[1005,400],[1005,416],[1005,432],[1005,448],[1005,464],[1005,720],[1005,736],[1005,752],[1005,768],[1005,784],[1005,800],[1005,816],[1005,832],[904,299],[912,313],[919,327],[927,341],[935,355],[942,369],[950,383],[957,397],[965,411],[973,425],[980,439],[988,453],[996,468],[871,317],[878,331],[886,345],[894,359],[901,373],[909,387],[916,401],[924,415],[932,429],[939,443],[947,457],[955,472],[962,486],[970,500],[1188,319],[1180,333],[1173,347],[1165,361],[1157,375],[1149,389],[1142,403],[1134,417],[1126,431],[1118,445],[1111,459],[1103,473],[1095,487],[1155,301],[1147,315],[1139,329],[1132,343],[1124,357],[1116,371],[1108,385],[1101,399],[1093,413],[1085,427],[1077,441],[1070,455],[1062,469],[908,420],[917,433],[927,447],[936,460],[945,473],[954,486],[963,499],[1064,643],[1074,656],[1083,669],[1092,682],[1101,695],[1110,709],[1119,722],[1129,735],[1138,748],[1147,761],[1156,774],[1165,787],[1175,800],[1184,813],[874,444],[883,458],[892,471],[901,484],[911,497],[920,510],[929,523],[938,536],[947,549],[956,562],[966,575],[975,589],[984,602],[993,615],[1058,706],[1067,720],[1076,733],[1085,746],[1094,759],[1103,772],[1113,785],[1122,798],[1131,811],[1140,824],[1185,438],[1176,452],[1167,465],[1158,478],[1149,491],[1140,504],[1131,517],[1122,531],[1113,544],[1103,557],[1094,570],[1085,583],[1076,596],[1067,609],[1058,623],[994,715],[985,728],[976,741],[967,754],[958,767],[949,781],[940,794],[931,807],[921,820],[1151,414],[1142,428],[1133,441],[1124,454],[1114,467],[1105,480],[1096,493],[996,638],[987,651],[978,665],[969,678],[960,691],[951,704],[942,717],[932,730],[923,744],[914,757],[905,770],[896,783],[887,796],[878,809],[869,822]]}]],
-  slayhouse:[['puddletint',{mask:'slayhouse_puddles',W:2048,top:900,a:.84,rgb:'58,2,2'}],['puddlemirror',{mask:'slayhouse_puddles',W:2048,H:1152,axis:735,top:900,a:.62,blood:'160,0,0',still:1}],
-    ['meatfx',{"bloody":1,"hooks":[[330,150,200],[545,150,250],[940,150,190],[1110,150,270],[1560,150,230],[1710,150,280],[1860,150,170]],"layer":"slayhouse_meat","stage":"slayhouse","flies":[[1212,470],[455,390],[830,410]],"meat":[[412,272,508,520,467,487,514],[597,364,671,518,631,611,512],[741,356,782,504,767,764,498],[791,340,867,496,839,823,490],[1179,379,1245,585,1223,1214,579],[1277,378,1319,512,1298,1305,506],[1388,352,1455,511,1428,1425,505]],
-    "fan":[1034,471,78],"lamps":[[1480,240,230,0],[1951,352,170,1],[696,352,80,2]],"steam":[[1787,430],[1761,250],[575,300]],"drip":735}]],
-  neontunnel:[
-    ['rings',{clip:[0,0,2496,1000],hole:[1150,580,1325,1000],cx:1240,cy:720,rx0:110,ry0:200,rx1:1500,ry1:1000,n:4,sp:.0028,a:.11,cols:['255,40,200','60,255,160','120,80,255','40,220,255','255,140,40']}],
-    ['blink',{x0:0,x1:2496,y0:0,y1:960,n:90,size:30,sp:.03,a:1,cols:['80,255,140','255,60,220','255,220,60','80,200,255','255,255,255']}],
-    ['neon',{at:[[1240,600,260,140,'255,60,220'],[1240,990,360,60,'80,200,255'],[860,760,150,110,'190,90,255'],[1620,760,150,110,'190,90,255'],[300,200,260,200,'60,255,160'],[2200,200,260,200,'255,140,40']],a:.5,every:150,burst:.6,dead:.1}],
-    ['sparks',{at:[[870,740],[1610,740],[1150,610],[1330,610],[420,300],[2080,300],[700,960],[1800,960],[1240,420],[200,700],[2300,700]],every:70,chance:.6,n:22,rgb:'210,245,255'}],
-    ['sparks',{at:[[1000,500],[1480,500],[600,820],[1880,820]],every:90,chance:.5,n:18,rgb:'255,120,230'}],
-    ['strobe',{x0:0,x1:2496,y0:0,y1:1000,every:160,chance:.4,cols:['255,40,200','60,255,160','120,80,255'],a:.7}],
-    ['portal',{x0:1150,y0:580,x1:1325,y1:860,cols:['150,40,255','255,30,60','90,0,160','255,90,40']}]],
-  warehouse:[
-    ['tube',{at:[[40,418,215,22],[2165,470,24,140]],bad:.12}],
-    ['bulb',{at:[[300,250,1],[2300,312,1],[700,455,.55],[1400,430,.5],[1700,450,.5]]}],
-    ['beams',{at:[[855,330,'90,170,255'],[1250,330,'255,250,235'],[1755,330,'255,70,70']],len:620,w:300,a:.07,swing:.08,sp:.008}],
-    ['motes',{x0:750,x1:1850,y0:330,y1:1000,n:30,size:5,rgb:'220,225,255',a:.4}],
-    ['sparks',{at:[[2177,612],[1250,340]],every:200,chance:.25,n:12}],
-    ['rainpane',{at:[430,640,280,150],n:26}],
-    ['smoke',{x:1300,y:800,n:8,spread:600,rise:200,size:150,a:.1,rate:.0018,wind:.2,rgb:'150,160,190'}]],
-  alley:[
-    ['neon',{at:[[1440,625,110,90,'210,120,255'],[1250,860,160,60,'90,170,255']],a:.3,spill:400,every:260,dead:.12,burst:.4}],
-    ['neon',{at:[[250,700,260,330,'190,90,255'],[2330,820,200,330,'190,90,255'],[730,840,90,150,'90,170,255'],[1560,880,110,90,'255,80,180'],[2020,640,130,60,'255,255,255']],a:.07,every:420,dead:.03,burst:.2,seed:3}],
-    ['moths',{at:[[1440,625]],n:8}],
-    ['drip',{at:[[530,260,1180],[1700,520,1190],[2060,560,1200]],every:90}],
-    ['smoke',{x:1850,y:950,n:6,spread:80,rise:240,size:90,a:.08,rate:.003,wind:.15,rgb:'170,160,200'}]],
-  hauntedhouse:[
-    ['neon',{at:[[1370,665,40,60,'255,220,110'],[1572,690,30,50,'255,220,110'],[1268,712,30,45,'255,220,110'],[1405,960,50,90,'255,220,110'],[1632,1010,40,80,'255,220,110'],[1826,785,30,45,'255,220,110'],[1395,590,26,40,'255,220,110']],a:.35,every:300,dead:.05,burst:.25}],
-    ['smoke',{x:1450,y:110,n:8,spread:30,rise:260,size:70,a:.12,rate:.002,wind:.5,rgb:'150,160,190'}],
-    ['ripple',{x0:0,x1:330,y0:560,y1:1000,amp:1.6,sp:.03,glints:0,alpha:1}],
-    ['ripple',{x0:2110,x1:2496,y0:540,y1:1000,amp:1.6,sp:.028,glints:0,alpha:1}],
-    ['moonbats',{x:1310,y:110,r:110,every:380,n:6}],
-    ['lightning',{x0:0,x1:2496,y0:0,y1:560,every:420,chance:.6}],
-    ['fogband',{y0:1000,y1:1580,ym:1290,a:.93,rgb:'148,156,172',floor:.45}],
-    ['fogsheet',{y0:1150,y1:1420,n:26,a:.45,rgb:'180,188,205',sp:.35,ry:70,rx:520}],
-    ['fogsheet',{y0:1100,y1:1300,n:18,a:.35,rgb:'165,172,190',sp:-.25,ry:55,rx:460,mode:'screen'}]],
-  img00:[
-    ['windows',{at:[[302,330,46,68],[400,378,28,70],[578,480,20,50],[276,492,16,34],[298,565,62,120],[565,595,12,65],[1545,315,50,85],[1650,290,60,60],[1460,380,35,80],[1315,490,45,100],[1450,575,40,45],[1510,580,30,40],[1665,570,40,110]]}],
-    ['neon',{at:[[1140,355,26,30,'255,150,60'],[1182,315,12,14,'255,150,60'],[998,465,18,26,'255,150,60'],[1660,518,20,18,'255,170,80']],a:.45,every:200,dead:.04,burst:.3}],
-    ['headlights',{x0:300,x1:1500,y:700,every:640,dur:170,chance:.75,a:.35,r:150}],
-    ['ripple',{x0:880,x1:1300,y0:80,y1:520,amp:1.8,sp:.025,glints:0,alpha:1}],
-    ['moonbats',{x:565,y:75,r:70,every:300,n:5}],
-    ['lightning',{x0:0,x1:1920,y0:0,y1:420,every:460,chance:.55}]],
-  img18:[
-    ['ripple',{x0:300,x1:1700,y0:0,y1:380,amp:2,sp:.022,glints:0,alpha:1}],
-    ['lightning',{x0:0,x1:1920,y0:0,y1:350,every:380,chance:.6}],
-    ['neon',{at:[[1000,30,300,120,'200,225,255']],a:.18,every:500,dead:0,burst:.05}],
-    ['moonbats',{x:1000,y:40,r:120,every:340,n:6}]],
-  midway:[
-    ['blink',{pts:[[60,330],[120,345],[180,355],[240,360],[300,358],[360,350],[420,338],[480,322]],n:8,size:18,sp:.03,a:.8,cols:['255,220,140']}],
-    ['flame',{at:[[1480,1290,1.4],[290,1300,.7],[870,1300,.6]],size:34}],
-    ['heat',{x0:1380,x1:1580,y0:1080,y1:1280,amp:2.4}],
-    ['wave',{x0:1580,x1:1720,y0:110,y1:240,amp:4,sp:.06}],
-    ['wave',{x0:280,x1:480,y0:60,y1:300,amp:3,sp:.05}],
-    ['neon',{at:[[380,1030,40,40,'255,170,80'],[2340,1100,40,40,'255,170,80'],[1700,1130,30,30,'255,170,80']],a:.35,every:240}],
-    ['lightning',{x0:0,x1:2496,y0:0,y1:620,every:360,chance:.6,rgb:'210,190,255'}],
-    ['smoke',{x:1480,y:1200,n:8,spread:120,rise:420,size:110,a:.1,rate:.0025,wind:.3,rgb:'120,110,120'}]],
-  juggalette:[
-    ['cloth',{box:[640,115,1870,655],tile:12,amp:3.2,wave:540,speed:.0065}],
-    ['beams',{at:[[640,110,'255,60,200'],[820,90,'190,80,255'],[1050,55,'255,60,200'],[1450,55,'255,60,200'],[1680,90,'190,80,255'],[1850,110,'255,60,200']],len:700,w:280,a:.08,swing:.3,sp:.014}],
-    ['smoke',{x:1250,y:700,n:12,spread:900,rise:200,size:170,a:.12,rate:.0022,wind:.15,rgb:'200,120,220'}],
-    ['strobe',{x0:450,x1:2050,y0:0,y1:720,every:240,chance:.4,cols:['255,60,200','190,80,255','255,255,255'],a:.8}],
-    ['wave',{x0:40,x1:440,y0:40,y1:760,amp:2,sp:.03}],['wave',{x0:2060,x1:2460,y0:40,y1:760,amp:2,sp:.033}]],
-  nu_ring:[
-    ['neon',{at:[[300,63,46,34,'255,50,50'],[476,66,46,34,'205,185,255'],[1197,66,46,34,'205,185,255'],[1366,63,46,34,'255,50,50']],a:.32,spill:260,every:300,dead:.02,burst:.12}],
-    ['cloth',{box:[600,47,1072,337],tile:11,amp:2.1,wave:250,speed:.014}],
-    ['fire',{x0:80,x1:164,y0:290,rim:379,hz:200,glow:[118,345,150],n:30,embers:26}],
-    ['bugs',{at:[[300,63],[476,66],[1197,66],[1366,63]],n:8,rx:95,ry:75,dy:120}],
-    ['smoke',{x:118,y:300,n:6,spread:30,rise:200,size:55,a:.12,rate:.0035,wind:.35,rgb:'80,70,70'}]],
-  killroom:[
-    ['tubes',{at:[[517,48,170],[858,48,166]],always:1}],
-    ['killroom',{hooks:[[118,170,0],[300,190,0,1],[575,160,0],[1030,150,0,1],[1250,175,0,1],[1338,215,0]]}],
-    ['neon',{at:[[203,125,22,40,'90,140,255'],[1177,128,22,40,'90,140,255']],a:.22,every:520,dead:.04,burst:.12}]],
-  nu_bigtop:[
-    ['neon',{at:[[302,270,18,22,'255,170,70'],[430,290,16,20,'255,170,70'],[555,300,14,18,'255,170,70'],[690,282,14,18,'255,170,70'],[1010,192,16,20,'255,170,70'],[1100,232,16,20,'255,170,70'],[800,228,14,18,'255,170,70'],[160,250,14,18,'255,170,70']],a:.4,every:220,dead:.05,burst:.3}],
-    ['neon',{at:[[720,220,180,200,'255,230,170']],a:.12,every:600,burst:.1,seed:9}],
-    ['wave',{x0:0,x1:1168,y0:0,y1:260,amp:2,sp:.025}],
-    ['motes',{x0:100,x1:1100,y0:150,y1:560,n:22,size:5,rgb:'255,220,170',a:.35}]],
-  nu_studio:[
-    ['neon',{at:[[390,28,40,30,'255,230,180'],[860,25,40,30,'255,230,180'],[820,102,30,24,'255,230,180'],[450,105,30,24,'255,230,180'],[770,342,50,30,'255,210,150'],[390,380,24,24,'255,210,150']],a:.3,every:420,dead:.03,burst:.15}],
-    ['gear',{pts:STUDIO_GEAR,bpm:90,scr:[[361,456,46,24,'60,220,200','bars'],[1163,478,17,14,'255,200,90','glow'],[1085,449,16,8,'255,80,60','glow'],[86,422,46,9,'120,255,160','bars'],[745,443,22,9,'120,220,255','bars']]}],
-    ['woofer',{at:[[320,281,19,19.5],[951,428,19,21],[1222,397,20,30]],amt:.09,bpm:90}],
-    ['motes',{x0:200,x1:1100,y0:80,y1:560,n:16,size:4,rgb:'255,230,200',a:.3}]]
+    ['bonfirefx',{fire:[1040,800],w:340,h:640,bulbs:[[566,287],[770,320],[460,265],[668,305],[1583,287],[28,283],[871,330],[1286,332],[1684,263],[1384,321],[268,208],[358,237],[1189,338],[189,230],[1882,199],[1782,233],[1985,159],[341,316],[279,264],[2023,350],[114,263],[412,350],[1482,306],[1950,354],[481,365],[1882,344],[1865,63],[1755,336],[1693,364],[1824,321],[1625,383],[671,351],[544,361],[736,375],[806,393],[1560,387],[1260,397],[1193,407],[1325,382],[597,344],[1500,379],[1450,363],[1386,361],[116,25],[875,404],[1589,141],[620,118],[280,335],[599,63],[858,146],[285,47],[708,236],[1874,271],[155,373]]}],
+    ['homelitfx',{"ba":.16,"cars":[[655,648,1,330],[1400,648,-1,330],[1490,640,-1,300]]}],
+    ['ambfx',{"smoke":[1040,300],"ff":[[0,560,2048,760],6]}]],
 });
 
 const FX={
@@ -6298,7 +6120,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='11-29 b23';
+const PADSEEN={};const BUILD='11-29 b24';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
@@ -7729,7 +7551,7 @@ const ENV_STAGE={
   mansion:['cemetery',{fog:.5,lightning:0,bats:0}], hellpit:['hell',{bats:0,skyBats:1}], overpass:['city',{sparks:.35,ripples:.6}],
   alley:['city',{ripples:.5,drips:.5,bats:4}], hauntedhouse:['cemetery',{bats:4,fog:1.6}], neontunnel:['neon',{sparks:1.4,power:1.2,lights:1.8}], midway:['carnival',{ripples:.4}],
   warehouse:['industrial'], club:['venue',{spot:.5,smoke:.7,dust:.6,eq:0,lights:0,crowdFlash:.35,power:.15}], theater:['venue',{spot:.8,smoke:.6,dust:.7,eq:0,lights:0,crowdFlash:.2,power:.2}], cage:['venue',{spot:1,crowdFlash:0,smoke:.6,dust:.7,lights:0,eq:0,power:.35}], sewer:['quiet',{dust:.5,mist:1,fog:1.1,lights:0,power:.8,ripples:.4,drips:.4}], redroom:['quiet',{dust:.25,mist:.15,lights:0,power:1}], slayhouse:['industrial',{sparks:0,spot:0,smoke:.3,dust:.5,lights:0,power:1,fog:.45,debris:.15}], slaughter:['industrial',{sparks:0,spot:0,smoke:.3,dust:.5,lights:0,power:1,fog:.45,debris:.15}], juggalette:['venue',{fireworks:.5}], nu_ring:['festival',{eq:0,spot:0,crowdFlash:0,bats:.4,fireworks:0,embers:0}],
-  nu_bigtop:['carnival',{fireworks:0,bats:0,spot:1}], nu_studio:['venue',{spot:0,smoke:.5,crowdFlash:0,eq:0}], swamp:['city',{spot:0,fireworks:0,storm:.3,flyers:0,debris:0,lightning:0,thunder:0,flashes:0,fog:.15,ripples:.35,bats:0,dust:0,lights:0,smoke:0,mist:.35}],drivein:['quiet',{dust:0,mist:0.2,lights:0,lightCol:['170,210,255', '255,120,120'],power:.5}],asylum:['quiet',{dust:0.35,mist:0,lights:0,lightCol:['200,235,225', '190,220,255'],power:.5}],junkyard:['city',{spot:0,fireworks:0,storm:1.2,flyers:0,debris:.8,lightning:1.3,thunder:1,flashes:0,fog:.15,ripples:.7,bats:0,dust:0,lights:0,smoke:0}],subway:['quiet',{dust:0.4,mist:0,lights:0,lightCol:['255,220,150', '255,200,120'],power:.5}],cemetery:['city',{spot:0,fireworks:0,storm:.7,flyers:0,debris:0,lightning:0,thunder:0,flashes:0,fog:.2,ripples:.6,bats:0,dust:0,lights:0,smoke:0,mist:.4}],attic:['quiet',{dust:0.3,mist:0.08,lights:0,lightCol:['200,220,255', '255,200,140'],power:.5}],court:['quiet',{storm:1,dust:0,mist:0.08,lights:0,lightCol:['255,210,140', '255,120,100'],power:.5}],recordstore:['quiet',{dust:0.25,mist:0,lights:0,lightCol:['255,90,200', '90,220,255'],power:.5}],block:['city',{spot:0,fireworks:0,storm:1.1,flyers:0,debris:.4,lightning:0,thunder:0,flashes:0,fog:.15,ripples:.9,bats:0,dust:0,lights:0,smoke:0}],lowrider:['quiet',{dust:0.15,mist:0,lights:0,lightCol:['255,170,100', '255,120,180'],power:.5}],bodega:['city',{spot:0,fireworks:0,storm:1,flyers:0,debris:.3,lightning:0,thunder:0,flashes:0,fog:.15,ripples:.8,bats:0,dust:0,lights:0,smoke:0}],studio:['quiet',{dust:0.15,mist:0,lights:0,lightCol:['200,120,255', '90,200,255'],power:.5}],bowling:['quiet',{dust:0.25,mist:0,lights:0,lightCol:['190,110,255', '110,255,140'],power:.5}],dungeon:['quiet',{dust:0.2,mist:0.1,lights:0,lightCol:['255,140,70', '190,120,255'],power:.5}],ritual:['city',{spot:0,fireworks:0,storm:1.4,flyers:0,debris:.6,lightning:1.4,thunder:1,flashes:0,fog:.3,ripples:.8,bats:0,dust:0,lights:0,smoke:0,mist:.25}],church:['quiet',{dust:0.2,mist:0.08,lights:0,lightCol:['255,80,60', '255,170,90'],power:.5}],dragonhouse:['quiet',{dust:0.35,mist:0.1,lights:0,lightCol:['255,170,90', '255,120,60'],power:.5}],freakoff:['quiet',{dust:0.25,mist:0.2,lights:0,lightCol:['255,80,210', '140,110,255'],power:.5}],backroom:['quiet',{dust:0.25,mist:0.22,lights:0,lightCol:['255,80,220', '150,100,255'],power:.5}],clownclub:['quiet',{dust:0.25,mist:0.18,lights:0,lightCol:['255,90,220', '150,110,255'],power:.5}],afterparty:['quiet',{dust:0.35,mist:0.1,lights:0,lightCol:['255,190,110', '255,140,70'],power:.5}],velvet:['quiet',{dust:0.3,mist:0.15,lights:0,lightCol:['255,120,220', '190,120,255'],power:.5}],inferno:['quiet',{dust:0.35,mist:0.15,lights:0,lightCol:['255,120,60', '255,60,40'],power:.5}],playhouse:['quiet',{dust:0.3,mist:0.12,lights:0,lightCol:['210,140,255', '170,120,255'],power:.5}],neonpark:['quiet',{dust:0.15,mist:0,lights:0,lightCol:['150,140,255', '255,110,220'],power:.5}],poolbowl:['quiet',{dust:0.2,mist:0,lights:0,lightCol:['255,170,130', '255,200,140'],power:.5}],barnstage:['quiet',{dust:0.45,mist:0.1,lights:0,lightCol:['255,200,120', '255,170,90'],power:.5}],monsterarena:['quiet',{dust:0.6,mist:0.15,lights:0,lightCol:['255,210,140', '235,235,225'],power:.5}],laundromat:['quiet',{dust:0.3,mist:0,lights:0,lightCol:['255,205,140', '200,210,230'],power:.5}],drivein2:['quiet',{storm:1,dust:0,mist:0.1,lights:0,lightCol:['225,230,245', '255,200,130'],power:.5}],deserthwy:['quiet',{storm:1.3,dust:0,mist:0,lights:0,lightCol:['255,200,130', '230,235,255'],power:.5}],oldschool:['quiet',{dust:0.4,mist:0.1,lights:0,lightCol:['255,200,130', '170,200,255'],power:.5}],nightpier:['quiet',{storm:1,bats:.8,dust:0,mist:0.25,lights:0,lightCol:['210,220,245', '255,210,140'],power:.5}],summercamp:['quiet',{storm:1,dust:0,mist:0.4,lights:0,lightCol:['210,215,235', '255,170,90'],power:.5}],quietstreet:['quiet',{storm:1,bats:1,skyBats:1,dust:0,mist:0.8,fog:.8,lights:0,lightCol:['220,225,240', '200,210,230'],power:.5}],deadacre:['quiet',{storm:1.4,bats:1.2,skyBats:1,dust:0,mist:0.45,lights:0,lightCol:['255,110,90', '200,200,215'],power:.5}],bonealtar:['quiet',{storm:1.3,dust:0,mist:0.45,lights:0,lightCol:['255,190,130', '255,90,70'],power:.5}],gravegate:['quiet',{storm:1.8,dust:0,mist:0.8,lights:0,lightCol:['200,210,235', '180,190,215'],power:.5}],deadwood:['quiet',{storm:1.3,bats:1,skyBats:1,dust:0,mist:0.45,lights:0,lightCol:['200,215,255', '170,190,230'],power:.5}],bloodmoon:['quiet',{storm:1,dust:0,mist:0.45,lights:0,lightCol:['255,110,90', '255,200,140'],power:.5}],foresttrail:['quiet',{dust:0.05,mist:0.4,lights:0,lightCol:['255,230,170', '220,240,200'],power:.5}],lookout:['quiet',{dust:0.2,mist:0,lights:0,lightCol:['255,170,100', '255,210,150'],power:.5}],moonshine:['quiet',{storm:1.2,dust:0,mist:0.4,lights:0,lightCol:['255,170,90', '170,200,255'],power:.5}],trailerclearing:['quiet',{storm:1,dust:0,mist:0.3,lights:0,lightCol:['255,170,110', '255,200,150'],power:.5}],campfire:['quiet',{storm:1,dust:0,mist:0.1,lights:0,lightCol:['255,170,90', '220,230,255'],power:.5}],bonfire:['quiet',{dust:0,mist:0,lights:0,lightCol:['255,170,90', '255,210,140'],power:.5}],lakedock:['quiet',{dust:0.15,mist:0.1,lights:0,lightCol:['255,160,110', '255,200,140'],power:.5}],motelpool:['city',{spot:0,fireworks:0,storm:.3,flyers:0,debris:.2,lightning:0,thunder:0,flashes:0,fog:.15,ripples:.5,bats:0,dust:0,lights:0,smoke:0}],logcabin:['quiet',{storm:1,dust:0,mist:0.35,lights:0,lightCol:['255,200,130', '170,190,255'],power:.5}],bayou:['quiet',{dust:0,mist:0.45,lights:0,lightCol:['255,170,110', '255,210,160'],power:.5}],nashville:['quiet',{dust:0.1,mist:0.1,lights:0,lightCol:['255,100,220', '90,160,255'],power:.5}],honkytonk:['quiet',{dust:0.35,mist:0.15,lights:0,lightCol:['255,200,130', '255,150,90'],power:.5}],skatepark:['quiet',{dust:0.25,mist:0,lights:0,lightCol:['255,170,150', '255,200,140'],power:.5}],tacolot:['quiet',{dust:0.3,mist:0,lights:0,lightCol:['255,200,120', '255,160,90'],power:.5}],chapel:['quiet',{dust:0.4,mist:0.25,lights:0,lightCol:['180,205,255', '255,210,150'],power:.5}],cluballey:['city',{spot:0,fireworks:0,storm:.2,flyers:0,debris:.2,lightning:0,thunder:0,flashes:0,fog:.15,ripples:.6,bats:0,dust:0,lights:0,smoke:0}],trainyard:['city',{spot:0,fireworks:0,storm:.4,flyers:0,debris:.2,lightning:0,thunder:0,flashes:0,fog:.2,ripples:.6,bats:0,dust:0,lights:0,smoke:0}],oldmill:['quiet',{dust:0.5,mist:0.2,lights:0,lightCol:['255,230,180', '255,210,150'],power:.5}],platform:['quiet',{dust:0.35,mist:0.15,lights:0,lightCol:['210,235,255', '170,200,220'],power:.5}],nightstreet:['city',{spot:0,fireworks:0,storm:.45,flyers:0,debris:.25,lightning:0,thunder:0,flashes:0,fog:.12,ripples:.6,bats:0,dust:0,lights:0,smoke:0}],courtyard:['city',{spot:0,fireworks:0,storm:1.3,flyers:0,debris:.3,lightning:3,thunder:1,flashes:0,fog:.18,ripples:.9,bats:0,dust:0,lights:0,smoke:0}],huntspoint:['city',{spot:0,fireworks:0,storm:1.3,flyers:0,debris:.35,lightning:3,thunder:1,flashes:0,fog:.15,ripples:.9,bats:0,dust:0,lights:0,smoke:0}],aftermath:['city',{spot:0,fireworks:0,storm:1.3,flyers:0,debris:.35,lightning:3,thunder:1,flashes:0,fog:.15,ripples:.9,bats:0,dust:0,lights:0,smoke:0}],bjj:['quiet',{dust:0.2,mist:0,lights:0,lightCol:['230,240,255', '200,220,255'],power:.5}],dojo:['quiet',{dust:0.25,mist:0,lights:0,lightCol:['220,235,255', '150,200,255'],power:.5}],ghostcarnival:['quiet',{storm:1,dust:0,mist:0.3,lights:0,lightCol:['255,210,140', '200,215,255'],power:.5}],barn:['quiet',{dust:0.15,mist:0.25,lights:0,lightCol:['255,120,90', '255,200,120'],power:.5}],trailerpark:['city',{spot:0,fireworks:0,storm:1,flyers:0,debris:.9,lightning:1,thunder:1,flashes:0,fog:.1,ripples:.6,bats:0,dust:0}],killerbasement:['quiet',{dust:.5,mist:0,lights:0,lightCol:['255,220,150','255,200,120'],power:.5}],rooftop:['quiet',{dust:0,mist:0,lights:0,lightCol:['255,220,150','255,200,120'],power:.5}],morgue:['quiet',{dust:0,mist:0,lights:0,lightCol:['200,235,215','180,220,200'],power:.5}],hallowicked:['city',{spot:0,fireworks:0,storm:1,flyers:0,debris:.6,lightning:1,thunder:1,flashes:0,fog:.15,ripples:.9,bats:0,dust:0}],jeckel:['quiet',{dust:0,mist:.12,lights:0,lightCol:['255,190,120','255,150,90'],power:.5}],backwoods:['quiet',{dust:0,mist:.3,lights:0,lightCol:['255,170,90','255,140,60'],power:.5}],cabin:['quiet',{dust:0,mist:.12,lights:.25,lightCol:['255,170,90','255,140,60'],power:.5}],motel:['city',{spot:0,fireworks:0,storm:1,flyers:0,debris:.3,lightning:0,thunder:0,flashes:0,fog:.35,ripples:.9,bats:0,dust:0}],riddlebox:['quiet',{dust:.45,mist:.3,lights:.35,lightCol:['255,190,110','255,150,80'],power:.5}],mirrors:['quiet',{dust:.55,mist:.25,lights:.45,lightCol:['255,200,120','255,170,90'],power:.5}],deadmall:['quiet',{dust:.6,mist:.4,lights:.5,lightCol:['255,40,140','60,255,120','255,60,60'],power:.4}], killroom:['quiet',{dust:.35,mist:0,fog:0,lights:0,power:.3,ripples:0}]
+  nu_bigtop:['carnival',{fireworks:0,bats:0,spot:1}], nu_studio:['venue',{spot:0,smoke:.5,crowdFlash:0,eq:0}], swamp:['city',{spot:0,fireworks:0,storm:.3,flyers:0,debris:0,lightning:0,thunder:0,flashes:0,fog:.15,ripples:.35,bats:0,dust:0,lights:0,smoke:0,mist:.35}],drivein:['quiet',{dust:0,mist:0.2,lights:0,lightCol:['170,210,255', '255,120,120'],power:.5}],asylum:['quiet',{dust:0.35,mist:0,lights:0,lightCol:['200,235,225', '190,220,255'],power:.5}],junkyard:['city',{spot:0,fireworks:0,storm:1.2,flyers:0,debris:.8,lightning:1.3,thunder:1,flashes:0,fog:.15,ripples:.7,bats:0,dust:0,lights:0,smoke:0}],subway:['quiet',{dust:0.4,mist:0,lights:0,lightCol:['255,220,150', '255,200,120'],power:.5}],cemetery:['city',{spot:0,fireworks:0,storm:.7,flyers:0,debris:0,lightning:0,thunder:0,flashes:0,fog:.2,ripples:.6,bats:0,dust:0,lights:0,smoke:0,mist:.4}],attic:['quiet',{dust:0.3,mist:0.08,lights:0,lightCol:['200,220,255', '255,200,140'],power:.5}],court:['quiet',{storm:1,dust:0,mist:0.08,lights:0,lightCol:['255,210,140', '255,120,100'],power:.5}],recordstore:['quiet',{dust:0.25,mist:0,lights:0,lightCol:['255,90,200', '90,220,255'],power:.5}],block:['city',{spot:0,fireworks:0,storm:1.1,flyers:0,debris:.4,lightning:0,thunder:0,flashes:0,fog:.15,ripples:.9,bats:0,dust:0,lights:0,smoke:0}],lowrider:['quiet',{dust:0.15,mist:0,lights:0,lightCol:['255,170,100', '255,120,180'],power:.5}],bodega:['city',{spot:0,fireworks:0,storm:1,flyers:0,debris:.3,lightning:0,thunder:0,flashes:0,fog:.15,ripples:.8,bats:0,dust:0,lights:0,smoke:0}],studio:['quiet',{dust:0.15,mist:0,lights:0,lightCol:['200,120,255', '90,200,255'],power:.5}],bowling:['quiet',{dust:0.25,mist:0,lights:0,lightCol:['190,110,255', '110,255,140'],power:.5}],dungeon:['quiet',{dust:0.2,mist:0.1,lights:0,lightCol:['255,140,70', '190,120,255'],power:.5}],ritual:['city',{spot:0,fireworks:0,storm:1.4,flyers:0,debris:.6,lightning:1.4,thunder:1,flashes:0,fog:.3,ripples:.8,bats:0,dust:0,lights:0,smoke:0,mist:.25}],church:['quiet',{dust:0.2,mist:0.08,lights:0,lightCol:['255,80,60', '255,170,90'],power:.5}],dragonhouse:['quiet',{dust:0.35,mist:0.1,lights:0,lightCol:['255,170,90', '255,120,60'],power:.5}],freakoff:['quiet',{dust:0.25,mist:0.2,lights:0,lightCol:['255,80,210', '140,110,255'],power:.5}],backroom:['quiet',{dust:0.25,mist:0.22,lights:0,lightCol:['255,80,220', '150,100,255'],power:.5}],clownclub:['quiet',{dust:0.25,mist:0.18,lights:0,lightCol:['255,90,220', '150,110,255'],power:.5}],afterparty:['quiet',{dust:0.35,mist:0.1,lights:0,lightCol:['255,190,110', '255,140,70'],power:.5}],velvet:['quiet',{dust:0.3,mist:0.15,lights:0,lightCol:['255,120,220', '190,120,255'],power:.5}],inferno:['quiet',{dust:0.35,mist:0.15,lights:0,lightCol:['255,120,60', '255,60,40'],power:.5}],playhouse:['quiet',{dust:0.3,mist:0.12,lights:0,lightCol:['210,140,255', '170,120,255'],power:.5}],neonpark:['quiet',{dust:0.15,mist:0,lights:0,lightCol:['150,140,255', '255,110,220'],power:.5}],poolbowl:['quiet',{dust:0.2,mist:0,lights:0,lightCol:['255,170,130', '255,200,140'],power:.5}],barnstage:['quiet',{dust:0.45,mist:0.1,lights:0,lightCol:['255,200,120', '255,170,90'],power:.5}],monsterarena:['quiet',{dust:0.6,mist:0.15,lights:0,lightCol:['255,210,140', '235,235,225'],power:.5}],laundromat:['quiet',{dust:0.3,mist:0,lights:0,lightCol:['255,205,140', '200,210,230'],power:.5}],drivein2:['quiet',{storm:1,dust:0,mist:0.1,lights:0,lightCol:['225,230,245', '255,200,130'],power:.5}],deserthwy:['quiet',{storm:1.3,dust:0,mist:0,lights:0,lightCol:['255,200,130', '230,235,255'],power:.5}],oldschool:['quiet',{dust:0.4,mist:0.1,lights:0,lightCol:['255,200,130', '170,200,255'],power:.5}],nightpier:['quiet',{storm:1,bats:.8,dust:0,mist:0.25,lights:0,lightCol:['210,220,245', '255,210,140'],power:.5}],summercamp:['quiet',{storm:1,dust:0,mist:0.4,lights:0,lightCol:['210,215,235', '255,170,90'],power:.5}],quietstreet:['quiet',{storm:1,bats:1,skyBats:1,dust:0,mist:0.8,fog:.8,lights:0,lightCol:['220,225,240', '200,210,230'],power:.5}],deadacre:['quiet',{storm:1.4,bats:1.2,skyBats:1,dust:0,mist:0.45,lights:0,lightCol:['255,110,90', '200,200,215'],power:.5}],bonealtar:['quiet',{storm:1.3,dust:0,mist:0.45,lights:0,lightCol:['255,190,130', '255,90,70'],power:.5}],gravegate:['quiet',{storm:1.8,bats:1,skyBats:1,dust:0,mist:0.8,lights:0,lightCol:['200,210,235', '180,190,215'],power:.5}],deadwood:['quiet',{storm:1.3,bats:1,skyBats:1,dust:0,fog:1,mist:0.45,lights:0,lightCol:['200,215,255', '170,190,230'],power:.5}],bloodmoon:['quiet',{storm:1,dust:0,mist:0.45,lights:0,lightCol:['255,110,90', '255,200,140'],power:.5}],foresttrail:['quiet',{storm:1.2,dust:0,mist:0.4,lights:0,lightCol:['255,230,170', '220,240,200'],power:.5}],lookout:['quiet',{dust:0.2,mist:0,lights:0,lightCol:['255,170,100', '255,210,150'],power:.5}],moonshine:['quiet',{storm:1.2,dust:0,mist:0.4,lights:0,lightCol:['255,170,90', '170,200,255'],power:.5}],trailerclearing:['quiet',{storm:1,dust:0,mist:0.3,lights:0,lightCol:['255,170,110', '255,200,150'],power:.5}],campfire:['quiet',{storm:1,dust:0,mist:0.1,lights:0,lightCol:['255,170,90', '220,230,255'],power:.5}],bonfire:['quiet',{dust:0,mist:0,lights:0,lightCol:['255,170,90', '255,210,140'],power:.5}],lakedock:['quiet',{dust:0.15,mist:0.1,lights:0,lightCol:['255,160,110', '255,200,140'],power:.5}],motelpool:['city',{spot:0,fireworks:0,storm:.3,flyers:0,debris:.2,lightning:0,thunder:0,flashes:0,fog:.15,ripples:.5,bats:0,dust:0,lights:0,smoke:0}],logcabin:['quiet',{storm:1,dust:0,mist:0.35,lights:0,lightCol:['255,200,130', '170,190,255'],power:.5}],bayou:['quiet',{dust:0,mist:0.45,lights:0,lightCol:['255,170,110', '255,210,160'],power:.5}],nashville:['quiet',{dust:0.1,mist:0.1,lights:0,lightCol:['255,100,220', '90,160,255'],power:.5}],honkytonk:['quiet',{dust:0.35,mist:0.15,lights:0,lightCol:['255,200,130', '255,150,90'],power:.5}],skatepark:['quiet',{dust:0.25,mist:0,lights:0,lightCol:['255,170,150', '255,200,140'],power:.5}],tacolot:['quiet',{dust:0.3,mist:0,lights:0,lightCol:['255,200,120', '255,160,90'],power:.5}],chapel:['quiet',{dust:0.4,mist:0.25,lights:0,lightCol:['180,205,255', '255,210,150'],power:.5}],cluballey:['city',{spot:0,fireworks:0,storm:.2,flyers:0,debris:.2,lightning:0,thunder:0,flashes:0,fog:.15,ripples:.6,bats:0,dust:0,lights:0,smoke:0}],trainyard:['city',{spot:0,fireworks:0,storm:.4,flyers:0,debris:.2,lightning:0,thunder:0,flashes:0,fog:.2,ripples:.6,bats:0,dust:0,lights:0,smoke:0}],oldmill:['quiet',{dust:0.5,mist:0.2,lights:0,lightCol:['255,230,180', '255,210,150'],power:.5}],platform:['quiet',{dust:0.35,mist:0.15,lights:0,lightCol:['210,235,255', '170,200,220'],power:.5}],nightstreet:['city',{spot:0,fireworks:0,storm:.45,flyers:0,debris:.25,lightning:0,thunder:0,flashes:0,fog:.12,ripples:.6,bats:0,dust:0,lights:0,smoke:0}],courtyard:['city',{spot:0,fireworks:0,storm:1.3,flyers:0,debris:.3,lightning:3,thunder:1,flashes:0,fog:.18,ripples:.9,bats:0,dust:0,lights:0,smoke:0}],huntspoint:['city',{spot:0,fireworks:0,storm:1.3,flyers:0,debris:.35,lightning:3,thunder:1,flashes:0,fog:.15,ripples:.9,bats:0,dust:0,lights:0,smoke:0}],aftermath:['city',{spot:0,fireworks:0,storm:1.3,flyers:0,debris:.35,lightning:3,thunder:1,flashes:0,fog:.15,ripples:.9,bats:0,dust:0,lights:0,smoke:0}],bjj:['quiet',{dust:0.2,mist:0,lights:0,lightCol:['230,240,255', '200,220,255'],power:.5}],dojo:['quiet',{dust:0.25,mist:0,lights:0,lightCol:['220,235,255', '150,200,255'],power:.5}],ghostcarnival:['quiet',{storm:1,dust:0,mist:0.3,lights:0,lightCol:['255,210,140', '200,215,255'],power:.5}],barn:['quiet',{dust:0.15,mist:0.25,lights:0,lightCol:['255,120,90', '255,200,120'],power:.5}],trailerpark:['city',{spot:0,fireworks:0,storm:1,flyers:0,debris:.9,lightning:1,thunder:1,flashes:0,fog:.1,ripples:.6,bats:0,dust:0}],killerbasement:['quiet',{dust:.5,mist:0,lights:0,lightCol:['255,220,150','255,200,120'],power:.5}],rooftop:['quiet',{dust:0,mist:0,lights:0,lightCol:['255,220,150','255,200,120'],power:.5}],morgue:['quiet',{dust:0,mist:0,lights:0,lightCol:['200,235,215','180,220,200'],power:.5}],hallowicked:['city',{spot:0,fireworks:0,storm:1,flyers:0,debris:.6,lightning:1,thunder:1,flashes:0,fog:.15,ripples:.9,bats:0,dust:0}],jeckel:['quiet',{dust:0,mist:.12,lights:0,lightCol:['255,190,120','255,150,90'],power:.5}],backwoods:['quiet',{dust:0,mist:.3,lights:0,lightCol:['255,170,90','255,140,60'],power:.5}],cabin:['quiet',{dust:0,mist:.12,lights:.25,lightCol:['255,170,90','255,140,60'],power:.5}],motel:['city',{spot:0,fireworks:0,storm:1,flyers:0,debris:.3,lightning:0,thunder:0,flashes:0,fog:.35,ripples:.9,bats:0,dust:0}],riddlebox:['quiet',{dust:.45,mist:.3,lights:.35,lightCol:['255,190,110','255,150,80'],power:.5}],mirrors:['quiet',{dust:.55,mist:.25,lights:.45,lightCol:['255,200,120','255,170,90'],power:.5}],deadmall:['quiet',{dust:.6,mist:.4,lights:.5,lightCol:['255,40,140','60,255,120','255,60,60'],power:.4}], killroom:['quiet',{dust:.35,mist:0,fog:0,lights:0,power:.3,ripples:0}]
 };
 function envConfig(stg){const e=ENV_STAGE[stg.id]||[stg.indoor?'quiet':'city'],c={...ENV_PRESET[e[0]],...(e[1]||{})};
   if(stg.indoor){c.fireworks=0;c.shooting=0;c.lightning=0;c.bats=c.bats?c.bats*.4:0;c.flashes=0}
@@ -7795,9 +7617,9 @@ const ENV={on:false,cfg:{},q:0,stg:null,P:[],free:[],bats:[],lights:[],spots:[],
   flock(n,big,kind){const R=REAL_RANDOM,sky=this.cfg.skyBats,depth=sky?.1+R()*.12:kind==='demon'?.2+R()*.2:big?.12+R()*.8:.15+R()*.55,cap=Math.round((big?70:16)*(.4+.6*this.q)),dir=R()<.5?1:-1,v=this.view(depth),y=sky?160+R()*90:kind==='demon'?GROUND-330+R()*110:v.y0+40+R()*(GROUND-(big?200:260)-v.y0),sp=(1.3+R()*1.6)*(.5+depth);
     for(let i=0;i<n&&this.bats.length<cap;i++)this.bats.push({kind,par:depth,x:(dir>0?v.x0-30:v.x1+30)-dir*i*(12+R()*26),y:y+(R()-.5)*(big?110:50),vx:dir*sp*(.85+R()*.3)*(big?.8:1)*(kind==='demon'?.7:1)*(sky?2:1),ph:R()*7,fs:kind==='demon'?.09+R()*.03:.32+R()*.12,s:sky?13+R()*6:kind==='demon'?60+R()*40:(big?9+R()*9:6+R()*5)*(.5+depth),bob:R()*7,life:0})},
   /* ---- reactions to the fight ---- */
-  onHit(x,y,heavy){if(this.stg&&(this.stg.id==='slaughter'||this.stg.id==='slayhouse'||this.stg.id==='redroom'||this.stg.id==='barnstage')&&!(typeof NET!=='undefined'&&NET.resim)&&MEATFX.hits.length<20)MEATFX.hits.push({x,heavy:!!heavy});if(!this.on||(typeof NET!=='undefined'&&NET.resim))return;this.heat=Math.min(1,this.heat+(heavy?.2:.07));this.kick=Math.min(2,(this.kick||0)+(heavy?.7:.2));if(heavy&&this.stg&&(this.stg.id==='slaughter'||this.stg.id==='slayhouse')&&REAL_RANDOM()<.5)SLHA.ev('chain',.8);if(heavy&&this.stg&&this.stg.id==='cage')cageReact(.35);if(heavy&&this.stg&&this.stg.id==='club')clubReact(.35);if(heavy&&this.stg&&STAGE_CROWD[this.stg.id])scReact(.35);
+  onHit(x,y,heavy){if(this.stg&&(this.stg.id==='slaughter'||this.stg.id==='slayhouse'||this.stg.id==='redroom'||this.stg.id==='barnstage'||this.stg.id==='riddlebox'||this.stg.id==='nashville'||this.stg.id==='clownclub')&&!(typeof NET!=='undefined'&&NET.resim)&&MEATFX.hits.length<20)MEATFX.hits.push({x,heavy:!!heavy});if(!this.on||(typeof NET!=='undefined'&&NET.resim))return;this.heat=Math.min(1,this.heat+(heavy?.2:.07));this.kick=Math.min(2,(this.kick||0)+(heavy?.7:.2));if(heavy&&this.stg&&(this.stg.id==='slaughter'||this.stg.id==='slayhouse')&&REAL_RANDOM()<.5)SLHA.ev('chain',.8);if(heavy&&this.stg&&this.stg.id==='cage')cageReact(.35);if(heavy&&this.stg&&this.stg.id==='club')clubReact(.35);if(heavy&&this.stg&&STAGE_CROWD[this.stg.id])scReact(.35);
     if(heavy){const R=REAL_RANDOM;for(let j=4+(R()*5|0);j--;)this.spawn('spark',{x,y,vx:(R()-.5)*5,vy:-R()*4,ay:.25,max:24+R()*16,s:1,a:1,c:'255,220,150'});if(R()<.35)this.flick=10}},
-  onBig(x,amt=1){if(this.stg&&(this.stg.id==='slaughter'||this.stg.id==='slayhouse'||this.stg.id==='redroom'||this.stg.id==='barnstage')&&!(typeof NET!=='undefined'&&NET.resim)&&MEATFX.hits.length<20)MEATFX.hits.push({x,heavy:true,big:amt>=.9});if(!this.on||(typeof NET!=='undefined'&&NET.resim))return;this.heat=1;this.kick=2;if(this.stg&&this.stg.id==='cage')cageReact(Math.min(1,amt));if(this.stg&&this.stg.id==='club')clubReact(Math.min(1,amt));if(this.stg&&STAGE_CROWD[this.stg.id])scReact(Math.min(1,amt));if(this.stg&&(this.stg.id==='slaughter'||this.stg.id==='slayhouse')){SLHA.ev('bang',1);SLHA.ev('chain',1)}this.flick=Math.max(this.flick,Math.round(18*amt));for(const s of this.spots)s.aim=x;
+  onBig(x,amt=1){if(this.stg&&(this.stg.id==='slaughter'||this.stg.id==='slayhouse'||this.stg.id==='redroom'||this.stg.id==='barnstage'||this.stg.id==='riddlebox'||this.stg.id==='nashville'||this.stg.id==='clownclub')&&!(typeof NET!=='undefined'&&NET.resim)&&MEATFX.hits.length<20)MEATFX.hits.push({x,heavy:true,big:amt>=.9});if(!this.on||(typeof NET!=='undefined'&&NET.resim))return;this.heat=1;this.kick=2;if(this.stg&&this.stg.id==='cage')cageReact(Math.min(1,amt));if(this.stg&&this.stg.id==='club')clubReact(Math.min(1,amt));if(this.stg&&STAGE_CROWD[this.stg.id])scReact(Math.min(1,amt));if(this.stg&&(this.stg.id==='slaughter'||this.stg.id==='slayhouse')){SLHA.ev('bang',1);SLHA.ev('chain',1)}this.flick=Math.max(this.flick,Math.round(18*amt));for(const s of this.spots)s.aim=x;
     if(this.cfg.fireworks&&!this.stg.indoor)for(let i=0;i<2;i++)this.firework();if(this.cfg.power&&REAL_RANDOM()<.5*amt)this.powerT=10},
   onLand(x){if(!this.on||this.stg.wet||(typeof NET!=='undefined'&&NET.resim))return;const R=REAL_RANDOM;for(let i=0;i<7;i++)this.spawn('smoke',{x:x+(R()-.5)*50,y:GROUND-8,vx:(R()-.5)*1.4,vy:-.3-R()*.4,max:50+R()*30,s:30+R()*30,a:.16,c:'200,190,170'})},
   /* ---- per frame ---- */
@@ -8093,7 +7915,7 @@ function cageBuild(){
   const uniq=pool.sort(()=>REAL_RANDOM()-.5);CAGE.queue=[];
   let pi=0;const take=()=>{const c=uniq[pi++];if(c&&!CAGE.cache.has(c.id)&&!CAGE.queue.includes(c))CAGE.queue.push(c);return c};
   CAGE.rows.forEach(([y,s],ri)=>{const n=Math.round([22,20,18][ri]*den);for(let i=0;i<n;i++){const x=40+(2416)*((i+.5+(REAL_RANDOM()-.5)*.6)/n);
-    const c=take();if(!c)break;fans.push({c,x,y:y+(REAL_RANDOM()-.5)*10,s:s*(.92+REAL_RANDOM()*.16),row:ri,facing:x<1248?1:-1,anim:REAL_RANDOM()*400|0,rate:.8+REAL_RANDOM()*.5,
+    const c=take();if(!c)break;fans.push({c,x,y:y+(REAL_RANDOM()-.5)*10,s:s*(.97+REAL_RANDOM()*.06)/Math.max(.6,charSize(c)||1),row:ri,facing:x<1248?1:-1,anim:REAL_RANDOM()*400|0,rate:.8+REAL_RANDOM()*.5,
       mode:'idle',modeT:60+REAL_RANDOM()*300,jy:0,vy:0,bob:REAL_RANDOM()*6.28,delay:0,next:null,dim:.55+ri*.12})}});
   fans.sort((a,b)=>a.y-b.y);return fans}
 function cageReact(level){for(const f of CAGE.fans){if(REAL_RANDOM()>.35+level*.6)continue;f.delay=REAL_RANDOM()*20*(1.4-level);f.next=REAL_RANDOM()<.5+level*.3?'cheer':'jump';f.hold=90+level*150+REAL_RANDOM()*80}CAGE.hype=Math.min(1,CAGE.hype+level*.6)}
@@ -8169,7 +7991,7 @@ function clubBuild(){const pool=CLUB.women.map(id=>CHARS.find(c=>c.id===id)).fil
   const den={low:.6,medium:1,high:1}[S.crowdDen||'medium'],n=Math.max(1,Math.min(pool.length,Math.round(CLUB.slots.length*den))),fans=[];if(!pool.length)return fans;
   CAGE.queue.push(...pool.filter(c=>!CAGE.cache.has(c.id)&&!CAGE.queue.includes(c)));
   const order=pool.slice().sort(()=>REAL_RANDOM()-.5),per=Math.ceil(n/2),L=CLUB.slots.filter(q=>q[0]<1248),Rr=CLUB.slots.filter(q=>q[0]>=1248),pickEven=(a,m)=>a.filter((_,i)=>Math.floor((i+1)*m/a.length)>Math.floor(i*m/a.length)),slots=pickEven(L,per).concat(pickEven(Rr,n-per));
-  slots.slice(0,order.length).forEach(([x,y,k],i)=>fans.push({c:order[i],x,y,s:.42*(k||1)*(.95+REAL_RANDOM()*.1),facing:x<1248?1:-1,anim:REAL_RANDOM()*400|0,rate:.8+REAL_RANDOM()*.5,
+  slots.slice(0,order.length).forEach(([x,y,k],i)=>fans.push({c:order[i],x,y,s:.42*(k||1)*(.97+REAL_RANDOM()*.06)/Math.max(.6,charSize(order[i])||1),facing:x<1248?1:-1,anim:REAL_RANDOM()*400|0,rate:.8+REAL_RANDOM()*.5,
     mode:'cheer',modeT:REAL_RANDOM()*200,jy:0,vy:0,bob:REAL_RANDOM()*6.28,next:null}));
   fans.sort((a,b)=>a.y-b.y);return fans}
 function clubReact(level){for(const f of CLUB.fans){if(REAL_RANDOM()>.4+level*.6)continue;f.delay=REAL_RANDOM()*18*(1.4-level);f.next=REAL_RANDOM()<.55?'cheer':'jump';f.hold=90+level*160}CLUB.hype=Math.min(1,CLUB.hype+level*.6);if(level>=1)CLUB.sync=240}
@@ -8241,10 +8063,10 @@ ALIVE_FX.club=function(g,rc,t,o){
    A row of fighters from the game, standing at the back of the floor, cheering with their
    own win animations. Same cached frames as the Cage, so it costs almost nothing to draw. */
 const STAGE_CROWD={  /* rows of fans: feet line y (picture pixels), span x0..x1 (fraction of width), count, size */
-  campground:{rows:[{y:1062,x0:.60,x1:.90,n:6,s:0.57},{y:1080,x0:.57,x1:.93,n:7,s:0.59},{y:1098,x0:.62,x1:.88,n:5,s:0.61}]},
+  campground:{rows:[{y:1002,x0:.58,x1:.92,n:8,s:0.30},{y:1020,x0:.55,x1:.95,n:9,s:0.32},{y:1038,x0:.60,x1:.90,n:7,s:0.34}]},
   juggalette:{rows:[{y:1016,x0:.02,x1:.98,n:12,s:0.66},{y:1040,x0:.04,x1:.96,n:10,s:0.70}]},
-  popsinside:{rows:[{y:1148,x0:.02,x1:.98,n:14,s:0.46},{y:1172,x0:.03,x1:.97,n:13,s:0.52},{y:1198,x0:.05,x1:.95,n:11,s:0.57}]},
-  seminartent:{rows:[{y:812,x0:.02,x1:.98,n:14,s:0.43},{y:836,x0:.03,x1:.97,n:13,s:0.48},{y:862,x0:.05,x1:.95,n:11,s:0.53}]}};
+  popsinside:{rows:[{y:1148,x0:.02,x1:.98,n:14,s:0.36},{y:1172,x0:.03,x1:.97,n:13,s:0.38},{y:1198,x0:.05,x1:.95,n:11,s:0.40}]},
+  seminartent:{rows:[{y:782,x0:.02,x1:.98,n:15,s:0.41},{y:794,x0:.03,x1:.97,n:14,s:0.43},{y:806,x0:.05,x1:.95,n:12,s:0.45}]}};
 const crowdHop=()=>STAGES[G.stage]&&STAGES[G.stage].id==='popsinside';   /* only Pop's crowd jumps and bounces; everywhere else they cheer in place */
 const SC={fans:[],key:'',hype:0,sync:0,syncT:900,lastT:0};
 function scReact(level){for(const f of SC.fans){if(REAL_RANDOM()>.3+level*.5)continue;f.delay=REAL_RANDOM()*90;f.next=REAL_RANDOM()<.55?'cheer':'jump';f.hold=60+REAL_RANDOM()*(60+level*140)}SC.hype=Math.min(1,SC.hype+level*.6)}  /* each fan reacts on their own beat */
@@ -8254,7 +8076,7 @@ ALIVE_FX.crowd=function(g,rc,t,o){if(rc.noCrowd)return;
     const pool=CHARS.filter(c=>!c.villain&&!isSoon(c)&&c.sheet&&(CAGE.cache.has(c.id)||BUILTIN_SHEETS[c.sheet]&&BUILTIN_SHEETS[c.sheet].ok)&&!busy.has(c.id)).sort(()=>REAL_RANDOM()-.5);
     const den={low:.6,medium:.85,high:1}[S.crowdDen||'medium'],uniq=pool;SC.fans=[];let ci=0;
     for(const row of o.rows){const n=Math.max(2,Math.round(row.n*den));for(let i=0;i<n;i++){const c=uniq[ci++];if(!c)break;if(!CAGE.cache.has(c.id)&&!CAGE.queue.includes(c))CAGE.queue.push(c);
-      const x=W0*(row.x0+(row.x1-row.x0)*(i+.5+(REAL_RANDOM()-.5)*.5)/n);SC.fans.push({c,x,y:row.y-REAL_RANDOM()*5,s:row.s*(.93+REAL_RANDOM()*.14),facing:x<W0/2?1:-1,anim:REAL_RANDOM()*400|0,rate:.8+REAL_RANDOM()*.5,mode:'idle',modeT:REAL_RANDOM()*240,jy:0,vy:0,bob:REAL_RANDOM()*6.28})}}
+      const x=W0*(row.x0+(row.x1-row.x0)*(i+.5+(REAL_RANDOM()-.5)*.5)/n);SC.fans.push({c,x,y:row.y-REAL_RANDOM()*5,s:row.s*(.96+REAL_RANDOM()*.08)/Math.max(.6,charSize(c)||1),facing:x<W0/2?1:-1,anim:REAL_RANDOM()*400|0,rate:.8+REAL_RANDOM()*.5,mode:'idle',modeT:REAL_RANDOM()*240,jy:0,vy:0,bob:REAL_RANDOM()*6.28})}}
     SC.fans.sort((a,b)=>a.y-b.y)}
   let dt=t-SC.lastT;if(dt<0||dt>10)dt=1;SC.lastT=t;const r=REAL_RANDOM;if(CAGE.queue.length)cageCacheOne(CAGE.queue.shift());
   SC.hype=Math.max(0,SC.hype-.0015*dt);SC.sync=0;
