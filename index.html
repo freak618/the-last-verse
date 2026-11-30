@@ -7111,7 +7111,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='11-30 b36';
+const PADSEEN={};const BUILD='11-30 b37';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
@@ -10216,7 +10216,7 @@ Object.assign(ACT,{
    usual 1v1 room code takes over, so fights never pass through it.
    LOBBY_ON puts it in the menu for everyone; until then ?lobby turns it on.
    ===================================================================== */
-const LOBBY_ON=false;
+const LOBBY_ON=true;
 const lbOn=()=>!window.claude&&typeof WebSocket!=='undefined'&&(LOBBY_ON||QS.has('lobby'));
 const LOBBY_URL=(()=>{const q=QS.get('lobby');if(q&&/^wss?:\/\//.test(q))return q;
   return /\.workers\.dev$/.test(location.host)?`wss://${location.host}/lobby`:'wss://the-last-verse.zachjohnson618.workers.dev/lobby'})();
