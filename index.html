@@ -1398,7 +1398,7 @@ function drawFighterLit(f,st,alpha=1){
     const y0=GROUND-4,hh=Math.max(1,y0-by),s=2,cw=Math.ceil(bw*s),ch=Math.ceil(hh*s),c=reflBuf;if(c.width<cw)c.width=cw;if(c.height<ch)c.height=ch;const q=c.getContext('2d');
     q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='source-over';q.clearRect(0,0,c.width,c.height);q.setTransform(s,0,0,s,-bx*s,-y0*s);q.save();q.translate(0,2*y0);q.scale(1,-1);q.drawImage(buf,bx,by,bw,bh);q.restore();
     q.globalCompositeOperation='destination-in';const sc=RMI.width/RM.W;q.drawImage(RMI,RMR.x,RMR.y+RM.top*RMR.k,RM.W*RMR.k,RMI.height/sc*RMR.k);q.globalCompositeOperation='source-over';q.setTransform(1,0,0,1,0,0);
-    ctx.save();ctx.globalAlpha=(stg.reflA||.2)*alpha;ctx.drawImage(c,0,0,cw,ch,bx,y0,cw/s,ch/s);ctx.restore()}
+    ctx.save();ctx.globalAlpha=(stg.reflA||.2)*alpha*(RM.gather?PUDG:1);ctx.drawImage(c,0,0,cw,ch,bx,y0,cw/s,ch/s);ctx.restore()}
   else if(stg.wet||stg.mirror){ctx.save();ctx.beginPath();ctx.rect(-200,GROUND-4,WW+400,H);ctx.clip();ctx.globalAlpha=(stg.reflA||.2)*alpha;ctx.translate(0,2*(GROUND-4));ctx.scale(1,-1);ctx.drawImage(buf,bx,by,bw,bh);ctx.restore()}
   ctx.save();ctx.globalAlpha=alpha;ctx.drawImage(buf,bx,by,bw,bh);ctx.restore();
 }
@@ -1540,6 +1540,7 @@ function nmStage(id,name,amb,hi,fx,indoor,n){
       if(fx==='motes'&&Math.random()<.25)G.parts.push({type:'mote',x:cam.x+Math.random()*W/cam.z,y:60+Math.random()*(GROUND-80),vx:(Math.random()-.5)*.2,vy:(Math.random()-.4)*.15,life:240,max:240});
       if(t%3===0){const b=e.props.find(p=>p.type==='barrel');if(b)G.parts.push({type:'ember',x:b.x+(Math.random()-.5)*30,y:GROUND-80,vx:(Math.random()-.5)*.8,vy:-1.2-Math.random()*1.5,life:60,max:60})}}};
 }
+const OVERPASS_CARS=[[150,1.45],[720,1.3],[1120,1.5],[1560,1.35]];
 const STAGES=[
  { id:'riverfront',name:'The Riverfront',img:'riverfront',full:{scale:0.459,feet:1060/1280,p:.15,floor:1000,bands:[[0,700,.07],[700,805,.16],[805,1000,.26]]},indoor:false,wet:false,ambient:[80,90,130],grade:'#3a5aa0',rim:'rgba(170,190,255,.5)',farTone:'none',shadowL:[{x:820,y:-300,a:.42}],crowd:{groups:[{x0:60,x1:2260,y:955,s:.5,n:16}],front:8},
    setup(){return{props:[],pend:[],puddles:[]}},
@@ -1589,7 +1590,7 @@ const STAGES=[
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
- { id:'delray',name:"Delray, Detroit",img:'delray',full:{scale:0.4209,feet:1323/1696,p:.15,floor:1186,bands:[[0,1186,.16]],pNear:1.06},indoor:false,dry:true,wet:false,ambient:[130,95,70],grade:'#a0602a',rim:'rgba(255,170,90,.38)',farTone:'none',shadowL:[{x:1264,y:-260,a:.3}],crowd:{groups:[],front:0},
+ { id:'delray',name:"Delray, Detroit",img:'delray',extra:['delray_puddles'],full:{scale:0.4209,feet:1323/1696,p:.15,floor:1186,bands:[[0,1186,.16]],pNear:1.06},indoor:false,dry:false,wet:true,noBolt:true,reflA:.45,reflMask:{mask:'delray_puddles',W:2528,top:1200,gather:2400},ambient:[130,95,70],grade:'#a0602a',rim:'rgba(255,170,90,.38)',farTone:'none',shadowL:[{x:1264,y:-260,a:.3}],crowd:{groups:[],front:0},
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
@@ -1609,6 +1610,16 @@ const STAGES=[
    setup(){return{props:[],pend:[],puddles:[[380,520],[820,980],[1380,1500]],car:{x:-400,t:200}}},
    build(g){
      floorPlane(g,'#30343c','#0e1014','rgba(0,0,0,.25)',90,{seed:12,stains:55});
+     // cars parked nose-in beyond the fence with their headlights on, blazing through the chain-link
+     for(const[cx,s]of OVERPASS_CARS){const y=FLOOR_Y-8;g.save();g.translate(cx,y);g.scale(s,s);
+       g.fillStyle='#1a1f2b';g.beginPath();g.moveTo(-58,-30);g.lineTo(-42,-62);g.lineTo(42,-62);g.lineTo(58,-30);g.closePath();g.fill();
+       g.fillStyle='#2c3a52';g.beginPath();g.moveTo(-48,-32);g.moveTo(-48,-32);g.lineTo(-37,-56);g.lineTo(37,-56);g.lineTo(48,-32);g.closePath();g.fill();
+       RR(g,-80,-34,160,34,8,'#1d2230');g.strokeStyle='rgba(150,170,210,.55)';g.lineWidth=1.5;g.beginPath();g.moveTo(-76,-33);g.lineTo(76,-33);g.moveTo(-41,-61);g.lineTo(41,-61);g.stroke();g.fillStyle='#0a0b10';g.fillRect(-30,-24,60,12);g.fillRect(-72,-4,24,10);g.fillRect(48,-4,24,10);
+       g.globalCompositeOperation='lighter';
+       for(const hx of[-58,58]){let gr=g.createRadialGradient(hx,-20,0,hx,-20,90);gr.addColorStop(0,'rgba(255,250,230,.75)');gr.addColorStop(.25,'rgba(230,240,255,.25)');gr.addColorStop(1,'rgba(200,220,255,0)');g.fillStyle=gr;g.fillRect(hx-90,-110,180,180);
+         g.fillStyle='rgba(255,255,245,1)';g.beginPath();g.ellipse(hx,-20,9,6,0,0,6.2832);g.fill()}
+       let gr=g.createRadialGradient(0,30,0,0,30,240);gr.addColorStop(0,'rgba(230,238,255,.22)');gr.addColorStop(1,'rgba(230,238,255,0)');g.fillStyle=gr;g.beginPath();g.ellipse(0,30,240,60,0,0,6.2832);g.fill();
+       g.restore()}
      // chain-link fence
      g.strokeStyle='rgba(120,130,150,.55)';g.lineWidth=1.3;for(let x=-200;x<WW+200;x+=16){g.beginPath();g.moveTo(x,FLOOR_Y-140);g.lineTo(x+140,FLOOR_Y);g.stroke();g.beginPath();g.moveTo(x+140,FLOOR_Y-140);g.lineTo(x,FLOOR_Y);g.stroke()}
      line(g,[0,FLOOR_Y-140,WW,FLOOR_Y-140],'#4a5060',3);for(let x=60;x<WW;x+=240)line(g,[x,FLOOR_Y-150,x,FLOOR_Y],'#3a3e48',5);
@@ -1622,6 +1633,7 @@ const STAGES=[
    },
    fg(g){g.fillStyle='#0a0b0e';g.fillRect(1640,0,130,H);g.fillRect(-90,0,110,H);g.strokeStyle='rgba(20,22,28,.9)';g.lineWidth=3;for(let x=380;x<900;x+=26){g.beginPath();g.moveTo(x,H-120);g.lineTo(x+60,H);g.stroke();g.beginPath();g.moveTo(x+60,H-120);g.lineTo(x,H);g.stroke()}},
    lights(e,t){for(const x of[541,1291])addLight(x,170,380,[255,160,70],.8,{cast:true,core:22});
+     for(const[cx,s]of OVERPASS_CARS)addLight(cx,FLOOR_Y-28*s,340*s,[235,242,255],.55+.03*Math.sin(t*.7+cx),{p:.6,core:18});
      const bx=e.props.find(p=>p.type==='barrel');if(bx)addLight(bx.x,GROUND-90,300,[255,120,40],.65+Math.sin(t*.4)*.12+Math.sin(t*1.7)*.06,{cast:true,core:30});
      if(e.car.t<0)addLight(e.car.x,70,260,[230,240,255],.5,{p:.5,core:16})},
    tick(e,t){const c=e.car;c.t--;if(c.t<0){c.x+=18;if(c.x>WW+800){c.x=-400;c.t=300+Math.random()*400}}
@@ -1729,7 +1741,7 @@ const STAGES=[
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
- { id:'ghostcarnival',name:"Ghost Carnival",img:'ghostcarnival',ww:1226,zoom:1.12,full:{scale:1250/2048,feet:1195/1374,p:1,rigid:true},indoor:false,dry:true,ambient:[115, 115, 145],grade:'#121628',rim:'rgba(200,215,255,.3)',farTone:'none',shadowL:[{x:1540,y:-200,a:.3}],crowd:{groups:[],front:0},
+ { id:'ghostcarnival',name:"Ghost Carnival",img:'ghostcarnival',extra:['ghostcarnival_puddles'],ww:1226,zoom:1.12,full:{scale:1250/2048,feet:1195/1374,p:1,rigid:true},indoor:false,dry:false,wet:true,noBolt:true,reflA:.5,reflMask:{mask:'ghostcarnival_puddles',W:2048,top:1060,gather:2400},ambient:[115, 115, 145],grade:'#121628',rim:'rgba(200,215,255,.3)',farTone:'none',shadowL:[{x:1540,y:-200,a:.3}],crowd:{groups:[],front:0},
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
@@ -1765,7 +1777,7 @@ const STAGES=[
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
- { id:'afterparty',name:"The Afterparty",img:'afterparty',ww:1160,fsize:1.05,zoom:1.0,full:{scale:0.5400,feet:0.8304,sx:1.065,p:1,rigid:true},indoor:true,dry:true,ambient:[200, 140, 130],grade:'#200a10',rim:'rgba(255,175,110,.36)',farTone:'none',shadowL:[{x:1024,y:-200,a:.3}],crowd:{groups:[],front:0},
+ { id:'afterparty',name:"The Afterparty",img:'afterparty',ww:1160,fsize:1.4,zoom:1.0,full:{scale:0.5400,feet:0.8304,sx:1.065,p:1,rigid:true},indoor:true,dry:true,ambient:[200, 140, 130],grade:'#200a10',rim:'rgba(255,175,110,.36)',farTone:'none',shadowL:[{x:1024,y:-200,a:.3}],crowd:{groups:[],front:0},
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
@@ -1817,7 +1829,7 @@ const STAGES=[
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
- { id:'neonpark',name:"Neon Skate Park",img:'neonpark',extra:['neonpark_glow'],ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8652,sx:1.08,p:1,rigid:true},indoor:false,dry:false,wet:true,reflA:.3,mirror:true,ambient:[150, 130, 200],grade:'#0e0a22',rim:'rgba(150,140,255,.38)',farTone:'none',shadowL:[{x:1024,y:-200,a:.32}],crowd:{groups:[],front:0},
+ { id:'neonpark',name:"Neon Skate Park",img:'neonpark',extra:['neonpark_glow','neonpark_puddles'],ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8652,sx:1.08,p:1,rigid:true},indoor:false,dry:false,wet:true,reflA:.3,mirror:true,ambient:[150, 130, 200],grade:'#0e0a22',rim:'rgba(150,140,255,.38)',farTone:'none',shadowL:[{x:1024,y:-200,a:.32}],crowd:{groups:[],front:0},
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
@@ -1829,7 +1841,7 @@ const STAGES=[
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
- { id:'barnstage',name:"Barn Concert",img:'barnstage',ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8735,sx:1.08,p:1,rigid:true},indoor:true,dry:true,ambient:[235, 185, 135],grade:'#2a1406',rim:'rgba(255,195,120,.4)',farTone:'none',shadowL:[{x:1024,y:-200,a:.32}],crowd:{groups:[],front:0},
+ { id:'barnstage',name:"Barn Concert",img:'barnstage',ww:1226,zoom:1.0,fsize:1.35,full:{scale:0.5616,feet:0.8735,sx:1.08,p:1,rigid:true},indoor:true,dry:true,ambient:[235, 185, 135],grade:'#2a1406',rim:'rgba(255,195,120,.4)',farTone:'none',shadowL:[{x:1024,y:-200,a:.32}],crowd:{groups:[],front:0},
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
@@ -1837,7 +1849,7 @@ const STAGES=[
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
- { id:'bonfire',name:"Bonfire Night",img:'bonfire',ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8735,sx:1.08,p:1,rigid:true},indoor:false,dry:true,ambient:[200, 160, 140],grade:'#120c18',rim:'rgba(255,170,90,.42)',farTone:'none',shadowL:[{x:1024,y:-200,a:.3}],crowd:{groups:[],front:0},
+ { id:'bonfire',name:"Bonfire Night",img:'bonfire',ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8735,sx:1.08,p:1,rigid:true},indoor:false,dry:false,noBolt:true,ambient:[200, 160, 140],grade:'#120c18',rim:'rgba(255,170,90,.42)',farTone:'none',shadowL:[{x:1024,y:-200,a:.3}],crowd:{groups:[],front:0},
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
@@ -1849,27 +1861,27 @@ const STAGES=[
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
- { id:'logcabin',name:"Cabin in the Pines",img:'logcabin',ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8735,sx:1.08,p:1,rigid:true},indoor:false,dry:true,ambient:[120, 125, 150],grade:'#080c14',rim:'rgba(255,200,130,.32)',farTone:'none',shadowL:[{x:1024,y:-200,a:.3}],crowd:{groups:[],front:0},
+ { id:'logcabin',name:"Cabin in the Pines",img:'logcabin',ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8735,sx:1.08,p:1,rigid:true},indoor:false,dry:false,noBolt:true,ambient:[120, 125, 150],grade:'#080c14',rim:'rgba(255,200,130,.32)',farTone:'none',shadowL:[{x:1024,y:-200,a:.3}],crowd:{groups:[],front:0},
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
- { id:'bayou',name:"Bayou Shack",img:'bayou',ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8735,sx:1.08,p:1,rigid:true},indoor:false,dry:true,ambient:[210, 165, 130],grade:'#20140c',rim:'rgba(255,170,110,.36)',farTone:'none',shadowL:[{x:1024,y:-200,a:.3}],crowd:{groups:[],front:0},
+ { id:'bayou',name:"Bayou Shack",img:'bayou',extra:['bayou_puddles'],ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8735,sx:1.08,p:1,rigid:true},indoor:false,dry:false,wet:true,noBolt:true,reflA:.5,reflMask:{mask:'bayou_puddles',W:2048,top:900,gather:2400},ambient:[210, 165, 130],grade:'#20140c',rim:'rgba(255,170,110,.36)',farTone:'none',shadowL:[{x:1024,y:-200,a:.3}],crowd:{groups:[],front:0},
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
- { id:'moonshine',name:"Moonshine Still",img:'moonshine',ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8735,sx:1.08,p:1,rigid:true},indoor:false,dry:true,ambient:[150, 135, 130],grade:'#0c0a0a',rim:'rgba(255,170,90,.36)',farTone:'none',shadowL:[{x:1024,y:-200,a:.3}],crowd:{groups:[],front:0},
+ { id:'moonshine',name:"Moonshine Still",img:'moonshine',extra:['moonshine_puddles'],ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8735,sx:1.08,p:1,rigid:true},indoor:false,dry:false,wet:true,noBolt:true,reflA:.5,reflMask:{mask:'moonshine_puddles',W:2048,top:900,gather:2400},ambient:[150, 135, 130],grade:'#0c0a0a',rim:'rgba(255,170,90,.36)',farTone:'none',shadowL:[{x:1024,y:-200,a:.3}],crowd:{groups:[],front:0},
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
- { id:'trailerclearing',name:"The Trailer",img:'trailerclearing',ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8735,sx:1.08,p:1,rigid:true},indoor:false,dry:true,ambient:[175, 150, 140],grade:'#140e10',rim:'rgba(255,170,110,.34)',farTone:'none',shadowL:[{x:1024,y:-200,a:.3}],crowd:{groups:[],front:0},
+ { id:'trailerclearing',name:"The Trailer",img:'trailerclearing',extra:['trailerclearing_puddles'],ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8735,sx:1.08,p:1,rigid:true},indoor:false,dry:false,wet:true,noBolt:true,reflA:.5,reflMask:{mask:'trailerclearing_puddles',W:2048,top:900,gather:2400},ambient:[175, 150, 140],grade:'#140e10',rim:'rgba(255,170,110,.34)',farTone:'none',shadowL:[{x:1024,y:-200,a:.3}],crowd:{groups:[],front:0},
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
- { id:'campfire',name:"Campfire Clearing",img:'campfire',ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8735,sx:1.08,p:1,rigid:true},indoor:false,dry:true,ambient:[170, 150, 150],grade:'#0a0c18',rim:'rgba(255,170,90,.42)',farTone:'none',shadowL:[{x:1024,y:-200,a:.3}],crowd:{groups:[],front:0},
+ { id:'campfire',name:"Campfire Clearing",img:'campfire',extra:['campfire_puddles'],ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8735,sx:1.08,p:1,rigid:true},indoor:false,dry:false,wet:true,noBolt:true,reflA:.5,reflMask:{mask:'campfire_puddles',W:2048,top:900,gather:2400},ambient:[170, 150, 150],grade:'#0a0c18',rim:'rgba(255,170,90,.42)',farTone:'none',shadowL:[{x:1024,y:-200,a:.3}],crowd:{groups:[],front:0},
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
- { id:'foresttrail',name:"Forest Trail",img:'foresttrail',ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8735,sx:1.08,p:1,rigid:true},indoor:false,dry:true,ambient:[215, 205, 170],grade:'#142012',rim:'rgba(255,225,160,.38)',farTone:'none',shadowL:[{x:1024,y:-200,a:.3}],crowd:{groups:[],front:0},
+ { id:'foresttrail',name:"Forest Trail",img:'foresttrail',ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8735,sx:1.08,p:1,rigid:true},indoor:false,dry:true,ambient:[120, 140, 190],grade:'#0a1020',rim:'rgba(170,200,255,.4)',farTone:'none',shadowL:[{x:1024,y:-200,a:.3}],crowd:{groups:[],front:0},
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
@@ -1877,39 +1889,39 @@ const STAGES=[
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
- { id:'deadwood',name:"Crow Wood",img:'deadwood',ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8735,sx:1.08,p:1,rigid:true},indoor:false,dry:true,ambient:[150, 160, 185],grade:'#080c16',rim:'rgba(200,215,255,.36)',farTone:'none',shadowL:[{x:1024,y:-200,a:.3}],crowd:{groups:[],front:0},
+ { id:'deadwood',name:"Crow Wood",img:'deadwood',extra:['deadwood_puddles'],ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8735,sx:1.08,p:1,rigid:true},indoor:false,dry:false,wet:true,noBolt:true,reflA:.5,reflMask:{mask:'deadwood_puddles',W:2048,top:900,gather:2400},ambient:[150, 160, 185],grade:'#080c16',rim:'rgba(200,215,255,.36)',farTone:'none',shadowL:[{x:1024,y:-200,a:.3}],crowd:{groups:[],front:0},
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
- { id:'bloodmoon',name:"Blood Moon Shack",img:'bloodmoon',ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8735,sx:1.08,p:1,rigid:true},indoor:false,dry:true,ambient:[160, 130, 130],grade:'#140808',rim:'rgba(255,120,100,.34)',farTone:'none',shadowL:[{x:1024,y:-200,a:.3}],crowd:{groups:[],front:0},
+ { id:'bloodmoon',name:"Blood Moon Shack",img:'bloodmoon',extra:['bloodmoon_puddles'],ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8735,sx:1.08,p:1,rigid:true},indoor:false,dry:false,wet:true,noBolt:true,reflA:.5,reflMask:{mask:'bloodmoon_puddles',W:2048,top:900,gather:2400},ambient:[160, 130, 130],grade:'#140808',rim:'rgba(255,120,100,.34)',farTone:'none',shadowL:[{x:1024,y:-200,a:.3}],crowd:{groups:[],front:0},
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
- { id:'bonealtar',name:"Bone Altar",img:'bonealtar',ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8735,sx:1.08,p:1,rigid:true},indoor:false,dry:true,ambient:[160, 145, 140],grade:'#100a0c',rim:'rgba(255,190,130,.34)',farTone:'none',shadowL:[{x:1024,y:-200,a:.3}],crowd:{groups:[],front:0},
+ { id:'bonealtar',name:"Bone Altar",img:'bonealtar',extra:['bonealtar_puddles'],ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8735,sx:1.08,p:1,rigid:true},indoor:false,dry:false,wet:true,noBolt:true,reflA:.5,reflMask:{mask:'bonealtar_puddles',W:2048,top:900,gather:2400},ambient:[160, 145, 140],grade:'#100a0c',rim:'rgba(255,190,130,.34)',farTone:'none',shadowL:[{x:1024,y:-200,a:.3}],crowd:{groups:[],front:0},
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
- { id:'gravegate',name:"Graveyard Gate",img:'gravegate',ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8735,sx:1.08,p:1,rigid:true},indoor:false,dry:true,ambient:[150, 155, 170],grade:'#0a0c12',rim:'rgba(200,210,235,.34)',farTone:'none',shadowL:[{x:1024,y:-200,a:.3}],crowd:{groups:[],front:0},
+ { id:'gravegate',name:"Graveyard Gate",img:'gravegate',extra:['gravegate_puddles'],ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8735,sx:1.08,p:1,rigid:true},indoor:false,dry:false,wet:true,noBolt:true,reflA:.5,reflMask:{mask:'gravegate_puddles',W:2048,top:900,gather:2400},ambient:[150, 155, 170],grade:'#0a0c12',rim:'rgba(200,210,235,.34)',farTone:'none',shadowL:[{x:1024,y:-200,a:.3}],crowd:{groups:[],front:0},
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
- { id:'summercamp',name:"Summer Camp",img:'summercamp',ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8735,sx:1.08,p:1,rigid:true},indoor:false,dry:true,ambient:[150, 155, 170],grade:'#0a0c12',rim:'rgba(210,215,235,.34)',farTone:'none',shadowL:[{x:1024,y:-200,a:.3}],crowd:{groups:[],front:0},
+ { id:'summercamp',name:"Summer Camp",img:'summercamp',ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8735,sx:1.08,p:1,rigid:true},indoor:false,dry:false,noBolt:true,ambient:[150, 155, 170],grade:'#0a0c12',rim:'rgba(210,215,235,.34)',farTone:'none',shadowL:[{x:1024,y:-200,a:.3}],crowd:{groups:[],front:0},
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
- { id:'quietstreet',name:"Quiet Street",img:'quietstreet',ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8735,sx:1.08,p:1,rigid:true},indoor:false,dry:true,ambient:[150, 155, 170],grade:'#0a0c12',rim:'rgba(215,220,240,.34)',farTone:'none',shadowL:[{x:1024,y:-200,a:.3}],crowd:{groups:[],front:0},
+ { id:'quietstreet',name:"Quiet Street",img:'quietstreet',extra:['quietstreet_puddles'],ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8735,sx:1.08,p:1,rigid:true},indoor:false,dry:false,wet:true,noBolt:true,reflA:.5,reflMask:{mask:'quietstreet_puddles',W:2048,top:900,gather:2400},ambient:[150, 155, 170],grade:'#0a0c12',rim:'rgba(215,220,240,.34)',farTone:'none',shadowL:[{x:1024,y:-200,a:.3}],crowd:{groups:[],front:0},
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
- { id:'deadacre',name:"Dead Acre Farm",img:'deadacre',ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8735,sx:1.08,p:1,rigid:true},indoor:false,dry:true,ambient:[160, 140, 145],grade:'#100a0c',rim:'rgba(255,120,100,.32)',farTone:'none',shadowL:[{x:1024,y:-200,a:.3}],crowd:{groups:[],front:0},
+ { id:'deadacre',name:"Dead Acre Farm",img:'deadacre',extra:['deadacre_puddles'],ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8735,sx:1.08,p:1,rigid:true},indoor:false,dry:false,wet:true,noBolt:true,reflA:.5,reflMask:{mask:'deadacre_puddles',W:2048,top:900,gather:2400},ambient:[160, 140, 145],grade:'#100a0c',rim:'rgba(255,120,100,.32)',farTone:'none',shadowL:[{x:1024,y:-200,a:.3}],crowd:{groups:[],front:0},
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
- { id:'nightpier',name:"Moonlit Pier",img:'nightpier',ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8735,sx:1.08,p:1,rigid:true},indoor:false,dry:true,ambient:[150, 160, 185],grade:'#080c16',rim:'rgba(210,220,245,.34)',farTone:'none',shadowL:[{x:1024,y:-200,a:.3}],crowd:{groups:[],front:0},
+ { id:'nightpier',name:"Moonlit Pier",img:'nightpier',extra:['nightpier_puddles'],ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8735,sx:1.08,p:1,rigid:true},indoor:false,dry:false,wet:true,noBolt:true,reflA:.5,reflMask:{mask:'nightpier_puddles',W:2048,top:900,gather:2400},ambient:[150, 160, 185],grade:'#080c16',rim:'rgba(210,220,245,.34)',farTone:'none',shadowL:[{x:1024,y:-200,a:.3}],crowd:{groups:[],front:0},
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
- { id:'deserthwy',name:"Desert Highway",img:'deserthwy',ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8735,sx:1.08,p:1,rigid:true},indoor:false,dry:true,ambient:[170, 165, 175],grade:'#0a0a12',rim:'rgba(255,200,130,.34)',farTone:'none',shadowL:[{x:1024,y:-200,a:.3}],crowd:{groups:[],front:0},
+ { id:'deserthwy',name:"Desert Highway",img:'deserthwy',extra:['deserthwy_puddles'],ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8735,sx:1.08,p:1,rigid:true},indoor:false,dry:false,wet:true,noBolt:true,reflA:.5,reflMask:{mask:'deserthwy_puddles',W:2048,top:880,gather:2400},ambient:[170, 165, 175],grade:'#0a0a12',rim:'rgba(255,200,130,.34)',farTone:'none',shadowL:[{x:1024,y:-200,a:.3}],crowd:{groups:[],front:0},
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
@@ -1921,7 +1933,7 @@ const STAGES=[
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
- { id:'drivein2',name:"Last Show Drive-In",img:'drivein2',ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8735,sx:1.08,p:1,rigid:true},indoor:false,dry:true,ambient:[150, 155, 165],grade:'#080a10',rim:'rgba(225,230,245,.34)',farTone:'none',shadowL:[{x:1024,y:-200,a:.3}],crowd:{groups:[],front:0},
+ { id:'drivein2',name:"Last Show Drive-In",img:'drivein2',extra:['drivein2_puddles'],ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8735,sx:1.08,p:1,rigid:true},indoor:false,dry:false,wet:true,noBolt:true,reflA:.5,reflMask:{mask:'drivein2_puddles',W:2048,top:900,gather:2400},ambient:[150, 155, 165],grade:'#080a10',rim:'rgba(225,230,245,.34)',farTone:'none',shadowL:[{x:1024,y:-200,a:.3}],crowd:{groups:[],front:0},
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
@@ -1965,7 +1977,7 @@ const STAGES=[
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
- { id:'court',name:"The Court",img:'court',extra:['court_parts'],ww:1226,zoom:1.12,full:{scale:1250/1024,feet:470/572,p:1,rigid:true},indoor:false,dry:true,ambient:[135, 115, 100],grade:'#22180f',rim:'rgba(255,200,130,.32)',farTone:'none',shadowL:[{x:512,y:-200,a:.3}],crowd:{groups:[],front:0},
+ { id:'court',name:"The Court",img:'court',extra:['court_parts','court_puddles'],ww:1226,zoom:1.12,full:{scale:1250/1024,feet:470/572,p:1,rigid:true},indoor:false,dry:false,wet:true,noBolt:true,reflA:.5,reflMask:{mask:'court_puddles',W:1024,top:400,gather:2400},ambient:[135, 115, 100],grade:'#22180f',rim:'rgba(255,200,130,.32)',farTone:'none',shadowL:[{x:512,y:-200,a:.3}],crowd:{groups:[],front:0},
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
@@ -2222,7 +2234,7 @@ function stageLoaded(k){const stg=STAGES[k];if(!stg)return true;const ok=im=>!im
 function stageNeed(k){const stg=STAGES[k],im=stg&&STIMG[stg.img];if(im&&!im._go)stageStart(im,true);if(stg&&stg.extra)for(const e of stg.extra){const x=STIMG[e];if(x&&!x._go)stageStart(x,true)}}
 for(const k in ASSET.stages)stagePic(k,ASSET.stages[k]);
 /* newer stage paintings ship as files next to the page instead of inside it */
-const STAGE_FILES={carnival:'jg_carnival',funhouse:'jg_funhouse',delray:'jg_delray',campground:'jg_campground',mansion:'jg_mansion',hellpit:'jg_hellpit',alley:'alley',hauntedhouse:'hauntedhouse',neontunnel:'neontunnel',midway:'midway',warehouse:'warehouse',juggalette:'juggalette',deadmall:'deadmall',mirrors:'mirrors',riddlebox:'riddlebox',motel:'motel_v2',cabin:'cabin',backwoods:'backwoods',backwoods_win:'backwoods_win',jeckel:'jeckel',hallowicked:'hallowicked',hallowicked_win:'hallowicked_win',morgue:'morgue_v2',rooftop:'rooftop',killerbasement:'killerbasement',swamp:'swamp',drivein:'drivein_alive',drivein_sky:'drivein_sky',asylum:'asylum_v2',junkyard:'junkyard',junkyard_parts:'junkyard_parts',subway:'subway',cemetery:'cemetery_v2',cemetery_parts:'cemetery_parts',trailerpark:'trailerpark',barn:'barn',barn_corn:'barn_corn',ghostcarnival:'ghostcarnival',dojo:'dojo',dojo_parts:'dojo_parts',bjj:'bjj',bjj_parts:'bjj_parts',aftermath:'aftermath',aftermath_puddles:'aftermath_puddles',huntspoint:'huntspoint',playhouse:'playhouse',velvet:'velvet',inferno:'inferno',playhouse_parts:'playhouse_parts',huntspoint_puddles:'huntspoint_puddles',dragonhouse:'dragonhouse',dragonhouse_lan:'dragonhouse_lan',afterparty:'afterparty',clownclub:'clownclub',backroom:'backroom',backroom_glow:'backroom_glow',freakoff:'freakoff',freakoff_glow:'freakoff_glow',courtyard:'courtyard',courtyard_puddles:'courtyard_puddles',platform:'platform',platform_puddles:'platform_puddles',nightstreet:'nightstreet',nightstreet_puddles:'nightstreet_puddles',oldmill:'oldmill',trainyard:'trainyard',trainyard_puddles:'trainyard_puddles',cluballey:'cluballey',cluballey_puddles:'cluballey_puddles',chapel:'chapel',tacolot:'tacolot',slaughterhouse:'slaughterhouse',slaughterhouse_meat:'slaughterhouse_meat',slaughterhouse_puddles:'slaughterhouse_puddles',redroom:'redroom',slayhouse:'slayhouse',slayhouse_meat:'slayhouse_meat',slayhouse_puddles:'slayhouse_puddles',skatepark:'skatepark',neonpark:'neonpark',neonpark_glow:'neonpark_glow',poolbowl:'poolbowl',honkytonk:'honkytonk',honkytonk_glow:'honkytonk_glow',barnstage:'barnstage',nashville:'nashville',nashville_glow:'nashville_glow',bonfire:'bonfire',lakedock:'lakedock',motelpool:'motelpool',logcabin:'logcabin',bayou:'bayou',moonshine:'moonshine',trailerclearing:'trailerclearing',campfire:'campfire',foresttrail:'foresttrail',lookout:'lookout',deadwood:'deadwood',bloodmoon:'bloodmoon',bonealtar:'bonealtar',gravegate:'gravegate',summercamp:'summercamp',quietstreet:'quietstreet',deadacre:'deadacre',nightpier:'nightpier',deserthwy:'deserthwy',oldschool:'oldschool',laundromat:'laundromat',drivein2:'drivein2',monsterarena:'monsterarena',church:'church',church_pent:'church_pent',ritual:'ritual',dungeon:'dungeon_v2',dungeon_runes:'dungeon_runes',bowling:'bowling_v2',studio:'studio',bodega:'bodega',bodega_cat:'bodega_cat',lowrider:'lowrider',lowrider_parts:'lowrider_parts',block:'block',block_puddles:'block_puddles',block_wins:'block_wins',recordstore:'recordstore',court:'court',court_parts:'court_parts',attic:'attic',attic_parts:'attic_parts',jeckel_parts:'jeckel_parts',motel_parts:'motel_parts',motel_puddles:'motel_puddles',motel_ice:'motel_ice',riddlebox_parts:'riddlebox_parts',nu_ring:'ring_lv',nu_ring_front:'ring_lv_front',killroom:'killroom',killroom_wet:'killroom_wet',killroom_spec:'killroom_spec',killroom_blood:'killroom_blood',nu_bigtop:'nu_bigtop',nu_studio:'nu_studio',theater:'theater',theater_over:'theater_over'};
+const STAGE_FILES={delray_puddles:'delray_puddles',deadacre_puddles:'deadacre_puddles',bonealtar_puddles:'bonealtar_puddles',campfire_puddles:'campfire_puddles',moonshine_puddles:'moonshine_puddles',deadwood_puddles:'deadwood_puddles',deserthwy_puddles:'deserthwy_puddles',trailerclearing_puddles:'trailerclearing_puddles',drivein2_puddles:'drivein2_puddles',quietstreet_puddles:'quietstreet_puddles',bloodmoon_puddles:'bloodmoon_puddles',bayou_puddles:'bayou_puddles',ghostcarnival_puddles:'ghostcarnival_puddles',gravegate_puddles:'gravegate_puddles',nightpier_puddles:'nightpier_puddles',court_puddles:'court_puddles',neonpark_puddles:'neonpark_puddles',carnival:'jg_carnival',funhouse:'jg_funhouse',delray:'jg_delray',campground:'jg_campground',mansion:'jg_mansion',hellpit:'jg_hellpit',alley:'alley',hauntedhouse:'hauntedhouse',neontunnel:'neontunnel',midway:'midway',warehouse:'warehouse',juggalette:'juggalette',deadmall:'deadmall',mirrors:'mirrors',riddlebox:'riddlebox',motel:'motel_v2',cabin:'cabin',backwoods:'backwoods',backwoods_win:'backwoods_win',jeckel:'jeckel',hallowicked:'hallowicked',hallowicked_win:'hallowicked_win',morgue:'morgue_v2',rooftop:'rooftop',killerbasement:'killerbasement',swamp:'swamp',drivein:'drivein_alive',drivein_sky:'drivein_sky',asylum:'asylum_v2',junkyard:'junkyard',junkyard_parts:'junkyard_parts',subway:'subway',cemetery:'cemetery_v2',cemetery_parts:'cemetery_parts',trailerpark:'trailerpark',barn:'barn',barn_corn:'barn_corn',ghostcarnival:'ghostcarnival',dojo:'dojo',dojo_parts:'dojo_parts',bjj:'bjj',bjj_parts:'bjj_parts',aftermath:'aftermath',aftermath_puddles:'aftermath_puddles',huntspoint:'huntspoint',playhouse:'playhouse',velvet:'velvet',inferno:'inferno',playhouse_parts:'playhouse_parts',huntspoint_puddles:'huntspoint_puddles',dragonhouse:'dragonhouse',dragonhouse_lan:'dragonhouse_lan',afterparty:'afterparty',clownclub:'clownclub',backroom:'backroom',backroom_glow:'backroom_glow',freakoff:'freakoff',freakoff_glow:'freakoff_glow',courtyard:'courtyard',courtyard_puddles:'courtyard_puddles',platform:'platform',platform_puddles:'platform_puddles',nightstreet:'nightstreet',nightstreet_puddles:'nightstreet_puddles',oldmill:'oldmill',trainyard:'trainyard',trainyard_puddles:'trainyard_puddles',cluballey:'cluballey',cluballey_puddles:'cluballey_puddles',chapel:'chapel',tacolot:'tacolot',slaughterhouse:'slaughterhouse',slaughterhouse_meat:'slaughterhouse_meat',slaughterhouse_puddles:'slaughterhouse_puddles',redroom:'redroom',slayhouse:'slayhouse',slayhouse_meat:'slayhouse_meat',slayhouse_puddles:'slayhouse_puddles',skatepark:'skatepark',neonpark:'neonpark',neonpark_glow:'neonpark_glow',poolbowl:'poolbowl',honkytonk:'honkytonk',honkytonk_glow:'honkytonk_glow',barnstage:'barnstage',nashville:'nashville',nashville_glow:'nashville_glow',bonfire:'bonfire',lakedock:'lakedock',motelpool:'motelpool',logcabin:'logcabin',bayou:'bayou',moonshine:'moonshine',trailerclearing:'trailerclearing',campfire:'campfire',foresttrail:'foresttrail',lookout:'lookout',deadwood:'deadwood',bloodmoon:'bloodmoon',bonealtar:'bonealtar',gravegate:'gravegate',summercamp:'summercamp',quietstreet:'quietstreet',deadacre:'deadacre',nightpier:'nightpier',deserthwy:'deserthwy',oldschool:'oldschool',laundromat:'laundromat',drivein2:'drivein2',monsterarena:'monsterarena',church:'church',church_pent:'church_pent',ritual:'ritual',dungeon:'dungeon_v2',dungeon_runes:'dungeon_runes',bowling:'bowling_v2',studio:'studio',bodega:'bodega',bodega_cat:'bodega_cat',lowrider:'lowrider',lowrider_parts:'lowrider_parts',block:'block',block_puddles:'block_puddles',block_wins:'block_wins',recordstore:'recordstore',court:'court',court_parts:'court_parts',attic:'attic',attic_parts:'attic_parts',jeckel_parts:'jeckel_parts',motel_parts:'motel_parts',motel_puddles:'motel_puddles',motel_ice:'motel_ice',riddlebox_parts:'riddlebox_parts',nu_ring:'ring_lv',nu_ring_front:'ring_lv_front',killroom:'killroom',killroom_wet:'killroom_wet',killroom_spec:'killroom_spec',killroom_blood:'killroom_blood',nu_bigtop:'nu_bigtop',nu_studio:'nu_studio',theater:'theater',theater_over:'theater_over'};
 /* these four stages used to be painted in code every time the game opened (several seconds on a phone);
    the same pictures now ship as files, and the painting code only runs if a file can't load */
 for(const[k,f,paint]of[['sewer','p_sewer',()=>paintSewer()],['cage','p_cage',()=>paintCage()],['club','p_club',()=>paintClub()]]){
@@ -3719,7 +3731,9 @@ Object.assign(ALIVE_FX,{
     {const[fx,fy,fb]=o.fire,l=.8+.1*Math.sin(t*.17)+.07*Math.sin(t*.53+1)+.05*rnd(Math.floor(t/2),1);
       glow(g,X(fx),Y(fb-60),200*k,'255,150,60',.14*l);glow(g,X(fx),Y(fb+140),460*k,'255,120,50',.08*l);
       [[1060,560],[1100,600],[1340,580],[1390,560]].forEach(([sx,sy],i)=>glow(g,X(sx),Y(sy),70*k,'255,160,70',(.06+.04*Math.sin(t*.2+i*2))*l));
-      fxFire(g,rc,t,fx,fb+4,2.1);fxFire(g,rc,t+37,fx-30,fb+8,1.4);fxFire(g,rc,t+71,fx+34,fb+8,1.3);
+      // the flames stay behind the book, the knife and the altar stone
+      g.save();g.beginPath();g.rect(X(0),Y(0),2048*k,1143*k);[[1040,605],[1090,592],[1148,542],[1250,545],[1262,578],[1355,550],[1375,560],[1290,600],[1460,605],[1460,820],[1040,820]].forEach(([x,y],n)=>n?g.lineTo(X(x),Y(y)):g.moveTo(X(x),Y(y)));g.closePath();g.clip('evenodd');
+      fxFire(g,rc,t,fx,fb+4,2.1);fxFire(g,rc,t+37,fx-30,fb+8,1.4);fxFire(g,rc,t+71,fx+34,fb+8,1.3);g.restore();
       glow(g,X(fx),Y(fb-30),40*k,'255,220,150',.18*l);
       for(let i=0;i<40;i++){const u=((t*(.0018+aH(i*1.7)*.0024))+aH(i*3.3))%1,sp=aH(i*9.1)*6.28,x=fx+(aH(i*5.1)-.5)*130+Math.sin(t*.035+sp)*(10+50*u),y=fb-40-u*520,al=Math.sin(u*Math.PI)*(.6+.4*Math.sin(t*.5+i))*(1-u*.4),sz=(1.4+aH(i*2.7)*2)*(1-u*.5);
         g.fillStyle=`rgba(255,${110+aH(i)*120|0},${40+aH(i*4)*40|0},${al})`;g.fillRect(X(x),Y(y),sz*k,sz*k)}
@@ -3847,15 +3861,15 @@ Object.assign(ALIVE_FX,{
       g.save();g.translate(X(x),Y(y));g.rotate(rot);g.scale(1,.25+.75*Math.abs(fl));g.globalAlpha=.92;g.drawImage(sp,-sp.width*sz/2,-sp.height*sz/2,sp.width*sz,sp.height*sz);
       if(fl<0){g.fillStyle='rgba(0,0,0,.25)';g.fillRect(-sp.width*sz/2,-sp.height*sz/2,sp.width*sz,sp.height*sz)}g.restore()}
     g.restore()},
-  puddletint(g,rc,t,o){const M=STIMG[o.mask];if(!M||!M.ok)return;const k=rc.k,sc=M.width/o.W;if(!o._c){const c=dmCv(M.width,M.height),q=c.getContext('2d');q.drawImage(M,0,0);q.globalCompositeOperation='source-in';q.fillStyle=o.rgb?`rgb(${o.rgb})`:'rgb(6,8,18)';q.fillRect(0,0,c.width,c.height);o._c=c}
-    g.save();g.globalAlpha=o.a;g.drawImage(o._c,rc.x,rc.y+o.top*k,o.W*k,M.height/sc*k);g.restore()},
+  puddletint(g,rc,t,o){const M=STIMG[o.mask];if(!M||!M.ok)return;const gf=o.gather?pudGather(o,t):1;const k=rc.k,sc=M.width/o.W;if(!o._c){const c=dmCv(M.width,M.height),q=c.getContext('2d');q.drawImage(M,0,0);q.globalCompositeOperation='source-in';q.fillStyle=o.rgb?`rgb(${o.rgb})`:'rgb(6,8,18)';q.fillRect(0,0,c.width,c.height);o._c=c}
+    g.save();g.globalAlpha=o.a*gf;g.drawImage(o._c,rc.x,rc.y+o.top*k,o.W*k,M.height/sc*k);g.restore()},
   puddlemirror(g,rc,t,o){const im=rc.im,M=STIMG[o.mask];if(!im||!M||!M.ok)return;const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k;
     if(!o._c){try{const sc=M.width/o.W,w=M.width,h=M.height,c=document.createElement('canvas');c.width=w;c.height=h;const q=c.getContext('2d'),ax=o.axis*sc,tp=o.top*sc;
         q.save();q.translate(0,ax*2-tp);q.scale(1,-1);q.filter='blur(.6px) brightness(1.15) saturate(1.2)';q.drawImage(im,0,0,w,o.H*sc);q.restore();q.filter='none';
         q.globalCompositeOperation='destination-in';q.drawImage(M,0,0);
         if(o.blood){q.globalCompositeOperation='source-atop';q.fillStyle=`rgba(${o.blood},.42)`;q.fillRect(0,0,w,h)}
         q.globalCompositeOperation='destination-in';const gr=q.createLinearGradient(0,0,0,h);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(1,'rgba(0,0,0,.7)');q.fillStyle=gr;q.fillRect(0,0,w,h);o._c=c;o._s=sc}catch(e){o._c=1}}
-    if(o._c===1)return;const c=o._c,sc=o._s;g.save();g.globalCompositeOperation='source-over';g.globalAlpha=o.a;
+    if(o._c===1)return;const c=o._c,sc=o._s,gf=o.gather?pudGather(o,t):1;g.save();g.globalCompositeOperation='source-over';g.globalAlpha=o.a*gf;
     const step=6;for(let y=0;y<c.height;y+=step){const wy=o.top+y/sc,dx=Math.sin(t*.11+y*.7)*1.2+Math.sin(t*.043+y*.13)*1.6;g.drawImage(c,0,y,c.width,step,X(dx),Y(wy),o.W*k,step/sc*k+.5)}
     g.globalAlpha=1;g.globalCompositeOperation='lighter';if(!o.still)for(let i=0;i<16;i++){const per=36+aH(i)*30,cc=Math.floor((t+aH(i*7)*per)/per),u=((t+aH(i*7)*per)%per)/per,x=aH(cc*1.3+i)*o.W,y=o.top+20+aH(cc*2.1+i)*(o.H-o.top-40);
       if(aH(cc*3.1+i)>.6)continue;g.strokeStyle=`rgba(200,215,245,${.4*(1-u)})`;g.lineWidth=1.2*k;g.beginPath();g.ellipse(X(x),Y(y),(2+u*22)*k,(1+u*6)*k,0,0,7);g.stroke()}
@@ -4189,15 +4203,13 @@ Object.assign(ALIVE_FX,{
     {const per=520,c=Math.floor(t/per),u=(t%per)/45;if(u<1&&hs(c,1)<.7){const x=500+hs(c,2)*900,y=40+hs(c,3)*120,dx=260,dy=90;const gr=g.createLinearGradient(X(x+dx*u),Y(y+dy*u),X(x+dx*u-90),Y(y+dy*u-32));gr.addColorStop(0,`rgba(255,255,255,${.9*(1-u)})`);gr.addColorStop(1,'rgba(255,255,255,0)');g.strokeStyle=gr;g.lineWidth=2*k;g.beginPath();g.moveTo(X(x+dx*u),Y(y+dy*u));g.lineTo(X(x+dx*u-90),Y(y+dy*u-32));g.stroke()}}
     {const per=1800,u=(t%per)/per,x=-50+u*2150,y=70+Math.sin(u*3)*10,on=Math.floor(t/25)%2;g.fillStyle=on?'rgba(255,70,70,.95)':'rgba(255,255,255,.6)';g.fillRect(X(x),Y(y),3*k,3*k)}
     g.restore()},
-  // The Bowl: the palms sway in the evening breeze, the sky glows and dims, birds head home and a loose board rolls around the bowl
+  // The Bowl: the palms sway in the evening breeze, the sky glows and dims, and birds head home
   poolfx(g,rc,t,o){const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k,im=rc.im,hs=(a,b)=>aH(a*12.9898+b*78.233);g.save();
     if(im&&im.width){const s=im.width/2048;o.palms.forEach(([x,y],i)=>{const w=120,hh=110,sw=Math.sin(t*.025+i*1.3)*.03;g.save();g.beginPath();g.rect(X(x-w),Y(y-hh),2*w*k,hh*k);g.clip();g.translate(X(x),Y(y));g.rotate(sw);g.drawImage(im,(x-w)*s,(y-hh)*s,2*w*s,hh*s,-w*k,-hh*k,2*w*k,hh*k);g.restore()})}
     g.globalCompositeOperation='lighter';{const a=.05+.04*Math.sin(t*.008);const gr=g.createLinearGradient(0,Y(150),0,Y(480));gr.addColorStop(0,'rgba(255,150,90,0)');gr.addColorStop(1,`rgba(255,150,90,${a})`);g.fillStyle=gr;g.fillRect(X(0),Y(150),2048*k,330*k)}
     g.globalCompositeOperation='source-over';
     for(let i=0;i<4;i++){const per=1500+i*260,u=((t+i*411)%per)/per,x=2110-u*2170,y=90+i*34+Math.sin(u*9+i)*10,fl=Math.sin(t*.5+i*2)*5;g.strokeStyle='rgba(60,30,60,.75)';g.lineWidth=2*k;g.beginPath();g.moveTo(X(x-9),Y(y-fl));g.quadraticCurveTo(X(x-4),Y(y-3),X(x),Y(y));g.quadraticCurveTo(X(x+4),Y(y-3),X(x+9),Y(y-fl));g.stroke()}
-    {const per=1300,c=Math.floor(t/per),u=(t%per)/260;if(u<1){const x=470+1100*(.5-.5*Math.cos(u*Math.PI*2)),y=770-Math.sin(u*Math.PI*4)*12,deck=['250,140,40','150,90,230','40,180,220'][c%3];
-      g.fillStyle='rgba(0,0,0,.2)';g.beginPath();g.ellipse(X(x),Y(y+8),48*k,5*k,0,0,6.2832);g.fill();g.fillStyle=`rgb(${deck})`;g.beginPath();g.ellipse(X(x),Y(y-6),46*k,6*k,0,0,6.2832);g.fill();g.strokeStyle='rgba(20,15,20,.9)';g.lineWidth=2*k;g.stroke();
-      [-26,26].forEach(dx=>{g.fillStyle='rgb(240,230,200)';g.beginPath();g.arc(X(x+dx),Y(y+2),6*k,0,6.2832);g.fill();g.stroke()})}}
+    
     g.restore()},
   // shared by the outdoor stages: glows (flicker 0 steady, 1 fire, 2 bulb), string lights, real flames, rising sparks, smoke,
   // fireflies, water ripples, sun shimmer on water, neon tubes, moths round a light and birds crossing the sky
@@ -4274,7 +4286,10 @@ Object.assign(ALIVE_FX,{
         g.lineWidth=2.4;g.strokeStyle=n%3?'#7a4423':'#9a5a2e';g.stroke()}
       g.translate(0,len+4);const hook=()=>{g.beginPath();g.moveTo(0,-6);g.lineTo(0,20);g.bezierCurveTo(0,44,-30,44,-30,22);g.lineTo(-25,12)};
       g.lineCap='round';g.lineWidth=9;g.strokeStyle='#120c08';hook();g.stroke();g.lineWidth=5;g.strokeStyle='#8f8a7c';hook();g.stroke();g.lineWidth=1.6;g.strokeStyle='rgba(230,225,210,.7)';g.beginPath();g.moveTo(1.5,-4);g.lineTo(1.5,22);g.stroke();
-      if(i%2===0){g.fillStyle='rgba(120,8,6,.85)';g.beginPath();g.ellipse(-27,17,3,5,0,0,6.2832);g.fill()}g.restore()});
+      if(o.bloody){g.lineWidth=4.2;g.strokeStyle='rgba(120,6,6,.92)';g.beginPath();g.moveTo(0,4+i%3*4);g.lineTo(0,20);g.bezierCurveTo(0,44,-30,44,-30,22);g.stroke();g.lineWidth=1.4;g.strokeStyle='rgba(230,60,50,.6)';g.beginPath();g.moveTo(1,12);g.lineTo(1,22);g.stroke();
+        g.fillStyle='rgba(110,4,4,.9)';for(let d=0;d<3;d++){g.beginPath();g.ellipse(-4+d*-9,30+d*3,2.2,4.5+d,0,0,6.2832);g.fill()}
+        const per=90+hs(i,5)*80,u=((t+i*41)%per)/per;g.fillStyle='rgba(130,8,6,.95)';if(u<.25)g.fillRect(-27-1.5,22+u*20,3,5);else{const v=(u-.25)/.75;g.globalAlpha=1-v;g.fillRect(-27-1.3,27+v*v*260,2.6,8);g.globalAlpha=1}}
+      else if(i%2===0){g.fillStyle='rgba(120,8,6,.85)';g.beginPath();g.ellipse(-27,17,3,5,0,0,6.2832);g.fill()}g.restore()});
     // flies buzzing round the meat
     g.fillStyle='rgba(12,14,8,.9)';o.flies.forEach(([mx,my],j)=>{for(let i=0;i<5;i++){const a=t*(.09+.03*i)+i*1.3+j,r=26+14*Math.sin(t*.05+i*2+j),x=mx+Math.cos(a)*r,y=my+Math.sin(a*1.4)*r*.7;g.fillRect(X(x),Y(y),2.2*k,1.7*k)}});
     // steam off the pipes and the grinder, puffing when the hiss sounds
@@ -4318,19 +4333,15 @@ Object.assign(ALIVE_FX,{
     if(!o._neon){const tube=(q,path,lw)=>{q.save();q.lineJoin='round';q.lineCap='round';q.shadowColor='rgba(255,30,40,1)';q.shadowBlur=26;q.strokeStyle='rgba(255,40,50,.9)';q.lineWidth=lw+6;path();q.stroke();
         q.shadowBlur=10;q.strokeStyle='#ff3c46';q.lineWidth=lw;path();q.stroke();q.shadowBlur=0;q.strokeStyle='rgba(255,225,225,.95)';q.lineWidth=Math.max(1.2,lw*.32);path();q.stroke();q.restore()};
       const mk=(w,hh,draw)=>{const c=dmCv(w,hh);draw(c.getContext('2d'));return c};
-      const sign=mk(520,170,q=>{q.font='italic 900 96px "Arial Black", Impact, "Roboto", sans-serif';q.textAlign='center';q.textBaseline='middle';
-        q.save();q.lineJoin='round';q.shadowColor='rgba(255,30,40,1)';q.shadowBlur=30;q.strokeStyle='rgba(255,40,50,.85)';q.lineWidth=12;q.strokeText('RED ROOM',260,88);q.shadowBlur=12;q.strokeStyle='#ff3c46';q.lineWidth=6;q.strokeText('RED ROOM',260,88);
-        q.shadowBlur=0;q.strokeStyle='rgba(255,230,230,.95)';q.lineWidth=2;q.strokeText('RED ROOM',260,88);q.restore()});
-      const paddle=a=>mk(260,330,q=>{q.translate(130,300);q.rotate(a);const head=()=>{q.beginPath();q.moveTo(-14,0);q.lineTo(-14,-105);q.lineTo(-52,-125);q.quadraticCurveTo(-60,-250,0,-262);q.quadraticCurveTo(60,-250,52,-125);q.lineTo(14,-105);q.lineTo(14,0);q.closePath()};
+      const sign=mk(300,220,q=>{q.font='italic 900 84px "Arial Black", Impact, "Roboto", sans-serif';q.textAlign='center';q.textBaseline='middle';
+        const tx=(s,y)=>{q.save();q.lineJoin='round';q.shadowColor='rgba(255,30,40,1)';q.shadowBlur=28;q.strokeStyle='rgba(255,40,50,.85)';q.lineWidth=11;q.strokeText(s,150,y);q.shadowBlur=12;q.strokeStyle='#ff3c46';q.lineWidth=5.5;q.strokeText(s,150,y);
+          q.shadowBlur=0;q.strokeStyle='rgba(255,230,230,.95)';q.lineWidth=1.8;q.strokeText(s,150,y);q.restore()};tx('RED',62);tx('ROOM',158)});
+      const paddle=a=>mk(260,330,q=>{q.translate(130,300);q.scale(.82,.82);q.rotate(a);const head=()=>{q.beginPath();q.moveTo(-14,0);q.lineTo(-14,-105);q.lineTo(-52,-125);q.quadraticCurveTo(-60,-250,0,-262);q.quadraticCurveTo(60,-250,52,-125);q.lineTo(14,-105);q.lineTo(14,0);q.closePath()};
         tube(q,head,5);for(const[x,y]of[[-20,-215],[20,-215],[-20,-178],[20,-178],[0,-145]])tube(q,()=>{q.beginPath();q.arc(x,y,7,0,6.2832)},3)});
-      const swish=mk(260,330,q=>{for(let i=0;i<3;i++)tube(q,()=>{q.beginPath();q.arc(130,300,150+i*26,-Math.PI*.78,-Math.PI*.55)},3)});
-      o._neon={sign,pa:paddle(-.42),pb:paddle(.18),swish}}
+      const swish=mk(260,330,q=>{for(let i=0;i<3;i++)tube(q,()=>{q.beginPath();q.moveTo(196,92+i*30);q.lineTo(222,84+i*30)},3)});
+      o._neon={sign,pa:paddle(-.22),pb:paddle(.2),swish}}
     const N=o._neon,hum=.9+.06*Math.sin(t*.7)+.04*Math.sin(t*1.9),stut=(c=>aH(c*2.3)<.3&&aH(Math.floor(t/3)+c)<.35)(Math.floor(t/240));
-    if(o.sign){const[sx,len]=o.sign,q=P.sg||(P.sg={a:0,v:0}),wx=X(sx);for(const ht of hits){const d=wx-ht.x,f=Math.max(0,1-Math.abs(d)/600);if(f>0)q.v+=(d>=0?1:-1)*f*(ht.big?.012:ht.heavy?.006:.002)}
-      for(let n=0;n<step;n++){q.v+=-q.a*.008-q.v*.03;q.a=Math.max(-.12,Math.min(.12,q.a+q.v))}
-      g.save();g.translate(X(sx),Y(0));g.rotate(q.a);g.scale(k,k);g.lineWidth=3;g.strokeStyle='#120a0a';for(const dx of[-200,200]){g.beginPath();g.moveTo(dx,0);g.lineTo(dx,len-70);g.stroke()}
-      g.translate(0,len);g.fillStyle='rgba(12,4,6,.82)';g.strokeStyle='#060203';g.lineWidth=5;g.beginPath();g.roundRect?g.roundRect(-236,-74,472,148,10):g.rect(-236,-74,472,148);g.fill();g.stroke();
-      g.globalCompositeOperation='lighter';const lv=stut?.25:hum;spr('255,40,40',sx,len,330,.16*lv,160);g.globalAlpha=lv;g.drawImage(N.sign,-260,-85);g.globalAlpha=1;g.restore()}
+    if(o.sign){const[sx,sy]=o.sign,lv=stut?.25:hum;g.save();g.globalCompositeOperation='lighter';spr('255,40,40',sx,sy,230,.16*lv,170);g.globalAlpha=lv;g.drawImage(N.sign,X(sx-150),Y(sy-110),300*k,220*k);g.globalAlpha=1;g.restore()}
     if(o.paddle){const[px,py]=o.paddle,b=Math.floor(t/26)%2,lv=hum;g.save();g.globalCompositeOperation='lighter';spr('255,40,40',px,py-20,190,.13*lv,220);g.globalAlpha=lv;
       g.drawImage(b?N.pb:N.pa,X(px-130),Y(py-200),260*k,330*k);if(b)g.drawImage(N.swish,X(px-130),Y(py-200),260*k,330*k);g.globalAlpha=1;g.restore()}
     // the X cross is edged in red LED strips: a light runs along them, the whole cross breathes, and a hit makes it flare
@@ -4370,16 +4381,233 @@ Object.assign(ALIVE_FX,{
     (o.candles||[]).forEach(([sx,sy],j)=>{for(let i=0;i<4;i++){const u=((t*.4+i*40+j*23)%160)/160,x=sx+Math.sin(u*6+i+j)*10+u*16,y=sy-10-u*170,r=5+u*26;spr('120,90,90',x,y,r,.09*Math.sin(u*Math.PI))}});
     for(let i=0;i<7;i++){const x=((hs(i,1)*2600+t*(.1+.07*hs(i,2)))%2600)-280,y=870+hs(i,3)*220,r=260+hs(i,4)*160;spr('120,40,40',x,y,r,.07,r*.25)}
     g.restore()},
-  // Barn Concert: the string lights twinkle, the sun glows through the open doors, the wheat field ripples in the breeze,
-  // hay dust floats in the warm light and a swallow darts through the rafters
-  barnfx(g,rc,t,o){const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k,im=rc.im,hs=(a,b)=>aH(a*12.9898+b*78.233);g.save();
-    if(!o._sp){o._sp={};const mk=c=>{const cv=dmCv(64,64),q=cv.getContext('2d'),gr=q.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,`rgba(${c},1)`);gr.addColorStop(1,`rgba(${c},0)`);q.fillStyle=gr;q.fillRect(0,0,64,64);return cv};['255,200,110','255,240,200'].forEach(c=>o._sp[c]=mk(c))}
-    const spr=(c,x,y,rx,a,ry)=>{if(a<=0)return;g.globalAlpha=Math.min(1,a);g.drawImage(o._sp[c],X(x-rx),Y(y-(ry||rx)),2*rx*k,2*(ry||rx)*k);g.globalAlpha=1};
+  // Ranger Lookout: the sunset turns blood-orange and violet up high, low sun shafts rake through the pines, the trees and tower go
+  // to silhouette at the edges, the cabin window glows warm and the fire pit throws a flickering pool of light across the dirt
+  lookoutfx(g,rc,t,o){const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k,hs=(a,b)=>aH(a*12.9898+b*78.233);g.save();if(!o._sp)o._sp={};
+    const spr=(c,x,y,rx,a,ry)=>{if(a<=0)return;if(!o._sp[c]){const cv=dmCv(64,64),q=cv.getContext('2d'),gr=q.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,`rgba(${c},1)`);gr.addColorStop(1,`rgba(${c},0)`);q.fillStyle=gr;q.fillRect(0,0,64,64);o._sp[c]=cv}
+      g.globalAlpha=Math.min(1,a);g.drawImage(o._sp[c],X(x-rx),Y(y-(ry||rx)),2*rx*k,2*(ry||rx)*k);g.globalAlpha=1};
+    const lg=(y0,y1,st)=>{const gr=g.createLinearGradient(0,Y(y0),0,Y(y1));st.forEach(([u,c])=>gr.addColorStop(u,c));return gr};const[sx,sy]=o.sun;
+    g.globalCompositeOperation='multiply';g.fillStyle=lg(0,760,[[0,'rgba(90,30,90,.85)'],[.45,'rgba(200,70,60,.55)'],[.8,'rgba(255,160,110,.25)'],[1,'rgba(255,255,255,0)']]);g.fillRect(X(0),Y(0),2048*k,760*k);
+    {const gr=g.createRadialGradient(X(sx),Y(sy),200*k,X(sx),Y(sy),1400*k);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(1,'rgba(40,20,30,.75)');g.fillStyle=gr;g.fillRect(X(0),Y(0),2048*k,1156*k)}
+    g.fillStyle=lg(780,1156,[[0,'rgba(255,255,255,0)'],[1,'rgba(60,30,25,.55)']]);g.fillRect(X(0),Y(780),2048*k,376*k);
+    g.globalCompositeOperation='lighter';const pl=.85+.15*Math.sin(t*.015);
+    spr('255,150,60',sx,sy,520,.28*pl,240);spr('255,220,150',sx,sy,120,.45*pl,70);
+    for(let r=0;r<9;r++){const a=Math.PI+(r+.5)/9*Math.PI*.9+.05*Math.PI+Math.sin(t*.003+r)*.03,len=900,w=.03+.015*hs(r,1),al=(.05+.03*Math.sin(t*.01+r*1.7))*pl;
+      const gr=g.createLinearGradient(X(sx),Y(sy),X(sx+Math.cos(a)*len),Y(sy+Math.sin(a)*len));gr.addColorStop(0,`rgba(255,190,110,${al})`);gr.addColorStop(1,'rgba(255,160,90,0)');g.fillStyle=gr;
+      g.beginPath();g.moveTo(X(sx),Y(sy));g.lineTo(X(sx+Math.cos(a-w)*len),Y(sy+Math.sin(a-w)*len));g.lineTo(X(sx+Math.cos(a+w)*len),Y(sy+Math.sin(a+w)*len));g.closePath();g.fill()}
+    for(let r=0;r<6;r++){const x0=sx-500+r*190,a=.04+.02*Math.sin(t*.008+r),gr=g.createLinearGradient(X(sx),Y(sy),X(x0-300),Y(1100));gr.addColorStop(0,`rgba(255,170,90,${a})`);gr.addColorStop(1,'rgba(255,150,80,0)');g.fillStyle=gr;
+      g.beginPath();g.moveTo(X(sx),Y(sy));g.lineTo(X(x0-420),Y(1156));g.lineTo(X(x0-330),Y(1156));g.closePath();g.fill()}
+    {const[wx,wy,ww,wh]=o.win,l=realFlame(t*.5,3).lv;g.fillStyle=`rgba(255,180,90,${.5*l})`;g.fillRect(X(wx),Y(wy),ww*k,wh*k);spr('255,170,80',wx+ww/2,wy+wh/2,ww*1.6,.3*l,wh*1.2)}
+    {const[fx,fy]=o.fire,l=realFlame(t,1).lv;spr('255,120,40',fx,fy+40,520,.22*l,170);spr('255,170,70',fx,fy,180,.3*l,110)}
+    g.restore()},
+  // Monster Truck Arena: the floodlight banks blaze with real bloom and a soft flicker, each throws a hazy cone full of drifting dust,
+  // and three of their spots swing round to follow the fighters, pooling hot light at their feet; the edges fall off into dark
+  arenafx(g,rc,t,o){const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k,hs=(a,b)=>aH(a*12.9898+b*78.233);g.save();if(!o._sp)o._sp={};
+    const spr=(c,x,y,rx,a,ry)=>{if(a<=0)return;if(!o._sp[c]){const cv=dmCv(64,64),q=cv.getContext('2d'),gr=q.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,`rgba(${c},1)`);gr.addColorStop(1,`rgba(${c},0)`);q.fillStyle=gr;q.fillRect(0,0,64,64);o._sp[c]=cv}
+      g.globalAlpha=Math.min(1,a);g.drawImage(o._sp[c],X(x-rx),Y(y-(ry||rx)),2*rx*k,2*(ry||rx)*k);g.globalAlpha=1};
+    g.globalCompositeOperation='multiply';
+    {const gr=g.createRadialGradient(X(1020),Y(820),250*k,X(1020),Y(760),1250*k);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(1,'rgba(20,18,30,.7)');g.fillStyle=gr;g.fillRect(X(0),Y(0),2048*k,1156*k)}
+    g.globalCompositeOperation='lighter';
+    const fl=i=>.9+.06*Math.sin(t*.9+i*2)+.04*hs(Math.floor(t/3)+i,i);
+    const tgt=[];if(G.mode==='fight'&&G.f1&&G.f2)for(const f of[G.f1,G.f2])tgt.push(Math.max(150,Math.min(1900,(f.x-rc.x)/k)));
+    o.banks.forEach(([bx,by],i)=>{const l=fl(i);
+      // the fixed wash: a wide hazy cone straight down onto the dirt
+      const cx=bx+(i-1)*120,gy=900,gr=g.createLinearGradient(0,Y(by),0,Y(gy));gr.addColorStop(0,`rgba(255,225,170,${.14*l})`);gr.addColorStop(1,`rgba(255,215,160,${.03*l})`);g.fillStyle=gr;
+      g.beginPath();g.moveTo(X(bx-50),Y(by+20));g.lineTo(X(bx+50),Y(by+20));g.lineTo(X(cx+260),Y(gy));g.lineTo(X(cx-260),Y(gy));g.closePath();g.fill();spr('255,220,160',cx,gy,300,.1*l,50);
+      for(let n=0;n<26;n++){const u=(hs(n,i)+t*.0007*(.5+hs(n,i+1)))%1,y=by+30+u*(gy-by-30),x=bx+(cx-bx)*u+(hs(n,i+2)-.5)*(100+u*480),a=(.35+.4*Math.sin(t*.05+n))*Math.sin(u*Math.PI)*l;g.fillStyle=`rgba(255,235,200,${a})`;const z=(1+hs(n,i+3)*1.6)*k;g.fillRect(X(x),Y(y),z,z)}
+      // a follow spot on whichever fighter this bank is tracking
+      const T=tgt.length?tgt[i%tgt.length]:(1020+Math.sin(t*.01+i*2)*400);o._a=o._a||[];o._a[i]=o._a[i]==null?T:o._a[i]+(T-o._a[i])*.08;const ax=o._a[i],fy=1000;
+      const g2=g.createLinearGradient(X(bx),Y(by),X(ax),Y(fy));g2.addColorStop(0,`rgba(255,245,220,${.32*l})`);g2.addColorStop(1,`rgba(255,240,210,${.12*l})`);g.fillStyle=g2;
+      g.beginPath();g.moveTo(X(bx-14),Y(by+10));g.lineTo(X(bx+14),Y(by+10));g.lineTo(X(ax+110),Y(fy));g.lineTo(X(ax-110),Y(fy));g.closePath();g.fill();
+      spr('255,245,220',ax,fy,190,.42*l,42);spr('255,255,240',ax,fy,90,.3*l,20);
+      // bloom on the lamp banks
+      spr('255,235,190',bx,by,190,.28*l,120);spr('255,250,235',bx,by,80,.6*l,40);for(let b=0;b<4;b++)spr('255,255,245',bx-45+b*30,by,16,.85*l)});
+    g.globalCompositeOperation='source-over';
+    for(let i=0;i<5;i++){const x=((hs(i,1)*2600+t*(.15+.1*hs(i,2)))%2600)-280,y=760+hs(i,3)*260,r=300+hs(i,4)*160;spr('140,125,110',x,y,r,.07,r*.25)}
+    g.restore()},
+  // a real-looking campfire: the layered flame sprites lick and gutter, the heart glows white-hot and the light pulses on the ground
+  campfirefx(g,rc,t,o){const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k,[fx,fy,s]=o.fire,l=.8+.1*Math.sin(t*.17)+.07*Math.sin(t*.53+1)+.05*aH(Math.floor(t/2));g.save();
+    glow(g,X(fx),Y(fy-60*s),170*s*k,'255,150,60',.16*l);glow(g,X(fx),Y(fy+20),330*s*k,'255,120,50',.1*l);
+    fxFire(g,rc,t,fx,fy,s);fxFire(g,rc,t+37,fx-26*s,fy+4,s*.66);fxFire(g,rc,t+71,fx+28*s,fy+4,s*.6);
+    g.globalCompositeOperation='lighter';glow(g,X(fx),Y(fy-8),40*s*k,'255,230,170',.5*l);g.restore()},
+  // a living city: windows across the skyline click on and off at their own pace, red aircraft beacons blink on the rooftops, two
+  // searchlights sweep the clouds, traffic streams along the far road and a train of lit carriages slides past now and then
+  cityfx(g,rc,t,o){const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k,hs=(a,b)=>aH(a*12.9898+b*78.233);g.save();if(!o._sp)o._sp={};
+    const spr=(c,x,y,rx,a,ry)=>{if(a<=0)return;if(!o._sp[c]){const cv=dmCv(64,64),q=cv.getContext('2d'),gr=q.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,`rgba(${c},1)`);gr.addColorStop(1,`rgba(${c},0)`);q.fillStyle=gr;q.fillRect(0,0,64,64);o._sp[c]=cv}
+      g.globalAlpha=Math.min(1,a);g.drawImage(o._sp[c],X(x-rx),Y(y-(ry||rx)),2*rx*k,2*(ry||rx)*k);g.globalAlpha=1};
+    g.globalCompositeOperation='lighter';
+    // searchlights
+    for(const[sx,ph]of[[760,0],[1300,2.4]]){const a=-Math.PI/2+Math.sin(t*.006+ph)*.55,len=700,w=.045,gr=g.createLinearGradient(X(sx),Y(o.base),X(sx+Math.cos(a)*len),Y(o.base+Math.sin(a)*len));
+      gr.addColorStop(0,'rgba(200,210,255,.16)');gr.addColorStop(1,'rgba(200,210,255,0)');g.fillStyle=gr;g.beginPath();g.moveTo(X(sx),Y(o.base));g.lineTo(X(sx+Math.cos(a-w)*len),Y(o.base+Math.sin(a-w)*len));g.lineTo(X(sx+Math.cos(a+w)*len),Y(o.base+Math.sin(a+w)*len));g.closePath();g.fill()}
+    // windows: some switch off (a dark square over them), some flare up, some flicker like TVs
+    o.win.forEach(([x,y],i)=>{const per=300+hs(i,1)*700,c=Math.floor((t+hs(i,2)*per)/per),u=((t+hs(i,2)*per)%per)/per,kind=hs(c,i);
+      if(kind<.3){if(u<.6){g.globalCompositeOperation='source-over';g.fillStyle=`rgba(14,10,36,${.6*Math.min(1,Math.min(u,.6-u)*20)})`;g.beginPath();g.arc(X(x),Y(y),4.5*k,0,6.2832);g.fill();g.globalCompositeOperation='lighter'}}
+      else if(kind<.55){const a=Math.sin(u*Math.PI);spr(o.col[i],x,y,9,.55*a);spr('255,255,240',x,y,3,.7*a)}
+      else if(kind<.62){const a=.5+.5*Math.sin(t*.6+i)*Math.sin(t*.23+i*2);spr('150,180,255',x,y,7,.5*a)}});
+    // rooftop beacons
+    o.beacons.forEach(([x,y],i)=>{const on=((t+i*23)%70)<10;if(on){spr('255,40,40',x,y,16,.8);spr('255,200,200',x,y,3,1)}});
+    // traffic on the far road
+    g.save();g.beginPath();g.rect(X(o.road[0]),Y(o.road[1]-14),(o.road[2]-o.road[0])*k,28*k);g.clip();
+    for(let i=0;i<18;i++){const dir=i%2?1:-1,sp=(.6+hs(i,4)*.6)*dir,span=o.road[2]-o.road[0]+400,x=o.road[0]-200+(((hs(i,5)*span+t*sp)%span)+span)%span,y=o.road[1]+(dir>0?3:-3);
+      if(dir>0){spr('255,250,220',x,y,10,.7,4);g.fillStyle='rgba(255,255,240,.9)';g.fillRect(X(x),Y(y-1),3*k,2*k)}else{spr('255,40,40',x,y,8,.7,4);g.fillStyle='rgba(255,60,60,.95)';g.fillRect(X(x),Y(y-1),3*k,2*k)}}
+    {const per=900,u=(t%per)/180;if(u<1){const x0=o.road[0]-500+u*(o.road[2]-o.road[0]+1000);for(let c=0;c<6;c++){const x=x0-c*70;g.fillStyle='rgba(255,230,160,.8)';for(let w=0;w<5;w++)g.fillRect(X(x+w*12),Y(o.road[1]-12),6*k,4*k)}}}
+    g.restore();g.restore()},
+  // glowing red eyes: pairs of eyes burn in the shadows of hoods and masks, blink now and then, and some fade out and back in
+  redeyes(g,rc,t,o){const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k;g.save();g.globalCompositeOperation='lighter';
+    o.eyes.forEach(([x,y,sep,r],i)=>{const per=420+i*57,u=((t+i*131)%per)/per,fade=aH(Math.floor((t+i*131)/per)*3.7+i)<.25?Math.max(0,Math.abs(u-.5)*4-1):1,blink=((t+i*41)%230)<6?.05:1,lv=(.8+.2*Math.sin(t*.09+i*2))*fade*blink,rr=r||3;
+      for(const ex of[x-sep/2,x+sep/2]){glow(g,X(ex),Y(y),rr*5*k,'255,20,20',.35*lv);glow(g,X(ex),Y(y),rr*2*k,'255,60,40',.7*lv);g.fillStyle=`rgba(255,220,200,${.9*lv})`;g.beginPath();g.ellipse(X(ex),Y(y),rr*.6*k,rr*.45*k,0,0,6.2832);g.fill()}});
+    g.restore()},
+  // a real tornado: a smooth snaking funnel of grey condensation with bands that wrap around it as it turns, a rotating wall
+  // cloud overhead, and a churning brown debris cloud at the ground with junk whipping round and getting flung up
+  tornadofx(g,rc,t,o){const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k,hs=(a,b)=>aH(a*12.9898+b*78.233),[cx,top,bot,w0,w1]=o.f;g.save();
+    const ctr=y=>{const u=(y-top)/(bot-top);return cx+Math.sin(t*.008+u*2.6)*9*u+Math.sin(t*.021+u*5)*3*u+u*10},wid=y=>{const u=(y-top)/(bot-top);return w0+(w1-w0)*Math.pow(u,.55)};
+    // wall cloud: dark lumps turning slowly round the top of the funnel
+    for(let i=0;i<14;i++){const a=t*.006+i/14*6.283,x=cx+Math.cos(a)*(o.wall*(.5+hs(i,1)*.5)),y=top-8+Math.sin(a)*10,r=26+hs(i,2)*22;
+      const gr=g.createRadialGradient(X(x),Y(y),0,X(x),Y(y),r*k);gr.addColorStop(0,'rgba(38,42,46,.55)');gr.addColorStop(1,'rgba(38,42,46,0)');g.fillStyle=gr;g.fillRect(X(x-r),Y(y-r),2*r*k,2*r*k)}
+    // funnel body
+    for(let y=top;y<bot;y+=2){const c=ctr(y),w=wid(y),u=(y-top)/(bot-top),gr=g.createLinearGradient(X(c-w),0,X(c+w),0);
+      gr.addColorStop(0,'rgba(70,75,80,0)');gr.addColorStop(.25,`rgba(85,90,95,${.42-.1*u})`);gr.addColorStop(.55,`rgba(130,135,138,${.5-.12*u})`);gr.addColorStop(.85,`rgba(60,64,70,${.45-.1*u})`);gr.addColorStop(1,'rgba(60,64,70,0)');
+      g.fillStyle=gr;g.fillRect(X(c-w),Y(y),2*w*k,2.4*k)}
+    // condensation bands wrapping round as it spins
+    g.lineCap='round';for(let b=0;b<22;b++){const y=top+hs(b,3)*(bot-top-6),c=ctr(y),w=wid(y),ph=(t*.09+hs(b,4)*6.283)%6.283,front=Math.sin(ph);if(front<-.2)continue;
+      const x=c+Math.cos(ph)*w*.85;g.strokeStyle=`rgba(${front>0?'175,180,182':'60,64,68'},${.32*Math.abs(front)})`;g.lineWidth=(1.2+hs(b,5)*1.6)*k;g.beginPath();g.moveTo(X(x-w*.35),Y(y-1.5));g.quadraticCurveTo(X(x),Y(y+2),X(x+w*.35),Y(y+3));g.stroke()}
+    // debris cloud at the base
+    for(let i=0;i<16;i++){const a=t*.05+i/16*6.283,rr=(18+hs(i,6)*30)*(1+.15*Math.sin(t*.03+i)),x=ctr(bot)+Math.cos(a)*rr,y=bot-6+Math.sin(a)*rr*.3-hs(i,7)*18,r=16+hs(i,8)*16;
+      const gr=g.createRadialGradient(X(x),Y(y),0,X(x),Y(y),r*k);gr.addColorStop(0,'rgba(90,72,55,.42)');gr.addColorStop(1,'rgba(90,72,55,0)');g.fillStyle=gr;g.fillRect(X(x-r),Y(y-r),2*r*k,2*r*k)}
+    g.fillStyle='rgba(28,24,22,.85)';for(let i=0;i<26;i++){const per=90+hs(i,9)*80,u=((t+i*37)%per)/per,a=t*.08*(1+hs(i,10))+i,rise=u*(bot-top)*.7,y=bot-rise,rr=wid(y)*(1.2+u*1.5)+8,x=ctr(y)+Math.cos(a)*rr;
+      const z=(1+hs(i,11)*2.2)*k;g.save();g.translate(X(x),Y(y+Math.sin(a)*4));g.rotate(a*3);g.fillRect(-z,-z*.4,2*z,.8*z);g.restore()}
+    g.restore()},
+  // the pentagram made of fire: tongues of flame lick up all along its lines and circle, each flickering on its own, over a hot glowing bed
+  pentfire(g,rc,t,o){const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k;g.save();g.globalCompositeOperation='lighter';
+    o.pts.forEach(([x,y],i)=>{const l=realFlame(t*1.3,i*2.9+.5);glow(g,X(x),Y(y-6),24*k,'255,90,30',.16*l.lv)});
+    g.globalCompositeOperation='source-over';
+    o.pts.forEach(([x,y],i)=>{const l=realFlame(t*1.3,i*2.9+.5),H=(o.h||26)*(.75+.5*aH(i*1.7))*k;g.save();g.globalAlpha=.92;drawRealFlame(g,X(x),Y(y),H,l);g.restore()});
+    g.globalCompositeOperation='lighter';for(let i=0;i<40;i++){const u=((t*(.004+aH(i*1.3)*.004))+aH(i*5.1))%1,[px,py]=o.pts[(i*7)%o.pts.length],x=px+Math.sin(t*.05+i)*10,y=py-20-u*170,a=Math.sin(u*Math.PI)*.9;
+      g.fillStyle=`rgba(255,${120+aH(i)*120|0},40,${a})`;g.fillRect(X(x),Y(y),2.2*k,2.2*k)}
+    g.restore()},
+  // dust kicked up off the floor: every step, dash, landing and knockdown throws up a puff at the fighter's feet that billows and settles
+  kickdust(g,rc,t,o){const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k;if(!o.p)o.p=[];if(!o.l)o.l={};g.save();
+    if(G.mode==='fight')for(const f of[G.f1,G.f2]){if(!f)continue;const id=f===G.f1?1:2,L=o.l[id]||(o.l[id]={x:f.x,y:f.y,air:false}),dx=f.x-L.x,onG=f.y>=GROUND-2,px=(f.x-rc.x)/k,py=(GROUND-rc.y)/k;
+      if(onG&&Math.abs(dx)>1.2&&t%4===0)o.p.push({x:px-Math.sign(dx)*14,y:py,vx:-Math.sign(dx)*(.6+Math.random()*.8),r:14+Math.random()*10,a:.45,t:0,m:50+Math.random()*30});
+      if(onG&&L.air){for(let n=0;n<10;n++)o.p.push({x:px+(n-4.5)*9,y:py,vx:(n-4.5)*.35,r:18+Math.random()*14,a:.6,t:0,m:70+Math.random()*30})}
+      L.air=!onG;L.x=f.x;L.y=f.y}
+    if(o.p.length>140)o.p.splice(0,o.p.length-140);
+    for(const d of o.p){d.t++;d.x+=d.vx;d.vx*=.97;const u=d.t/d.m,r=d.r*(1+u*2.2),y=d.y-u*30,a=d.a*(1-u);if(a<=0)continue;
+      const gr=g.createRadialGradient(X(d.x),Y(y),0,X(d.x),Y(y),r*k);gr.addColorStop(0,`rgba(${o.rgb},${a})`);gr.addColorStop(1,`rgba(${o.rgb},0)`);g.fillStyle=gr;g.beginPath();g.ellipse(X(d.x),Y(y),r*k,r*.55*k,0,0,6.2832);g.fill()}
+    o.p=o.p.filter(d=>d.t<d.m);g.restore()},
+  // stronger sun: the shafts through the windows burn brighter and lay hot patches of light across the floor, with dust turning in them
+  millrays(g,rc,t,o){const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k,S=o.slant,T=o.top,F=o.floor;g.save();g.globalCompositeOperation='lighter';
+    o.bays.forEach(([x0,x1],i)=>{const a=(.11+.03*Math.sin(t*.01+i*1.7)),gr=g.createLinearGradient(0,Y(T),0,Y(F+40));gr.addColorStop(0,`rgba(255,230,175,${a})`);gr.addColorStop(.75,`rgba(255,220,160,${a*.8})`);gr.addColorStop(1,`rgba(255,215,150,${a*.35})`);
+      g.fillStyle=gr;g.beginPath();g.moveTo(X(x0),Y(T));g.lineTo(X(x1),Y(T));g.lineTo(X(x1+S*(F-T)),Y(F));g.lineTo(X(x0+S*(F-T)),Y(F));g.closePath();g.fill();
+      const cx=(x0+x1)/2+S*(F-T)+40,w=(x1-x0)*.75;for(const[dy,s,al]of[[60,1,.26],[150,1.3,.18],[260,1.6,.1]]){const gr2=g.createRadialGradient(X(cx-dy*.4),Y(F+dy),0,X(cx-dy*.4),Y(F+dy),w*s*k);gr2.addColorStop(0,`rgba(255,225,165,${al})`);gr2.addColorStop(1,'rgba(255,225,165,0)');
+        g.fillStyle=gr2;g.beginPath();g.ellipse(X(cx-dy*.4),Y(F+dy),w*s*k,w*s*.22*k,0,0,6.2832);g.fill()}});
+    g.restore()},
+  // night forest: the woods sink into deep moonlit blue, stars prick through the canopy gap, the moon glows behind the trees and
+  // throws pale shafts down the trail, and glowing mushrooms pulse softly in the undergrowth
+  nightfx(g,rc,t,o){const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k,hs=(a,b)=>aH(a*12.9898+b*78.233);g.save();
+    g.globalCompositeOperation='multiply';g.fillStyle='rgba(55,70,140,1)';g.fillRect(X(0),Y(0),2048*k,1156*k);
+    {const gr=g.createRadialGradient(X(1050),Y(560),300*k,X(1050),Y(560),1250*k);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(1,'rgba(30,40,80,.7)');g.fillStyle=gr;g.fillRect(X(0),Y(0),2048*k,1156*k)}
+    g.globalCompositeOperation='lighter';const[mx,my]=o.moon;
+    {const gr=g.createRadialGradient(X(mx),Y(my),0,X(mx),Y(my),520*k);gr.addColorStop(0,'rgba(170,195,255,.4)');gr.addColorStop(.25,'rgba(120,150,230,.16)');gr.addColorStop(1,'rgba(90,120,200,0)');g.fillStyle=gr;g.fillRect(X(mx-520),Y(my-520),1040*k,1040*k)}
+    for(let i=0;i<60;i++){const x=o.sky[0]+hs(i,1)*(o.sky[2]-o.sky[0]),y=o.sky[1]+hs(i,2)*(o.sky[3]-o.sky[1]),a=(.35+.65*Math.max(0,Math.sin(t*(.03+hs(i,3)*.05)+i*2)))*(.5+hs(i,4)*.5);g.fillStyle=`rgba(225,235,255,${a})`;const z=(1+hs(i,5)*1.6)*k;g.fillRect(X(x),Y(y),z,z)}
+    for(let r=0;r<6;r++){const x0=mx-260+r*100+Math.sin(t*.004+r)*10,a=.05+.025*Math.sin(t*.01+r*2),gr=g.createLinearGradient(0,Y(my),0,Y(1100));gr.addColorStop(0,`rgba(170,195,255,${a})`);gr.addColorStop(1,'rgba(170,195,255,0)');g.fillStyle=gr;
+      g.beginPath();g.moveTo(X(x0),Y(my));g.lineTo(X(x0+30),Y(my));g.lineTo(X(x0+30+(x0-mx)*.9+60),Y(1100));g.lineTo(X(x0+(x0-mx)*.9-40),Y(1100));g.closePath();g.fill()}
+    o.shrooms.forEach(([x,y,r],i)=>{const a=.55+.45*Math.sin(t*.03+i*1.9);glow(g,X(x),Y(y),r*3*k,'110,255,220',.22*a);glow(g,X(x),Y(y),r*k,'180,255,240',.45*a)});
+    g.restore()},
+  // lit-up houses and cars: warm windows (a few flicker like a TV or a lamp, now and then one goes dark and comes back), porch
+  // lights with moths, and car headlights throwing beams across the ground
+  homelitfx(g,rc,t,o){const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k,hs=(a,b)=>aH(a*12.9898+b*78.233);g.save();if(!o._sp)o._sp={};
+    const spr=(c,x,y,rx,a,ry)=>{if(a<=0)return;if(!o._sp[c]){const cv=dmCv(64,64),q=cv.getContext('2d'),gr=q.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,`rgba(${c},1)`);gr.addColorStop(1,`rgba(${c},0)`);q.fillStyle=gr;q.fillRect(0,0,64,64);o._sp[c]=cv}
+      g.globalAlpha=Math.min(1,a);g.drawImage(o._sp[c],X(x-rx),Y(y-(ry||rx)),2*rx*k,2*(ry||rx)*k);g.globalAlpha=1};
+    g.globalCompositeOperation='lighter';
+    (o.wins||[]).forEach(([x0,y0,x1,y1,kind],i)=>{const c=Math.floor((t+i*137)/900),off=kind!=='always'&&hs(c,i)<.12&&((t+i*137)%900)<260;if(off)return;
+      let lv=.85+.1*Math.sin(t*.02+i),col='255,190,110';if(kind==='tv'){lv=.55+.45*Math.abs(Math.sin(t*.37+i)*Math.sin(t*.11));col='150,180,255'}else if(kind==='lamp'){lv=realFlame(t*.4,i).lv}
+      const w=x1-x0,hh=y1-y0;g.fillStyle=`rgba(${col},${.42*lv})`;g.fillRect(X(x0),Y(y0),w*k,hh*k);spr(col,(x0+x1)/2,(y0+y1)/2,w*1.3,.32*lv,hh*.9)});
+    (o.porch||[]).forEach(([x,y,r],i)=>{const lv=.9+.1*Math.sin(t*.5+i*3)*Math.sin(t*.13+i);spr('255,200,120',x,y+r*.25,r*2.3,.22*lv,r*1.8);spr('255,225,160',x,y,r*.7,.55*lv);spr('255,250,230',x,y,r*.22,.9*lv)});
+    g.globalCompositeOperation='source-over';
+    (o.porch||[]).forEach(([x,y],i)=>{for(let m=0;m<3;m++){const a=t*(.13+m*.03)+i*2+m*2.1,mx=x+Math.cos(a)*(16+m*7),my=y+Math.sin(a*1.7)*(10+m*4);g.fillStyle='rgba(30,25,20,.9)';g.fillRect(X(mx),Y(my),2*k,1.6*k)}});
+    g.globalCompositeOperation='lighter';
+    (o.cars||[]).forEach(([x,y,dir,len],i)=>{const lv=.9+.1*Math.sin(t*.3+i),L=len||520,gr=g.createLinearGradient(X(x),0,X(x+dir*L),0);gr.addColorStop(0,`rgba(255,240,200,${.42*lv})`);gr.addColorStop(1,'rgba(255,240,200,0)');
+      g.fillStyle=gr;g.beginPath();g.moveTo(X(x),Y(y-6));g.lineTo(X(x+dir*L),Y(y+30));g.lineTo(X(x+dir*L),Y(y+150));g.lineTo(X(x),Y(y+10));g.closePath();g.fill();
+      spr('255,240,200',x,y,70,.55*lv,46);spr('255,250,230',x,y,24,.8*lv,18);spr('255,255,245',x,y,10,1)});
+    g.restore()},
+  // the bog: the open water goes murky green-brown with drifting scum, bubbles rise and pop in clusters, and now and then a fish
+  // takes something off the top (a ring spreads out with a few drops thrown up)
+  bogfx(g,rc,t,o){const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k,hs=(a,b)=>aH(a*12.9898+b*78.233),[x0,y0,x1,y1]=o.water;g.save();
+    g.beginPath();g.rect(X(x0),Y(y0),(x1-x0)*k,(y1-y0)*k);g.clip();
+    if(!o.clear){g.globalCompositeOperation='multiply';g.fillStyle='rgba(120,135,70,.55)';g.fillRect(X(x0),Y(y0),(x1-x0)*k,(y1-y0)*k);g.globalCompositeOperation='source-over'}
+    if(!o.clear)for(let i=0;i<22;i++){const x=x0+((hs(i,1)*(x1-x0)+t*.05*(.5+hs(i,2)))%(x1-x0)),y=y0+10+hs(i,3)*(y1-y0-20),r=20+hs(i,4)*60;g.fillStyle=`rgba(70,85,35,${.25+.15*hs(i,5)})`;g.beginPath();g.ellipse(X(x),Y(y),r*k,r*.14*k,0,0,6.2832);g.fill()}
+    for(let c=0;c<9;c++){const per=130+hs(c,7)*120,cc=Math.floor((t+hs(c,8)*per)/per),u=((t+hs(c,8)*per)%per)/per,bx=x0+hs(cc,c)*(x1-x0),by=y0+20+hs(c,cc)*(y1-y0-30);
+      for(let b=0;b<4;b++){const v=u*1.6-b*.18;if(v<0||v>1)continue;const x=bx+(hs(b,c)-.5)*16,r=(1.5+hs(b,cc)*2.5)*(v<.85?1:1+(v-.85)*8);
+        g.strokeStyle=`rgba(200,210,160,${v<.85?.7:.7*(1-(v-.85)/.15)})`;g.lineWidth=1*k;g.beginPath();g.ellipse(X(x),Y(by),r*k,r*.6*k,0,0,6.2832);g.stroke();g.fillStyle='rgba(255,255,230,.6)';g.fillRect(X(x-r*.3),Y(by-r*.3),k,k)}}
+    for(let f=0;f<3;f++){const per=300+f*110,cc=Math.floor((t+f*97)/per),u=((t+f*97)%per)/per;if(hs(cc,f+11)>.75||u>.3)continue;const v=u/.3,x=x0+60+hs(cc,f)*(x1-x0-120),y=y0+20+hs(f,cc)*(y1-y0-40);
+      for(let r=0;r<3;r++){const w=v-r*.18;if(w<0)continue;g.strokeStyle=`rgba(210,220,180,${.6*(1-w)})`;g.lineWidth=1.4*k;g.beginPath();g.ellipse(X(x),Y(y),(4+w*46)*k,(1.5+w*11)*k,0,0,6.2832);g.stroke()}
+      if(v<.45){for(let d=0;d<5;d++){const a=-Math.PI/2+(hs(d,cc)-.5)*1.6,s=v/.45,dx=Math.cos(a)*20*s,dy=Math.sin(a)*26*s+40*s*s;g.fillStyle=`rgba(220,230,200,${.8*(1-s)})`;g.fillRect(X(x+dx)-k,Y(y+dy)-k,2*k,2*k)}
+        g.fillStyle=`rgba(40,45,25,${.8*(1-v/.45)})`;g.beginPath();g.ellipse(X(x),Y(y-3),5*k,4*k,0,0,6.2832);g.fill()}}
+    g.restore()},
+  // storm: now and then a jagged bolt forks down the stage's own sky (or only behind its windows), the scene flashes and thunder rolls
+  // in a moment later; with o.beams the windows also throw a burst of light into the room
+  stormfx(g,rc,t,o){const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k,per=o.every||420,c=Math.floor(t/per),f=t%per-Math.floor(aH(c*1.31)*per*.6);
+    if(!(aH(c*2.7)<(o.chance||.8)&&f>=0&&f<18))return;
+    if(o._c!==c){o._c=c;if(G.mode==='fight'&&!G.demo&&S.fx!==false){light=Math.max(light,o.flash||.7);if(SFX.thunder)setTimeout(()=>{try{SFX.thunder()}catch(e){}},250+aH(c)*900)}}
+    const on=f<3?1:f<6?.3:f<10?.85:.3*(1-(f-10)/8),rgb=o.rgb||'210,220,255',[sx0,sy0,sx1,sy1]=o.sky;g.save();
+    if(o.clip){g.beginPath();o.clip.forEach(([x0,y0,x1,y1])=>g.rect(X(x0),Y(y0),(x1-x0)*k,(y1-y0)*k));g.clip()}
+    g.globalCompositeOperation='lighter';g.fillStyle=`rgba(${rgb},${(o.skyA||.3)*on})`;g.fillRect(X(sx0),Y(sy0),(sx1-sx0)*k,(sy1-sy0)*k);
+    const bolt=(x,y,len,ang,w,seed,d)=>{let px=x,py=y;const pts=[[px,py]];for(let j=0;j<12;j++){const nx=px+Math.sin(ang)*len/12+(aH(seed+j)-.5)*len*.2,ny=py+Math.cos(ang)*len/12;pts.push([nx,ny]);
+        if(d<2&&aH(seed+j*3)<.22)bolt(nx,ny,len*.42,ang+(aH(seed+j*7)-.5)*1.6,w*.55,seed+j*31,d+1);px=nx;py=ny}
+      const path=()=>{g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(X(x),Y(y)):g.moveTo(X(x),Y(y)))};g.lineJoin='round';
+      path();g.strokeStyle=`rgba(${rgb},${.25*on})`;g.lineWidth=w*4*k;g.stroke();g.strokeStyle=`rgba(${rgb},${on})`;g.lineWidth=w*k;g.stroke();g.strokeStyle=`rgba(255,255,255,${on})`;g.lineWidth=Math.max(1,w*.4*k);g.stroke()};
+    const n=aH(c*5.1)<.35?2:1;for(let b=0;b<n;b++)bolt(sx0+aH(c+.2+b)*(sx1-sx0),sy0,(sy1-sy0)*(.75+aH(c+.4+b)*.25),(aH(c+.6+b)-.5)*.5,(o.w||5)*(b?.7:1),c*17+b*91,0);
+    g.restore();
+    if(o.beams){g.save();g.globalCompositeOperation='lighter';o.beams.forEach(([x0,x1,top,floor,sl])=>{const a=.22*on,gr=g.createLinearGradient(0,Y(top),0,Y(floor));gr.addColorStop(0,`rgba(${rgb},${a})`);gr.addColorStop(1,`rgba(${rgb},0)`);
+      g.fillStyle=gr;g.beginPath();g.moveTo(X(x0),Y(top));g.lineTo(X(x1),Y(top));g.lineTo(X(x1+sl*(floor-top)+80),Y(floor));g.lineTo(X(x0+sl*(floor-top)-80),Y(floor));g.closePath();g.fill()});g.restore()}},
+  // Barn Concert: a red-gold sunset blazes through the open doors and throws a long shaft of light into the barn, the rafters sink into
+  // shadow with sunbeams slanting through the roof boards, every bulb on the strings flickers on its own like a candle, four stage
+  // spotlights sweep the stage and the floor (and flare on big hits), the wheat ripples, hay dust floats and a swallow darts past
+  barnconcertfx(g,rc,t,o){const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k,im=rc.im,hs=(a,b)=>aH(a*12.9898+b*78.233);g.save();
+    if(!o._sp)o._sp={};
+    const spr=(c,x,y,rx,a,ry)=>{if(a<=0)return;if(!o._sp[c]){const cv=dmCv(64,64),q=cv.getContext('2d'),gr=q.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,`rgba(${c},1)`);gr.addColorStop(1,`rgba(${c},0)`);q.fillStyle=gr;q.fillRect(0,0,64,64);o._sp[c]=cv}
+      g.globalAlpha=Math.min(1,a);g.drawImage(o._sp[c],X(x-rx),Y(y-(ry||rx)),2*rx*k,2*(ry||rx)*k);g.globalAlpha=1};
+    const hits=MEATFX.hits.splice(0),step=Math.max(0,Math.min(4,t-(o._lt??t)));o._lt=t;for(const ht of hits)o.gust=Math.min(1,(o.gust||0)+(ht.big?.9:ht.heavy?.4:.12));o.gust=(o.gust||0)*Math.pow(.95,step);
+    const lg=(x0,y0,x1,y1,stops)=>{const gr=g.createLinearGradient(X(x0),Y(y0),X(x1),Y(y1));stops.forEach(([u,c])=>gr.addColorStop(u,c));return gr};
     // wheat rippling: thin slices of the field nudged side to side in a travelling wave
     if(im&&im.width){const s=im.width/2048,[x0,y0,x1,y1]=o.wheat;for(let y=y0;y<y1;y+=6){const dx=Math.sin(t*.05-y*.04)*2.2*((y-y0)/(y1-y0));g.drawImage(im,x0*s,y*s,(x1-x0)*s,6*s,X(x0+dx),Y(y),(x1-x0)*k,6*k+.5)}}
+    const[S0,S1,S2,S3]=o.sky,[sx,sy]=o.sun;
+    // the sunset: the sky deepens to blood red and violet overhead, the field goes backlit, the horizon burns and rays fan up off the sun
+    g.save();g.beginPath();g.rect(X(S0),Y(S1),(S2-S0)*k,(o.field-S1)*k);g.clip();
+    g.globalCompositeOperation='multiply';g.fillStyle=lg(0,S1,0,S3,[[0,'rgba(120,20,80,.75)'],[.45,'rgba(200,50,50,.45)'],[1,'rgba(255,255,255,0)']]);g.fillRect(X(S0),Y(S1),(S2-S0)*k,(S3-S1)*k);
+    g.fillStyle=lg(0,S3,0,o.field,[[0,'rgba(170,80,40,.15)'],[1,'rgba(110,40,25,.5)']]);g.fillRect(X(S0),Y(S3),(S2-S0)*k,(o.field-S3)*k);
+    g.globalCompositeOperation='lighter';const pulse=.85+.15*Math.sin(t*.02);
+    for(let r=0;r<12;r++){const a=Math.PI+(r+.5)/12*Math.PI+Math.sin(t*.004+r)*.04,len=380,w=.035;g.fillStyle=`rgba(255,180,90,${.07*pulse})`;g.beginPath();g.moveTo(X(sx),Y(sy));g.lineTo(X(sx+Math.cos(a-w)*len),Y(sy+Math.sin(a-w)*len));g.lineTo(X(sx+Math.cos(a+w)*len),Y(sy+Math.sin(a+w)*len));g.closePath();g.fill()}
+    spr('255,190,90',sx,sy,330,.32*pulse,170);spr('255,240,190',sx,sy,70,.6*pulse,40);spr('255,120,50',sx,S3,520,.25*pulse,36);
+    {const per=1500,c=Math.floor(t/per),u=(t%per)/600;if(u<1){g.globalCompositeOperation='source-over';g.strokeStyle='rgba(30,10,15,.85)';g.lineWidth=1.6*k;
+      for(let b=0;b<7;b++){const x=S0-60+u*(S2-S0+120)+hs(b,c)*90-b*14,y=S1+60+hs(c,b)*50+b*7+Math.sin(t*.1+b)*4,f=Math.sin(t*.35+b*1.3)*5;g.beginPath();g.moveTo(X(x-9),Y(y-f));g.lineTo(X(x),Y(y));g.lineTo(X(x+9),Y(y-f));g.stroke()}}}
+    g.restore();
+    // the barn sinks into shadow at the edges and up in the rafters so the lights pop
+    g.globalCompositeOperation='multiply';
+    {const gr=g.createRadialGradient(X(sx),Y(620),160*k,X(sx),Y(620),1150*k);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(.55,'rgba(170,110,80,.35)');gr.addColorStop(1,'rgba(45,16,10,.8)');g.fillStyle=gr;g.fillRect(X(0),Y(0),2048*k,1156*k)}
+    g.fillStyle=lg(0,0,0,o.attic,[[0,'rgba(30,10,6,.85)'],[.6,'rgba(90,40,25,.4)'],[1,'rgba(255,255,255,0)']]);g.fillRect(X(0),Y(0),2048*k,o.attic*k);
     g.globalCompositeOperation='lighter';
-    const[sx,sy]=o.sun;spr('255,200,110',sx,sy,300,.16+.04*Math.sin(t*.02),140);
-    o.bulbs.forEach(([x,y],i)=>{const f=.78+.22*Math.sin(t*.055+i*2.3);spr('255,200,110',x,y,24,.32*f);spr('255,240,200',x,y,7,.55*f)});
+    // sunlight pours through the doors in a long shaft across the stage and the floor
+    {const a=.16*pulse;g.fillStyle=lg(0,S3,0,1156,[[0,`rgba(255,180,90,${a})`],[1,'rgba(255,150,70,0)']]);g.beginPath();g.moveTo(X(S0+20),Y(S3));g.lineTo(X(S2-20),Y(S3));g.lineTo(X(S2+420),Y(1156));g.lineTo(X(S0-420),Y(1156));g.closePath();g.fill()}
+    // sunbeams slant down through gaps in the roof boards, dust turning in them
+    o.beams.forEach(([bx,ang,len],i)=>{const a=(.06+.035*Math.sin(t*.011+i*2))*(1+o.gust*.5),w=26+i%2*14,dx=Math.sin(ang)*len,dy=Math.cos(ang)*len;
+      g.fillStyle=lg(bx,0,bx+dx,dy,[[0,`rgba(255,200,120,${a})`],[1,'rgba(255,170,90,0)']]);g.beginPath();g.moveTo(X(bx-w/2),Y(0));g.lineTo(X(bx+w/2),Y(0));g.lineTo(X(bx+dx+w*1.6),Y(dy));g.lineTo(X(bx+dx-w*1.6),Y(dy));g.closePath();g.fill();
+      for(let n=0;n<10;n++){const u=(hs(n,i)+t*.0006*(1+hs(n,i+3)))%1,x=bx+dx*u+(hs(n,i+5)-.5)*w*1.6*u,y=dy*u,al=.5*Math.sin(u*Math.PI)*Math.max(0,Math.sin(t*.04+n));g.fillStyle=`rgba(255,225,170,${al})`;const z=1.4*k;g.fillRect(X(x),Y(y),z,z)}});
+    // four stage spotlights hang under the beam and sweep; on a big hit they flare
+    o.spots.forEach(([fx,fy,tx,ty,c,sw],i)=>{const ax=tx+Math.sin(t*(.009+i*.002)+i*1.7)*sw,ay=ty,fl=1+o.gust*1.2,ang=Math.atan2(ax-fx,ay-fy),d=Math.hypot(ax-fx,ay-fy),hw=ty>900?150:115;
+      g.fillStyle=lg(fx,fy,ax,ay,[[0,`rgba(${c},${.5*fl})`],[.7,`rgba(${c},${.17*fl})`],[1,`rgba(${c},${.09*fl})`]]);
+      g.beginPath();g.moveTo(X(fx-8),Y(fy));g.lineTo(X(fx+8),Y(fy));g.lineTo(X(ax+hw*Math.cos(ang)),Y(ay-hw*Math.sin(ang)*.2));g.lineTo(X(ax-hw*Math.cos(ang)),Y(ay+hw*Math.sin(ang)*.2));g.closePath();g.fill();
+      spr(c,ax,ay,hw*1.3,.42*fl,hw*.3);spr(c,fx,fy+8,46,.7*fl);spr('255,250,235',fx,fy+8,9,.9)});
+    g.globalCompositeOperation='source-over';
+    o.spots.forEach(([fx,fy,tx,ty],i)=>{const ax=tx+Math.sin(t*(.009+i*.002)+i*1.7)*o.spots[i][5],ang=Math.atan2(ax-fx,ty-fy);g.save();g.translate(X(fx),Y(fy));g.rotate(-ang);g.scale(k,k);
+      g.fillStyle='#0b0706';g.fillRect(-15,-24,30,30);g.beginPath();g.moveTo(-15,6);g.lineTo(15,6);g.lineTo(11,14);g.lineTo(-11,14);g.closePath();g.fill();g.fillStyle='#2b2320';g.fillRect(-11,-20,6,22);
+      g.strokeStyle='#0b0706';g.lineWidth=4;g.beginPath();g.moveTo(0,-24);g.lineTo(0,-36);g.stroke();g.restore()});
+    // every bulb flickers on its own like a candle flame, dipping and guttering at its own pace
+    g.globalCompositeOperation='multiply';
+    o.bulbs.forEach(([x,y],i)=>{const f=realFlame(t*1.6,i*3.7+1),d=1-f.lv;if(d>.12)spr('150,70,30',x,y,11,d*1.1)});
+    g.globalCompositeOperation='lighter';
+    o.bulbs.forEach(([x,y],i)=>{const f=realFlame(t*1.6,i*3.7+1),l=f.lv*f.lv;spr('255,170,70',x,y+14,62,.13*l,52);spr('255,200,110',x,y,24,.4*l);spr('255,245,215',x+f.sw*.6,y,7,.75*l)});
     for(let i=0;i<70;i++){const u=(hs(i,1)+t*.0003*(1+hs(i,2)))%1,y=900-u*620,x=300+hs(i,3)*1450+Math.sin(t*.01+i)*14,a=(.25+.45*Math.max(0,Math.sin(t*.03+i*1.7)))*Math.sin(u*Math.PI);
       g.fillStyle=`rgba(255,230,170,${a})`;const z=(.9+hs(i,4)*1.5)*k;g.fillRect(X(x),Y(y),z,z)}
     g.globalCompositeOperation='source-over';
@@ -4414,19 +4642,13 @@ Object.assign(ALIVE_FX,{
     const BT=30,kick=Math.exp(-(t%BT)/7);gl(o.juke,.22+.18*kick);
     {const[rx,ry]=o.rec,a=t*.25;g.strokeStyle='rgba(255,230,200,.5)';g.lineWidth=1.5*k;g.beginPath();g.moveTo(X(rx+Math.cos(a)*10),Y(ry+Math.sin(a)*10));g.lineTo(X(rx+Math.cos(a)*22),Y(ry+Math.sin(a)*22));g.stroke()}
     g.restore()},
-  // Skate Park: fresh paint keeps running down the mural, a loose board rolls across the park now and then, birds cross the
+  // Skate Park: fresh paint keeps running down the mural, birds cross the
   // sunset and a breeze kicks up leaves
   skatefx(g,rc,t,o){const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k,hs=(a,b)=>aH(a*12.9898+b*78.233);g.save();
     // wet paint running down from the drips on the wall
     o.drips.forEach(([x,y,c],i)=>{const per=420+i*60,u=((t+i*97)%per)/per,len=u<.85?u/.85*34:34,a=u<.85?1:1-(u-.85)/.15;
       g.fillStyle=`rgba(${c},${.95*a})`;g.fillRect(X(x-2.4),Y(y-2),4.8*k,len*k);g.beginPath();g.ellipse(X(x),Y(y-2+len),3.4*k,4*k,0,0,6.2832);g.fill();
       g.fillStyle=`rgba(255,255,255,${.35*a})`;g.fillRect(X(x-1.2),Y(y),1.2*k,len*.8*k)});
-    // a loose board rolls across the park
-    {const[x0,x1,y]=o.roll,per=1500,c=Math.floor(t/per),u=(t%per)/300;if(u<1){const dir=hs(c,2)<.5?1:-1,e=1-(1-u)*(1-u),x=dir>0?x0+(x1-x0)*e:x1-(x1-x0)*e,deck=['250,140,40','150,90,230','40,180,220'][c%3];
-      g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(X(x),Y(y+10),60*k,6*k,0,0,6.2832);g.fill();
-      g.fillStyle=`rgb(${deck})`;g.beginPath();g.ellipse(X(x),Y(y-6),58*k,7*k,0,0,6.2832);g.fill();g.strokeStyle='rgba(20,15,20,.9)';g.lineWidth=2*k;g.stroke();
-      const sp=t*.4*dir;[-32,32].forEach(dx=>{g.fillStyle='rgb(240,230,200)';g.beginPath();g.arc(X(x+dx),Y(y+3),7*k,0,6.2832);g.fill();g.strokeStyle='rgba(20,15,20,.9)';g.stroke();
-        g.beginPath();g.moveTo(X(x+dx),Y(y+3));g.lineTo(X(x+dx+Math.cos(sp)*6),Y(y+3+Math.sin(sp)*6));g.stroke()})}}
     // birds over the wall
     for(let i=0;i<4;i++){const per=1500+i*260,u=((t+i*411)%per)/per,x=2110-u*2170,y=90+i*34+Math.sin(u*9+i)*10,fl=Math.sin(t*.5+i*2)*5;
       g.strokeStyle='rgba(80,30,40,.75)';g.lineWidth=2*k;g.beginPath();g.moveTo(X(x-9),Y(y-fl));g.quadraticCurveTo(X(x-4),Y(y-3),X(x),Y(y));g.quadraticCurveTo(X(x+4),Y(y-3),X(x+9),Y(y-fl));g.stroke()}
@@ -4576,7 +4798,7 @@ Object.assign(ALIVE_FX,{
     g.restore()},
   // Project Courtyard: the lamp buzzes and now and then cuts out, rain shows bright in its light, water drips off the fire escapes,
   // the drainpipe pours onto the ground, and someone's TV flickers blue in a window across the yard
-  courtfx(g,rc,t,o){const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k,hs=(a,b)=>aH(a*12.9898+b*78.233);g.save();
+  courtyardfx(g,rc,t,o){const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k,hs=(a,b)=>aH(a*12.9898+b*78.233);g.save();
     if(!o._sp){o._sp={};const mk=c=>{const cv=dmCv(64,64),q=cv.getContext('2d'),gr=q.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,`rgba(${c},1)`);gr.addColorStop(1,`rgba(${c},0)`);q.fillStyle=gr;q.fillRect(0,0,64,64);return cv};['255,200,120','255,235,190','120,170,255','200,215,240'].forEach(c=>o._sp[c]=mk(c))}
     const spr=(c,x,y,rx,a,ry)=>{if(a<=0)return;g.globalAlpha=Math.min(1,a);g.drawImage(o._sp[c],X(x-rx),Y(y-(ry||rx)),2*rx*k,2*(ry||rx)*k);g.globalAlpha=1};
     // the lamp: a steady buzz, with a dying bulb that drops out for a moment every so often
@@ -4872,7 +5094,7 @@ Object.assign(ALIVE_FX,{
       g.fillStyle=`rgba(255,200,130,${.05*fl})`;g.fillRect(X(101),Y(188),75*k,110*k);g.fillRect(X(19),Y(194),41*k,106*k);g.fillRect(X(884),Y(215),104*k,77*k)}
     g.restore()},
   // The Asylum: the hallway light stutters and the ward drops into darkness, lightning cracks outside the broken window,
-  // eyes appear in the padded door's grate, and a figure crosses the far end of the hall
+  // and eyes appear in the padded door's grate
   asylumfx(g,rc,t,o){const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k,rnd=(a,b)=>aH(a*12.9898+b*78.233);g.save();
     const c=Math.floor(t/600),u=t%600;let lv=.92+.05*Math.sin(t*2.7)+.03*rnd(Math.floor(t/2),1);if(aH(c*3.1)<.6&&u<80){const b=rnd(Math.floor(t/3),c);lv=b<.45?.05:b<.6?.5:1}
     if(aH(c*4.9)<.2&&u>=80&&u<260)lv=u<230?.03:rnd(Math.floor(t/3),c)<.5?.05:1;
@@ -4892,8 +5114,7 @@ Object.assign(ALIVE_FX,{
       glow(g,X((a+c2)/2),Y(300),520*k,'190,200,255',.18*F);g.fillStyle=`rgba(170,180,240,${.08*F})`;g.fillRect(X(0),Y(0),1024*k,559*k)}}
     {const ec=Math.floor((t+300)/1000),eu=(t+300)%1000;if(aH(ec*2.3)<.7&&eu<160){const[a,b,c2,d2]=o.grate,e=Math.min(1,eu/20,(160-eu)/20)*((eu%70)<5?.1:1),ey=(b+d2)/2+4;
       glow(g,X(a+22),Y(ey),3*k,'230,255,230',.9*e);glow(g,X(a+34),Y(ey),3*k,'230,255,230',.9*e);glow(g,X(a+28),Y(ey),14*k,'200,255,220',.2*e)}}
-    {const hc=Math.floor((t+700)/1300),hu=(t+700)%1300,D=260;if(aH(hc*5.7)<.7&&hu<D){const q=hu/D,dir=aH(hc)<.5?1:-1,x=o.hall[0]+(dir>0?q:1-q)*90;
-      g.globalCompositeOperation='source-over';motelSil(g,X(x),Y(o.hall[1]),70*k,`rgba(10,14,12,${.75*Math.sin(q*Math.PI)})`,0)}}
+    
     g.restore()},
   // The Junkyard: the crane's load swings on its cable, the burn barrel roars, the truck's headlights sputter,
   // a green light blinks on the crusher's panel, and something's eyes glow red inside the dog shack
@@ -4939,9 +5160,7 @@ Object.assign(ALIVE_FX,{
   // The Trailer Park: the tornado churns on the horizon, lightning strikes behind it, the bug zapper crackles blue,
   // the trailer's window flickers and junk blows across the yard in the wind
   trailerfx(g,rc,t,o){const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k,rnd=(a,b)=>aH(a*12.9898+b*78.233);g.save();
-    {g.save();g.beginPath();o.funnel.forEach(([x,y],j)=>j?g.lineTo(X(x),Y(y)):g.moveTo(X(x),Y(y)));g.closePath();g.clip();g.globalCompositeOperation='source-over';
-      for(let j=0;j<14;j++){const y=168+j*10,w=(1-j/16)*60+8,ph=t*.12+j*.9;g.strokeStyle=`rgba(${j%2?'30,32,38':'120,125,135'},.35)`;g.lineWidth=2.2*k;g.beginPath();g.ellipse(X(628+Math.sin(j*.5+t*.02)*(4+j*.6)),Y(y),w*k,3.5*k,0,ph%(Math.PI*2),ph%(Math.PI*2)+2.4);g.stroke()}g.restore();
-      g.fillStyle='rgba(30,28,30,.8)';for(let j=0;j<14;j++){const a=t*.09+j*1.3,h=200+aH(j)*110,r=(1-(h-170)/160)*55+10;g.fillRect(X(628+Math.cos(a)*r),Y(h+Math.sin(a)*4),2.4*k,2.4*k)}}
+    {      g.fillStyle='rgba(30,28,30,.8)';for(let j=0;j<14;j++){const a=t*.09+j*1.3,h=200+aH(j)*110,r=(1-(h-170)/160)*55+10;g.fillRect(X(628+Math.cos(a)*r),Y(h+Math.sin(a)*4),2.4*k,2.4*k)}}
     g.globalCompositeOperation='lighter';
     {const[F,fc]=fxLightning(t,420,100,5.3,.8);if(F>0){if(F>.5)fxBolt(g,rc,fc,380+aH(fc*1.7)*460,40,290,F);glow(g,X(600),Y(180),500*k,'190,230,200',.16*F)}}
     {const c=Math.floor(t/260),u=t%260;let lv=.8+.1*Math.sin(t*.9);const zap=aH(c*2.2)<.7&&u<10;if(zap)lv=1.4;const[x,y]=o.zapper;
@@ -4960,6 +5179,10 @@ Object.assign(ALIVE_FX,{
     const fl=DMS.flash||0;if(fl>0){g.fillStyle=`rgba(200,215,255,${.09*fl})`;g.fillRect(rc.x+(o.x0||0)*k,rc.y+(o.y0||860)*k,((o.x1||2096)-(o.x0||0))*k,((o.y1||1184)-(o.y0||860))*k)}
     g.restore()},
 });
+/* puddles that gather: they start as damp patches when the fight begins and fill in over about o.gather frames; the fighters'
+   reflections in them fade in at the same rate (PUDG) */
+let PUDG=1;
+function pudGather(o,t){if(o._g0==null||t<o._g0||t-o._gl>90)o._g0=t;o._gl=t;return PUDG=Math.min(1,.25+.75*(t-o._g0)/o.gather)}
 function aliveDraw(list,g,rc,t){for(const e of list){const f=ALIVE_FX[e[0]];if(f)try{f(g,rc,t,e[1])}catch(_){}}}
 /* glow sprites for the studio gear, one small canvas per colour, made once */
 const GEAR_SPR=(()=>{const m=new Map();return()=>rgb=>{let c=m.get(rgb);if(!c){c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d'),gr=g.createRadialGradient(24,24,0,24,24,24);
@@ -4999,7 +5222,7 @@ const ALIVE={
   marsh:[['fogband',{y0:630,y1:800,ym:726,a:.74,floor:.3,rgb:'132,164,168'}],['fogsheet',{y0:680,y1:770,n:22,a:.34,rgb:'172,202,204',sp:.32,rx:440,ry:38}],['fogsheet',{y0:610,y1:700,n:10,a:.14,rgb:'160,195,195',sp:.22,rx:520,ry:50}],['ripple',{x0:560,x1:1400,y0:440,y1:585,amp:2.5,sp:.04,glints:22,rgb:'170,230,220'}],['smoke',{x:960,y:520,n:10,spread:1600,rise:90,size:150,a:.12,rate:.0014,wind:.35,rgb:'130,180,180'}],['motes',{x0:200,x1:1800,y0:150,y1:650,n:18,size:6,rgb:'190,255,150',a:.6}]],
   carnival:[['smoke',{x:1660,y:1080,n:14,spread:200,rise:120,size:170,a:.18,rate:.0025,wind:-.8,rgb:'150,200,170'}],['lightning',{x0:300,x1:2300,y0:0,y1:500,every:420,off:60,rgb:'210,190,255',thunder:1}],['motes',{x0:0,x1:2528,y0:400,y1:1200,n:12,size:5,rgb:'255,240,200',vx:.6,vy:-.1,a:.3}]],
   funhouse:[['fogsheet',{y0:1230,y1:1460,n:18,a:.24,rgb:'210,195,240',sp:.5,ry:46}],['firebreath',{x0:455,x1:575,y0:880,y1:1060,n:22,size:62,rise:300,spread:70,rate:.02,sp:.022}],['flame',{at:[[515,1080,1.5]],size:44}],['smoke',{x:528,y:1050,n:14,spread:220,rise:110,size:170,a:.18,rate:.0025,wind:.8,rgb:'160,220,170'}],['smoke',{x:1700,y:1150,n:8,spread:1400,rise:80,size:180,a:.10,rate:.0015,wind:-.3,rgb:'170,140,220'}]],
-  delray:[['smoke',{x:2120,y:480,n:9,rise:420,size:70,a:.28,rate:.0028,wind:-.9,rgb:'70,55,50'}],['smoke',{x:2186,y:430,n:9,rise:420,size:70,a:.28,rate:.0026,wind:-.9,rgb:'70,55,50'}],['smoke',{x:2280,y:370,n:9,rise:420,size:80,a:.28,rate:.0024,wind:-.9,rgb:'70,55,50'}],['smoke',{x:2380,y:410,n:9,rise:420,size:80,a:.28,rate:.0027,wind:-.9,rgb:'70,55,50'}],['ripple',{x0:1500,x1:2528,y0:820,y1:880,amp:1.5,sp:.04,glints:16,rgb:'255,200,140'}],['motes',{x0:1500,x1:1700,y0:560,y1:700,n:8,size:4,rgb:'255,220,160',vx:.4,vy:.3}],['buzz',{x:994,y:705,rx:340,ry:70,rgb:'255,120,110',drop:.08,dark:.25}]],
+  delray:[['puddletint',{mask:'delray_puddles',W:2528,top:1200,a:.5,rgb:'18,12,10',gather:2400}],['puddlemirror',{mask:'delray_puddles',W:2528,H:1696,axis:1180,top:1200,a:.7,gather:2400}],['smoke',{x:2120,y:480,n:9,rise:420,size:70,a:.28,rate:.0028,wind:-.9,rgb:'70,55,50'}],['smoke',{x:2186,y:430,n:9,rise:420,size:70,a:.28,rate:.0026,wind:-.9,rgb:'70,55,50'}],['smoke',{x:2280,y:370,n:9,rise:420,size:80,a:.28,rate:.0024,wind:-.9,rgb:'70,55,50'}],['smoke',{x:2380,y:410,n:9,rise:420,size:80,a:.28,rate:.0027,wind:-.9,rgb:'70,55,50'}],['ripple',{x0:1500,x1:2528,y0:820,y1:880,amp:1.5,sp:.04,glints:16,rgb:'255,200,140'}],['motes',{x0:1500,x1:1700,y0:560,y1:700,n:8,size:4,rgb:'255,220,160',vx:.4,vy:.3}],['buzz',{x:994,y:705,rx:340,ry:70,rgb:'255,120,110',drop:.08,dark:.25}]],
   campground:[['beams',{at:[[1797,470,'255,90,120'],[1827,470,'190,120,255'],[1868,470,'255,230,210'],[1930,470,'255,90,120'],[1955,470,'190,120,255'],[2000,470,'255,230,210']],len:300,w:120,a:.13,swing:.32,sp:.02}],['beams',{at:[[1690,355,'200,150,255'],[2020,355,'255,120,170']],lean:[Math.PI-.3,Math.PI+.3],len:1100,w:240,a:.13,swing:.35,sp:.008}],['flame',{at:[[974,985,1.2],[1372,830,.7],[1558,752,.5],[1864,1015,1.2]],size:40}],
     ['neon',{at:[[974,960,150,120,'255,140,50'],[1372,815,90,70,'255,140,50'],[1558,740,60,50,'255,140,50'],[1864,990,150,120,'255,140,50']],a:.32,every:26,burst:.45,dead:0,spill:40}],
     ['heat',{x0:900,x1:1050,y0:820,y1:960,amp:2}],['heat',{x0:1790,x1:1940,y0:850,y1:990,amp:2}],
@@ -5389,11 +5612,14 @@ Object.assign(ALIVE,{
     ['fogsheet',{y0:400,y1:520,n:12,a:.14,rgb:'170,185,205',sp:.28,rx:420,ry:30}]],
   trailerpark:[
     ['ripple',{x0:820,x1:970,y0:405,y1:440,amp:1.5,sp:.07,glints:0,rgb:'120,220,255'}],
+    ['tornadofx',{f:[628,165,312,62,9],wall:80}],
     ['trailerfx',{zapper:[953,190],window:[103,160,165,245],funnel:[[560,168],[690,168],[650,240],[633,305],[616,305],[606,240]],chimes:[878,150]}]],
   attic:[
     ['atticfx',{"meta":{"c2":[1508,170,77,173,0,0],"c5":[1850,125,97,282,158,0],"c6":[1664,325,87,227,356,0],"c1":[1424,195,127,316,534,0],"c3":[1560,74,151,386,0,318],"c4":[1720,72,131,404,306,318],"m1":[810,165,69,102,572,318],"m2":[1094,161,77,129,714,318],"m3":[1152,165,85,137,0,724],"m4":[1227,232,109,191,174,724],"m5":[610,273,73,151,396,724],"chair":[1542,552,369,384,0,917]},"items":[["c2",1547,172,0.04,0.03,0],["c5",1900,127,0.045,0.027,1.3],["c6",1707,327,0.055,0.036,2.1],["c1",1487,197,0.038,0.029,0.7],["c3",1633,76,0.032,0.025,2.6],["c4",1783,74,0.034,0.026,4],["m1",844,167,0.07,0.04,0.4],["m2",1132,163,0.06,0.034,1.9],["m3",1190,167,0.058,0.032,3.1],["m4",1282,234,0.05,0.03,5],["m5",648,275,0.06,0.036,2.4],["chair",1740,918,0.075,0.047,0]],"eyes":[[1237,21,5],[1274,19,5],[787,56,5],[1738,68,15],[1922,71,14],[1152,86,5],[1690,88,5],[1987,375,13],[1885,459,15],[1293,530,7],[1321,531,5],[1311,597,5],[1186,738,8],[1201,743,13],[1216,739,5],[1122,777,16]],"win":[880,444],"spider":[1010,140]}],
     ['fogsheet',{y0:880,y1:1080,n:10,a:.06,rgb:'170,180,200',sp:.2,rx:700,ry:40}]],
   court:[
+    ['puddletint',{mask:'court_puddles',W:1024,top:400,a:.55,rgb:'14,12,12',gather:2400}],['puddlemirror',{mask:'court_puddles',W:1024,H:572,axis:388,top:400,a:.75,gather:2400}],
+    ['stormfx',{sky:[0,0,320,90],every:520,chance:.7,skyA:.2,w:3}],
     ['courtfx',{"meta":{"s1":[93,38,61,59,0,0],"s2":[170,85,58,66,126,0],"s3":[219,89,45,52,246,0]},"shoes":[["s1",123,38,0.06,0.031,0],["s2",192,88,0.07,0.027,1.8],["s3",240,92,0.07,0.034,3.3]],"wins":[[620,0,639,17],[681,0,701,17],[622,20,639,35],[681,20,700,35],[430,34,440,47],[333,39,340,50],[430,50,440,57],[333,53,349,70],[380,56,397,68],[430,57,440,67],[381,109,397,126],[682,108,691,120],[75,112,84,123],[382,129,398,147],[429,139,436,147],[620,154,640,175],[620,180,640,199],[242,182,247,194],[382,188,398,205],[754,189,766,219],[242,210,247,221],[383,214,398,226],[138,248,144,266],[476,297,493,311],[332,298,346,306],[431,301,450,333],[381,310,399,327],[884,62,914,112]],"flood":[512,30],"lamp":[818,130],"neon":[890,240,936,283],"deli":[905,300],"dome":[790,332],"tails":[[861,376],[948,375]],"spk":[[112,396,12],[155,389,10]]}],
     ['moths',{at:[[512,40],[818,132]],n:5}],
     ['smoke',{x:790,y:478,n:6,spread:50,rise:90,size:40,a:.1,rate:.004,wind:.3,rgb:'200,190,180'}],
@@ -5422,8 +5648,12 @@ Object.assign(ALIVE,{
     ['ritualfx',{"fire":[1220,470,560],"moon":[1232,152],"cands":[[1420,745],[1470,760],[1488,780],[1456,840],[1928,868],[1876,935]]}],
     ['fogsheet',{y0:700,y1:900,n:12,a:.08,rgb:'150,170,150',sp:.2,rx:700,ry:40}]],
   church:[
-    ['churchfx',{"rose":[1034,115],"eyes":[[1002,262],[1057,262]],"pent":[1014,819,398,135],"fire":[1916,692],"cands":[[90,374],[133,366],[163,390],[185,390],[509,493],[531,493],[554,493],[857,494],[878,473],[901,481],[930,568],[1119,568],[1146,477],[1169,473],[1191,494]]}]],
+    ['churchfx',{"rose":[1034,115],"eyes":[[1002,262],[1057,262]],"pent":[1014,819,398,135],"fire":[1916,692],"cands":[[90,374],[133,366],[163,390],[185,390],[509,493],[531,493],[554,493],[857,494],[878,473],[901,481],[930,568],[1119,568],[1146,477],[1169,473],[1191,494]]}],
+    ['pentfire',{h:30,pts:[[999,943],[1122,1008],[1150,965],[900,1097],[1090,1017],[934,1098],[921,957],[1154,926],[767,1004],[1198,928],[1370,1009],[868,969],[1322,1002],[1393,1019],[1033,1064],[1362,957],[707,1068],[871,921],[1142,1096],[951,1040],[816,1005],[1093,1094],[761,1077],[882,1010],[1324,1066],[1266,925],[1112,956],[1009,1089],[685,952],[1241,1081],[863,942],[862,1088],[1053,1045],[627,1014],[822,917],[934,1018],[625,981],[913,990],[1275,1069],[1213,977],[1397,976],[911,926],[977,1010],[663,1053],[723,936],[755,929],[1026,1007],[629,1034],[1153,1007],[1408,1029],[978,1054],[1152,977],[735,992],[1072,1031],[1072,1002],[703,1009],[1166,910],[1051,947],[1264,986],[1246,1006],[883,958],[965,902],[801,982],[1058,904],[1077,938],[1001,903],[939,997],[803,1081],[1198,1088],[849,1005],[1179,951],[696,997],[830,978],[1101,931],[880,906],[1411,996],[1211,914],[978,956],[1332,943],[1115,906],[997,1075],[1379,1040],[982,1099],[952,931],[1125,983],[655,1003],[903,967],[624,1000],[1184,939],[1360,1051],[660,1030],[1059,1098],[833,1085],[1028,1104],[1183,966],[1307,990],[1176,1096],[846,910],[1325,1053],[1058,1057],[1313,934],[1209,1004],[765,985],[1415,1009],[792,920],[675,1040],[1354,997],[1286,1003],[737,1007],[1084,1043],[929,904],[1079,956],[1104,997],[958,1026],[1029,1077],[695,1053],[913,978],[913,1005],[1135,995],[1388,964],[652,966],[1299,1076],[843,929],[982,1041],[739,1068],[998,1063],[1239,919],[1421,985],[1102,1028],[1372,1028],[950,961],[695,941]]}],
+    ['redeyes',{eyes:[[43,600,13,4],[261,636,10,3.4],[476,576,10,3.4],[721,589,14,4],[167,604,9,3.2],[210,603,9,3.2]]}]],
   ghostcarnival:[
+    ['puddletint',{mask:'ghostcarnival_puddles',W:2048,top:1060,a:0.6,rgb:'10,12,22',gather:2400}],['puddlemirror',{mask:'ghostcarnival_puddles',W:2048,H:1374,axis:1030,top:1060,a:.7,gather:2400}],
+    ['stormfx',{sky:[450,0,2048,560],every:380,chance:.85,skyA:.22}],
     ['gcfx',{"moon":[1540,80],"pen":[400,560,420,150],"coaster":[[980,600],[1000,580],[1020,620],[1050,650],[1080,620],[1110,640],[1140,600],[1160,540],[1175,500],[1195,490],[1210,520],[1215,580],[1200,650],[1190,690]],"wheel":[750,364,250],"arch":[[1675,520],[1690,450],[1730,400],[1800,370],[1880,352],[1960,345],[2040,345]],"eyes":[[1822,612],[1952,606]],"mouth":[1830,760,1990,950],"booth":[1350,710,1490,880]}],
     ['fogsheet',{y0:820,y1:1000,n:14,a:.14,rgb:'150,165,190',sp:.25,rx:600,ry:50}],
     ['fogsheet',{y0:1150,y1:1320,n:10,a:.07,rgb:'150,165,190',sp:.35,rx:500,ry:40}]],
@@ -5438,56 +5668,96 @@ Object.assign(ALIVE,{
     ['fogsheet',{y0:760,y1:960,n:12,a:.08,rgb:'150,140,170',sp:.3,rx:600,ry:45}],
     ['newsscraps',{W:2048,y0:860,y1:1000,n:4}]],
   neonpark:[
+    ['cityfx',{"base":520,"road":[820,512,1400],"beacons":[[330,90],[560,62],[770,172],[1085,195],[1190,182],[1505,140],[1690,110],[1880,60]],"win":[[1164,459],[445,320],[1281,299],[1520,377],[480,352],[868,322],[485,259],[451,323],[1373,342],[587,388],[770,199],[1037,428],[655,500],[460,360],[958,448],[1535,511],[1369,462],[1017,512],[1379,331],[1222,356],[405,311],[1521,210],[781,402],[1117,298],[1477,268],[612,249],[1066,437],[1013,353],[1328,343],[1124,353],[1455,469],[1476,148],[1146,343],[915,498],[331,477],[1147,312],[557,142],[395,196],[1260,387],[406,457],[1251,398],[1091,354],[1105,336],[567,301],[918,274],[685,284],[1540,189],[1295,266],[375,501],[284,458],[1172,223],[1049,173],[335,245],[1057,398],[1472,284],[1553,175],[415,346],[381,248],[554,388],[404,397],[884,310],[394,428],[886,514],[423,414],[1302,499],[533,178],[1523,418],[287,55],[471,296],[1260,408],[620,384],[1003,406],[1035,359],[290,149],[1320,505],[879,320],[1218,467],[1245,508],[366,235],[770,274],[398,343],[891,226],[668,218],[793,506],[1482,245],[1538,297],[638,292],[1489,272],[289,174],[1083,487],[914,459],[1128,414],[282,461],[448,279],[1485,179],[453,378],[1556,515],[1125,245],[634,473],[681,321],[1477,262],[805,366],[398,390],[604,307],[447,385],[1387,97],[285,111],[418,478],[1445,346],[795,340],[389,513],[560,177],[1342,499],[412,327],[468,507],[349,256],[791,279],[381,317],[320,454],[786,210],[757,183],[1474,339],[1545,371],[1494,519],[1540,173],[883,337],[1071,418],[1445,338],[402,357],[586,448],[1123,285],[715,399],[441,364],[1125,338],[1473,399],[1045,440],[698,299],[302,470],[380,326],[1182,439],[1009,365],[654,345],[1399,314],[1558,456],[1169,245],[1207,357],[290,271],[737,442],[1415,401],[1185,317],[624,195],[524,350],[756,509],[960,485],[1473,421],[1336,282],[319,289],[1298,42],[313,199],[618,176],[1188,301],[1484,302],[606,194],[1524,296],[533,375],[1329,469],[442,435],[381,174],[862,468],[472,349],[1429,332],[809,281],[1298,396],[1204,346],[894,385],[421,359],[402,93],[1556,324],[1371,365],[1019,389],[1192,270],[1195,460],[303,196],[421,384],[1248,409],[1087,247],[943,307],[1182,354],[503,362],[1473,381],[1012,251],[770,260],[1225,304],[1286,288],[460,347],[323,324],[585,356],[1147,382],[879,161],[1088,265],[1419,323],[332,468],[1281,311],[369,496],[547,177],[1055,495],[348,304],[1160,324],[421,399],[319,467],[1104,355],[537,278],[1485,229],[695,402],[785,222],[1429,344],[1102,324],[460,366],[1554,482],[1093,405]],"col":["255,229,206","214,216,234","255,239,198","255,226,210","254,176,223","255,249,224","255,228,148","255,255,255","255,250,219","255,255,255","255,246,216","255,249,200","255,213,203","255,255,255","255,245,158","218,199,255","255,219,161","234,243,187","255,255,248","203,214,244","255,255,255","255,238,160","255,245,177","250,225,195","255,203,175","235,220,255","255,255,174","255,223,255","255,148,235","255,234,194","255,231,186","255,221,255","255,251,187","255,213,167","255,164,207","255,220,178","255,255,193","255,207,155","251,255,220","255,231,255","255,255,184","255,240,196","255,215,174","255,255,220","255,204,178","203,241,246","255,223,151","255,255,236","255,209,187","253,201,200","255,237,191","255,249,255","255,249,161","255,247,154","249,222,195","255,227,164","255,254,255","255,219,152","190,186,255","255,165,203","255,224,175","246,227,247","255,230,215","255,182,208","255,255,255","255,216,189","255,255,194","205,255,255","255,157,215","255,245,163","255,210,188","255,255,206","255,240,196","255,254,186","255,239,193","255,255,232","255,250,162","255,155,217","255,255,173","255,255,195","215,189,255","247,255,255","221,223,255","255,185,235","255,211,204","255,238,169","255,246,131","255,226,211","255,241,220","255,255,213","238,188,232","255,255,210","246,201,226","255,200,185","255,255,219","255,255,255","226,212,242","250,251,205","244,189,203","255,232,133","255,198,185","255,255,179","255,177,203","255,210,192","210,211,249","187,232,255","228,234,225","255,255,255","255,255,170","255,255,176","255,210,185","255,189,244","255,255,247","255,245,255","222,229,255","164,239,255","255,255,199","255,179,221","205,219,255","255,234,174","255,230,145","255,255,188","221,187,255","255,172,241","255,246,194","255,254,192","255,162,216","255,250,167","255,191,224","255,209,255","255,230,195","255,255,255","255,199,252","255,216,189","255,226,159","255,171,228","255,255,228","255,200,190","255,165,231","255,246,200","255,255,231","171,215,255","255,255,181","196,180,255","255,220,187","255,253,197","255,168,210","217,218,255","255,255,184","255,229,175","255,235,204","197,198,255","223,180,255","255,253,179","255,241,155","255,245,173","255,176,193","255,255,255","255,236,152","255,220,165","255,205,169","255,255,218","255,231,146","255,255,188","210,194,255","255,208,170","51,63,89","255,214,184","255,234,152","255,183,221","255,255,154","255,234,162","255,255,200","255,255,194","255,231,145","199,210,255","255,255,255","255,255,255","255,245,192","255,208,171","255,202,209","255,232,185","255,241,165","255,178,208","255,255,199","255,217,190","255,255,213","255,227,198","251,189,233","255,232,179","213,254,255","255,255,187","255,208,202","255,196,189","255,255,255","214,227,255","169,224,255","255,255,255","184,210,255","252,225,211","255,243,200","194,229,255","253,203,220","255,233,195","255,217,255","172,252,255","255,159,213","255,255,202","255,168,195","255,212,196","253,237,210","255,245,186","255,240,175","255,255,244","255,216,154","252,254,187","255,216,179","234,223,255","209,189,255","255,255,201"]}],
+    ['puddletint',{mask:'neonpark_puddles',W:2048,top:900,a:.45,rgb:'8,6,20',gather:2400}],['puddlemirror',{mask:'neonpark_puddles',W:2048,H:1156,axis:785,top:900,a:.85,gather:2400}],
     ['neonparkfx',{"city":[[1125,338],[1128,414],[1476,148],[1124,353],[944,275],[891,226],[1481,232],[1459,470],[1493,440],[1371,365],[943,307],[959,385],[1083,487],[1316,362],[1420,501],[871,540],[1088,265],[1299,395],[1302,498],[1093,405],[623,403],[1282,487],[663,538],[1455,544],[1443,316],[1224,353],[947,539],[1208,358],[1250,556],[1192,270],[1257,527],[610,249],[1330,309],[1530,257],[1124,245],[1319,505],[1424,544],[931,486],[1187,459],[1258,558],[894,433],[1369,498],[1248,409],[1483,213],[1483,302],[1373,342],[1107,244],[1467,237],[1091,355],[1003,406],[1204,346],[871,346],[897,345],[619,385],[949,341],[1146,345],[1523,418],[1182,442],[1258,367],[1050,556]],"pink":[0,150,1000,800],"blue":[1000,150,2048,800]}]],
   poolbowl:[
     ['poolfx',{"palms":[[60,240],[450,250],[600,200],[690,335],[1180,300],[1320,230],[1680,295],[1930,255]]}]],
   barnstage:[
-    ['barnfx',{"bulbs":[[1335,138],[729,142],[1023,140],[387,142],[1669,143],[335,174],[1291,175],[1714,174],[438,178],[1379,177],[677,179],[779,179],[970,179],[1615,183],[1077,184],[111,195],[491,200],[932,198],[1927,198],[1432,200],[1237,201],[288,201],[826,201],[624,205],[1555,205],[1125,207],[1488,206],[877,207],[1182,209],[59,214],[548,212],[176,217],[1811,215],[1868,216],[228,217],[1995,231],[79,246],[1951,286],[114,288],[1514,295],[287,299],[1781,300],[1328,311],[254,316],[1903,317],[600,317],[160,322],[1473,321],[1853,320],[1545,330],[536,333],[1760,332],[1417,337],[343,361],[1729,358],[486,370],[1625,373],[1683,377],[385,382],[443,385]],"sun":[1040,490],"wheat":[830,560,1340,700]}]],
+    ['barnconcertfx',{"bulbs":[[1336,141],[1024,143],[730,143],[1666,146],[1382,178],[827,203],[1291,177],[1432,201],[549,213],[1183,211],[288,201],[626,204],[229,218],[491,201],[1238,202],[933,200],[1077,187],[1556,206],[1994,232],[1489,211],[1870,217],[1617,183],[972,181],[1714,174],[1765,203],[1953,288],[678,181],[1929,199],[1812,215],[388,143],[177,217],[111,197],[877,209],[778,180],[337,175],[114,290],[1902,319],[1125,207],[438,179],[209,330],[1853,323],[79,247],[385,384],[60,214],[161,322],[443,387],[1730,359],[1474,322],[1684,378],[1418,338],[1781,300],[1028,293],[1513,295],[486,371],[254,316],[287,300],[639,330],[344,362],[536,333],[1625,375],[729,322],[311,332],[911,338],[1545,331],[1581,358],[679,331],[1760,333],[1366,331],[1329,311],[865,331],[790,292],[1144,345],[1815,302],[565,294],[759,312],[1263,315],[1059,310],[602,317],[821,311],[1099,333],[1190,344],[1300,291],[996,315],[955,331],[1231,334],[512,348],[1650,140],[926,322],[196,317],[1660,123]],"sun":[1040,492],"wheat":[830,560,1340,700],"sky":[737,330,1336,508],"field":705,"attic":420,
+      "beams":[[330,.42,620],[760,.3,560],[1320,-.3,560],[1740,-.42,620]],
+      "spots":[[480,272,860,770,"255,235,195",140],[770,272,1120,1010,"255,150,55",220],[1310,272,940,1010,"255,70,60",220],[1600,272,1230,770,"255,235,195",140]]}]],
   monsterarena:[
-    ['ambfx',{"glows":[[768,350,200,"255,215,140",0.2,2],[1020,350,220,"255,215,140",0.2,2],[1268,350,200,"255,215,140",0.2,2],[1020,135,140,"240,240,225",0.12,0]],"rays":[1020,380,5,560,"255,220,150"],"shake":[[170,390,650,700],[1420,400,1930,710]],"exhaust":[[420,400],[1620,410]],"fog":[650,900,"170,155,135",0.12]}]],
+    ['arenafx',{"banks":[[768,350],[1020,350],[1268,350]]}],
+    ['ambfx',{"shake":[[170,390,650,700],[1420,400,1930,710]],"exhaust":[[420,400],[1620,410]]}]],
   laundromat:[
     ['ambfx',{"glows":[[950,165,260,"255,200,120",0.2,2],[1530,165,220,"255,200,120",0.16,2]],"spins":[[345,660,52,0.05],[497,660,52,-0.07],[655,660,52,0.06],[812,660,52,0.08],[970,660,52,-0.05]],"rainwin":[0,260,1060,530]}]],
   drivein2:[
+    ['puddletint',{mask:'drivein2_puddles',W:2048,top:900,a:.55,rgb:'10,12,18',gather:2400}],['puddlemirror',{mask:'drivein2_puddles',W:2048,H:1156,axis:1010,top:900,a:.75,gather:2400}],
+    ['stormfx',{sky:[0,0,2048,300],every:400,chance:.85,skyA:.25}],
+    ['homelitfx',{"cars":[[72,882,-1,300],[481,877,-1,420],[655,862,-1,380],[1137,851,-1,460],[1249,857,-1,520],[1444,877,-1,560],[1679,877,-1,600],[1813,877,-1,600]]}],
     ['ambfx',{"screen":[598,312,1272,664],"glows":[[1450,105,110,"235,240,255",0.12,0],[1765,700,160,"255,200,120",0.2,2]],"moths":[1765,700],"ff":[[0,700,2048,950],6]}]],
   deserthwy:[
+    ['puddletint',{mask:'deserthwy_puddles',W:2048,top:880,a:.55,rgb:'10,10,18',gather:2400}],['puddlemirror',{mask:'deserthwy_puddles',W:2048,H:1156,axis:690,top:880,a:.75,gather:2400}],
+    ['stormfx',{sky:[0,0,2048,450],every:340,chance:.9,skyA:.26,w:6}],
     ['ambfx',{"glows":[[850,205,190,"240,240,225",0.14,0],[1262,563,260,"255,190,100",0.22,2],[1262,563,30,"255,240,200",0.7,2]],"moths":[1262,563],"tumble":[760,900]}]],
   oldschool:[
     ['ambfx',{"glows":[[1030,140,320,"255,200,120",0.22,2],[1030,140,60,"255,235,190",0.4,2]],"rays":[1770,140,4,700,"190,210,255"],"papers":[1030,120,1400,900],"moths":[1030,150]}]],
   nightpier:[
-    ['ambfx',{"glows":[[1020,62,120,"235,240,255",0.14,0],[1087,350,170,"255,200,110",0.25,2],[1087,350,24,"255,240,200",0.7,2]],"bulbs":[[1043,328],[1304,328],[1015,339],[1318,345],[1134,343],[985,346],[1117,347],[1165,348],[1203,349],[1177,357],[1319,364],[1059,373]],"moths":[1087,350],"shimmer":[1030,600,700,150],"ripples":[[560,600,1650,760],12],"fog":[560,760,"180,190,215",0.08]}]],
+    ['puddletint',{mask:'nightpier_puddles',W:2048,top:900,a:.55,rgb:'12,16,28',gather:2400}],['puddlemirror',{mask:'nightpier_puddles',W:2048,H:1156,axis:760,top:900,a:.7,gather:2400}],
+    ['stormfx',{sky:[150,0,1900,300],every:380,chance:.85,skyA:.25}],
+    ['ambfx',{"ff":[[0,560,2048,960],14],"ffc":"190,255,140","bats":[1020,190],"glows":[[1020,62,120,"235,240,255",0.14,0],[1087,350,170,"255,200,110",0.25,2],[1087,350,24,"255,240,200",0.7,2]],"bulbs":[[1043,328],[1304,328],[1015,339],[1318,345],[1134,343],[985,346],[1117,347],[1165,348],[1203,349],[1177,357],[1319,364],[1059,373]],"moths":[1087,350],"shimmer":[1030,600,700,150],"ripples":[[560,600,1650,760],12],"fog":[560,760,"180,190,215",0.08]}]],
   summercamp:[
+    ['ripple',{x0:0,x1:815,y0:594,y1:676,amp:2.6,sp:.07,glints:26,ga:.4,rgb:'210,225,255'}],['ripple',{x0:1180,x1:2048,y0:594,y1:676,amp:2.6,sp:.07,glints:26,ga:.4,rgb:'210,225,255'}],
+    ['bogfx',{water:[150,600,800,700],clear:1}],['bogfx',{water:[1190,600,1650,700],clear:1}],
+    ['homelitfx',{"wins":[[445,512,470,540],[495,512,518,540,"lamp"],[840,524,862,546],[1088,530,1110,548,"tv"],[1430,512,1455,540],[1475,512,1500,540,"lamp"]],"porch":[[470,560,10],[1460,560,10]]}],
     ['ambfx',{"glows":[[1023,95,150,"235,240,255",0.14,0],[345,800,110,"255,140,50",0.2,1]],"flames":[[345,815,40],[325,825,28],[368,822,26]],"sparks":[345,790,120],"smoke":[345,720],"ripples":[[420,640,1650,780],8],"fog":[480,700,"180,185,200",0.1],"ff":[[0,600,2048,900],8],"ffc":"200,220,255"}]],
   quietstreet:[
-    ['ambfx',{"glows":[[1650,450,160,"240,240,225",0.2,2],[1650,450,26,"255,255,240",0.6,2],[1398,105,110,"235,240,255",0.12,0]],"moths":[1650,450],"fog":[600,860,"190,195,210",0.13],"crows":1}]],
+    ['puddletint',{mask:'quietstreet_puddles',W:2048,top:900,a:.55,rgb:'12,14,20',gather:2400}],['puddlemirror',{mask:'quietstreet_puddles',W:2048,H:1156,axis:830,top:900,a:.75,gather:2400}],
+    ['stormfx',{sky:[0,0,2048,380],every:360,chance:.9,skyA:.26}],
+    ['homelitfx',{"wins":[[900,402,962,496],[1032,402,1094,496,"lamp"],[906,577,962,673,"tv"],[1167,577,1224,673],[53,554,115,640],[268,569,297,648,"lamp"],[1807,554,1843,640],[1946,549,2012,640,"tv"]],"porch":[[1118,603,26],[980,603,22],[188,535,20],[1855,535,20]]}],
+    ['smoke',{x:1024,y:860,n:14,rate:.002,spread:2000,rise:220,size:220,a:.16,rgb:'170,175,190',wind:.3}],['smoke',{x:600,y:720,n:8,rate:.0025,spread:900,rise:180,size:160,a:.14,rgb:'160,165,180',wind:-.2}],
+    ['ambfx',{"glows":[[1650,450,160,"240,240,225",0.2,2],[1650,450,26,"255,255,240",0.6,2],[1398,105,110,"235,240,255",0.12,0]],"moths":[1650,450],"fog":[600,860,"190,195,210",0.2],"bats":[1100,170],"crows":1}]],
   deadacre:[
-    ['ambfx',{"glows":[[825,98,150,"255,60,40",0.18,0]],"spin":[1430,282,112,-0.012],"bats":[1000,200],"fog":[600,880,"170,170,180",0.13],"crows":1}]],
+    ['puddletint',{mask:'deadacre_puddles',W:2048,top:900,a:.55,rgb:'14,10,12',gather:2400}],['puddlemirror',{mask:'deadacre_puddles',W:2048,H:1156,axis:880,top:900,a:.75,gather:2400}],
+    ['stormfx',{sky:[0,0,2048,600],every:170,chance:.95,skyA:.28,w:6}],
+    ['ambfx',{"glows":[[825,98,150,"255,60,40",0.18,0]],"spin":[1430,282,112,-0.012],"bats":[1000,200],"fog":[600,880,"170,170,180",0.13],"crows":2}],['ambfx',{"bats":[1500,180]}]],
   bonealtar:[
+    ['puddletint',{mask:'bonealtar_puddles',W:2048,top:900,a:.55,rgb:'14,10,12',gather:2400}],['puddlemirror',{mask:'bonealtar_puddles',W:2048,H:1156,axis:880,top:900,a:.75,gather:2400}],
+    ['stormfx',{sky:[0,0,2048,560],every:300,chance:.9,skyA:.25}],
     ['ambfx',{"glows":[[740,140,140,"255,70,50",0.18,0],[1020,600,200,"255,190,120",0.18,1]],"flames":[[888,605,26],[935,580,34],[977,600,24],[1088,595,26],[1113,595,24],[1151,578,34]],"fog":[620,900,"160,160,170",0.12],"crows":1}]],
   gravegate:[
+    ['puddletint',{mask:'gravegate_puddles',W:2048,top:900,a:.6,rgb:'14,16,24',gather:2400}],['puddlemirror',{mask:'gravegate_puddles',W:2048,H:1156,axis:880,top:900,a:.7,gather:2400}],
+    ['stormfx',{sky:[0,0,2048,560],every:150,chance:.95,skyA:.32,w:7,flash:.9}],['stormfx',{sky:[300,0,1800,500],every:230,chance:.8,skyA:.2,w:4}],
     ['ambfx',{"glows":[[1168,72,120,"225,230,255",0.14,0]],"fog":[600,950,"185,190,205",0.14],"crows":1,"ff":[[300,640,1800,900],6],"ffc":"150,200,255"}]],
   deadwood:[
-    ['ambfx',{"glows":[[1012,440,330,"220,230,255",0.16,0]],"fog":[650,930,"180,195,225",0.12],"crows":1}]],
+    ['puddletint',{mask:'deadwood_puddles',W:2048,top:900,a:.55,rgb:'10,12,20',gather:2400}],['puddlemirror',{mask:'deadwood_puddles',W:2048,H:1156,axis:880,top:900,a:.75,gather:2400}],
+    ['stormfx',{sky:[0,0,2048,620],every:300,chance:.9,skyA:.24}],
+    ['ambfx',{"glows":[[1012,440,330,"220,230,255",0.16,0]],"fog":[650,930,"180,195,225",0.12],"crows":3,"bats":[1012,420]}]],
   bloodmoon:[
+    ['puddletint',{mask:'bloodmoon_puddles',W:2048,top:900,a:0.55,rgb:'16,8,8',gather:2400}],['puddlemirror',{mask:'bloodmoon_puddles',W:2048,H:1156,axis:880,top:900,a:.7,gather:2400}],
+    ['stormfx',{sky:[150,0,1900,420],every:460,chance:.7,skyA:.2,rgb:'255,190,180'}],
     ['ambfx',{"glows":[[805,102,170,"255,60,40",0.2,0],[1210,660,90,"255,200,120",0.4,2],[1210,660,22,"255,240,200",0.7,2]],"fog":[600,900,"170,170,175",0.13],"crows":1,"moths":[1210,660]}]],
   foresttrail:[
-    ['ambfx',{"glows":[[1080,150,420,"255,235,180",0.16,0]],"rays":[1080,40,7,1100,"255,235,180"],"ff":[[200,200,1900,950],22],"ffc":"255,220,120","birds":1}]],
+    ['nightfx',{"moon":[1060,70],"sky":[860,0,1260,260],"shrooms":[[1135,845,16],[1210,830,12],[1905,720,18],[1955,700,14],[2010,690,14],[1880,745,12],[150,860,14]]}],
+    ['ambfx',{"ff":[[100,250,1950,980],46],"ffc":"200,255,140","bats":[1050,200]}]],
   lookout:[
+    ['lookoutfx',{"sun":[1470,600],"win":[1690,640,38,34],"fire":[968,785]}],
     ['ambfx',{"glows":[[980,560,360,"255,190,110",0.16,0],[968,780,80,"255,120,40",0.3,1]],"flames":[[968,785,40],[945,790,28],[992,790,28]],"sparks":[968,760,120],"smoke":[1645,420],"birds":1}]],
   moonshine:[
+    ['puddletint',{mask:'moonshine_puddles',W:2048,top:900,a:.55,rgb:'12,10,10',gather:2400}],['puddlemirror',{mask:'moonshine_puddles',W:2048,H:1156,axis:880,top:900,a:.75,gather:2400}],
+    ['stormfx',{sky:[300,0,2048,520],every:340,chance:.85,skyA:.22}],
     ['ambfx',{"glows":[[410,640,260,"255,140,50",0.24,1],[410,700,380,"255,150,60",0.12,1]],"flames":[[390,640,110],[430,650,90],[370,670,70]],"sparks":[410,560,220],"smoke":[970,350],"ff":[[500,300,2048,800],12]}]],
   trailerclearing:[
+    ['puddletint',{mask:'trailerclearing_puddles',W:2048,top:900,a:.55,rgb:'14,12,12',gather:2400}],['puddlemirror',{mask:'trailerclearing_puddles',W:2048,H:1156,axis:610,top:900,a:.75,gather:2400}],
+    ['homelitfx',{"wins":[[662,352,775,432],[880,352,968,432,"tv"],[1178,352,1270,432,"lamp"],[1050,360,1090,400]],"porch":[[1135,330,20]]}],
     ['ambfx',{"glows":[[1610,650,90,"255,110,40",0.3,1],[1700,230,260,"255,170,100",0.14,0]],"sparks":[1610,640,120],"smoke":[1610,620],"ff":[[0,400,2048,900],12]}]],
   campfire:[
+    ['puddletint',{mask:'campfire_puddles',W:2048,top:900,a:.55,rgb:'12,12,20',gather:2400}],['puddlemirror',{mask:'campfire_puddles',W:2048,H:1156,axis:880,top:900,a:.75,gather:2400}],
     ['ambfx',{"glows":[[1020,700,340,"255,140,50",0.22,1],[1020,860,460,"255,150,60",0.14,1],[1305,125,110,"255,250,220",0.15,0]],"flames":[[930,780,140],[1020,760,220],[1110,780,140],[980,690,110],[1070,700,110]],"sparks":[1020,620,320],"smoke":[1020,420],"ff":[[0,560,2048,900],10]}]],
   bonfire:[
     ['ambfx',{"glows":[[1040,620,320,"255,140,50",0.22,1],[1040,760,420,"255,150,60",0.14,1],[1380,150,90,"255,250,220",0.15,0]],"bulbs":[[566,287],[770,320],[460,265],[668,305],[1583,287],[28,283],[871,330],[1286,332],[1684,263],[1384,321],[268,208],[358,237],[1189,338],[189,230],[1882,199],[1782,233],[1985,159],[341,316],[279,264],[2023,350],[114,263],[412,350],[1482,306],[1950,354],[481,365],[1882,344],[1865,63],[1755,336],[1693,364],[1824,321],[1625,383],[671,351],[544,361],[736,375],[806,393],[1560,387],[1260,397],[1193,407],[1325,382],[597,344],[1500,379],[1450,363],[1386,361],[116,25],[875,404],[1589,141],[620,118],[280,335],[599,63],[858,146],[285,47],[708,236],[1874,271],[155,373]],"flames":[[960,700,120],[1040,690,170],[1120,705,120],[1000,620,90],[1085,630,90]],"sparks":[1040,560,260],"smoke":[1040,420],"ff":[[0,560,2048,760],10]}]],
   lakedock:[
-    ['ambfx',{"glows":[[1045,490,240,"255,190,120",0.2,0],[1045,760,150,"255,150,60",0.22,1]],"flames":[[1045,770,60],[1020,780,40],[1070,780,40]],"sparks":[1045,720,90],"smoke":[1045,620],"shimmer":[1045,545,900,110],"ripples":[[0,560,1000,900],10],"ff":[[1300,560,2048,900],8]}]],
+    ['ripple',{x0:0,x1:1420,y0:528,y1:606,amp:4.5,sp:.08,glints:46,ga:.5,rgb:'255,210,160'}],['ripple',{x0:1340,x1:1760,y0:600,y1:716,amp:3.5,sp:.07,glints:14,ga:.4,rgb:'255,200,150'}],['ripple',{x0:0,x1:92,y0:610,y1:900,amp:3,sp:.06,glints:8,ga:.4,rgb:'255,200,150'}],
+    ['campfirefx',{fire:[1045,792,1.55]}],
+    ['ambfx',{"glows":[[1045,490,240,"255,190,120",0.2,0],[1045,760,150,"255,150,60",0.22,1]],"sparks":[1045,700,120],"smoke":[1045,600],"shimmer":[1045,545,900,110],"ripples":[[0,560,1000,900],16],"ff":[[1300,560,2048,900],8]}]],
   motelpool:[
     ['ambfx',{"neon":[[950,88,1085,88,"255,110,230",1],[150,30,230,50,"255,110,230",0.6]],"ripples":[[400,700,1650,740],6]}]],
   logcabin:[
     ['ambfx',{"glows":[[962,505,220,"255,200,120",0.22,2],[962,505,40,"255,240,200",0.6,2],[815,30,120,"220,230,255",0.12,0]],"ff":[[0,450,2048,950],16],"moths":[962,505]}]],
   bayou:[
+    ['bogfx',{water:[220,598,1660,772]}],
+    ['puddletint',{mask:'bayou_puddles',W:2048,top:900,a:0.6,rgb:'16,14,8',gather:2400}],['puddlemirror',{mask:'bayou_puddles',W:2048,H:1156,axis:860,top:900,a:.7,gather:2400}],
     ['ambfx',{"glows":[[1100,250,500,"255,180,120",0.12,0]],"ff":[[0,450,2048,950],14],"ripples":[[300,640,1600,800],10],"birds":1}]],
   nashville:[
     ['nashfx',{"bulbs":[[1575,15],[571,30],[1498,42],[650,58],[729,78],[1340,86],[456,100],[808,103],[1264,109],[517,119],[881,121],[1185,126],[563,139],[1103,140],[606,154],[1009,157],[1123,165],[659,167],[731,170],[1195,174],[420,177],[1632,180],[1269,181],[781,182],[493,181],[640,184],[712,183],[1341,186],[1486,191],[784,209],[845,223],[1479,236],[907,237],[575,243],[1430,246],[967,249],[1033,256],[1095,263],[1325,261],[1273,265],[1155,265],[1213,263],[629,267],[1308,279],[689,288],[1261,289],[1206,302],[793,308],[1153,311],[845,318],[1099,319],[896,324],[1043,324],[992,327],[945,327],[725,333],[1310,341],[770,343],[1068,346],[1262,345],[816,349],[1118,350],[1167,349],[863,352],[1012,358]],"cans":[[828,410,"255,90,220"],[900,410,"90,160,255"],[965,410,"255,90,220"],[1080,410,"255,90,220"],[1145,410,"90,160,255"],[1218,410,"255,90,220"]],"pink":[0,0,780,700],"blue":[1270,0,2048,700]}]],
@@ -5496,8 +5766,11 @@ Object.assign(ALIVE,{
   skatepark:[
     ['skatefx',{"drips":[[1018,602,"20,15,20"],[1046,606,"20,15,20"],[1213,656,"20,15,20"],[1298,630,"235,60,140"],[1334,642,"235,60,140"],[1462,585,"250,200,40"]],"roll":[300,1750,800]}]],
   tacolot:[
+    ['homelitfx',{"wins":[[150,398,300,505,"always"],[312,404,346,468,"always"]],"porch":[[225,388,24],[150,392,16]]}],
     ['tacofx',{"sun":[1560,320],"bulbs":[[1447,379],[1457,362],[1476,391],[1478,362],[1494,371],[1518,349],[1544,403],[1548,361],[1569,334],[1596,408],[1608,339],[1671,308],[1681,403],[1745,415],[1751,300],[1752,445],[1757,385],[1821,365],[1832,325],[1843,393],[1844,244],[1868,423],[1916,379],[1917,330],[1922,425],[1957,182],[1967,421],[1985,285],[1990,350],[2043,407]],"vents":[[285,238],[520,288]],"grill":[430,480],"flies":[1840,690]}]],
   chapel:[
+    ['rainpane',{at:[470,110,220,385],n:34}],['rainpane',{at:[905,110,255,385],n:38}],['rainpane',{at:[1355,110,235,385],n:34}],
+    ['stormfx',{sky:[440,100,1620,500],clip:[[470,110,690,495],[905,110,1160,495],[1355,110,1590,495]],every:380,chance:.9,skyA:.55,w:4,flash:.45,beams:[[470,690,495,900,-.4],[905,1160,495,900,-.4],[1355,1590,495,900,-.4]]}],
     ['chapelfx',{"wins":[[470,690],[905,1160],[1355,1590]],"wtop":110,"wbot":495,"floor":900,"slant":-0.4,"flames":[[845,548,18],[1195,557,18],[830,606,12],[862,601,12],[1142,624,12],[1170,617,12],[105,408,14],[737,790,16],[716,822,14],[50,838,14],[104,858,18],[150,880,18],[160,916,18],[1902,895,16],[1934,882,18],[1947,908,20],[1900,930,16]]}]],
   cluballey:[
     ['puddletint',{mask:'cluballey_puddles',W:2048,top:705,a:.3}],
@@ -5510,6 +5783,7 @@ Object.assign(ALIVE,{
     ['yardfx',{"floods":[[200,80],[275,110],[1815,120],[1903,90]],"signals":[[[72,195],[72,230]],[[295,237],[295,274],[295,312]],[[274,420],[274,457]]],"head":[[1517,429],[1517,442]],"ditch":[[1442,575],[1600,580]],"stack":[1610,410]}],
     ['newsscraps',{W:2048,y0:780,y1:1120,n:2}]],
   oldmill:[
+    ['millrays',{"bays":[[460,760],[850,1170],[1255,1580],[1675,1760]],"top":228,"floor":870,"slant":-0.45}],['kickdust',{rgb:'215,190,150'}],
     ['millfx',{"bays":[[460,760],[850,1170],[1255,1580],[1675,1760]],"top":228,"floor":870,"slant":-0.45}]],
   platform:[
     ['puddletint',{mask:'platform_puddles',W:2048,top:705,a:.3}],
@@ -5524,7 +5798,7 @@ Object.assign(ALIVE,{
   courtyard:[
     ['puddletint',{mask:'courtyard_puddles',W:2048,top:735,a:.35}],
     ['puddlemirror',{mask:'courtyard_puddles',W:2048,H:1156,axis:735,top:735,a:.75}],
-    ['courtfx',{"lamp":[1019,52],"tv":[1225,200,1270,272],"drips":[[470,412,772],[560,410,772],[640,414,775],[600,108,772],[1560,386,762],[1640,389,760],[1720,386,758],[1775,384,756]],"spout":[1805,668,762]}],
+    ['courtyardfx',{"lamp":[1019,52],"tv":[1225,200,1270,272],"drips":[[470,412,772],[560,410,772],[640,414,775],[600,108,772],[1560,386,762],[1640,389,760],[1720,386,758],[1775,384,756]],"spout":[1805,668,762]}],
     ['newsscraps',{W:2048,y0:780,y1:1120,n:3}]],
   freakoff:[
     ['freakfx',{"sign":[720,30,1250,580],"top":[860,60,1110,190],"off":[890,420,1080,520],"bottle":[920,150,1060,440],"dots":[[748,290],[749,275],[749,261],[752,247],[757,231],[763,215],[768,202],[773,190],[780,178],[789,165],[797,154],[805,143],[815,132],[827,121],[835,114],[839,111],[861,95],[873,88],[885,83],[897,78],[908,73],[921,69],[933,66],[946,63],[959,61],[971,61],[984,61],[997,61],[1011,62],[1024,64],[1036,67],[1048,71],[1060,75],[1072,79],[1083,85],[1095,91],[1106,97],[1126,112],[1138,123],[1148,133],[1156,141],[1164,152],[1170,159],[1176,169],[1184,180],[1198,179],[1192,193],[1205,193],[1197,205],[1203,218],[1214,214],[1207,232],[1220,228],[1224,242],[1211,247],[1214,261],[1216,275],[1218,290],[1219,306],[1218,321],[1217,336],[1214,351],[1225,365],[1224,369],[1211,366],[1222,377],[1206,380],[1202,395],[1197,408],[1190,421],[1182,435],[1174,447],[1167,459],[1158,469],[1148,480],[1139,490],[1128,500],[1119,504],[1108,512],[1095,520],[1083,526],[1071,533],[1057,537],[1043,542],[1031,545],[1016,548],[1001,549],[988,550],[974,550],[961,549],[948,548],[934,544],[922,541],[895,533],[882,527],[871,521],[860,514],[849,506],[839,499],[826,489],[816,478],[808,469],[798,458],[791,446],[783,434],[777,421],[770,408],[764,394],[758,380],[754,365],[751,351],[747,335],[747,320],[747,305]],"ring":[985,305],"shelf":[130,230,470,930],"wallL":[460,240,720,900],"wallR":[1240,0,1600,900],"oil":[1580,60,2048,960],"rings":[60,870,220,1030],"drip":[1067,380,470],"alien":[1780,575],"flames":[[312,190,26],[357,186,24],[404,195,24],[14,858,30],[75,835,30],[1596,686,16],[1629,678,18],[1667,684,16]]}]],
@@ -5659,12 +5933,12 @@ Object.assign(ALIVE,{
   club:[['club',{}]],
   theater:[['gspeakers',{at:[[140,964,1],[2106,964,-1]],s:1}],['beams',{at:[[634,96,'255,40,30'],[952,96,'255,60,40'],[1548,96,'255,60,40'],[1863,96,'255,40,30']],len:850,w:220,a:.06,swing:.14}],['neon',{at:[[149,381,70,90,'255,90,50'],[2347,381,70,90,'255,90,50']],a:.32,every:160,burst:.5,dead:.12}],['motes',{x0:400,x1:2100,y0:150,y1:900,n:26,size:5,rgb:'255,200,180',a:.35}],['smoke',{x:1248,y:960,n:10,spread:2000,rise:160,size:150,a:.1,rate:.002,wind:.2,rgb:'120,40,40'}]],
   slaughter:[['puddletint',{mask:'slaughterhouse_puddles',W:2048,top:900,a:.84,rgb:'58,2,2'}],['puddlemirror',{mask:'slaughterhouse_puddles',W:2048,H:1152,axis:890,top:900,a:.62,blood:'160,0,0',still:1}],
-    ['meatfx',{"hooks":[[380,262,170],[520,262,230],[950,262,150],[1460,262,210],[1690,262,170],[1950,262,240]],"layer":"slaughterhouse_meat","stage":"slaughter","meat":[[696,269,891,578,804,762,571],[1086,290,1154,522,1127,1126,515],[1191,265,1308,575,1277,1260,568],[1283,267,1386,555,1335,1315,548]],
+    ['meatfx',{"bloody":1,"hooks":[[300,262,190],[380,262,170],[450,262,280],[520,262,230],[950,262,150],[1010,262,250],[1430,262,300],[1460,262,210],[1600,262,240],[1690,262,170],[1880,262,200],[1950,262,240]],"layer":"slaughterhouse_meat","stage":"slaughter","meat":[[696,269,891,578,804,762,571],[1086,290,1154,522,1127,1126,515],[1191,265,1308,575,1277,1260,568],[1283,267,1386,555,1335,1315,548]],
     "fan":[1033,487,58],"lamps":[[1567,340,200,0],[1811,344,170,1]],"red":[287,349],"steam":[[1740,467],[1860,500],[187,253]],"drip":890,"flies":[[800,427],[1247,440],[1340,427]]}]],
   redroom:[['redroomfx',{"curtain":[1439,169,1894,850],"candles":[[655,312],[773,289],[739,415],[773,451],[1254,287],[1313,360],[1286,440],[1352,442]],
-    "glints":[[1952,370],[1985,355],[1905,600],[1960,610],[2010,620]],"chains":[[480,0,470],[900,0,420],[1060,0,520],[1180,0,400],[1385,0,430]],"cuffs":[[61,275],[143,301],[215,323],[292,347]],"sign":[1665,470],"paddle":[800,640],"leds":[[1053,256],[1053,272],[1053,288],[1053,304],[1053,320],[1053,336],[1053,352],[1053,368],[1053,384],[1053,400],[1053,416],[1053,432],[1053,448],[1053,464],[1053,720],[1053,736],[1053,752],[1053,768],[1053,784],[1053,800],[1053,816],[1053,832],[1005,256],[1005,272],[1005,288],[1005,304],[1005,320],[1005,336],[1005,352],[1005,368],[1005,384],[1005,400],[1005,416],[1005,432],[1005,448],[1005,464],[1005,720],[1005,736],[1005,752],[1005,768],[1005,784],[1005,800],[1005,816],[1005,832],[904,299],[912,313],[919,327],[927,341],[935,355],[942,369],[950,383],[957,397],[965,411],[973,425],[980,439],[988,453],[996,468],[871,317],[878,331],[886,345],[894,359],[901,373],[909,387],[916,401],[924,415],[932,429],[939,443],[947,457],[955,472],[962,486],[970,500],[1188,319],[1180,333],[1173,347],[1165,361],[1157,375],[1149,389],[1142,403],[1134,417],[1126,431],[1118,445],[1111,459],[1103,473],[1095,487],[1155,301],[1147,315],[1139,329],[1132,343],[1124,357],[1116,371],[1108,385],[1101,399],[1093,413],[1085,427],[1077,441],[1070,455],[1062,469],[908,420],[917,433],[927,447],[936,460],[945,473],[954,486],[963,499],[1064,643],[1074,656],[1083,669],[1092,682],[1101,695],[1110,709],[1119,722],[1129,735],[1138,748],[1147,761],[1156,774],[1165,787],[1175,800],[1184,813],[874,444],[883,458],[892,471],[901,484],[911,497],[920,510],[929,523],[938,536],[947,549],[956,562],[966,575],[975,589],[984,602],[993,615],[1058,706],[1067,720],[1076,733],[1085,746],[1094,759],[1103,772],[1113,785],[1122,798],[1131,811],[1140,824],[1185,438],[1176,452],[1167,465],[1158,478],[1149,491],[1140,504],[1131,517],[1122,531],[1113,544],[1103,557],[1094,570],[1085,583],[1076,596],[1067,609],[1058,623],[994,715],[985,728],[976,741],[967,754],[958,767],[949,781],[940,794],[931,807],[921,820],[1151,414],[1142,428],[1133,441],[1124,454],[1114,467],[1105,480],[1096,493],[996,638],[987,651],[978,665],[969,678],[960,691],[951,704],[942,717],[932,730],[923,744],[914,757],[905,770],[896,783],[887,796],[878,809],[869,822]]}]],
+    "glints":[[1952,370],[1985,355],[1905,600],[1960,610],[2010,620]],"chains":[[480,0,470],[900,0,420],[1060,0,520],[1180,0,400],[1460,0,430]],"cuffs":[[61,275],[143,301],[215,323],[292,347]],"sign":[1305,555],"paddle":[806,660],"leds":[[1053,256],[1053,272],[1053,288],[1053,304],[1053,320],[1053,336],[1053,352],[1053,368],[1053,384],[1053,400],[1053,416],[1053,432],[1053,448],[1053,464],[1053,720],[1053,736],[1053,752],[1053,768],[1053,784],[1053,800],[1053,816],[1053,832],[1005,256],[1005,272],[1005,288],[1005,304],[1005,320],[1005,336],[1005,352],[1005,368],[1005,384],[1005,400],[1005,416],[1005,432],[1005,448],[1005,464],[1005,720],[1005,736],[1005,752],[1005,768],[1005,784],[1005,800],[1005,816],[1005,832],[904,299],[912,313],[919,327],[927,341],[935,355],[942,369],[950,383],[957,397],[965,411],[973,425],[980,439],[988,453],[996,468],[871,317],[878,331],[886,345],[894,359],[901,373],[909,387],[916,401],[924,415],[932,429],[939,443],[947,457],[955,472],[962,486],[970,500],[1188,319],[1180,333],[1173,347],[1165,361],[1157,375],[1149,389],[1142,403],[1134,417],[1126,431],[1118,445],[1111,459],[1103,473],[1095,487],[1155,301],[1147,315],[1139,329],[1132,343],[1124,357],[1116,371],[1108,385],[1101,399],[1093,413],[1085,427],[1077,441],[1070,455],[1062,469],[908,420],[917,433],[927,447],[936,460],[945,473],[954,486],[963,499],[1064,643],[1074,656],[1083,669],[1092,682],[1101,695],[1110,709],[1119,722],[1129,735],[1138,748],[1147,761],[1156,774],[1165,787],[1175,800],[1184,813],[874,444],[883,458],[892,471],[901,484],[911,497],[920,510],[929,523],[938,536],[947,549],[956,562],[966,575],[975,589],[984,602],[993,615],[1058,706],[1067,720],[1076,733],[1085,746],[1094,759],[1103,772],[1113,785],[1122,798],[1131,811],[1140,824],[1185,438],[1176,452],[1167,465],[1158,478],[1149,491],[1140,504],[1131,517],[1122,531],[1113,544],[1103,557],[1094,570],[1085,583],[1076,596],[1067,609],[1058,623],[994,715],[985,728],[976,741],[967,754],[958,767],[949,781],[940,794],[931,807],[921,820],[1151,414],[1142,428],[1133,441],[1124,454],[1114,467],[1105,480],[1096,493],[996,638],[987,651],[978,665],[969,678],[960,691],[951,704],[942,717],[932,730],[923,744],[914,757],[905,770],[896,783],[887,796],[878,809],[869,822]]}]],
   slayhouse:[['puddletint',{mask:'slayhouse_puddles',W:2048,top:900,a:.84,rgb:'58,2,2'}],['puddlemirror',{mask:'slayhouse_puddles',W:2048,H:1152,axis:735,top:900,a:.62,blood:'160,0,0',still:1}],
-    ['meatfx',{"hooks":[[330,150,200],[545,150,250],[940,150,190],[1110,150,270],[1560,150,230],[1710,150,280],[1860,150,170]],"layer":"slayhouse_meat","stage":"slayhouse","flies":[[1212,470],[455,390],[830,410]],"meat":[[412,272,508,520,467,487,514],[597,364,671,518,631,611,512],[741,356,782,504,767,764,498],[791,340,867,496,839,823,490],[1179,379,1245,585,1223,1214,579],[1277,378,1319,512,1298,1305,506],[1388,352,1455,511,1428,1425,505]],
+    ['meatfx',{"bloody":1,"hooks":[[330,150,200],[545,150,250],[940,150,190],[1110,150,270],[1560,150,230],[1710,150,280],[1860,150,170]],"layer":"slayhouse_meat","stage":"slayhouse","flies":[[1212,470],[455,390],[830,410]],"meat":[[412,272,508,520,467,487,514],[597,364,671,518,631,611,512],[741,356,782,504,767,764,498],[791,340,867,496,839,823,490],[1179,379,1245,585,1223,1214,579],[1277,378,1319,512,1298,1305,506],[1388,352,1455,511,1428,1425,505]],
     "fan":[1034,471,78],"lamps":[[1480,240,230,0],[1951,352,170,1],[696,352,80,2]],"steam":[[1787,430],[1761,250],[575,300]],"drip":735}]],
   neontunnel:[
     ['rings',{clip:[0,0,2496,1000],hole:[1150,580,1325,1000],cx:1240,cy:720,rx0:110,ry0:200,rx1:1500,ry1:1000,n:4,sp:.0028,a:.11,cols:['255,40,200','60,255,160','120,80,255','40,220,255','255,140,40']}],
@@ -6024,7 +6298,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='11-29 b22';
+const PADSEEN={};const BUILD='11-29 b23';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
@@ -7451,11 +7725,11 @@ const ENV_STAGE={
   conservatory:['quiet',{mist:.9}], popsinside:['venue'], soundhouse:['quiet',{lights:0,dust:.3,mist:.4,fog:.5,ripples:.7,lightning:1,thunder:1,bolt:0,power:1.6}],
   gathering:['festival'], spiritboard:['cemetery',{lightning:0,embers:1}], graveyard:['cemetery',{bats:4}],img18:['cemetery',{bats:4}],img00:['city',{fog:1.2,bats:4,lights:.6}],
   seminartent:['venue',{spot:.6,eq:.5}], marsh:['swamp'], carnival:['carnival'], funhouse:['neon',{dust:.6}],
-  delray:['city',{smoke:.8,sparks:.4,storm:.6,flyers:1.3,news:1,debris:1}], campground:['festival',{fwSound:1,lowFw:1,fireworks:3,embers:1,bats:0,birds:.6,crowdFlash:.5,eq:0,spot:0}],
+  delray:['city',{smoke:.8,sparks:.4,storm:1.1,flyers:1.3,news:1,debris:1}], campground:['festival',{fwSound:1,lowFw:1,fireworks:3,embers:1,bats:0,birds:.6,crowdFlash:.5,eq:0,spot:0}],
   mansion:['cemetery',{fog:.5,lightning:0,bats:0}], hellpit:['hell',{bats:0,skyBats:1}], overpass:['city',{sparks:.35,ripples:.6}],
   alley:['city',{ripples:.5,drips:.5,bats:4}], hauntedhouse:['cemetery',{bats:4,fog:1.6}], neontunnel:['neon',{sparks:1.4,power:1.2,lights:1.8}], midway:['carnival',{ripples:.4}],
   warehouse:['industrial'], club:['venue',{spot:.5,smoke:.7,dust:.6,eq:0,lights:0,crowdFlash:.35,power:.15}], theater:['venue',{spot:.8,smoke:.6,dust:.7,eq:0,lights:0,crowdFlash:.2,power:.2}], cage:['venue',{spot:1,crowdFlash:0,smoke:.6,dust:.7,lights:0,eq:0,power:.35}], sewer:['quiet',{dust:.5,mist:1,fog:1.1,lights:0,power:.8,ripples:.4,drips:.4}], redroom:['quiet',{dust:.25,mist:.15,lights:0,power:1}], slayhouse:['industrial',{sparks:0,spot:0,smoke:.3,dust:.5,lights:0,power:1,fog:.45,debris:.15}], slaughter:['industrial',{sparks:0,spot:0,smoke:.3,dust:.5,lights:0,power:1,fog:.45,debris:.15}], juggalette:['venue',{fireworks:.5}], nu_ring:['festival',{eq:0,spot:0,crowdFlash:0,bats:.4,fireworks:0,embers:0}],
-  nu_bigtop:['carnival',{fireworks:0,bats:0,spot:1}], nu_studio:['venue',{spot:0,smoke:.5,crowdFlash:0,eq:0}], swamp:['city',{spot:0,fireworks:0,storm:.3,flyers:0,debris:0,lightning:0,thunder:0,flashes:0,fog:.15,ripples:.35,bats:0,dust:0,lights:0,smoke:0,mist:.35}],drivein:['quiet',{dust:0,mist:0.2,lights:0,lightCol:['170,210,255', '255,120,120'],power:.5}],asylum:['quiet',{dust:0.35,mist:0,lights:0,lightCol:['200,235,225', '190,220,255'],power:.5}],junkyard:['city',{spot:0,fireworks:0,storm:1.2,flyers:0,debris:.8,lightning:1.3,thunder:1,flashes:0,fog:.15,ripples:.7,bats:0,dust:0,lights:0,smoke:0}],subway:['quiet',{dust:0.4,mist:0,lights:0,lightCol:['255,220,150', '255,200,120'],power:.5}],cemetery:['city',{spot:0,fireworks:0,storm:.7,flyers:0,debris:0,lightning:0,thunder:0,flashes:0,fog:.2,ripples:.6,bats:0,dust:0,lights:0,smoke:0,mist:.4}],attic:['quiet',{dust:0.3,mist:0.08,lights:0,lightCol:['200,220,255', '255,200,140'],power:.5}],court:['quiet',{dust:0.1,mist:0.08,lights:0,lightCol:['255,210,140', '255,120,100'],power:.5}],recordstore:['quiet',{dust:0.25,mist:0,lights:0,lightCol:['255,90,200', '90,220,255'],power:.5}],block:['city',{spot:0,fireworks:0,storm:1.1,flyers:0,debris:.4,lightning:0,thunder:0,flashes:0,fog:.15,ripples:.9,bats:0,dust:0,lights:0,smoke:0}],lowrider:['quiet',{dust:0.15,mist:0,lights:0,lightCol:['255,170,100', '255,120,180'],power:.5}],bodega:['city',{spot:0,fireworks:0,storm:1,flyers:0,debris:.3,lightning:0,thunder:0,flashes:0,fog:.15,ripples:.8,bats:0,dust:0,lights:0,smoke:0}],studio:['quiet',{dust:0.15,mist:0,lights:0,lightCol:['200,120,255', '90,200,255'],power:.5}],bowling:['quiet',{dust:0.25,mist:0,lights:0,lightCol:['190,110,255', '110,255,140'],power:.5}],dungeon:['quiet',{dust:0.2,mist:0.1,lights:0,lightCol:['255,140,70', '190,120,255'],power:.5}],ritual:['city',{spot:0,fireworks:0,storm:1.4,flyers:0,debris:.6,lightning:1.4,thunder:1,flashes:0,fog:.3,ripples:.8,bats:0,dust:0,lights:0,smoke:0,mist:.25}],church:['quiet',{dust:0.2,mist:0.08,lights:0,lightCol:['255,80,60', '255,170,90'],power:.5}],dragonhouse:['quiet',{dust:0.35,mist:0.1,lights:0,lightCol:['255,170,90', '255,120,60'],power:.5}],freakoff:['quiet',{dust:0.25,mist:0.2,lights:0,lightCol:['255,80,210', '140,110,255'],power:.5}],backroom:['quiet',{dust:0.25,mist:0.22,lights:0,lightCol:['255,80,220', '150,100,255'],power:.5}],clownclub:['quiet',{dust:0.25,mist:0.18,lights:0,lightCol:['255,90,220', '150,110,255'],power:.5}],afterparty:['quiet',{dust:0.35,mist:0.1,lights:0,lightCol:['255,190,110', '255,140,70'],power:.5}],velvet:['quiet',{dust:0.3,mist:0.15,lights:0,lightCol:['255,120,220', '190,120,255'],power:.5}],inferno:['quiet',{dust:0.35,mist:0.15,lights:0,lightCol:['255,120,60', '255,60,40'],power:.5}],playhouse:['quiet',{dust:0.3,mist:0.12,lights:0,lightCol:['210,140,255', '170,120,255'],power:.5}],neonpark:['quiet',{dust:0.15,mist:0,lights:0,lightCol:['150,140,255', '255,110,220'],power:.5}],poolbowl:['quiet',{dust:0.2,mist:0,lights:0,lightCol:['255,170,130', '255,200,140'],power:.5}],barnstage:['quiet',{dust:0.45,mist:0.1,lights:0,lightCol:['255,200,120', '255,170,90'],power:.5}],monsterarena:['quiet',{dust:0.6,mist:0.15,lights:0,lightCol:['255,210,140', '235,235,225'],power:.5}],laundromat:['quiet',{dust:0.3,mist:0,lights:0,lightCol:['255,205,140', '200,210,230'],power:.5}],drivein2:['quiet',{dust:0.15,mist:0.1,lights:0,lightCol:['225,230,245', '255,200,130'],power:.5}],deserthwy:['quiet',{dust:0.2,mist:0,lights:0,lightCol:['255,200,130', '230,235,255'],power:.5}],oldschool:['quiet',{dust:0.4,mist:0.1,lights:0,lightCol:['255,200,130', '170,200,255'],power:.5}],nightpier:['quiet',{dust:0.1,mist:0.25,lights:0,lightCol:['210,220,245', '255,210,140'],power:.5}],summercamp:['quiet',{dust:0.1,mist:0.4,lights:0,lightCol:['210,215,235', '255,170,90'],power:.5}],quietstreet:['quiet',{dust:0.1,mist:0.45,lights:0,lightCol:['220,225,240', '200,210,230'],power:.5}],deadacre:['quiet',{dust:0.1,mist:0.45,lights:0,lightCol:['255,110,90', '200,200,215'],power:.5}],bonealtar:['quiet',{dust:0.1,mist:0.45,lights:0,lightCol:['255,190,130', '255,90,70'],power:.5}],gravegate:['quiet',{dust:0.1,mist:0.5,lights:0,lightCol:['200,210,235', '180,190,215'],power:.5}],deadwood:['quiet',{dust:0.1,mist:0.45,lights:0,lightCol:['200,215,255', '170,190,230'],power:.5}],bloodmoon:['quiet',{dust:0.1,mist:0.45,lights:0,lightCol:['255,110,90', '255,200,140'],power:.5}],foresttrail:['quiet',{dust:0.4,mist:0.25,lights:0,lightCol:['255,230,170', '220,240,200'],power:.5}],lookout:['quiet',{dust:0.2,mist:0,lights:0,lightCol:['255,170,100', '255,210,150'],power:.5}],moonshine:['quiet',{dust:0.15,mist:0.4,lights:0,lightCol:['255,170,90', '170,200,255'],power:.5}],trailerclearing:['quiet',{dust:0.15,mist:0.3,lights:0,lightCol:['255,170,110', '255,200,150'],power:.5}],campfire:['quiet',{dust:0.15,mist:0.1,lights:0,lightCol:['255,170,90', '220,230,255'],power:.5}],bonfire:['quiet',{dust:0.2,mist:0,lights:0,lightCol:['255,170,90', '255,210,140'],power:.5}],lakedock:['quiet',{dust:0.15,mist:0.1,lights:0,lightCol:['255,160,110', '255,200,140'],power:.5}],motelpool:['city',{spot:0,fireworks:0,storm:.3,flyers:0,debris:.2,lightning:0,thunder:0,flashes:0,fog:.15,ripples:.5,bats:0,dust:0,lights:0,smoke:0}],logcabin:['quiet',{dust:0.1,mist:0.35,lights:0,lightCol:['255,200,130', '170,190,255'],power:.5}],bayou:['quiet',{dust:0.15,mist:0.45,lights:0,lightCol:['255,170,110', '255,210,160'],power:.5}],nashville:['quiet',{dust:0.1,mist:0.1,lights:0,lightCol:['255,100,220', '90,160,255'],power:.5}],honkytonk:['quiet',{dust:0.35,mist:0.15,lights:0,lightCol:['255,200,130', '255,150,90'],power:.5}],skatepark:['quiet',{dust:0.25,mist:0,lights:0,lightCol:['255,170,150', '255,200,140'],power:.5}],tacolot:['quiet',{dust:0.3,mist:0,lights:0,lightCol:['255,200,120', '255,160,90'],power:.5}],chapel:['quiet',{dust:0.4,mist:0.25,lights:0,lightCol:['180,205,255', '255,210,150'],power:.5}],cluballey:['city',{spot:0,fireworks:0,storm:.2,flyers:0,debris:.2,lightning:0,thunder:0,flashes:0,fog:.15,ripples:.6,bats:0,dust:0,lights:0,smoke:0}],trainyard:['city',{spot:0,fireworks:0,storm:.4,flyers:0,debris:.2,lightning:0,thunder:0,flashes:0,fog:.2,ripples:.6,bats:0,dust:0,lights:0,smoke:0}],oldmill:['quiet',{dust:0.5,mist:0.2,lights:0,lightCol:['255,230,180', '255,210,150'],power:.5}],platform:['quiet',{dust:0.35,mist:0.15,lights:0,lightCol:['210,235,255', '170,200,220'],power:.5}],nightstreet:['city',{spot:0,fireworks:0,storm:.45,flyers:0,debris:.25,lightning:0,thunder:0,flashes:0,fog:.12,ripples:.6,bats:0,dust:0,lights:0,smoke:0}],courtyard:['city',{spot:0,fireworks:0,storm:1.3,flyers:0,debris:.3,lightning:3,thunder:1,flashes:0,fog:.18,ripples:.9,bats:0,dust:0,lights:0,smoke:0}],huntspoint:['city',{spot:0,fireworks:0,storm:1.3,flyers:0,debris:.35,lightning:3,thunder:1,flashes:0,fog:.15,ripples:.9,bats:0,dust:0,lights:0,smoke:0}],aftermath:['city',{spot:0,fireworks:0,storm:1.3,flyers:0,debris:.35,lightning:3,thunder:1,flashes:0,fog:.15,ripples:.9,bats:0,dust:0,lights:0,smoke:0}],bjj:['quiet',{dust:0.2,mist:0,lights:0,lightCol:['230,240,255', '200,220,255'],power:.5}],dojo:['quiet',{dust:0.25,mist:0,lights:0,lightCol:['220,235,255', '150,200,255'],power:.5}],ghostcarnival:['quiet',{dust:0.15,mist:0.3,lights:0,lightCol:['255,210,140', '200,215,255'],power:.5}],barn:['quiet',{dust:0.15,mist:0.25,lights:0,lightCol:['255,120,90', '255,200,120'],power:.5}],trailerpark:['city',{spot:0,fireworks:0,storm:1,flyers:0,debris:.9,lightning:1,thunder:1,flashes:0,fog:.1,ripples:.6,bats:0,dust:0}],killerbasement:['quiet',{dust:.5,mist:0,lights:0,lightCol:['255,220,150','255,200,120'],power:.5}],rooftop:['quiet',{dust:0,mist:0,lights:0,lightCol:['255,220,150','255,200,120'],power:.5}],morgue:['quiet',{dust:0,mist:0,lights:0,lightCol:['200,235,215','180,220,200'],power:.5}],hallowicked:['city',{spot:0,fireworks:0,storm:1,flyers:0,debris:.6,lightning:1,thunder:1,flashes:0,fog:.15,ripples:.9,bats:0,dust:0}],jeckel:['quiet',{dust:0,mist:.12,lights:0,lightCol:['255,190,120','255,150,90'],power:.5}],backwoods:['quiet',{dust:0,mist:.3,lights:0,lightCol:['255,170,90','255,140,60'],power:.5}],cabin:['quiet',{dust:0,mist:.12,lights:.25,lightCol:['255,170,90','255,140,60'],power:.5}],motel:['city',{spot:0,fireworks:0,storm:1,flyers:0,debris:.3,lightning:0,thunder:0,flashes:0,fog:.35,ripples:.9,bats:0,dust:0}],riddlebox:['quiet',{dust:.45,mist:.3,lights:.35,lightCol:['255,190,110','255,150,80'],power:.5}],mirrors:['quiet',{dust:.55,mist:.25,lights:.45,lightCol:['255,200,120','255,170,90'],power:.5}],deadmall:['quiet',{dust:.6,mist:.4,lights:.5,lightCol:['255,40,140','60,255,120','255,60,60'],power:.4}], killroom:['quiet',{dust:.35,mist:0,fog:0,lights:0,power:.3,ripples:0}]
+  nu_bigtop:['carnival',{fireworks:0,bats:0,spot:1}], nu_studio:['venue',{spot:0,smoke:.5,crowdFlash:0,eq:0}], swamp:['city',{spot:0,fireworks:0,storm:.3,flyers:0,debris:0,lightning:0,thunder:0,flashes:0,fog:.15,ripples:.35,bats:0,dust:0,lights:0,smoke:0,mist:.35}],drivein:['quiet',{dust:0,mist:0.2,lights:0,lightCol:['170,210,255', '255,120,120'],power:.5}],asylum:['quiet',{dust:0.35,mist:0,lights:0,lightCol:['200,235,225', '190,220,255'],power:.5}],junkyard:['city',{spot:0,fireworks:0,storm:1.2,flyers:0,debris:.8,lightning:1.3,thunder:1,flashes:0,fog:.15,ripples:.7,bats:0,dust:0,lights:0,smoke:0}],subway:['quiet',{dust:0.4,mist:0,lights:0,lightCol:['255,220,150', '255,200,120'],power:.5}],cemetery:['city',{spot:0,fireworks:0,storm:.7,flyers:0,debris:0,lightning:0,thunder:0,flashes:0,fog:.2,ripples:.6,bats:0,dust:0,lights:0,smoke:0,mist:.4}],attic:['quiet',{dust:0.3,mist:0.08,lights:0,lightCol:['200,220,255', '255,200,140'],power:.5}],court:['quiet',{storm:1,dust:0,mist:0.08,lights:0,lightCol:['255,210,140', '255,120,100'],power:.5}],recordstore:['quiet',{dust:0.25,mist:0,lights:0,lightCol:['255,90,200', '90,220,255'],power:.5}],block:['city',{spot:0,fireworks:0,storm:1.1,flyers:0,debris:.4,lightning:0,thunder:0,flashes:0,fog:.15,ripples:.9,bats:0,dust:0,lights:0,smoke:0}],lowrider:['quiet',{dust:0.15,mist:0,lights:0,lightCol:['255,170,100', '255,120,180'],power:.5}],bodega:['city',{spot:0,fireworks:0,storm:1,flyers:0,debris:.3,lightning:0,thunder:0,flashes:0,fog:.15,ripples:.8,bats:0,dust:0,lights:0,smoke:0}],studio:['quiet',{dust:0.15,mist:0,lights:0,lightCol:['200,120,255', '90,200,255'],power:.5}],bowling:['quiet',{dust:0.25,mist:0,lights:0,lightCol:['190,110,255', '110,255,140'],power:.5}],dungeon:['quiet',{dust:0.2,mist:0.1,lights:0,lightCol:['255,140,70', '190,120,255'],power:.5}],ritual:['city',{spot:0,fireworks:0,storm:1.4,flyers:0,debris:.6,lightning:1.4,thunder:1,flashes:0,fog:.3,ripples:.8,bats:0,dust:0,lights:0,smoke:0,mist:.25}],church:['quiet',{dust:0.2,mist:0.08,lights:0,lightCol:['255,80,60', '255,170,90'],power:.5}],dragonhouse:['quiet',{dust:0.35,mist:0.1,lights:0,lightCol:['255,170,90', '255,120,60'],power:.5}],freakoff:['quiet',{dust:0.25,mist:0.2,lights:0,lightCol:['255,80,210', '140,110,255'],power:.5}],backroom:['quiet',{dust:0.25,mist:0.22,lights:0,lightCol:['255,80,220', '150,100,255'],power:.5}],clownclub:['quiet',{dust:0.25,mist:0.18,lights:0,lightCol:['255,90,220', '150,110,255'],power:.5}],afterparty:['quiet',{dust:0.35,mist:0.1,lights:0,lightCol:['255,190,110', '255,140,70'],power:.5}],velvet:['quiet',{dust:0.3,mist:0.15,lights:0,lightCol:['255,120,220', '190,120,255'],power:.5}],inferno:['quiet',{dust:0.35,mist:0.15,lights:0,lightCol:['255,120,60', '255,60,40'],power:.5}],playhouse:['quiet',{dust:0.3,mist:0.12,lights:0,lightCol:['210,140,255', '170,120,255'],power:.5}],neonpark:['quiet',{dust:0.15,mist:0,lights:0,lightCol:['150,140,255', '255,110,220'],power:.5}],poolbowl:['quiet',{dust:0.2,mist:0,lights:0,lightCol:['255,170,130', '255,200,140'],power:.5}],barnstage:['quiet',{dust:0.45,mist:0.1,lights:0,lightCol:['255,200,120', '255,170,90'],power:.5}],monsterarena:['quiet',{dust:0.6,mist:0.15,lights:0,lightCol:['255,210,140', '235,235,225'],power:.5}],laundromat:['quiet',{dust:0.3,mist:0,lights:0,lightCol:['255,205,140', '200,210,230'],power:.5}],drivein2:['quiet',{storm:1,dust:0,mist:0.1,lights:0,lightCol:['225,230,245', '255,200,130'],power:.5}],deserthwy:['quiet',{storm:1.3,dust:0,mist:0,lights:0,lightCol:['255,200,130', '230,235,255'],power:.5}],oldschool:['quiet',{dust:0.4,mist:0.1,lights:0,lightCol:['255,200,130', '170,200,255'],power:.5}],nightpier:['quiet',{storm:1,bats:.8,dust:0,mist:0.25,lights:0,lightCol:['210,220,245', '255,210,140'],power:.5}],summercamp:['quiet',{storm:1,dust:0,mist:0.4,lights:0,lightCol:['210,215,235', '255,170,90'],power:.5}],quietstreet:['quiet',{storm:1,bats:1,skyBats:1,dust:0,mist:0.8,fog:.8,lights:0,lightCol:['220,225,240', '200,210,230'],power:.5}],deadacre:['quiet',{storm:1.4,bats:1.2,skyBats:1,dust:0,mist:0.45,lights:0,lightCol:['255,110,90', '200,200,215'],power:.5}],bonealtar:['quiet',{storm:1.3,dust:0,mist:0.45,lights:0,lightCol:['255,190,130', '255,90,70'],power:.5}],gravegate:['quiet',{storm:1.8,dust:0,mist:0.8,lights:0,lightCol:['200,210,235', '180,190,215'],power:.5}],deadwood:['quiet',{storm:1.3,bats:1,skyBats:1,dust:0,mist:0.45,lights:0,lightCol:['200,215,255', '170,190,230'],power:.5}],bloodmoon:['quiet',{storm:1,dust:0,mist:0.45,lights:0,lightCol:['255,110,90', '255,200,140'],power:.5}],foresttrail:['quiet',{dust:0.05,mist:0.4,lights:0,lightCol:['255,230,170', '220,240,200'],power:.5}],lookout:['quiet',{dust:0.2,mist:0,lights:0,lightCol:['255,170,100', '255,210,150'],power:.5}],moonshine:['quiet',{storm:1.2,dust:0,mist:0.4,lights:0,lightCol:['255,170,90', '170,200,255'],power:.5}],trailerclearing:['quiet',{storm:1,dust:0,mist:0.3,lights:0,lightCol:['255,170,110', '255,200,150'],power:.5}],campfire:['quiet',{storm:1,dust:0,mist:0.1,lights:0,lightCol:['255,170,90', '220,230,255'],power:.5}],bonfire:['quiet',{dust:0,mist:0,lights:0,lightCol:['255,170,90', '255,210,140'],power:.5}],lakedock:['quiet',{dust:0.15,mist:0.1,lights:0,lightCol:['255,160,110', '255,200,140'],power:.5}],motelpool:['city',{spot:0,fireworks:0,storm:.3,flyers:0,debris:.2,lightning:0,thunder:0,flashes:0,fog:.15,ripples:.5,bats:0,dust:0,lights:0,smoke:0}],logcabin:['quiet',{storm:1,dust:0,mist:0.35,lights:0,lightCol:['255,200,130', '170,190,255'],power:.5}],bayou:['quiet',{dust:0,mist:0.45,lights:0,lightCol:['255,170,110', '255,210,160'],power:.5}],nashville:['quiet',{dust:0.1,mist:0.1,lights:0,lightCol:['255,100,220', '90,160,255'],power:.5}],honkytonk:['quiet',{dust:0.35,mist:0.15,lights:0,lightCol:['255,200,130', '255,150,90'],power:.5}],skatepark:['quiet',{dust:0.25,mist:0,lights:0,lightCol:['255,170,150', '255,200,140'],power:.5}],tacolot:['quiet',{dust:0.3,mist:0,lights:0,lightCol:['255,200,120', '255,160,90'],power:.5}],chapel:['quiet',{dust:0.4,mist:0.25,lights:0,lightCol:['180,205,255', '255,210,150'],power:.5}],cluballey:['city',{spot:0,fireworks:0,storm:.2,flyers:0,debris:.2,lightning:0,thunder:0,flashes:0,fog:.15,ripples:.6,bats:0,dust:0,lights:0,smoke:0}],trainyard:['city',{spot:0,fireworks:0,storm:.4,flyers:0,debris:.2,lightning:0,thunder:0,flashes:0,fog:.2,ripples:.6,bats:0,dust:0,lights:0,smoke:0}],oldmill:['quiet',{dust:0.5,mist:0.2,lights:0,lightCol:['255,230,180', '255,210,150'],power:.5}],platform:['quiet',{dust:0.35,mist:0.15,lights:0,lightCol:['210,235,255', '170,200,220'],power:.5}],nightstreet:['city',{spot:0,fireworks:0,storm:.45,flyers:0,debris:.25,lightning:0,thunder:0,flashes:0,fog:.12,ripples:.6,bats:0,dust:0,lights:0,smoke:0}],courtyard:['city',{spot:0,fireworks:0,storm:1.3,flyers:0,debris:.3,lightning:3,thunder:1,flashes:0,fog:.18,ripples:.9,bats:0,dust:0,lights:0,smoke:0}],huntspoint:['city',{spot:0,fireworks:0,storm:1.3,flyers:0,debris:.35,lightning:3,thunder:1,flashes:0,fog:.15,ripples:.9,bats:0,dust:0,lights:0,smoke:0}],aftermath:['city',{spot:0,fireworks:0,storm:1.3,flyers:0,debris:.35,lightning:3,thunder:1,flashes:0,fog:.15,ripples:.9,bats:0,dust:0,lights:0,smoke:0}],bjj:['quiet',{dust:0.2,mist:0,lights:0,lightCol:['230,240,255', '200,220,255'],power:.5}],dojo:['quiet',{dust:0.25,mist:0,lights:0,lightCol:['220,235,255', '150,200,255'],power:.5}],ghostcarnival:['quiet',{storm:1,dust:0,mist:0.3,lights:0,lightCol:['255,210,140', '200,215,255'],power:.5}],barn:['quiet',{dust:0.15,mist:0.25,lights:0,lightCol:['255,120,90', '255,200,120'],power:.5}],trailerpark:['city',{spot:0,fireworks:0,storm:1,flyers:0,debris:.9,lightning:1,thunder:1,flashes:0,fog:.1,ripples:.6,bats:0,dust:0}],killerbasement:['quiet',{dust:.5,mist:0,lights:0,lightCol:['255,220,150','255,200,120'],power:.5}],rooftop:['quiet',{dust:0,mist:0,lights:0,lightCol:['255,220,150','255,200,120'],power:.5}],morgue:['quiet',{dust:0,mist:0,lights:0,lightCol:['200,235,215','180,220,200'],power:.5}],hallowicked:['city',{spot:0,fireworks:0,storm:1,flyers:0,debris:.6,lightning:1,thunder:1,flashes:0,fog:.15,ripples:.9,bats:0,dust:0}],jeckel:['quiet',{dust:0,mist:.12,lights:0,lightCol:['255,190,120','255,150,90'],power:.5}],backwoods:['quiet',{dust:0,mist:.3,lights:0,lightCol:['255,170,90','255,140,60'],power:.5}],cabin:['quiet',{dust:0,mist:.12,lights:.25,lightCol:['255,170,90','255,140,60'],power:.5}],motel:['city',{spot:0,fireworks:0,storm:1,flyers:0,debris:.3,lightning:0,thunder:0,flashes:0,fog:.35,ripples:.9,bats:0,dust:0}],riddlebox:['quiet',{dust:.45,mist:.3,lights:.35,lightCol:['255,190,110','255,150,80'],power:.5}],mirrors:['quiet',{dust:.55,mist:.25,lights:.45,lightCol:['255,200,120','255,170,90'],power:.5}],deadmall:['quiet',{dust:.6,mist:.4,lights:.5,lightCol:['255,40,140','60,255,120','255,60,60'],power:.4}], killroom:['quiet',{dust:.35,mist:0,fog:0,lights:0,power:.3,ripples:0}]
 };
 function envConfig(stg){const e=ENV_STAGE[stg.id]||[stg.indoor?'quiet':'city'],c={...ENV_PRESET[e[0]],...(e[1]||{})};
   if(stg.indoor){c.fireworks=0;c.shooting=0;c.lightning=0;c.bats=c.bats?c.bats*.4:0;c.flashes=0}
@@ -7521,9 +7795,9 @@ const ENV={on:false,cfg:{},q:0,stg:null,P:[],free:[],bats:[],lights:[],spots:[],
   flock(n,big,kind){const R=REAL_RANDOM,sky=this.cfg.skyBats,depth=sky?.1+R()*.12:kind==='demon'?.2+R()*.2:big?.12+R()*.8:.15+R()*.55,cap=Math.round((big?70:16)*(.4+.6*this.q)),dir=R()<.5?1:-1,v=this.view(depth),y=sky?160+R()*90:kind==='demon'?GROUND-330+R()*110:v.y0+40+R()*(GROUND-(big?200:260)-v.y0),sp=(1.3+R()*1.6)*(.5+depth);
     for(let i=0;i<n&&this.bats.length<cap;i++)this.bats.push({kind,par:depth,x:(dir>0?v.x0-30:v.x1+30)-dir*i*(12+R()*26),y:y+(R()-.5)*(big?110:50),vx:dir*sp*(.85+R()*.3)*(big?.8:1)*(kind==='demon'?.7:1)*(sky?2:1),ph:R()*7,fs:kind==='demon'?.09+R()*.03:.32+R()*.12,s:sky?13+R()*6:kind==='demon'?60+R()*40:(big?9+R()*9:6+R()*5)*(.5+depth),bob:R()*7,life:0})},
   /* ---- reactions to the fight ---- */
-  onHit(x,y,heavy){if(this.stg&&(this.stg.id==='slaughter'||this.stg.id==='slayhouse'||this.stg.id==='redroom')&&!(typeof NET!=='undefined'&&NET.resim)&&MEATFX.hits.length<20)MEATFX.hits.push({x,heavy:!!heavy});if(!this.on||(typeof NET!=='undefined'&&NET.resim))return;this.heat=Math.min(1,this.heat+(heavy?.2:.07));this.kick=Math.min(2,(this.kick||0)+(heavy?.7:.2));if(heavy&&this.stg&&(this.stg.id==='slaughter'||this.stg.id==='slayhouse')&&REAL_RANDOM()<.5)SLHA.ev('chain',.8);if(heavy&&this.stg&&this.stg.id==='cage')cageReact(.35);if(heavy&&this.stg&&this.stg.id==='club')clubReact(.35);if(heavy&&this.stg&&STAGE_CROWD[this.stg.id])scReact(.35);
+  onHit(x,y,heavy){if(this.stg&&(this.stg.id==='slaughter'||this.stg.id==='slayhouse'||this.stg.id==='redroom'||this.stg.id==='barnstage')&&!(typeof NET!=='undefined'&&NET.resim)&&MEATFX.hits.length<20)MEATFX.hits.push({x,heavy:!!heavy});if(!this.on||(typeof NET!=='undefined'&&NET.resim))return;this.heat=Math.min(1,this.heat+(heavy?.2:.07));this.kick=Math.min(2,(this.kick||0)+(heavy?.7:.2));if(heavy&&this.stg&&(this.stg.id==='slaughter'||this.stg.id==='slayhouse')&&REAL_RANDOM()<.5)SLHA.ev('chain',.8);if(heavy&&this.stg&&this.stg.id==='cage')cageReact(.35);if(heavy&&this.stg&&this.stg.id==='club')clubReact(.35);if(heavy&&this.stg&&STAGE_CROWD[this.stg.id])scReact(.35);
     if(heavy){const R=REAL_RANDOM;for(let j=4+(R()*5|0);j--;)this.spawn('spark',{x,y,vx:(R()-.5)*5,vy:-R()*4,ay:.25,max:24+R()*16,s:1,a:1,c:'255,220,150'});if(R()<.35)this.flick=10}},
-  onBig(x,amt=1){if(this.stg&&(this.stg.id==='slaughter'||this.stg.id==='slayhouse'||this.stg.id==='redroom')&&!(typeof NET!=='undefined'&&NET.resim)&&MEATFX.hits.length<20)MEATFX.hits.push({x,heavy:true,big:amt>=.9});if(!this.on||(typeof NET!=='undefined'&&NET.resim))return;this.heat=1;this.kick=2;if(this.stg&&this.stg.id==='cage')cageReact(Math.min(1,amt));if(this.stg&&this.stg.id==='club')clubReact(Math.min(1,amt));if(this.stg&&STAGE_CROWD[this.stg.id])scReact(Math.min(1,amt));if(this.stg&&(this.stg.id==='slaughter'||this.stg.id==='slayhouse')){SLHA.ev('bang',1);SLHA.ev('chain',1)}this.flick=Math.max(this.flick,Math.round(18*amt));for(const s of this.spots)s.aim=x;
+  onBig(x,amt=1){if(this.stg&&(this.stg.id==='slaughter'||this.stg.id==='slayhouse'||this.stg.id==='redroom'||this.stg.id==='barnstage')&&!(typeof NET!=='undefined'&&NET.resim)&&MEATFX.hits.length<20)MEATFX.hits.push({x,heavy:true,big:amt>=.9});if(!this.on||(typeof NET!=='undefined'&&NET.resim))return;this.heat=1;this.kick=2;if(this.stg&&this.stg.id==='cage')cageReact(Math.min(1,amt));if(this.stg&&this.stg.id==='club')clubReact(Math.min(1,amt));if(this.stg&&STAGE_CROWD[this.stg.id])scReact(Math.min(1,amt));if(this.stg&&(this.stg.id==='slaughter'||this.stg.id==='slayhouse')){SLHA.ev('bang',1);SLHA.ev('chain',1)}this.flick=Math.max(this.flick,Math.round(18*amt));for(const s of this.spots)s.aim=x;
     if(this.cfg.fireworks&&!this.stg.indoor)for(let i=0;i<2;i++)this.firework();if(this.cfg.power&&REAL_RANDOM()<.5*amt)this.powerT=10},
   onLand(x){if(!this.on||this.stg.wet||(typeof NET!=='undefined'&&NET.resim))return;const R=REAL_RANDOM;for(let i=0;i<7;i++)this.spawn('smoke',{x:x+(R()-.5)*50,y:GROUND-8,vx:(R()-.5)*1.4,vy:-.3-R()*.4,max:50+R()*30,s:30+R()*30,a:.16,c:'200,190,170'})},
   /* ---- per frame ---- */
@@ -7967,8 +8241,8 @@ ALIVE_FX.club=function(g,rc,t,o){
    A row of fighters from the game, standing at the back of the floor, cheering with their
    own win animations. Same cached frames as the Cage, so it costs almost nothing to draw. */
 const STAGE_CROWD={  /* rows of fans: feet line y (picture pixels), span x0..x1 (fraction of width), count, size */
-  campground:{rows:[{y:1098,x0:.60,x1:.90,n:6,s:0.44},{y:1116,x0:.57,x1:.93,n:7,s:0.49},{y:1134,x0:.62,x1:.88,n:5,s:0.55}]},
-  juggalette:{rows:[{y:1016,x0:.02,x1:.98,n:13,s:0.54},{y:1040,x0:.04,x1:.96,n:11,s:0.59}]},
+  campground:{rows:[{y:1062,x0:.60,x1:.90,n:6,s:0.57},{y:1080,x0:.57,x1:.93,n:7,s:0.59},{y:1098,x0:.62,x1:.88,n:5,s:0.61}]},
+  juggalette:{rows:[{y:1016,x0:.02,x1:.98,n:12,s:0.66},{y:1040,x0:.04,x1:.96,n:10,s:0.70}]},
   popsinside:{rows:[{y:1148,x0:.02,x1:.98,n:14,s:0.46},{y:1172,x0:.03,x1:.97,n:13,s:0.52},{y:1198,x0:.05,x1:.95,n:11,s:0.57}]},
   seminartent:{rows:[{y:812,x0:.02,x1:.98,n:14,s:0.43},{y:836,x0:.03,x1:.97,n:13,s:0.48},{y:862,x0:.05,x1:.95,n:11,s:0.53}]}};
 const crowdHop=()=>STAGES[G.stage]&&STAGES[G.stage].id==='popsinside';   /* only Pop's crowd jumps and bounces; everywhere else they cheer in place */
