@@ -129,6 +129,13 @@ kbd{font-family:var(--body);font-weight:700;font-size:13px;background:#1f1e24;co
 .lb-row.lb-room{grid-template-columns:minmax(7em,1fr) 2.6em 2.6em 5em auto}.lb-room b{white-space:normal;overflow-wrap:anywhere}
 .lb-people{display:flex;flex-wrap:wrap;gap:.3em;max-height:38cqh;overflow-y:auto;align-content:flex-start}
 .lb-p{background:rgba(10,9,12,.8);border:1px solid var(--ash);border-radius:3px;padding:.15em .5em;color:#fff3d6;font-size:max(11px,1.3cqw)}.lb-p.menus{opacity:.65}.lb-p.fighting{border-color:#ffd21a}.lb-p.hosting{border-color:#7dff9a}
+.lb-who{width:min(92%,640px);text-align:left}.lb-who h4{margin:0 0 .3em;color:#ffd21a;font-size:max(11px,1.3cqw);letter-spacing:.08em;text-transform:uppercase}
+.lb-whol{max-height:24cqh;overflow-y:auto;display:flex;flex-direction:column;gap:.25em;background:rgba(10,9,12,.55);border:2px solid var(--ash);border-radius:3px;padding:.35em}
+.lb-wr{display:grid;grid-template-columns:1fr 8.5em auto;gap:.5em;align-items:center;color:#fff3d6;font-size:max(12px,1.4cqw);padding:.1em .3em}.lb-wr.me{opacity:.75}
+.lb-wr b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lb-ws{font-size:.85em;opacity:.8}.lb-ws.menus,.lb-ws.hosting{color:#7dff9a;opacity:1}.lb-ws.fighting{color:#ffd21a}
+.lb-wr .btn[disabled]{opacity:.35;cursor:default}
+.lb-inv{position:absolute;left:50%;top:14%;transform:translateX(-50%);z-index:70;background:rgba(14,10,12,.96);border:3px solid #ffd21a;border-radius:6px;padding:.8em 1.2em;text-align:center;color:#fff3d6;font-size:max(14px,1.8cqw);box-shadow:0 0 30px rgba(255,210,26,.35);overflow:hidden}
+.lb-inv p{margin:0 0 .6em}.lb-inv b{color:#ffd21a}.lb-invbar{position:absolute;left:0;bottom:0;height:3px;background:#ffd21a;width:100%;animation:lbinvt 28s linear forwards}@keyframes lbinvt{to{width:0}}
 .lb-spin{animation:lbspin 1.6s linear infinite;font-size:6cqw}@keyframes lbspin{to{transform:rotate(360deg)}}
 .lb-list{width:min(94%,760px);max-height:38cqh;overflow-y:auto;display:flex;flex-direction:column;gap:.35em}
 .lb-row{display:grid;grid-template-columns:1fr 7em 3.5em 3em 7.5em auto;gap:.5em;align-items:center;background:rgba(10,9,12,.8);border:2px solid var(--ash);border-radius:3px;padding:.3em .6em;font-size:max(12px,1.5cqw);color:#fff3d6;text-align:left}
@@ -1119,7 +1126,7 @@ const CHARS=[
 const auraOf=c=>c.aura||c.accent||'#ffffff';
 const hexRGB=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
 const byId=id=>CHARS.find(c=>c.id===id)||SECRET.find(c=>c.id===id);
-const UNLOCK_KEY='lastverse.unlocks',UNLOCK_HOW={tower:'Beat the Tower to unlock',story:'Beat Story mode to unlock',legend:'Clear the 20-floor Legend tower to unlock'};
+const UNLOCK_KEY='lastverse.unlocks',UNLOCK_HOW={tower:'Beat the Tower to unlock',story:'Headline the Tour to unlock',legend:'Clear the 20-floor Legend tower to unlock'};
 let UNL={};try{UNL=JSON.parse(localStorage.getItem(UNLOCK_KEY)||'{}')||{}}catch(e){UNL={}}
 /* fighters without a sprite sheet are 'coming soon': shown locked, never playable */
 const isSoon=c=>!!c&&typeof c==='object'&&!c.villain&&!c.sheet&&!c.sprite&&!c.custom;
@@ -7131,7 +7138,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='11-30 b39';
+const PADSEEN={};const BUILD='11-30 b40';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
@@ -9420,7 +9427,57 @@ function rosterScreen(o){
   (focusEl||first||grid.querySelector('.vcard')).focus({preventScroll:true});
 }
 function ladder(){return isTowerT(G.type)?G.tower:G.story}
-function ladderStage(){const L=ladder(),boss=L.i===L.order.length-1;return boss?Math.max(0,STAGES.findIndex(x=>x.id==='popsinside')):L.i%STAGES.length}
+/* ---------- Tour: climb the bill from open-mic nobody to headliner at Pop's ----------
+   Every fighter in the game, each on a stage that suits them. Fixed: the first three fights and the last four.
+   Club and adult-store stages only ever get women (see TOUR_F_ONLY). */
+const TOUR_STAGE={"sexsilette":"club","jules":"velvet","devilette":"inferno","mizzmurda":"bloodvip","tinydoll":"vamprave","ladylola":"clownclub","smokeroxx":"cluballey","jinx":"playhouse","milli":"backroom","klownie":"freakoff","lilith":"redroom","ashley":"campground","triple6":"bonealtar","mystic":"spiritboard","darling":"hallowicked","dabbalette":"growhouse","vanitylette":"mirrors","pumpkin":"gravegate","anthraxx":"jeckel","xtina":"neonpark","minijugg":"gathering","xshaxwnax":"courtyard","psychokandy":"funhouse","eyez":"juggalette","missdelitreats":"summercamp","kandy":"riddlebox","michimurderz":"slayhouse","milo":"hauntedhouse","mischef":"midway","shitkicker":"nu_bigtop","shortea":"tacolot","minezdude":"retrotv","aliengirl":"deadmall","pixie":"ghostcarnival","madcounty":"block","puff":"delray","panduh":"nu_ring","impeny":"skatepark","tdc":"court","specs":"bodega","ranger2":"lookout","key":"aftermath","lion":"mansion","puff2":"carnival","panduh2":"quietstreet","kutty":"lowrider","modert":"soundhouse","krenshaw":"cage","mykill":"killroom","unhappy":"overpass","siintay":"laundromat","azfallen":"slaughter","frodo":"graveyard","beeker":"methlab","bonez":"junkyard","darkone":"dungeon","striff":"trailerpark","pow":"poolbowl","kingnubs":"belltower","hobie":"backwoods","zay":"rooftop","insanityj":"neontunnel","mordemir":"cemetery","purple":"nu_studio","jayspacely":"studio","chuck":"barn","chaz":"bowling","chandler":"crowroof","jason":"lakedock","ged":"warehouse","nate":"riverfront","blindfury":"karate","uncledubb":"oldschool","markbone":"huntspoint","dreywall":"recordstore","nyteshade":"morgue","tat":"garageband","fkg":"deserthwy","amtrak":"platform","hippie":"growbase","meknik":"monsterarena","blessed1":"chapel","emillion":"afterparty","zacpacillo":"court","cartoon":"comicpage","enokh":"nightstreet","trussup":"swamp","bash":"aftermath","bunghole":"theater","midnightinyami":"block","grimee":"nu_bigtop","rathovgod":"gathering","kayspaidz":"smokevan","preach":"seminartent","marshall":"drivein","otice":"cage","zactyrr":"killfm","nicky6":"nightpier","tyjah":"skatepark","1eye":"barnstage","mrgreen":"overpass","smith":"delray","freakyp":"carnival","stabby":"slaughter","tactics":"checkpoint","deadlight":"ritual","blynd":"asylum","juggodevil":"hellpit","dillynatas":"hellpit","oxpimpin":"motelpool","reaper315":"motel","dotz":"funhouse","cfpaul":"bloodswamp","frosty":"killerbasement","joshnaylor":"warehouse","klu":"bodega","kreetur":"foresttrail","maxwicked":"dragonhouse","nukie":"oldmill","odd17y":"attic","poof":"slayhouse","popz":"honkytonk","reup":"mansion","revrust":"church","rook":"garageband","rwk":"deadpath","scopio":"deserthwy","superman":"rooftop","xoreckless":"nightstreet","youngal":"hellpit","zachyedirte":"jeckel","ccolei":"laundromat","strickt9":"quietstreet","lossaint":"block","jgorey":"hauntedhouse","boofboycloutdon":"smokevan","countrettodoh":"deadmall","nkpnatefrog":"bayou","johnboi":"nashville","kiddjewell":"sewer","miketek":"killfm","monday7e":"lowrider","penutt":"trailerclearing","swill":"cabin","waynesavage":"bloodmoon","wickedwayz":"ghostcarnival","xanity":"marsh","highdef":"recordstore","knothead":"graveyard","tragedy":"crowroof","dmikealan":"karate","pj":"gathering","unclecreepy":"neontunnel","saintvengence":"morgue","repatalleon":"moonshine","krabbz":"deadacre","mrgremlyn":"deadwood","chad":"campfire","lilorphic":"nightpier","mrlgll":"platform","roadrunnin":"deserthwy","jpsalm":"logcabin","ek":"bloodswamp","trickster":"jeckel","juffalo":"hexcabin","lazy":"drivein2","tavian":"comicpage","dezlooce":"bonfire"};
+const TOUR_F_ONLY=new Set(["backroom", "bloodvip", "clownclub", "club", "cluballey", "freakoff", "inferno", "playhouse", "redroom", "vamprave", "velvet"]);
+const TOUR_HEAD=[
+  {rank:'Open Mic',st:'conservatory',opp:'bodmon',beat:o=>`Open mic night at the Conservatory. Your name is the last one scrawled on the sign-up sheet. ${o} has run this room for years and doesn't share the mic.`},
+  {rank:'Open Mic',st:'alley',opp:'freekshow',beat:o=>`Word travels fast. ${o} caught your set and wants to know who said you could open for anybody. The alley out back. Now.`},
+  {rank:'Opener',st:'trainyard',opp:'bartwayne',beat:o=>`You're on a real bill now: first slot, doors open. ${o} says that slot was theirs, and wants it settled out at the freight yard.`}];
+const TOUR_TAIL=[
+  {rank:'Featured Act',st:'bjj',opp:'jraw',beat:o=>`The promoter is watching. ${o} trains at Strategic Jiu-Jitsu, and won't hand a featured spot to someone who's never been on the mat.`},
+  {rank:'Co-Headliner',st:'dojo',opp:'infernavexx',beat:o=>`${o} runs the Dojo and holds the co-headliner slot. Win this and there's only one name left above yours.`},
+  {rank:'Co-Headliner',st:'pops',beat:o=>`Show night. The lot at Pop's is packed, and ${o} isn't letting you through the stage door without a fight.`},
+  {rank:'Headliner',st:'popsinside',beat:o=>`Pop's Main Stage. Lights down, crowd up. Beat ${o} and your name goes at the top of the bill.`}];
+const TOUR_BEATS={
+  'Opener':[(o,st)=>`An opener who wins starts getting noticed. ${o} heard your name around town and is waiting at ${st}.`,
+    (o,st)=>`Still near the bottom of the flyer. ${o} wants your slot and picked ${st} to take it.`,
+    (o,st)=>`Somebody booked you twice in one week. ${o} took it personally. Meet at ${st}.`,
+    (o,st)=>`The crowd's starting to chant your name. ${o} doesn't like it one bit. ${st}, tonight.`],
+  'Support Act':[(o,st)=>`Second on the bill. The money's better and so are the people trying to take it. ${o} is next, at ${st}.`,
+    (o,st)=>`Support slot means somebody got bumped. ${o} wants a word about that at ${st}.`,
+    (o,st)=>`Your name's on the posters now. ${o} has been tearing them down all over ${st}.`,
+    (o,st)=>`${o} has held a support slot for years and isn't sliding down for a newcomer. ${st} settles it.`],
+  'Featured Act':[(o,st)=>`The flyers have your name in bigger letters now. ${o} isn't moving down for anybody. ${st}.`,
+    (o,st)=>`Featured acts get the good dressing room. ${o} isn't giving up the key without a fight at ${st}.`,
+    (o,st)=>`Promoters are calling. So is ${o}, and the message is: ${st}, come alone.`,
+    (o,st)=>`One more step up the bill. ${o} is standing on it, at ${st}.`]};
+const TOUR_WOMEN=()=>new Set(CLUB.women);
+function tourStageFor(c,taken){const w=TOUR_WOMEN().has(c.id),sid=id=>STAGES.findIndex(x=>x.id===id);
+  let i=sid(TOUR_STAGE[c.id]);if(i>=0&&(w||!TOUR_F_ONLY.has(STAGES[i].id)))return i;
+  const ok=STAGES.map((x,k)=>k).filter(k=>STAGES[k].full&&(w||!TOUR_F_ONLY.has(STAGES[k].id))&&!/^(pops|popsinside)$/.test(STAGES[k].id));
+  return ok.find(k=>!taken.has(k))??rnd(ok)}
+function tourRank(k,n){const f=n>1?k/(n-1):0;return f<.34?'Opener':f<.67?'Support Act':'Featured Act'}
+function tourBuild(me,saved){
+  const sid=id=>STAGES.findIndex(x=>x.id===id),byId=id=>CHARS.find(c=>c.id===id),fixed=new Set([...TOUR_HEAD,...TOUR_TAIL].map(p=>p.opp).filter(Boolean));
+  const order=[],stages=[],ranks=[],beats=[],taken=new Set();
+  const add=(o,st,rank,beat)=>{order.push(o);stages.push(st);ranks.push(rank);beats.push(beat);taken.add(st)};
+  if(saved){const n=saved.o.length;saved.o.forEach((id,k)=>{const o=byId(id);if(!o)return;const st=sid(saved.s[k]);add(o,st<0?tourStageFor(o,taken):st,saved.r[k],saved.b[k])});
+    return{order,stages,ranks,beats,i:Math.min(saved.i,order.length-1)}}
+  let pool=shuffle(playable().filter(c=>c!==me&&!fixed.has(c.id)));
+  const pickFor=p=>{let o=p.opp&&byId(p.opp);if(!o||o===me)o=pool.shift();return o};
+  TOUR_HEAD.forEach(p=>{const o=pickFor(p);if(o)add(o,sid(p.st),p.rank,p.beat(o.name))});
+  const tail=TOUR_TAIL.map(p=>({p,o:pickFor(p)}));           // the lot and the main stage take two from the pool
+  const mid=pool.splice(0);
+  mid.forEach((o,k)=>{const st=tourStageFor(o,taken),rank=tourRank(k,mid.length),B=TOUR_BEATS[rank];add(o,st,rank,B[k%B.length](o.name,STAGES[st].name))});
+  tail.forEach(({p,o})=>{if(o)add(o,sid(p.st),p.rank,p.beat(o.name))});
+  return{order,stages,ranks,beats,i:0}}
+/* a tour is long, so it's saved after every win; pick the same fighter again to pick up where you left off */
+function tourSave(){const L=G.story;if(!L||!L.ranks)return;S.tour={me:G.pick[0].id,o:L.order.map(c=>c.id),s:L.stages.map(i=>STAGES[i].id),r:L.ranks,b:L.beats,i:L.i};saveS()}
+function tourClear(){if(S.tour){delete S.tour;saveS()}}
+function ladderStage(){const L=ladder(),boss=L.i===L.order.length-1;if(L.stages&&L.stages[L.i]!=null)return L.stages[L.i];return boss?Math.max(0,STAGES.findIndex(x=>x.id==='popsinside')):L.i%STAGES.length}
 function beginFight(){hideOv();G.mode='fight';G.paused=false;pauseBtn.textContent='Pause';try{jbAuto()}catch(e){}}
 function togglePause(){
   if(G.mode!=='fight')return;
@@ -9587,8 +9644,7 @@ function afterPicks(){
     if((G.type==='pvp'||G.type==='features'||G.type==='training'||G.type==='watch')&&G.pick.length<2){showSelect();return}
     if(G.type==='featcpu'&&G.pick.length<2){const pool=playable().filter(x=>x!==c);G.pick.push(rnd(pool))}
     if(G.type==='story'){
-      const pool=shuffle(playable().filter(x=>x!==c));
-      G.story={order:pool,i:0};showLadderCard();return;
+      const sv=S.tour&&S.tour.me===c.id&&S.tour.i>0&&S.tour.i<S.tour.o.length?S.tour:null;G.story=tourBuild(c,sv);if(!sv)tourSave();else G.toast={text:`Picking up your tour at fight ${sv.i+1} of ${sv.o.length}.`,t:0};showLadderCard();return;
     }
     if(G.type==='tower'){if(G.btower)feTowerBuild();else feTowerPick();return}
     if(isTowerT(G.type)){towerSetup();showLadderCard();return}
@@ -9719,7 +9775,7 @@ Object.assign(ACT,{
   ladderfight(){
     const tower=isTowerT(G.type),L=ladder(),opp=L.order[L.i],boss=L.i===L.order.length-1;
     const oc=boss?{...opp,power:opp.power*1.12}:opp;
-    const lvl=tower?Math.min(.95,.45+.07*L.i):Math.min(.92,.35+.14*L.i);
+    const lvl=tower?Math.min(.95,.45+.07*L.i):L.ranks?Math.min(.92,.35+.57*L.i/Math.max(1,L.order.length-1)):Math.min(.92,.35+.14*L.i);
     startMatch(G.pick[0],oc,{ai2:new AI(lvl),stage:ladderStage(),need:tower?1:2});beginFight();
   },
   towerreset(){towerSetup();showLadderCard()},
@@ -9974,11 +10030,12 @@ function showNetMenu(msg){
     <div class="row"><button class="btn red" data-act="nethost">Host 1v1</button><button class="btn red" data-act="net4host">Host 2v2 (4 players)</button><button class="btn" data-act="netjoinform">Join with a code</button><button class="btn" data-act="title">Back</button></div>
     ${lbOn()?`<div class="row lb-name"><label for="lbName">Screen name</label><input id="lbName" maxlength="16" value="${esc(chatName())}" autocomplete="off" spellcheck="false"><button class="btn" data-act="lbname">Save</button></div>
     <div class="row"><button class="btn red" data-act="lbfind">Find Match</button><button class="btn red" data-act="lbrooms">Rooms</button><button class="btn red" data-act="lbtours">Tournaments</button></div>
+    <div class="lb-who"><h4>Online now <span id="lbWhoN"></span></h4><div class="lb-whol" id="lbWho" role="list"><p class="ov-small">Connecting…</p></div></div>
     <label class="lb-pub"><input type="checkbox" id="lbPub"${S.roomPublic===false?'':' checked'}> Show rooms I host in the room list</label>
-    <p class="ov-small" id="lbCount">Connecting to the lobby…</p>`:''}
+    <p class="ov-small" id="lbCount">Connecting to the lobby…</p><p class="ov-small" id="lbNote" aria-live="polite"></p>`:''}
     <div class="row" id="netJoinRow" hidden><input id="netCode" class="netcode" maxlength="5" autocomplete="off" spellcheck="false" placeholder="CODE" aria-label="Room code"><button class="btn red" data-act="netjoin">Join</button></div>
     <p class="ov-p" id="netStatus" aria-live="polite">${msg||''}</p>`);
-  if(lbOn()){lbView('menu');if(!LB.replaced)lbConnect();lbRedraw(LB.replaced?'The lobby is open in another tab. Press Find Match or Tournaments to use it here.':null)}
+  if(lbOn()){lbView('menu');if(!LB.replaced)lbConnect();lbWhoDraw();lbRedraw(LB.replaced?'The lobby is open in another tab. Press Find Match or Tournaments to use it here.':null)}
 }
 function showNetLobby(){
   if(NET.lobby){showOv(`<h2 class="ov-h">${NET.lobby.kind==='tour'?esc(NET.lobby.tname||'Tournament'):'Quick match'}</h2><p class="ov-p">vs ${esc(NET.lobby.opp||'')}</p><p class="ov-p" id="netStatus" aria-live="polite">Connecting…</p><div class="row"><button class="btn" data-act="title">Cancel</button></div>`);return}
@@ -10269,6 +10326,21 @@ function lbRooms(){lbView('rooms');LB.want=true;LB.note='';
     <p class="ov-small" id="lbNote" aria-live="polite"></p>
     <div class="row"><button class="btn red" data-act="nethost">Host 1v1</button><button class="btn red" data-act="net4host">Host 2v2</button><button class="btn" data-act="lbback">Back</button></div>`);
   lbRoomsDraw();lbRedraw()}
+/* everyone online, with a Challenge button to ask a specific player for a fight */
+function lbWhoDraw(){const el=document.getElementById('lbWho');if(!el)return;const P=((LB.rooms||{}).people||[]).slice();
+  const lab={menus:'in menus',hosting:'hosting a room',fighting:'fighting',searching:'searching',playing:'playing',busy:'busy'};
+  P.sort((x,y)=>(x.id===LB.me?-1:y.id===LB.me?1:0)||((x.st==='menus'||x.st==='hosting')?0:1)-((y.st==='menus'||y.st==='hosting')?0:1)||x.name.localeCompare(y.name));
+  const n=document.getElementById('lbWhoN');if(n)n.textContent=LB.ok?`(${P.length})`:'';
+  el.innerHTML=P.length?P.map(p=>{const me=p.id===LB.me,can=!me&&(p.st==='menus'||p.st==='hosting'),out=LB.out&&LB.out.to===p.id;
+    return`<div class="lb-wr${me?' me':''}" role="listitem"><b>${esc(p.name)}${me?' (you)':''}</b><span class="lb-ws ${p.st}">${lab[p.st]||''}</span>${me?'<span></span>':
+      out?`<button class="btn sm" data-act="lbuninv">Cancel</button>`:`<button class="btn sm${can?' red':''}" data-act="lbinv" data-id="${esc(p.id)}"${can&&!LB.out?'':' disabled'}>Challenge</button>`}</div>`}).join('')
+    :`<p class="ov-small">${LB.ok?'Nobody else is online right now.':'Connecting…'}</p>`}
+/* a challenge arrives: a small box over whatever screen is up, so nothing gets interrupted */
+function lbInvShow(m){let d=document.getElementById('lbInv');if(!d){d=document.createElement('div');d.id='lbInv';d.className='lb-inv';d.setAttribute('role','alertdialog');frameEl.appendChild(d);
+    d.addEventListener('pointerdown',e=>e.stopPropagation());d.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;e.stopPropagation();const f=ACT[b.dataset.act];if(f)f(b.dataset)})}
+  d.hidden=false;d.innerHTML=`<p><b>${esc(m.name)}</b> wants to fight you!</p><div class="row"><button class="btn red" data-act="lbinvyes" data-from="${esc(m.from)}">Accept</button><button class="btn" data-act="lbinvno" data-from="${esc(m.from)}">Decline</button></div><div class="lb-invbar"></div>`;
+  clearTimeout(LB.invT);LB.invT=setTimeout(()=>{lbInvHide();lbSend({t:'answer',from:m.from,yes:false})},28000);try{SFX.navtick&&SFX.navtick()}catch(e){}}
+function lbInvHide(){clearTimeout(LB.invT);const d=document.getElementById('lbInv');if(d)d.hidden=true}
 function lbRoomsDraw(){const el=document.getElementById('lbRoomList'),pe=document.getElementById('lbPeople');if(!el)return;const R=LB.rooms||{rooms:[],people:[]};
   const st={open:'Waiting',full:'Full',fight:'Fighting'};
   el.innerHTML=R.rooms.length?R.rooms.map(r=>`<div class="lb-row lb-room"><b>${esc(r.host)}</b><span>${r.kind}</span><span>${r.n}/${r.max}</span><span class="lb-st ${r.st==='open'?'open':'live'}">${st[r.st]||''}</span>
@@ -10292,12 +10364,17 @@ function lbClose(){LB.want=false;LB.quick=false;LB.view='';if(LB.ws){const w=LB.
 const lbBusy=()=>!!(NET.room||N4.room);
 function lbMsg(m){
   if(m.t==='n'){LB.online=m.online;lbLive();return}
-  if(m.t==='rooms'){LB.rooms=m;LB.online=m.online;lbLive();if(LB.view==='rooms'){lbRoomsDraw();lbRedraw()}return}
+  if(m.t==='rooms'){LB.rooms=m;LB.online=m.online;lbLive();if(LB.view==='rooms'){lbRoomsDraw();lbRedraw()}if(LB.view==='menu')lbWhoDraw();return}
+  if(m.t==='invite'){if(lbBusy()||G.mode==='fight'){lbSend({t:'answer',from:m.from,yes:false});return}lbInvShow(m);return}
+  if(m.t==='invgone'){lbInvHide();return}
+  if(m.t==='invsent'){LB.out={to:m.to,name:m.name};LB.note=`Waiting for ${m.name} to answer…`;lbWhoDraw();lbRedraw();return}
+  if(m.t==='invno'){LB.out=null;LB.note=m.late?'Your challenge ran out. Try again or pick someone else.':m.gone?`${m.name} left.`:`${m.name} said no this time.`;lbWhoDraw();lbRedraw();return}
+  if(m.t==='invfail'){LB.out=null;LB.note=m.m;lbWhoDraw();lbRedraw();return}
   if(m.t==='named'){if(m.err){LB.note=m.err;const i=document.getElementById('lbName');if(i)i.value=m.name}else{S.chatName=m.name;saveS();LB.note='Saved. You’re “'+m.name+'”.'}lbRedraw();return}
   if(m.t==='welcome'||m.t==='lobby'){if(m.t==='welcome'){LB.ok=true;LB.me=m.me||'';LB.roomKey=null;if(m.name&&m.name!==S.chatName){S.chatName=m.name;saveS();const i=document.getElementById('lbName');if(i)i.value=m.name}if(LB.quick)lbSend({t:'find'})}LB.online=m.online;LB.queued=m.queued;LB.tours=m.tours||[];lbLive();lbRedraw();return}
   if(m.t==='searching'){if(NET.lobby&&NET.lobby.kind==='quick'&&NET.room){netLeave();G.type='online'}LB.quick=true;LB.note=m.note||'';if(LB.view==='find'||LB.view==='found')lbFind();return}
-  if(m.t==='found'){lbView('found');showOv(`<h2 class="ov-h">Opponent found</h2><p class="ov-p">${esc(m.opp)} is setting up the room…</p><div class="row"><button class="btn" data-act="lbcancel">Cancel</button></div>`);return}
-  if(m.t==='match'){LB.quick=false;lbView('');netOpen(m.role,m.code,{kind:'quick',code:m.code,opp:m.opp});return}
+  if(m.t==='found'){LB.out=null;lbInvHide();lbView('found');showOv(`<h2 class="ov-h">Opponent found</h2><p class="ov-p">${esc(m.opp)} is setting up the room…</p><div class="row"><button class="btn" data-act="lbcancel">Cancel</button></div>`);return}
+  if(m.t==='match'){LB.quick=false;LB.out=null;lbInvHide();lbView('');netOpen(m.role,m.code,{kind:'quick',code:m.code,opp:m.opp});return}
   if(m.t==='idle'){LB.quick=false;return}
   if(m.t==='oppgone'){if(NET.lobby&&NET.lobby.kind==='quick'){netLeave();G.type='online'}LB.note='Your opponent left before the fight. Searching again…';lbSend({t:'find'});lbFind();return}
   if(m.t==='tour'){if(!LB.tour||LB.tour.id===m.tour.id||LB.view!=='tour')LB.tour=m.tour;if(LB.view==='tour'&&LB.tour.id===m.tour.id)lbTourDraw();return}
@@ -10372,6 +10449,10 @@ Object.assign(ACT,{
   lbtours(){LB.replaced=false;LB.note='';lbConnect();lbTours()},
   lbback(){showNetMenu()},
   lbrooms(){LB.replaced=false;lbConnect();lbRooms()},
+  lbinv(d){if(LB.out)return;LB.note='';lbSend({t:'invite',to:d.id})},
+  lbuninv(){lbSend({t:'uninvite'});LB.out=null;LB.note='Challenge cancelled.';lbWhoDraw();lbRedraw()},
+  lbinvyes(d){lbInvHide();lbSend({t:'answer',from:d.from,yes:true})},
+  lbinvno(d){lbInvHide();lbSend({t:'answer',from:d.from,yes:false})},
   lbrjoin(d){const c=String(d.code||'').toUpperCase();if(!c)return;lbView('');if(c.length===5)net4Open('guest',c);else netOpen('guest',c)},
   lbname(){const i=document.getElementById('lbName');const n=chatClean(String(i&&i.value||'').trim()).slice(0,16);if(n.length<2){LB.note='Pick a name with at least 2 letters.';lbRedraw();return}
     if(LB.ok)lbSend({t:'name',name:n});else{S.chatName=n;saveS();LB.note='Saved.';lbRedraw()}},
@@ -11807,7 +11888,7 @@ function feAttract(){
   G.mode='title';ensureDemo();let k=0;
   const P=playable();
   const cards=()=>{const c=rnd(P);return[
-    {html:`<div class="fe-acard fe-story"><span class="chip">Rust City · 3:12 AM</span><h2>The Black Vinyl burned at midnight.</h2><p>The last studio in Rust City. Every crew on the block says it wasn't them. It's raining. It's always raining. Somebody's lying, and the only way to find out is to fight every one of them.</p></div>`},
+    {html:`<div class="fe-acard fe-story"><span class="chip">Rust City · Open mic night</span><h2>Everybody wants the headline slot.</h2><p>Pop's is booking one act to close the biggest show Rust City has ever seen. You're nobody yet, the last name on the open-mic list at the Conservatory. Every name above yours on the bill is a fight. Climb it.</p></div>`},
     {html:`<div class="fe-acard fe-recs"><span class="chip">Hall of Records</span><h2>Who climbed highest</h2>${recTable()}</div>`},
     {demo:true},
   ]};
@@ -11839,7 +11920,7 @@ function recTable(){
 /* ---------- main menu: categories down the left, modes across ---------- */
 const FE_CATS=()=>[
   {id:'campaign',name:'Campaign',modes:[
-    {id:'story',name:'Tour',glyph:'☾',desc:'Fight every fighter in Rust City to find who burned the Black Vinyl.'},
+    {id:'story',name:'Tour',glyph:'☾',desc:'Start at the bottom of the open-mic list and fight your way up the bill to headline Pop\'s Main Stage.'},
     {id:'tower',name:'Book a Slot',glyph:'♜',desc:'Pick a tower of 10, 15 or 20 floors. One round a floor. Lose once and you start over.'},
     {id:'btower',name:'Throw an Event',glyph:'♖',desc:'Pick your fighter, then stack up to 30 opponents in the order you want to face them. One round a floor.'},
     {id:'tourney',name:'Battle of the Bands',glyph:'♚',desc:'Pick 16 fighters and build your own bracket. Play your fighter’s matches, watch or skip the rest.'}]},
@@ -12135,10 +12216,10 @@ function showLadderCard(){feLadder({})}
 function feLadder({climb=false}){
   const isTower=isTowerT(G.type),L=ladder(),opp=L.order[L.i],boss=L.i===L.order.length-1;
   G.mode='story';
-  chEl.textContent=isTower?`Rust City · Tower ${L.i+1}/${L.order.length}`:`Rust City · Story ${L.i+1}/${L.order.length}`;
-  const label=isTower?(boss?'Top floor':'Floor '+(L.i+1)+' of '+L.order.length):(boss?'Final fight':'Fight '+(L.i+1)+' of '+L.order.length);
+  chEl.textContent=isTower?`Rust City · Tower ${L.i+1}/${L.order.length}`:`Rust City · Tour ${L.i+1}/${L.order.length}`;
+  const label=isTower?(boss?'Top floor':'Floor '+(L.i+1)+' of '+L.order.length):(boss?'The headline show':'Fight '+(L.i+1)+' of '+L.order.length)+(L.ranks?' · '+L.ranks[L.i]:'');
   const quote=boss&&opp.bossLine&&G.type!=='tower'?opp.bossLine:opp.line;
-  const intro=!isTower&&L.i===0?'The Black Vinyl burned at midnight. Every fighter in Rust City stands between you and whoever lit the match.':isTower&&L.i===0?'One round per floor. Lose once and you start over.':'';
+  const intro=!isTower&&L.beats?L.beats[L.i]:!isTower&&L.i===0?'Every name above yours on the bill is a fight.':isTower&&L.i===0?'One round per floor. Lose once and you start over.':'';
   feShow(`<div class="fe fe-lad">${feEmbers(14)}
       <div class="fe-ltower"><div class="fe-lcol" id="lcol">${L.order.map((o,i)=>`<div class="fe-rung${i<L.i?' done':''}${i===L.i?' now':''}${i===L.order.length-1?' top':''}" data-r="${i}"><span class="fl">${i+1}</span><div class="pt" data-o="${i}"></div></div>`).reverse().join('')}</div></div>
       <div class="fe-linfo"><span class="chip">${label} · ${esc(STAGES[ladderStage()].name)}</span><h2 class="fe-h">${esc(opp.name)}</h2><p class="fe-lt">${esc(opp.title||'')}</p>
@@ -12152,7 +12233,7 @@ function feLadder({climb=false}){
     const off=r.offsetTop+r.offsetHeight/2-wrap.clientHeight/2;col.style.transition=anim?'transform .9s cubic-bezier(.3,.1,.2,1)':'none';col.style.transform=`translateY(${-Math.max(0,off)}px)`};
   requestAnimationFrame(()=>{if(climb&&L.i>0){place(L.i-1,false);requestAnimationFrame(()=>feLater(()=>{place(L.i,true);SFX.slam()},250))}else place(L.i,false)});
   const fight=()=>{SFX.navok();feVS({c1:G.pick[0],c2:opp,stage:ladderStage(),go:()=>ACT.ladderfight()})};
-  const quit=()=>feConfirm('Quit this climb? Your progress is lost.',()=>feMain());
+  const quit=()=>feConfirm(isTower?'Quit this climb? Your progress is lost.':'Leave the tour? Pick the same fighter in Tour later to carry on from this fight.',()=>feMain());
   document.getElementById('lFight').onclick=fight;document.getElementById('lQuit').onclick=quit;
   FE.cur={id:'ladder',input(m){if(m.a==='ok'){const f=document.activeElement;if(f&&f.id==='lQuit')quit();else fight()}else if(m.a==='back'){SFX.navback();quit()}else feNav(m);return true}};
   document.getElementById('lFight').focus({preventScroll:true});
@@ -12202,22 +12283,22 @@ function endMatch(w){
   const winner=w===0?G.c1:G.c2,loser=w===0?G.c2:G.c1;
   if(G.type==='story'||isTowerT(G.type)){
     const L=ladder();
-    if(w===0){L.i++;
-      if(L.i>=L.order.length){SFX.bell();
+    if(w===0){L.i++;if(G.type==='story')tourSave();
+      if(L.i>=L.order.length){SFX.bell();if(G.type==='story')tourClear();
         const unlocks=[],earn=k=>{if(grantUnlock(k))CHARS.filter(c=>c.unlock===k).forEach(c=>unlocks.push(c))};
         if(G.type==='tower'&&G.btower){const n=L.order.length;if(!REC.btower||n>=REC.btower.floors){REC.btower={name:G.c1.name,floors:n};saveRec()}if(n>=10)earn('tower');if(n>=20)earn('legend')}
         else if(G.type==='tower'){const n=L.order.length;REC.tower=REC.tower||{};REC.tower[n]={name:G.c1.name,floors:n};saveRec();
           if(n>=10)earn('tower');if(n>=20)earn('legend')}
         if(G.type==='story'){REC.story=(REC.story||0)+1;saveRec();earn('story')}
         const unlock=unlocks[0]||'';
-        const head=G.type==='tower'?(G.btower?'Top of your tower':'Top of the tower'):'The rain stops';
-        const body=G.type==='tower'?`${G.c1.name} cleared all ${L.order.length} floors without losing once.`:`${G.c1.name} found who burned the Black Vinyl. For one night, Rust City gets its music back.`;
+        const head=G.type==='tower'?(G.btower?'Top of your tower':'Top of the tower'):'Headliner';
+        const body=G.type==='tower'?`${G.c1.name} cleared all ${L.order.length} floors without losing once.`:`${G.c1.name} closed the show on Pop's Main Stage. From the bottom of the open-mic list to the top of the bill, Rust City knows the name now.`;
         feShow(`<div class="fe fe-end">${feEmbers(40)}<div class="fe-endart" id="endArt"></div><div class="fe-endtx"><span class="chip">Ending</span><h2 class="fe-h">${head}</h2><p class="fe-lq">${esc(body)}</p>
           ${unlock?`<div class="unlock"><div id="unlockArt"></div><p class="ov-p"><span class="chip">New fighter unlocked</span><br><b>${esc(unlocks.map(c=>c.name).join(' and '))}</b> ${unlocks.length>1?'join':'joins'} the roster.</p></div>`:''}
           <div class="row"><button class="btn red" data-act="mode" data-m="${G.type}">Again</button><button class="btn" data-back data-act="title">Main menu</button></div></div></div>`);
         const o=liveCanvas(G.c1,false);o.pose='win';o.poseT=1e9;document.getElementById('endArt').appendChild(o.cv);
         if(unlock){const ua=document.getElementById('unlockArt');unlocks.forEach(c=>ua.appendChild(portrait(c)))}
-        say(G.type==='story'?'The rain stops.':G.c1.name+'. Legend.');
+        say(G.type==='story'?G.c1.name+'. Headliner.':G.c1.name+'. Legend.');
       }else feLadder({climb:true});
     }else feContinue();
     return;

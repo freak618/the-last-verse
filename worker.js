@@ -5,7 +5,8 @@
 // Fights themselves never pass through here: the lobby hands both players a room code and the
 // game connects them the usual way.
 
-const BUILD = 'lobby-2';
+const BUILD = 'lobby-3';
+const INV_WAIT = 30000;         // a challenge expires after this long
 const MAX_MSG = 2048;            // ignore anything bigger from a client
 const HOST_WAIT = 25000;         // a matched host has this long to open its room
 const T_SIZES = [4, 8, 16];
@@ -73,10 +74,13 @@ export class Lobby {
       case 'tfail': changed = await this.tFail(ws, a, m); break;
       case 'count': this.send(ws, this.summary()); break;
       case 'view': a.v = ['menu', 'find', 'tours', 'tour', 'title', 'rooms'].includes(m.v) ? m.v : ''; this.setAtt(ws, a);
-        if (a.v === 'title') this.sendCount(ws, true); else if (a.v === 'rooms') this.send(ws, this.roomsMsg()); else if (a.v) this.send(ws, this.summary());
+        if (a.v === 'title') this.sendCount(ws, true); else if (a.v === 'rooms') this.send(ws, this.roomsMsg()); else if (a.v) { this.send(ws, this.summary()); if (a.v === 'menu') this.send(ws, this.roomsMsg()); }
         changed = true; break;
       case 'name': changed = this.rename(ws, a, m.name); break;
       case 'room': changed = this.setRoom(ws, a, m.room); break;
+      case 'invite': changed = this.invite(ws, a, String(m.to || '')); break;
+      case 'uninvite': changed = this.uninvite(ws, a); break;
+      case 'answer': changed = this.answer(ws, a, String(m.from || ''), !!m.yes); break;
     }
     if (changed) this.broadcast();
   }
@@ -92,8 +96,9 @@ export class Lobby {
   }
   async gone(ws) {
     const a = this.att(ws); if (!a.pid) return;
-    this.release(ws, a);
-    const pid = a.pid; a.q = 0; a.pm = null; a.pid = ''; a.room = null; this.setAtt(ws, a);
+    this.release(ws, a); if (a.out) this.uninvite(ws, a);
+    if (a.inv) { const o = this.byPid(a.inv.from); if (o) { const c = this.att(o); if (c.out && c.out.to === a.pid) { c.out = null; this.setAtt(o, c); this.send(o, { t: 'invno', name: a.name, gone: 1 }); } } }
+    const pid = a.pid; a.q = 0; a.pm = null; a.pid = ''; a.room = null; a.inv = null; a.out = null; this.setAtt(ws, a);
     // note when a tournament player dropped, so a no-show can be forfeited later even after the lobby slept
     let dirty = false, now = Date.now();
     for (const t of Object.values(this.T)) { if (t.state !== 'live' || !t.players.some(p => p.pid === pid)) continue;
@@ -142,7 +147,7 @@ export class Lobby {
     const rooms = [], people = []; let online = 0;
     for (const a of this.cache().values()) { if (!a.pid) continue; online++;
       if (a.room) rooms.push({ ...a.room, host: a.name });
-      if (people.length < 150) people.push({ name: a.name, st: a.room ? (a.room.st === 'fight' ? 'fighting' : 'hosting') : a.q || a.pm ? 'searching' : a.v === '' ? 'playing' : 'menus' }); }
+      if (people.length < 150) people.push({ id: a.pid, name: a.name, st: a.pm || a.inv || a.out ? 'busy' : a.room ? (a.room.st === 'fight' ? 'fighting' : 'hosting') : a.q || a.pm ? 'searching' : a.v === '' ? 'playing' : 'menus' }); }
     rooms.sort((x, y) => (x.st === 'open' ? 0 : 1) - (y.st === 'open' ? 0 : 1) || x.since - y.since);
     people.sort((x, y) => x.name.localeCompare(y.name));
     return { t: 'rooms', online, rooms: rooms.slice(0, 100), people };
@@ -153,6 +158,41 @@ export class Lobby {
     this.sentN = this.sentN || new Map(); const last = this.sentN.get(ws);
     if (!now && last && (last.n === online || Date.now() - last.t < 12000)) return false;
     this.sentN.set(ws, { n: online, t: Date.now() }); this.send(ws, { t: 'n', online }); return true;
+  }
+
+  // ---- challenges: pick a player from the online list and ask them to fight ----
+  invite(ws, a, to) {
+    const now = Date.now();
+    if (a.pm || a.out) { this.send(ws, { t: 'invfail', m: 'You already have a challenge going.' }); return false; }
+    const o = this.byPid(to); if (!o || o === ws) { this.send(ws, { t: 'invfail', m: 'That player isn’t online any more.' }); return false; }
+    const b = this.att(o);
+    if (b.pm || (b.inv && now - b.inv.at < INV_WAIT) || b.out || !b.v) { this.send(ws, { t: 'invfail', m: `${b.name} is busy right now. Try again in a minute.` }); return false; }
+    a.out = { to, at: now }; a.q = 0; this.setAtt(ws, a);
+    b.inv = { from: a.pid, name: a.name, at: now }; this.setAtt(o, b);
+    this.send(o, { t: 'invite', from: a.pid, name: a.name });
+    this.send(ws, { t: 'invsent', to, name: b.name });
+    return true;
+  }
+  uninvite(ws, a) {
+    if (!a.out) return false; const o = this.byPid(a.out.to);
+    if (o) { const b = this.att(o); if (b.inv && b.inv.from === a.pid) { b.inv = null; this.setAtt(o, b); this.send(o, { t: 'invgone', from: a.pid }); } }
+    a.out = null; this.setAtt(ws, a); return true;
+  }
+  answer(ws, b, from, yes) {
+    const now = Date.now(), inv = b.inv; b.inv = null; this.setAtt(ws, b);
+    const o = this.byPid(from), a = o && this.att(o);
+    if (!inv || inv.from !== from || !o || !a.out || a.out.to !== b.pid || now - inv.at > INV_WAIT) {
+      if (yes) this.send(ws, { t: 'invfail', m: 'That challenge ran out.' }); return true; }
+    a.out = null;
+    if (!yes) { this.setAtt(o, a); this.send(o, { t: 'invno', name: b.name }); return true; }
+    // same hand-off as a random match: the challenger hosts, the other joins once the room is open
+    const code = code6('Q'), at = Date.now();
+    a.q = 0; a.pm = { code, role: 'host', oppPid: b.pid, opp: b.name, at };
+    b.q = 0; b.pm = { code, role: 'guest', oppPid: a.pid, opp: a.name, at, wait: 1 };
+    this.setAtt(o, a); this.setAtt(ws, b);
+    this.send(o, { t: 'match', code, role: 'host', opp: b.name });
+    this.send(ws, { t: 'found', opp: a.name });
+    return true;
   }
 
   // ---- random matchmaking ----
@@ -192,6 +232,7 @@ export class Lobby {
   async expire() {
     const now = Date.now(); if (now - (this.lastExp || 0) < 5000) return false; this.lastExp = now;
     for (const [ws, a0] of this.cache()) { const a = { ...a0 }; if (a.pm && a.pm.role === 'host' && now - a.pm.at > HOST_WAIT) this.hostFail(ws, a, a.pm.code); }
+    for (const [ws, a0] of this.cache()) { if (a0.out && now - a0.out.at > INV_WAIT) { const a = { ...a0 }; this.uninvite(ws, a); this.send(ws, { t: 'invno', name: '', late: 1 }); } }
     let dirty = this.tidy(), changed = dirty;
     for (const t of Object.values(this.T)) { if (t.state !== 'live') continue; let moved = false;
       t.rounds.forEach(R => R.forEach(x => { if (x.st !== 'host' && x.st !== 'play') return;
@@ -220,7 +261,7 @@ export class Lobby {
     // main-menu viewers get just the count, a few at a time; the room list goes to whoever is looking at it
     const now0 = Date.now();
     { let sent = 0; for (const [ws, a] of this.cache()) { if (sent >= 40) break; if (a.pid && a.v === 'title' && this.sendCount(ws)) sent++; } }
-    { const R = []; for (const [ws, a] of this.cache()) if (a.pid && a.v === 'rooms') R.push(ws);
+    { const R = []; for (const [ws, a] of this.cache()) if (a.pid && (a.v === 'rooms' || a.v === 'menu')) R.push(ws);
       if (R.length && (force || R.length <= 40 || now0 - (this.lastR || 0) > 1500)) { const str = JSON.stringify(this.roomsMsg()); if (str !== this.lastRs || now0 - (this.lastR || 0) > 15000) { this.lastR = now0; this.lastRs = str; for (const ws of R) this.send(ws, str); } } }
     // players looking at the other lobby screens get the counts and tournaments; players mid-fight don't need them
     const L = []; for (const [ws, a] of this.cache()) if (a.pid && a.v && a.v !== 'title' && a.v !== 'rooms') L.push(ws);
