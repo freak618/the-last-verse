@@ -2461,7 +2461,7 @@ const SFX={hitPunch:()=>SFX.hit(),hitKick:()=>SFX.hit(),clink:()=>{tone(2600,190
   ultra:()=>{tone(60,30,.9,'sawtooth',.16);tone(880,440,.5,'sine',.06,.05);noise(.6,.2,600)},assist:()=>{tone(300,600,.15,'triangle',.07);noise(.15,.1,2500,'bandpass')},
   ko:()=>{tone(160,30,1,'sawtooth',.14);noise(.9,.25,500)},fin:()=>{tone(55,40,1.2,'sawtooth',.14);tone(220,218,1.4,'sine',.1,.05)},
   boom:()=>{noise(1.4,.5,350);tone(70,25,.9,'square',.2)},select:()=>tone(330,330,.08,'triangle',.06),
-  bell:()=>{tone(196,195,1.6,'sine',.16);tone(392,390,1.2,'sine',.05);tone(587,585,.9,'sine',.03)},
+  bell:()=>{},
   thunderIn:()=>{if(!AC)return;noise(2.8,.3,170,'lowpass',0,1.3);noise(.6,.07,520,'lowpass',.04,2)},
   thunder:()=>{if(!AC||STAGES[G.stage].indoor)return;noise(2.6,.45,260,'lowpass',0,1.5);noise(.4,.2,900,'lowpass',.05,2)},
   crash:()=>{noise(.35,.35,1800,'bandpass',0,1.5);tone(220,60,.25,'square',.08);noise(.6,.15,400,'lowpass',.05)},
@@ -4877,11 +4877,11 @@ Object.assign(ALIVE_FX,{
       const gr=g.createRadialGradient(X(x0+w/2),Y(y0+hh/2),Math.min(w,hh)*.3*k,X(x0+w/2),Y(y0+hh/2),Math.max(w,hh)*.75*k);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,.45)');g.fillStyle=gr;g.fillRect(X(x0),Y(y0),w*k,hh*k);g.restore();
       g.globalCompositeOperation='lighter';const fl=.75+.25*Math.random();glow(g,X(x0+w/2),Y(y0+hh/2),Math.max(w,hh)*(o.spill||1.1)*k,bars?'200,200,255':'190,200,230',(o.ga||.12)*fl);g.globalCompositeOperation='source-over'});
     g.restore()},
-  // a hanging bell on its own layer: it sways on its yoke in the wind, a hard hit nearby swings it harder and it tolls
+  // a hanging bell on its own layer: it sways on its yoke in the wind and a hard hit nearby swings it harder (silently)
   bellswing(g,rc,t,o){const B=STIMG[o.layer],P=STIMG[o.plate];if(!B||!B.ok)return;const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k,[px,py]=o.at,[hx,hy]=o.pivot,step=Math.max(0,Math.min(4,t-(o._t??t)));o._t=t;if(!o._s)o._s={a:0,v:0};const s=o._s;
     if(P&&P.ok)g.drawImage(P,X(px),Y(py),P.width*k,P.height*k);
     for(let i=0;i<step;i++){s.v+=-.0016*Math.sin(s.a)-.006*s.v+Math.sin(t*.008)*.00006;s.a+=s.v}
-    for(const ht of MEATFX.hits.splice(0)){const d=(ht.x-rc.x)/k-hx;if(Math.abs(d)<600){s.v+=(ht.heavy?.012:.004)*(d<0?1:-1);if(ht.heavy&&SFX.bell)try{SFX.bell()}catch(e){}}}
+    for(const ht of MEATFX.hits.splice(0)){const d=(ht.x-rc.x)/k-hx;if(Math.abs(d)<600){s.v+=(ht.heavy?.012:.004)*(d<0?1:-1);}}
     g.save();g.translate(X(hx),Y(hy));g.rotate(s.a);g.drawImage(B,X(px)-X(hx),Y(py)-Y(hy),B.width*k,B.height*k);g.restore()},
   // the lab: liquid bubbles and churns in the flasks over blue burner flames, coloured vapour curls up the glass and drifts
   // across the ceiling, drops fall from the tubing, and the bare bulb swings on its wire and buzzes
@@ -7056,7 +7056,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='11-30 b30';
+const PADSEEN={};const BUILD='11-30 b31';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
@@ -8195,7 +8195,7 @@ function startRound(){
   else G.banner={text:G.round>=3&&G.wins[0]===G.need-1&&G.wins[1]===G.need-1?'Final Round':'Round '+G.round,t:0};
   if(G.ai1)G.ai1.timer=0;if(G.ai2)G.ai2.timer=0;
   if(rainGain&&!realRain)rainGain.gain.value=STAGES[G.stage].indoor||STAGES[G.stage].dry?.0008:.005;
-  sfx('bell');crowdEvent('round',0,0);
+  crowdEvent('round',0,0);
 }
 function afterRound(){
   if(G.demo){startDemo();return}
@@ -8273,7 +8273,7 @@ function update(){
   if(G.lock>0){G.lock--;if(G.lock===0&&!G.demo)G.banner={text:'Fight',t:0}}
   if(!G.roundEnd&&G.lock===0&&G.type!=='training'&&!G.noTimer){
     G.timer--;
-    if(G.timer<=0){G.timer=0;const a=teamHealth(0),b=teamHealth(1);const w=a===b?null:(a>b?G.f1:G.f2);G.roundEnd={t:0,winner:w,text:'Time'};if(w)G.wins[w===G.f1?0:1]++;sfx('bell')}
+    if(G.timer<=0){G.timer=0;const a=teamHealth(0),b=teamHealth(1);const w=a===b?null:(a>b?G.f1:G.f2);G.roundEnd={t:0,winner:w,text:'Time'};if(w)G.wins[w===G.f1?0:1]++}
   }
   if(G.roundEnd){G.roundEnd.t++;if(G.roundEnd.t>(G.demo?120:G.type==='training'?100:170))afterRound()}
 }
