@@ -7138,7 +7138,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='11-30 b40';
+const PADSEEN={};const BUILD='11-30 b41';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
@@ -9430,7 +9430,7 @@ function ladder(){return isTowerT(G.type)?G.tower:G.story}
 /* ---------- Tour: climb the bill from open-mic nobody to headliner at Pop's ----------
    Every fighter in the game, each on a stage that suits them. Fixed: the first three fights and the last four.
    Club and adult-store stages only ever get women (see TOUR_F_ONLY). */
-const TOUR_STAGE={"sexsilette":"club","jules":"velvet","devilette":"inferno","mizzmurda":"bloodvip","tinydoll":"vamprave","ladylola":"clownclub","smokeroxx":"cluballey","jinx":"playhouse","milli":"backroom","klownie":"freakoff","lilith":"redroom","ashley":"campground","triple6":"bonealtar","mystic":"spiritboard","darling":"hallowicked","dabbalette":"growhouse","vanitylette":"mirrors","pumpkin":"gravegate","anthraxx":"jeckel","xtina":"neonpark","minijugg":"gathering","xshaxwnax":"courtyard","psychokandy":"funhouse","eyez":"juggalette","missdelitreats":"summercamp","kandy":"riddlebox","michimurderz":"slayhouse","milo":"hauntedhouse","mischef":"midway","shitkicker":"nu_bigtop","shortea":"tacolot","minezdude":"retrotv","aliengirl":"deadmall","pixie":"ghostcarnival","madcounty":"block","puff":"delray","panduh":"nu_ring","impeny":"skatepark","tdc":"court","specs":"bodega","ranger2":"lookout","key":"aftermath","lion":"mansion","puff2":"carnival","panduh2":"quietstreet","kutty":"lowrider","modert":"soundhouse","krenshaw":"cage","mykill":"killroom","unhappy":"overpass","siintay":"laundromat","azfallen":"slaughter","frodo":"graveyard","beeker":"methlab","bonez":"junkyard","darkone":"dungeon","striff":"trailerpark","pow":"poolbowl","kingnubs":"belltower","hobie":"backwoods","zay":"rooftop","insanityj":"neontunnel","mordemir":"cemetery","purple":"nu_studio","jayspacely":"studio","chuck":"barn","chaz":"bowling","chandler":"crowroof","jason":"lakedock","ged":"warehouse","nate":"riverfront","blindfury":"karate","uncledubb":"oldschool","markbone":"huntspoint","dreywall":"recordstore","nyteshade":"morgue","tat":"garageband","fkg":"deserthwy","amtrak":"platform","hippie":"growbase","meknik":"monsterarena","blessed1":"chapel","emillion":"afterparty","zacpacillo":"court","cartoon":"comicpage","enokh":"nightstreet","trussup":"swamp","bash":"aftermath","bunghole":"theater","midnightinyami":"block","grimee":"nu_bigtop","rathovgod":"gathering","kayspaidz":"smokevan","preach":"seminartent","marshall":"drivein","otice":"cage","zactyrr":"killfm","nicky6":"nightpier","tyjah":"skatepark","1eye":"barnstage","mrgreen":"overpass","smith":"delray","freakyp":"carnival","stabby":"slaughter","tactics":"checkpoint","deadlight":"ritual","blynd":"asylum","juggodevil":"hellpit","dillynatas":"hellpit","oxpimpin":"motelpool","reaper315":"motel","dotz":"funhouse","cfpaul":"bloodswamp","frosty":"killerbasement","joshnaylor":"warehouse","klu":"bodega","kreetur":"foresttrail","maxwicked":"dragonhouse","nukie":"oldmill","odd17y":"attic","poof":"slayhouse","popz":"honkytonk","reup":"mansion","revrust":"church","rook":"garageband","rwk":"deadpath","scopio":"deserthwy","superman":"rooftop","xoreckless":"nightstreet","youngal":"hellpit","zachyedirte":"jeckel","ccolei":"laundromat","strickt9":"quietstreet","lossaint":"block","jgorey":"hauntedhouse","boofboycloutdon":"smokevan","countrettodoh":"deadmall","nkpnatefrog":"bayou","johnboi":"nashville","kiddjewell":"sewer","miketek":"killfm","monday7e":"lowrider","penutt":"trailerclearing","swill":"cabin","waynesavage":"bloodmoon","wickedwayz":"ghostcarnival","xanity":"marsh","highdef":"recordstore","knothead":"graveyard","tragedy":"crowroof","dmikealan":"karate","pj":"gathering","unclecreepy":"neontunnel","saintvengence":"morgue","repatalleon":"moonshine","krabbz":"deadacre","mrgremlyn":"deadwood","chad":"campfire","lilorphic":"nightpier","mrlgll":"platform","roadrunnin":"deserthwy","jpsalm":"logcabin","ek":"bloodswamp","trickster":"jeckel","juffalo":"hexcabin","lazy":"drivein2","tavian":"comicpage","dezlooce":"bonfire"};
+const TOUR_STAGE={"sexsilette":"club","jules":"velvet","devilette":"inferno","mizzmurda":"bloodvip","tinydoll":"vamprave","ladylola":"clownclub","smokeroxx":"cluballey","jinx":"playhouse","milli":"backroom","klownie":"freakoff","lilith":"redroom","ashley":"campground","triple6":"bonealtar","mystic":"spiritboard","darling":"hallowicked","dabbalette":"growhouse","vanitylette":"mirrors","pumpkin":"gravegate","anthraxx":"jeckel","xtina":"neonpark","minijugg":"gathering","xshaxwnax":"courtyard","psychokandy":"funhouse","eyez":"juggalette","missdelitreats":"summercamp","kandy":"riddlebox","michimurderz":"slayhouse","milo":"hauntedhouse","mischef":"midway","shitkicker":"nu_bigtop","shortea":"tacolot","minezdude":"retrotv","aliengirl":"deadmall","pixie":"ghostcarnival","madcounty":"block","puff":"delray","panduh":"nu_ring","impeny":"skatepark","tdc":"court","specs":"bodega","ranger2":"lookout","key":"aftermath","lion":"mansion","puff2":"carnival","panduh2":"quietstreet","kutty":"lowrider","modert":"soundhouse","krenshaw":"cage","mykill":"killroom","unhappy":"overpass","siintay":"laundromat","azfallen":"slaughter","frodo":"graveyard","beeker":"methlab","bonez":"junkyard","darkone":"dungeon","striff":"trailerpark","pow":"poolbowl","kingnubs":"belltower","hobie":"backwoods","zay":"rooftop","insanityj":"neontunnel","mordemir":"cemetery","purple":"nu_studio","jayspacely":"studio","chuck":"barn","chaz":"bowling","chandler":"crowroof","jason":"lakedock","ged":"warehouse","nate":"riverfront","blindfury":"karate","uncledubb":"oldschool","markbone":"huntspoint","dreywall":"recordstore","nyteshade":"morgue","tat":"garageband","fkg":"deserthwy","amtrak":"trainyard","hippie":"growbase","meknik":"monsterarena","blessed1":"chapel","emillion":"afterparty","zacpacillo":"court","cartoon":"comicpage","enokh":"nightstreet","trussup":"swamp","bash":"aftermath","bunghole":"theater","midnightinyami":"block","grimee":"nu_bigtop","rathovgod":"gathering","kayspaidz":"smokevan","preach":"seminartent","marshall":"drivein","otice":"cage","zactyrr":"killfm","nicky6":"nightpier","tyjah":"skatepark","1eye":"barnstage","mrgreen":"overpass","smith":"delray","freakyp":"carnival","stabby":"slaughter","tactics":"checkpoint","deadlight":"ritual","blynd":"asylum","juggodevil":"hellpit","dillynatas":"hellpit","oxpimpin":"motelpool","reaper315":"motel","dotz":"funhouse","cfpaul":"bloodswamp","frosty":"killerbasement","joshnaylor":"warehouse","klu":"bodega","kreetur":"foresttrail","maxwicked":"dragonhouse","nukie":"oldmill","odd17y":"attic","poof":"slayhouse","popz":"honkytonk","reup":"mansion","revrust":"church","rook":"garageband","rwk":"deadpath","scopio":"deserthwy","superman":"rooftop","xoreckless":"nightstreet","youngal":"hellpit","zachyedirte":"jeckel","ccolei":"laundromat","strickt9":"quietstreet","lossaint":"block","jgorey":"hauntedhouse","boofboycloutdon":"smokevan","countrettodoh":"deadmall","nkpnatefrog":"bayou","johnboi":"nashville","kiddjewell":"sewer","miketek":"killfm","monday7e":"lowrider","penutt":"trailerclearing","swill":"cabin","waynesavage":"bloodmoon","wickedwayz":"ghostcarnival","xanity":"marsh","highdef":"recordstore","knothead":"graveyard","tragedy":"crowroof","dmikealan":"karate","pj":"gathering","unclecreepy":"neontunnel","saintvengence":"morgue","repatalleon":"moonshine","krabbz":"deadacre","mrgremlyn":"deadwood","chad":"campfire","lilorphic":"nightpier","mrlgll":"platform","roadrunnin":"deserthwy","jpsalm":"logcabin","ek":"bloodswamp","trickster":"jeckel","juffalo":"hexcabin","lazy":"drivein2","tavian":"comicpage","dezlooce":"bonfire"};
 const TOUR_F_ONLY=new Set(["backroom", "bloodvip", "clownclub", "club", "cluballey", "freakoff", "inferno", "playhouse", "redroom", "vamprave", "velvet"]);
 const TOUR_HEAD=[
   {rank:'Open Mic',st:'conservatory',opp:'bodmon',beat:o=>`Open mic night at the Conservatory. Your name is the last one scrawled on the sign-up sheet. ${o} has run this room for years and doesn't share the mic.`},
@@ -9686,7 +9686,7 @@ function showStageSelect(){
       <div class="ss2-top"><div class="ss2-num" id="ssNum"></div><h2 class="ss2-name" id="ssName"></h2></div>
       <div class="ss2-panel">
         <div class="ss2-flow" id="ssFlow"><div class="ss2-rack" id="ssStrip"></div></div>
-        <div class="ss2-bar"><button class="btn sm" data-act="stageback">Back</button><p class="ss2-vs">${esc(G.pick[0].name)} <b>vs.</b> ${esc(G.pick[1].name)}</p><span class="ss2-hint">Pick a stage</span></div>
+        <div class="ss2-bar"><button class="btn sm" data-act="stageback">Back</button>${G.netStage||G.n4Stage?'<button class="btn sm" data-act="stagepick" data-k="-1">Random</button>':''}<p class="ss2-vs">${G.n4Stage?'2v2 room stage':`${esc(G.pick[0].name)} <b>vs.</b> ${G.netStage&&G.pick[1]===G.pick[0]?'your opponent':esc(G.pick[1].name)}`}</p><span class="ss2-hint">${G.netStage?'Coin flip if you differ':'Pick a stage'}</span></div>
       </div>
     </div>`);
   ov.classList.add('sel','ssmode');
@@ -9757,7 +9757,7 @@ function showStageSelect(){
   // mouse wheel / trackpad
   {let wacc=0;flowEl.addEventListener('wheel',e=>{e.preventDefault();wacc+=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(Math.abs(wacc)>40){go(cur+Math.sign(wacc));SFX.navtick();wacc=0}},{passive:false})}
   const bk=root.querySelector('[data-act="stageback"]');
-  FE.cur={id:'stage',back(){showSelect()},input(m){const d=m.a,a=document.activeElement;
+  FE.cur={id:'stage',back(){ACT.stageback()},input(m){const d=m.a,a=document.activeElement;
     if(a===bk){if(d==='up'){cards[cur].focus({preventScroll:true});SFX.navtick();return true}if(d==='ok'){bk.click();return true}return d==='left'||d==='right'||d==='down'}
     if(d==='left'||d==='right'){const n=cur+(d==='right'?1:-1);if(n>=0&&n<N){go(n);SFX.navtick()}return true}
     if(d==='down'){bk.focus({preventScroll:true});SFX.navtick();return true}
@@ -9770,8 +9770,8 @@ function showStageSelect(){
   requestAnimationFrame(frame);
 }
 Object.assign(ACT,{
-  stagepick(d){const k=+d.k;launchPicked(k<0?rndStage():k)},
-  stageback(){showSelect()},
+  stagepick(d){const k=+d.k;launchPicked(k<0&&!G.netStage&&!G.n4Stage?rndStage():k)},
+  stageback(){if(G.n4Stage){G.n4Stage=false;net4ShowLobby();return}if(G.netStage){G.netStage=false;netToSelect();return}showSelect()},
   ladderfight(){
     const tower=isTowerT(G.type),L=ladder(),opp=L.order[L.i],boss=L.i===L.order.length-1;
     const oc=boss?{...opp,power:opp.power*1.12}:opp;
@@ -10079,7 +10079,7 @@ function netLeave(){
   try{if(NET.dc)NET.dc.close()}catch(e){}try{if(NET.pc)NET.pc.close()}catch(e){}NET.dc=NET.pc=null;
   if(NET.room){const r=NET.room;NET.room=null;try{r.presence({lv:null,code:null,role:null,offer:null,answer:null,pick:null,start:null,ack:null,inp:null,chat:null}).catch(()=>{})}catch(e){}
     try{if(r.leave)r.leave().catch(()=>{})}catch(e){}}
-  NET.opp=null;NET.link='none';mchatReset();
+  NET.opp=null;NET.link='none';mchatReset();G.netStage=false;
   if(G.type==='online'&&G.mode!=='title')G.type='cpu';
 }
 function netOppLeft(){
@@ -10115,9 +10115,17 @@ function netToSelect(){G.type='online';G.pick=[];G.crew=[null,null];NET.myPick=n
 function netPick(c,crew){
   if(!c||c.custom)return;
   if(crew!==undefined)NET.myCrew=crew;
-  NET.myPick=c.id;G.pick=[c];setPres({pick:{id:c.id,crew:NET.myCrew||null,n:NET.mseq+1}});
-  showOv(`<h2 class="ov-h">${esc(c.name)}</h2><p class="ov-p" id="netStatus" aria-live="polite">Waiting for your opponent to choose…</p>
-    <div class="row"><button class="btn" data-act="netrepick">Change fighter</button><button class="btn" data-act="title">Leave</button></div>`);
+  NET.myPick=c.id;G.pick=[c];
+  // pick a stage next; both players pick, and if the picks differ a coin flip decides
+  const op=byId((NET.oppPres&&NET.oppPres.pick||{}).id);G.netStage=true;G.pick=[c,op&&op!==c?op:c];showStageSelect();
+}
+/* the stage a player picked (k<0 = let the game choose), then wait for the other player */
+function netStageDone(k){G.netStage=false;const c=byId(NET.myPick);if(!c){netToSelect();return}G.pick=[c];
+  NET.myStage=k>=0&&STAGES[k]?STAGES[k].id:'';
+  setPres({pick:{id:c.id,crew:NET.myCrew||null,n:NET.mseq+1,stage:NET.myStage}});
+  const sn=NET.myStage?(STAGES.find(x=>x.id===NET.myStage)||{}).name:'Random';
+  showOv(`<h2 class="ov-h">${esc(c.name)}</h2><p class="ov-small">Your stage pick: <b>${esc(sn||'Random')}</b></p><p class="ov-p" id="netStatus" aria-live="polite">Waiting for your opponent to choose…</p>
+    <div class="row"><button class="btn" data-act="netrepick">Change fighter</button><button class="btn" data-act="netrestage">Change stage</button><button class="btn" data-act="title">Leave</button></div>`);
   document.querySelector('.ov-h').before(portrait(c));
   if(NET.role==='host')netMaybeStart();
 }
@@ -10126,7 +10134,10 @@ function netMaybeStart(){
   const op=NET.oppPres.pick,want=NET.mseq+1;
   if(!NET.myPick||!op||op.n!==want||!byId(op.id)||(NET.pres.pick||{}).n!==want)return;
   NET.mseq=want;
-  NET.pending={n:want,seed:(REAL_RANDOM()*2147483647)|0,stage:REAL_RANDOM()*STAGES.length|0,a:NET.myPick,b:op.id,ca:NET.myCrew||null,cb:(op.crew&&byId(op.crew)&&!byId(op.crew).custom&&!byId(op.crew).villain)?op.crew:null,link:NET.link,dl:NET.link==='direct'?(NET.ping>140?4:NET.ping>80?3:2):4};
+  const sid=id=>id?STAGES.findIndex(x=>x.id===id):-1,mine=sid(NET.myStage),theirs=sid(op.stage);let stage,why;
+  if(mine>=0&&theirs>=0){if(mine===theirs){stage=mine;why='both'}else{const h=REAL_RANDOM()<.5;stage=h?mine:theirs;why=h?'flip-host':'flip-guest'}}
+  else if(mine>=0){stage=mine;why='host'}else if(theirs>=0){stage=theirs;why='guest'}else{stage=REAL_RANDOM()*STAGES.length|0;why='random'}
+  NET.pending={n:want,seed:(REAL_RANDOM()*2147483647)|0,stage,why,a:NET.myPick,b:op.id,ca:NET.myCrew||null,cb:(op.crew&&byId(op.crew)&&!byId(op.crew).custom&&!byId(op.crew).villain)?op.crew:null,link:NET.link,dl:NET.link==='direct'?(NET.ping>140?4:NET.ping>80?3:2):4};
   setPres({start:NET.pending});netStatus('Starting…');
 }
 /* --- WebRTC (direct). Signalling rides on presence: the SDP as an array of lines --- */
@@ -10198,9 +10209,12 @@ function netBegin(st){
   const c1=byId(st.a),c2=byId(st.b);if(!c1||!c2){showNetMenu('That match used a fighter this copy of the game doesn’t have.');return}
   G.type='online';G.netOver=null;G.pick=[NET.side?c2:c1];
   const okc=id=>id&&byId(id)&&!byId(id).custom?id:null;G.crew=[okc(st.ca),okc(st.cb)];
+  {const me=NET.side===0?'host':'guest',w=st.why||'',nm=(STAGES[st.stage]||{}).name||'';
+   const t=w==='both'?'you both picked it':w==='random'?'random':w==='flip-'+me?'coin flip: your pick':w.startsWith('flip')?'coin flip: their pick':w===me?'your pick':w?'their pick':'';
+   NET.stageNote=nm?`Stage: ${nm}${t?' ('+t+')':''}`:''}
   withNetRand(()=>startMatch(c1,c2,{stage:st.stage}));
   tick=0;beginFight();NET.live=true;acc=0;netChStatus();
-  G.toast={text:NET.side?'You are on the right':'You are on the left',t:0};
+  G.toast={text:(NET.side?'You are on the right':'You are on the left')+(NET.stageNote?' · '+NET.stageNote:''),t:0};
 }
 function netSendInputs(){
   const hi=NET.localHi,lo=Math.max(0,hi-19),m=[];if(hi<0)return;for(let f=lo;f<=hi;f++)m.push(NET.local.get(f)||0);
@@ -10283,8 +10297,10 @@ Object.assign(ACT,{
     if(v.length===5){net4Open('guest',v);return}
     if(v.length!==4){netStatus('Room codes are four letters (1v1) or five letters (2v2).');return}netOpen('guest',v)},
   netstay(){hideOv()},
-  netrematch(){const c=byId(NET.myPick);if(c)netPick(c);else netToSelect()},
+  netrematch(){const c=byId(NET.myPick);if(!c){netToSelect();return}const k=NET.myStage?STAGES.findIndex(x=>x.id===NET.myStage):-1;netStageDone(k)},
+  netrestage(){const c=byId(NET.myPick);if(!c){netToSelect();return}setPres({pick:null});netPick(c)},
   netrepick(){netToSelect()},
+  n4stage(){if(N4.role!=='host')return;G.n4Stage=true;const me=n4PickOf(N4.me)||playable()[0];G.pick=[me,me];showStageSelect()},
   vidopen(){showVideoImport()},
   vidpick(){const i=document.getElementById('vidFiles');if(i)i.click()},
   vidremove(d){const c=vidClips[+d.i];if(c){try{URL.revokeObjectURL(c.url)}catch(e){}vidClips.splice(+d.i,1)}showVideoImport()},
@@ -10582,7 +10598,7 @@ const n4Name=id=>id===N4.me?chatName():((N4.peers.get(id)||{}).pres||{}).name||'
 const n4PickOf=id=>{const c=id===N4.me?(N4.myPick&&byId(N4.myPick)):(((N4.peers.get(id)||{}).pres||{}).pick||{}).id&&byId(N4.peers.get(id).pres.pick.id);return c&&!c.custom&&!c.villain?c:null};
 async function net4Open(role,code){
   netLeave();net4Leave();N4.leaving=false;
-  Object.assign(N4,{role,code,me:null,pres:{},peers:new Map(),links:new Map(),lobby:role==='host'?{slots:[null,null,null,null],cpu:[null,null,null,null],v:1}:null,mySlot:-1,myPick:null,cpuSlot:null,
+  Object.assign(N4,{role,code,stage:'',me:null,pres:{},peers:new Map(),links:new Map(),lobby:role==='host'?{slots:[null,null,null,null],cpu:[null,null,null,null],v:1}:null,mySlot:-1,myPick:null,cpuSlot:null,
     started:0,mseq:0,pending:null,unsub:[],live:false,ended:true,view:null,offers:{},answers:{},sig:'',hostId:null});
   G.type='online';G.net4lobby=true;
   showOv(`<h2 class="ov-h">${role==='host'?'Opening your 2v2 room':'Joining'}</h2><p class="ov-logo" style="font-size:7cqw;letter-spacing:.12em">${esc(code)}</p><p class="ov-p" id="netStatus" aria-live="polite">Connecting…</p><div class="row"><button class="btn" data-act="title">Cancel</button></div>`);
@@ -10606,7 +10622,7 @@ async function net4Open(role,code){
   net4ShowLobby();
 }
 function net4Leave(){
-  N4.leaving=true;N4.live=false;mchatReset();
+  N4.leaving=true;N4.live=false;G.n4Stage=false;mchatReset();
   N4.unsub.forEach(u=>{try{u()}catch(e){}});N4.unsub=[];
   for(const L of N4.links.values()){try{L.dc&&L.dc.close()}catch(e){}try{L.pc&&L.pc.close()}catch(e){}}N4.links=new Map();
   if(N4.room){const r=N4.room;N4.room=null;
@@ -10680,7 +10696,7 @@ function net4ShowLobby(msg){
     <p class="ov-small">${N4.role==='host'?'Send this five-letter code to up to three friends. Open spots are played by the CPU.':'Tag-team rules: one fighter per team on stage, the one waiting calls a tag with their tag button.'}</p>
     <div class="n4teams"><div class="n4team"><h3>Left team</h3>${card(0)}${card(1)}</div><div class="n4team"><h3>Right team</h3>${card(2)}${card(3)}</div></div>
     <p class="ov-p" id="netStatus" aria-live="polite">${esc(msg||(N4.role==='host'?R.why:R.ok?'Waiting for the host to start the match…':R.why))}</p>
-    <div class="row"><button class="btn red" data-act="n4pick">${N4.myPick?'Change fighter':'Pick your fighter'}</button><button class="btn" data-act="n4switch">Switch team</button>${N4.role==='host'?`<button class="btn red" data-act="n4start"${R.ok?'':' disabled'}>Start match</button>`:''}<button class="btn" data-act="title">Leave</button></div>
+    <div class="row"><button class="btn red" data-act="n4pick">${N4.myPick?'Change fighter':'Pick your fighter'}</button><button class="btn" data-act="n4switch">Switch team</button>${N4.role==='host'?`<button class="btn" data-act="n4stage">Stage: ${esc(N4.stage?((STAGES.find(x=>x.id===N4.stage)||{}).name||'Random'):'Random')}</button><button class="btn red" data-act="n4start"${R.ok?'':' disabled'}>Start match</button>`:''}<button class="btn" data-act="title">Leave</button></div>
     ${direct?`<p class="ov-small" style="margin:0">Direct link to ${direct} player${direct>1?'s':''}.</p>`:''}`);
 }
 function net4Pick(c){if(!c||c.custom)return;
@@ -10690,6 +10706,7 @@ function n4SetCpu(s,id){const L=N4.lobby;if(!L||L.slots[s]||!n4CanCpu(s)){net4Sh
   if(N4.role==='host'){L.cpu=L.cpu||[null,null,null,null];L.cpu[s]=id||null;L.v++;n4Push();net4ShowLobby();return}
   setPres4({cpuReq:{s,id:id||null,n:++N4.wantN}});L.cpu=L.cpu||[null,null,null,null];L.cpu[s]=id||null;net4ShowLobby()}
 /* host: lock in who plays what and start everyone together */
+function n4StageDone(k){G.n4Stage=false;N4.stage=k>=0&&STAGES[k]?STAGES[k].id:'';net4ShowLobby()}
 function net4Start(){
   if(N4.role!=='host'||N4.pending)return;const R=net4Ready();if(!R.ok){net4ShowLobby(R.why);return}
   const L=N4.lobby,taken=L.slots.map(id=>id&&n4PickOf(id)).filter(Boolean);
@@ -10698,7 +10715,8 @@ function net4Start(){
   const slots=L.slots.map((id,s)=>{if(id)return{p:id,id:n4PickOf(id).id,name:n4Name(id)};const k=n4CpuOf(s);if(k)return{p:null,id:k.id,name:'CPU'};const c=pool.splice(REAL_RANDOM()*pool.length|0,1)[0]||rnd(playable());return{p:null,id:c.id,name:'CPU'}});
   let worst=0,allDirect=true;for(const s of slots){if(!s.p||s.p===N4.me)continue;const l=N4.links.get(s.p);if(l&&l.dc&&l.dc.readyState==='open')worst=Math.max(worst,l.ping||60);else allDirect=false}
   N4.mseq=Math.max(N4.mseq,N4.started)+1;
-  N4.pending={n:N4.mseq,seed:(REAL_RANDOM()*2147483647)|0,stage:REAL_RANDOM()*STAGES.length|0,slots,
+  const ps=N4.stage?STAGES.findIndex(x=>x.id===N4.stage):-1;
+  N4.pending={n:N4.mseq,seed:(REAL_RANDOM()*2147483647)|0,stage:ps>=0?ps:REAL_RANDOM()*STAGES.length|0,slots,
     dl:allDirect?(worst>140?5:worst>80?4:3):6,rb:allDirect?14:24,t:performance.now()};
   setPres4({start:N4.pending});net4ShowLobby('Starting…');net4MaybeBegin();
 }
@@ -11946,7 +11964,7 @@ const FE_CATS=()=>[
     {id:'mirror',name:'Mirror Match',glyph:'◑',desc:'Fight yourself. The CPU copies your pick.'}]}]:[]),
 ];
 function feMain(){
-  G.mode='title';G.paused=false;ensureDemo();chEl.textContent='Rust City · Main menu';
+  G.mode='title';G.netStage=false;G.n4Stage=false;G.paused=false;ensureDemo();chEl.textContent='Rust City · Main menu';
   const cats=FE_CATS();FE.cat=clamp(FE.cat,0,cats.length-1);
   feShow(`<div class="fe fe-main">${feEmbers(18)}
       <div class="fe-live" id="feLive" hidden aria-live="polite"><span class="dot"></span><b>0</b><i>players online</i></div>
@@ -12444,6 +12462,8 @@ function feWatchFight(){
   if(r&&!FW.said&&r.t>52&&G.type!=='training'){FW.said=true;if(r.winner){const fl=r.winner.hp>=100;const nm=r.winner.c.name+' wins.',cut=r.text!=='Finished';if(fl&&annPlay('ann-unbroken'))setTimeout(()=>say(nm,{cut}),2100);else say((fl?'Unbroken. ':'')+nm,{cut})}}
 }
 function launchPicked(stage){
+  if(G.netStage){netStageDone(stage);return}
+  if(G.n4Stage){n4StageDone(stage);return}
   chEl.textContent={pvp:'Rust City · 2 Players',cpu:'Rust City · Vs CPU',training:'Rust City · Training',watch:'Rust City · Spectating'}[G.type]||chEl.textContent;
   const go=()=>{
     if(G.type==='training'){G.dummy='stand';G.lastCombo=null;startMatch(G.pick[0],G.pick[1],{stage});beginFight();return}
