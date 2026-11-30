@@ -876,6 +876,11 @@ const btnLabel=i=>BTN_NAME[i]?`${BTN_NAME[i]} (${i})`:`Button ${i}`;
 let S={selCase:true,tOn:true,tMenus:true,tFloat:true,tAlpha:4,tSize:'medium',blood:true,finishers:true,fx:true,hq:false,sharp:true,crowd:true,shadows:true,binds:JSON.parse(JSON.stringify(DEF_BINDS)),pad:{...DEF_PAD}};
 try{const raw=localStorage.getItem('lastverse.settings');if(raw){const s=JSON.parse(raw);S={...S,...s,pad:{...DEF_PAD,...(s.pad||{})},binds:{p1:{...DEF_BINDS.p1,...((s.binds||{}).p1||{})},p2:{...DEF_BINDS.p2,...((s.binds||{}).p2||{})}}}}}catch(e){}
 S.hq=false;if(!S.envq)S.envq='medium';if(!S.filmFx)S.filmFx='medium';if(!S.crowdDen)S.crowdDen='medium';
+/* one graphics mode: Auto (the game watches the frame rate and steps the resolution up or down), Sharp (always full resolution) or Low-end */
+if(!['auto','sharp','medium','lowend'].includes(S.gfx))S.gfx='auto';
+for(const k of['fxRain','fxLightning','fxPuddles','fxFire','fxSmoke','fxLights','fxCritters'])if(S[k]===undefined)S[k]=true;
+function applyGfx(){S.lite=S.gfx==='lowend';S.sharp=true;if(S.gfx==='sharp'||S.gfx==='medium'){AUTO_RES.lvl=S.gfx==='medium'?2:0;AUTO_RES.off=true;AUTO_RES.banned={};AUTO_RES.fails={}}else{AUTO_RES.off=false;if(!S.lite&&AUTO_RES.lvl>=3)AUTO_RES.lvl=2}}
+applyGfx();
 function saveS(){try{localStorage.setItem('lastverse.settings',JSON.stringify(S))}catch(e){}}
 function keyLabel(c){
   const m={ArrowLeft:'←',ArrowRight:'→',ArrowUp:'↑',ArrowDown:'↓',Comma:',',Period:'.',Slash:'/',Semicolon:';',Quote:"'",BracketLeft:'[',BracketRight:']',Backslash:'\\',Minus:'-',Equal:'=',Backquote:'`',Space:'Space',Enter:'Enter',ShiftLeft:'L-Shift',ShiftRight:'R-Shift',ControlLeft:'L-Ctrl',ControlRight:'R-Ctrl',AltLeft:'L-Alt',AltRight:'R-Alt',Tab:'Tab'};
@@ -1394,12 +1399,12 @@ function drawFighterLit(f,st,alpha=1){
     ctx.drawImage(buf,bx,by,bw,bh);ctx.restore();
   }
   const RM=stg.reflMask,RMI=RM&&STIMG[RM.mask],RMR=RMI&&RMI.ok&&fullRect(stg);
-  if(RMR){// only the puddles reflect: mirror the fighter into a scratch canvas and keep just the part that falls on a puddle
+  if(RMR&&S.fxPuddles!==false&&S.gfx!=='medium'&&S.gfx!=='lowend'){// only the puddles reflect: mirror the fighter into a scratch canvas and keep just the part that falls on a puddle
     const y0=GROUND-4,hh=Math.max(1,y0-by),s=2,cw=Math.ceil(bw*s),ch=Math.ceil(hh*s),c=reflBuf;if(c.width<cw)c.width=cw;if(c.height<ch)c.height=ch;const q=c.getContext('2d');
     q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='source-over';q.clearRect(0,0,c.width,c.height);q.setTransform(s,0,0,s,-bx*s,-y0*s);q.save();q.translate(0,2*y0);q.scale(1,-1);q.drawImage(buf,bx,by,bw,bh);q.restore();
     q.globalCompositeOperation='destination-in';const sc=RMI.width/RM.W;q.drawImage(RMI,RMR.x,RMR.y+RM.top*RMR.k,RM.W*RMR.k,RMI.height/sc*RMR.k);q.globalCompositeOperation='source-over';q.setTransform(1,0,0,1,0,0);
     ctx.save();ctx.globalAlpha=(stg.reflA||.2)*alpha*(RM.gather?PUDG:1);ctx.drawImage(c,0,0,cw,ch,bx,y0,cw/s,ch/s);ctx.restore()}
-  else if(stg.wet||stg.mirror){ctx.save();ctx.beginPath();ctx.rect(-200,GROUND-4,WW+400,H);ctx.clip();ctx.globalAlpha=(stg.reflA||.2)*alpha;ctx.translate(0,2*(GROUND-4));ctx.scale(1,-1);ctx.drawImage(buf,bx,by,bw,bh);ctx.restore()}
+  else if((stg.wet||stg.mirror)&&S.fxPuddles!==false){ctx.save();ctx.beginPath();ctx.rect(-200,GROUND-4,WW+400,H);ctx.clip();ctx.globalAlpha=(stg.reflA||.2)*alpha;ctx.translate(0,2*(GROUND-4));ctx.scale(1,-1);ctx.drawImage(buf,bx,by,bw,bh);ctx.restore()}
   ctx.save();ctx.globalAlpha=alpha;ctx.drawImage(buf,bx,by,bw,bh);ctx.restore();
 }
 
@@ -1905,7 +1910,7 @@ const STAGES=[
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
- { id:'summercamp',name:"Summer Camp",img:'summercamp',extra:['summercamp_wins'],ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8735,sx:1.08,p:1,rigid:true},indoor:false,dry:false,noBolt:true,ambient:[150, 155, 170],grade:'#0a0c12',rim:'rgba(210,215,235,.34)',farTone:'none',shadowL:[{x:1024,y:-200,a:.3}],crowd:{groups:[],front:0},
+ { id:'summercamp',name:"Summer Camp",img:'summercamp',extra:['summercamp_wins','summercamp_haze'],ww:1226,zoom:1.0,fsize:1.08,full:{scale:0.5616,feet:0.8735,sx:1.08,p:1,rigid:true},indoor:false,dry:false,noBolt:true,ambient:[150, 155, 170],grade:'#0a0c12',rim:'rgba(210,215,235,.34)',farTone:'none',shadowL:[{x:1024,y:-200,a:.3}],crowd:{groups:[],front:0},
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
@@ -2056,7 +2061,7 @@ function getCache(stg,key,make){if(!stg[key])stg[key]=make();return stg[key]}
 function midCanvas(stg){return getCache(stg,'_mid',()=>{const c=document.createElement('canvas');c.width=WW*R;c.height=H*R;const g=c.getContext('2d');g.scale(R,R);stg.build(g);return c})}
 function fgCanvas(stg){return getCache(stg,'_fg',()=>{const c=document.createElement('canvas');c.width=WW*1.4*R;c.height=H*R;const g=c.getContext('2d');const t=document.createElement('canvas');t.width=c.width;t.height=c.height;const tg=t.getContext('2d');tg.scale(R,R);stg.fg(tg);g.filter=`blur(${5*R}px)`;g.drawImage(t,0,0);return c})}
 /* The Slaughterhouse's lamp and steam timing, shared by the meat stages' live effects and their sound so the buzz and hiss match what you see */
-const MEATFX={hits:[],ko:-1e9},PFIRE={};
+const MEATFX={hits:[],ko:-1e9},PFIRE={},FSMOKE={};
 const SLH={FL:1130,rail:300,fixtures:[[430,372],[1250,372],[2070,372]],hooks:[[230,0],[560,1],[760,2],[930,0],[1460,1],[1620,2],[1820,1],[2260,0],[2400,2]],
   chains:[[120,420],[350,300],[690,360],[1120,250],[1380,330],[1990,380],[2160,280]],fan:[1050,560,92],belt:[760,920,1720,968],panel:[2130,610,2330,900],
   door:[170,560,700,1130],warn:[[436,520],[2232,560]],steam:[[1560,330,1],[2040,330,-1],[860,420,1]],grinder:[1730,700,2050,1130]};
@@ -2234,7 +2239,7 @@ function stageLoaded(k){const stg=STAGES[k];if(!stg)return true;const ok=im=>!im
 function stageNeed(k){const stg=STAGES[k],im=stg&&STIMG[stg.img];if(im&&!im._go)stageStart(im,true);if(stg&&stg.extra)for(const e of stg.extra){const x=STIMG[e];if(x&&!x._go)stageStart(x,true)}}
 for(const k in ASSET.stages)stagePic(k,ASSET.stages[k]);
 /* newer stage paintings ship as files next to the page instead of inside it */
-const STAGE_FILES={lookout_win:'lookout_win',foresttrail_puddles:'foresttrail_puddles',trailerpark_sky:'trailerpark_sky',nashville_puddles:'nashville_puddles',summercamp_wins:'summercamp_wins',delray_puddles:'delray_puddles',deadacre_puddles:'deadacre_puddles',bonealtar_puddles:'bonealtar_puddles',campfire_puddles:'campfire_puddles',moonshine_puddles:'moonshine_puddles',deadwood_puddles:'deadwood_puddles',deserthwy_puddles:'deserthwy_puddles',trailerclearing_puddles:'trailerclearing_puddles',drivein2_puddles:'drivein2_puddles',quietstreet_puddles:'quietstreet_puddles',bloodmoon_puddles:'bloodmoon_puddles',bayou_puddles:'bayou_puddles',ghostcarnival_puddles:'ghostcarnival_puddles',gravegate_puddles:'gravegate_puddles',nightpier_puddles:'nightpier_puddles',court_puddles:'court_puddles',neonpark_puddles:'neonpark_puddles',carnival:'jg_carnival',funhouse:'jg_funhouse',delray:'jg_delray',campground:'jg_campground',mansion:'jg_mansion',hellpit:'jg_hellpit',alley:'alley',hauntedhouse:'hauntedhouse',neontunnel:'neontunnel',midway:'midway',warehouse:'warehouse',juggalette:'juggalette',deadmall:'deadmall',mirrors:'mirrors',riddlebox:'riddlebox',motel:'motel_v2',cabin:'cabin',backwoods:'backwoods',backwoods_win:'backwoods_win',jeckel:'jeckel',hallowicked:'hallowicked',hallowicked_win:'hallowicked_win',morgue:'morgue_v2',rooftop:'rooftop',killerbasement:'killerbasement',swamp:'swamp',drivein:'drivein_alive',drivein_sky:'drivein_sky',asylum:'asylum_v2',junkyard:'junkyard',junkyard_parts:'junkyard_parts',subway:'subway',cemetery:'cemetery_v2',cemetery_parts:'cemetery_parts',trailerpark:'trailerpark',barn:'barn',barn_corn:'barn_corn',ghostcarnival:'ghostcarnival',dojo:'dojo',dojo_parts:'dojo_parts',bjj:'bjj',bjj_parts:'bjj_parts',aftermath:'aftermath',aftermath_puddles:'aftermath_puddles',huntspoint:'huntspoint',playhouse:'playhouse',velvet:'velvet',inferno:'inferno',playhouse_parts:'playhouse_parts',huntspoint_puddles:'huntspoint_puddles',dragonhouse:'dragonhouse',dragonhouse_lan:'dragonhouse_lan',afterparty:'afterparty',clownclub:'clownclub',backroom:'backroom',backroom_glow:'backroom_glow',freakoff:'freakoff',freakoff_glow:'freakoff_glow',courtyard:'courtyard',courtyard_puddles:'courtyard_puddles',platform:'platform',platform_puddles:'platform_puddles',nightstreet:'nightstreet',nightstreet_puddles:'nightstreet_puddles',oldmill:'oldmill',trainyard:'trainyard',trainyard_puddles:'trainyard_puddles',cluballey:'cluballey',cluballey_puddles:'cluballey_puddles',chapel:'chapel',tacolot:'tacolot',slaughterhouse:'slaughterhouse',slaughterhouse_meat:'slaughterhouse_meat',slaughterhouse_puddles:'slaughterhouse_puddles',redroom:'redroom',slayhouse:'slayhouse',slayhouse_meat:'slayhouse_meat',slayhouse_puddles:'slayhouse_puddles',skatepark:'skatepark',neonpark:'neonpark',neonpark_glow:'neonpark_glow',poolbowl:'poolbowl',honkytonk:'honkytonk',honkytonk_glow:'honkytonk_glow',barnstage:'barnstage',nashville:'nashville',nashville_glow:'nashville_glow',bonfire:'bonfire',lakedock:'lakedock',motelpool:'motelpool',logcabin:'logcabin',bayou:'bayou',moonshine:'moonshine',trailerclearing:'trailerclearing',campfire:'campfire',foresttrail:'foresttrail',lookout:'lookout',deadwood:'deadwood',bloodmoon:'bloodmoon',bonealtar:'bonealtar',gravegate:'gravegate',summercamp:'summercamp',quietstreet:'quietstreet',deadacre:'deadacre',nightpier:'nightpier',deserthwy:'deserthwy',oldschool:'oldschool',laundromat:'laundromat',drivein2:'drivein2',monsterarena:'monsterarena',church:'church',church_pent:'church_pent',ritual:'ritual',dungeon:'dungeon_v2',dungeon_runes:'dungeon_runes',bowling:'bowling_v2',studio:'studio',bodega:'bodega',bodega_cat:'bodega_cat',lowrider:'lowrider',lowrider_parts:'lowrider_parts',block:'block',block_puddles:'block_puddles',block_wins:'block_wins',recordstore:'recordstore',court:'court',court_parts:'court_parts',attic:'attic',attic_parts:'attic_parts',jeckel_parts:'jeckel_parts',motel_parts:'motel_parts',motel_puddles:'motel_puddles',motel_ice:'motel_ice',riddlebox_parts:'riddlebox_parts',nu_ring:'ring_lv',nu_ring_front:'ring_lv_front',killroom:'killroom',killroom_wet:'killroom_wet',killroom_spec:'killroom_spec',killroom_blood:'killroom_blood',nu_bigtop:'nu_bigtop',nu_studio:'nu_studio',theater:'theater',theater_over:'theater_over'};
+const STAGE_FILES={lookout_win:'lookout_win',foresttrail_puddles:'foresttrail_puddles',trailerpark_sky:'trailerpark_sky',nashville_puddles:'nashville_puddles',summercamp_wins:'summercamp_wins',summercamp_haze:'summercamp_haze',delray_puddles:'delray_puddles',deadacre_puddles:'deadacre_puddles',bonealtar_puddles:'bonealtar_puddles',campfire_puddles:'campfire_puddles',moonshine_puddles:'moonshine_puddles',deadwood_puddles:'deadwood_puddles',deserthwy_puddles:'deserthwy_puddles',trailerclearing_puddles:'trailerclearing_puddles',drivein2_puddles:'drivein2_puddles',quietstreet_puddles:'quietstreet_puddles',bloodmoon_puddles:'bloodmoon_puddles',bayou_puddles:'bayou_puddles',ghostcarnival_puddles:'ghostcarnival_puddles',gravegate_puddles:'gravegate_puddles',nightpier_puddles:'nightpier_puddles',court_puddles:'court_puddles',neonpark_puddles:'neonpark_puddles',carnival:'jg_carnival',funhouse:'jg_funhouse',delray:'jg_delray',campground:'jg_campground',mansion:'jg_mansion',hellpit:'jg_hellpit',alley:'alley',hauntedhouse:'hauntedhouse',neontunnel:'neontunnel',midway:'midway',warehouse:'warehouse',juggalette:'juggalette',deadmall:'deadmall',mirrors:'mirrors',riddlebox:'riddlebox',motel:'motel_v2',cabin:'cabin',backwoods:'backwoods',backwoods_win:'backwoods_win',jeckel:'jeckel',hallowicked:'hallowicked',hallowicked_win:'hallowicked_win',morgue:'morgue_v2',rooftop:'rooftop',killerbasement:'killerbasement',swamp:'swamp',drivein:'drivein_alive',drivein_sky:'drivein_sky',asylum:'asylum_v2',junkyard:'junkyard',junkyard_parts:'junkyard_parts',subway:'subway',cemetery:'cemetery_v2',cemetery_parts:'cemetery_parts',trailerpark:'trailerpark',barn:'barn',barn_corn:'barn_corn',ghostcarnival:'ghostcarnival',dojo:'dojo',dojo_parts:'dojo_parts',bjj:'bjj',bjj_parts:'bjj_parts',aftermath:'aftermath',aftermath_puddles:'aftermath_puddles',huntspoint:'huntspoint',playhouse:'playhouse',velvet:'velvet',inferno:'inferno',playhouse_parts:'playhouse_parts',huntspoint_puddles:'huntspoint_puddles',dragonhouse:'dragonhouse',dragonhouse_lan:'dragonhouse_lan',afterparty:'afterparty',clownclub:'clownclub',backroom:'backroom',backroom_glow:'backroom_glow',freakoff:'freakoff',freakoff_glow:'freakoff_glow',courtyard:'courtyard',courtyard_puddles:'courtyard_puddles',platform:'platform',platform_puddles:'platform_puddles',nightstreet:'nightstreet',nightstreet_puddles:'nightstreet_puddles',oldmill:'oldmill',trainyard:'trainyard',trainyard_puddles:'trainyard_puddles',cluballey:'cluballey',cluballey_puddles:'cluballey_puddles',chapel:'chapel',tacolot:'tacolot',slaughterhouse:'slaughterhouse',slaughterhouse_meat:'slaughterhouse_meat',slaughterhouse_puddles:'slaughterhouse_puddles',redroom:'redroom',slayhouse:'slayhouse',slayhouse_meat:'slayhouse_meat',slayhouse_puddles:'slayhouse_puddles',skatepark:'skatepark',neonpark:'neonpark',neonpark_glow:'neonpark_glow',poolbowl:'poolbowl',honkytonk:'honkytonk',honkytonk_glow:'honkytonk_glow',barnstage:'barnstage',nashville:'nashville',nashville_glow:'nashville_glow',bonfire:'bonfire',lakedock:'lakedock',motelpool:'motelpool',logcabin:'logcabin',bayou:'bayou',moonshine:'moonshine',trailerclearing:'trailerclearing',campfire:'campfire',foresttrail:'foresttrail',lookout:'lookout',deadwood:'deadwood',bloodmoon:'bloodmoon',bonealtar:'bonealtar',gravegate:'gravegate',summercamp:'summercamp',quietstreet:'quietstreet',deadacre:'deadacre',nightpier:'nightpier',deserthwy:'deserthwy',oldschool:'oldschool',laundromat:'laundromat',drivein2:'drivein2',monsterarena:'monsterarena',church:'church',church_pent:'church_pent',ritual:'ritual',dungeon:'dungeon_v2',dungeon_runes:'dungeon_runes',bowling:'bowling_v2',studio:'studio',bodega:'bodega',bodega_cat:'bodega_cat',lowrider:'lowrider',lowrider_parts:'lowrider_parts',block:'block',block_puddles:'block_puddles',block_wins:'block_wins',recordstore:'recordstore',court:'court',court_parts:'court_parts',attic:'attic',attic_parts:'attic_parts',jeckel_parts:'jeckel_parts',motel_parts:'motel_parts',motel_puddles:'motel_puddles',motel_ice:'motel_ice',riddlebox_parts:'riddlebox_parts',nu_ring:'ring_lv',nu_ring_front:'ring_lv_front',killroom:'killroom',killroom_wet:'killroom_wet',killroom_spec:'killroom_spec',killroom_blood:'killroom_blood',nu_bigtop:'nu_bigtop',nu_studio:'nu_studio',theater:'theater',theater_over:'theater_over'};
 /* these four stages used to be painted in code every time the game opened (several seconds on a phone);
    the same pictures now ship as files, and the painting code only runs if a file can't load */
 for(const[k,f,paint]of[['sewer','p_sewer',()=>paintSewer()],['cage','p_cage',()=>paintCage()],['club','p_club',()=>paintClub()]]){
@@ -2348,7 +2353,7 @@ const stormDrops=Array.from({length:230},()=>({x:Math.random()*W*1.2,y:Math.rand
 let splashes=[],light=0,tick=0;
 function weather(stg){
   screenT();
-  if(!stg.indoor&&!stg.dry){
+  if(!stg.indoor&&!stg.dry&&S.fxRain!==false){
     const storm=typeof ENV!=='undefined'&&ENV.on&&ENV.cfg.storm,slant=storm?ENV.wind*1.1+.05:stg.wind?.32:.18;
     ctx.lineWidth=1.2;
     for(const layer of[0,1]){ctx.strokeStyle=layer?'rgba(200,210,235,.36)':'rgba(170,180,210,.18)';ctx.beginPath();
@@ -4590,7 +4595,7 @@ Object.assign(ALIVE_FX,{
     g.restore()},
   // particle fire: hundreds of soft glowing licks rise off the fuel, shrinking and cooling from white-yellow to orange to deep red as
   // they climb and sway, layered additively so it burns like real fire; a hot glow sits at the base and sparks spit out of the top
-  pfire(g,rc,t,o){const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k,{x,y,w,h}=o,n=o.n||160;g.save();
+  pfire(g,rc,t,o){if(S.fxFire===false)return;const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k,{x,y,w,h}=o,n=Math.round((o.n||160)*(S.gfx==='medium'?.55:S.gfx==='lowend'?.35:1));g.save();
     if(!PFIRE.sp){PFIRE.sp=[];const cols=[[255,250,220],[255,225,140],[255,170,60],[245,110,30],[190,50,20]];for(const c of cols){const cv=dmCv(64,64),q=cv.getContext('2d'),gr=q.createRadialGradient(32,32,0,32,32,32);
       gr.addColorStop(0,`rgba(${c},1)`);gr.addColorStop(.45,`rgba(${c},.55)`);gr.addColorStop(1,`rgba(${c},0)`);q.fillStyle=gr;q.fillRect(0,0,64,64);PFIRE.sp.push(cv)}}
     const fl=.85+.1*Math.sin(t*.21)+.05*aH(Math.floor(t/2)+x);g.globalCompositeOperation='lighter';
@@ -4603,6 +4608,45 @@ Object.assign(ALIVE_FX,{
       g.fillStyle=`rgba(255,${150+aH(i)*90|0},60,${a})`;const z=(1.3+aH(i*3)*1.6)*k;g.fillRect(X(sx),Y(sy),z,z)}
     g.restore()},
   // sink part of the painting back into shadow (a soft multiply), e.g. a painted fire that live flames now replace
+  // film-style night lighting for a painted stage: drains some of the colour, cools and darkens it, deepens the shadows, falls
+  // off into a vignette, then adds back real light: a hazy moon halo with soft shafts, warm or red light pools and a low fog band
+  cinefx(g,rc,t,o){const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k,W=o.W,H=o.H,hs=(a,b)=>aH(a*12.9898+b*78.233);g.save();if(!o._sp)o._sp={};
+    const spr=(c,x,y,rx,a,ry)=>{if(a<=0)return;if(!o._sp[c]){const cv=dmCv(64,64),q=cv.getContext('2d'),gr=q.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,`rgba(${c},1)`);gr.addColorStop(.35,`rgba(${c},.55)`);gr.addColorStop(1,`rgba(${c},0)`);q.fillStyle=gr;q.fillRect(0,0,64,64);o._sp[c]=cv}
+      g.globalAlpha=Math.min(1,a);g.drawImage(o._sp[c],X(x-rx),Y(y-(ry||rx)),2*rx*k,2*(ry||rx)*k);g.globalAlpha=1};
+    const all=()=>g.fillRect(X(0),Y(0),W*k,H*k);
+    if(o.desat){g.globalCompositeOperation='saturation';g.globalAlpha=o.desat;g.fillStyle='#808080';all();g.globalAlpha=1}
+    if(o.tint){g.globalCompositeOperation='multiply';const gr=g.createLinearGradient(0,Y(0),0,Y(H));gr.addColorStop(0,`rgba(${o.tint[0]},${o.tint[2]})`);gr.addColorStop(1,`rgba(${o.tint[1]},${o.tint[2]})`);g.fillStyle=gr;all()}
+    if(o.crush){g.globalCompositeOperation='overlay';g.fillStyle=`rgba(${o.crush[0]},${o.crush[1]})`;all()}
+    if(o.vig){const[cx,cy,r0,r1,a]=o.vig;g.globalCompositeOperation='multiply';const gr=g.createRadialGradient(X(cx),Y(cy),r0*k,X(cx),Y(cy),r1*k);gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(1,`rgba(8,10,16,${a})`);g.fillStyle=gr;all()}
+    if(o.shade)for(const[x,y,rx,ry,rgb,a]of o.shade){g.globalCompositeOperation='multiply';spr(rgb,x,y,rx,a,ry)}
+    g.globalCompositeOperation='lighter';
+    if(o.moon){const[mx,my,mr,rgb,a]=o.moon,br=.92+.08*Math.sin(t*.004);spr(rgb,mx,my,mr*6,.16*a*br);spr(rgb,mx,my,mr*2.4,.3*a*br);spr('255,255,255',mx,my,mr*1.1,.22*a);
+      // soft shafts of moonlight that slant down through the haze and slowly breathe
+      const R=o.rays;if(R)for(let i=0;i<R.n;i++){const ang=R.dir+(i/(R.n-1)-.5)*R.spread+Math.sin(t*.002+i*1.7)*.02,len=R.len*(.75+.35*hs(i,2)),w=.012+.02*hs(i,3),al=R.a*(.5+.5*Math.sin(t*.006+i*2.3))*(.6+.4*hs(i,4));
+        const ex=mx+Math.cos(ang)*len,ey=my+Math.sin(ang)*len,gr=g.createLinearGradient(X(mx),Y(my),X(ex),Y(ey));gr.addColorStop(0,`rgba(${rgb},0)`);gr.addColorStop(.15,`rgba(${rgb},${al})`);gr.addColorStop(1,`rgba(${rgb},0)`);g.fillStyle=gr;
+        g.beginPath();g.moveTo(X(mx),Y(my));g.lineTo(X(mx+Math.cos(ang-w)*len),Y(my+Math.sin(ang-w)*len));g.lineTo(X(mx+Math.cos(ang+w)*len),Y(my+Math.sin(ang+w)*len));g.closePath();g.fill()}
+      if(o.glitter){const[gx,y0,y1,gw,ga]=o.glitter;for(let i=0;i<34;i++){const v=(i+.5)/34,y=y0+(y1-y0)*v,tw=Math.max(0,Math.sin(t*.09+i*2.7+hs(i,5)*6)),x=gx+(hs(i,6)-.5)*gw*(.4+v)+Math.sin(t*.02+i)*6;
+        spr(rgb,x,y,(14+30*v)*(.6+tw*.6),ga*tw*(1-v*.4),(2+3*v))}}}
+    if(o.lights)for(const[x,y,rx,ry,rgb,a,fl]of o.lights){const f=fl?.8+.1*Math.sin(t*.17+x)+.07*Math.sin(t*.53+y)+.06*aH(Math.floor(t/2)+x):1;spr(rgb,x,y,rx,a*f,ry)}
+    if(o.haze){const[y0,y1,rgb,a]=o.haze;const gr=g.createLinearGradient(0,Y(y0),0,Y(y1));gr.addColorStop(0,`rgba(${rgb},0)`);gr.addColorStop(.5,`rgba(${rgb},${a})`);gr.addColorStop(1,`rgba(${rgb},0)`);g.fillStyle=gr;g.fillRect(X(0),Y(y0),W*k,(y1-y0)*k)}
+    g.restore()},
+  // real-looking smoke: soft, lumpy puffs rise off the fire, swell, turn slowly, drift with the wind and thin out; the bottom of
+  // the column is lit warm by the flames and it cools to grey as it climbs
+  firesmoke(g,rc,t,o){const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k,n=Math.round((o.n||26)*(S.gfx==='lowend'?.4:S.gfx==='medium'?.65:1));
+    const sprites=c=>{if(FSMOKE[c])return FSMOKE[c];const[cr,cg,cb]=c.split(',').map(Number),out=[];
+      for(let s=0;s<4;s++){const cv=dmCv(128,128),q=cv.getContext('2d');for(let i=0;i<22;i++){const an=aH(s*41+i)*6.28,d=aH(s*17+i*3)*34,x=64+Math.cos(an)*d,y=64+Math.sin(an)*d,r=14+aH(s*7+i*5)*26,v=.75+aH(s+i*9)*.25,gr=q.createRadialGradient(x,y,0,x,y,r);
+          const col=`${cr*v|0},${cg*v|0},${cb*v|0}`;gr.addColorStop(0,`rgba(${col},.24)`);gr.addColorStop(1,`rgba(${col},0)`);q.fillStyle=gr;q.fillRect(x-r,y-r,r*2,r*2)}
+        const c2=dmCv(128,128),q2=c2.getContext('2d');q2.filter='blur(3px)';q2.drawImage(cv,0,0);q2.filter='none';q2.globalCompositeOperation='destination-in';const m=q2.createRadialGradient(64,64,16,64,64,62);m.addColorStop(0,'rgba(0,0,0,1)');m.addColorStop(1,'rgba(0,0,0,0)');q2.fillStyle=m;q2.fillRect(0,0,128,128);out.push(c2)}
+      return FSMOKE[c]=out};
+    const gray=sprites(o.rgb||'120,124,134'),warm=sprites(o.warm||'255,130,55');
+    g.save();const[fx,fy]=o.at,rise=o.rise||420,sz=o.size||60,wind=o.wind||.25;
+    for(let i=0;i<n;i++){const u=(t*(o.rate||.0032)*(.8+aH(i)*.45)+i/n)%1;if(u<.01)continue;
+      const curl=Math.sin(u*4+i*1.3+t*.006)*(18+40*u),x=fx+(aH(i+.7)-.5)*14+wind*u*u*rise+curl,y=fy-rise*Math.pow(u,.8),r=sz*(.35+u*2.1)*(.8+aH(i+.2)*.4);
+      const a=(o.a||.5)*Math.min(1,u/.12)*Math.pow(1-u,1.4),rot=aH(i+.9)*6.28+t*.004*(aH(i+.4)-.5)*2;
+      g.save();g.translate(X(x),Y(y));g.rotate(rot);g.globalCompositeOperation='source-over';g.globalAlpha=a;g.drawImage(gray[i%4],-r*k,-r*k,2*r*k,2*r*k);
+      const w=Math.max(0,1-u*3.2);if(w>0){g.globalCompositeOperation='lighter';g.globalAlpha=a*w*.5;g.drawImage(warm[(i+1)%4],-r*k*.8,-r*k*.8,1.6*r*k,1.6*r*k)}
+      g.restore()}
+    g.restore()},
   dim(g,rc,t,o){const k=rc.k,[x,y,r,ry]=o.at;g.save();g.globalCompositeOperation='multiply';g.translate(rc.x+x*k,rc.y+y*k);g.scale(1,ry/r);const gr=g.createRadialGradient(0,0,0,0,0,r*k);
     gr.addColorStop(0,`rgb(${o.rgb})`);gr.addColorStop(.6,`rgb(${o.rgb})`);gr.addColorStop(1,'rgb(255,255,255)');g.fillStyle=gr;g.fillRect(-r*k,-r*k,2*r*k,2*r*k);g.restore()},
   // lit-up houses and cars: warm windows (a few flicker like a TV or a lamp, now and then one goes dark and comes back), porch
@@ -5275,7 +5319,16 @@ Object.assign(ALIVE_FX,{
    reflections in them fade in at the same rate (PUDG) */
 let PUDG=1;
 function pudGather(o,t){if(o._g0==null||t<o._g0||t-o._gl>90)o._g0=t;o._gl=t;return PUDG=Math.min(1,.25+.75*(t-o._g0)/o.gather)}
-function aliveDraw(list,g,rc,t){for(const e of list){const f=ALIVE_FX[e[0]];if(f)try{f(g,rc,t,e[1])}catch(_){}}}
+/* each stage effect belongs to one of the switches in Options > Video; a switched-off group is simply not drawn */
+const FX_GROUP={rainpane:'fxRain',stormfx:'fxLightning',lightning:'fxLightning',firesmoke:'fxSmoke',puddletint:'fxPuddles',puddlemirror:'fxPuddles',pfire:'fxFire',campfirefx:'fxFire',candlefx:'fxFire',fire:'fxFire',
+  smoke:'fxSmoke',stormsmoke:'fxSmoke',fogsheet:'fxSmoke',kickdust:'fxSmoke',motes:'fxSmoke',ledstrip:'fxLights',roundbulbs:'fxLights',discofx:'fxLights',homelitfx:'fxLights',streetlamp:'fxLights',beams:'fxLights',litsign:'fxLights',millrays:'fxLights',moths:'fxCritters'};
+const AMB_GROUP={glows:'fxLights',bulbs:'fxLights',neon:'fxLights',rays:'fxLights',flames:'fxFire',sparks:'fxFire',smoke:'fxSmoke',fog:'fxSmoke',exhaust:'fxSmoke',ff:'fxCritters',moths:'fxCritters',birds:'fxCritters',crows:'fxCritters',bats:'fxCritters',rainwin:'fxRain'};
+function ambFiltered(o){const lite=S.gfx==='medium'||S.gfx==='lowend',sig=Object.entries(AMB_GROUP).map(([a,k])=>S[k]===false||(lite&&(a==='ff'||a==='moths'||a==='birds'||a==='sparks'))?0:1).join('');if(sig==='1111111111111111'.slice(0,sig.length))return o;
+  if(!o._flt||o._flt.sig!==sig){const c={};for(const k in o)if(!(AMB_GROUP[k]&&(S[AMB_GROUP[k]]===false||(lite&&(k==='ff'||k==='moths'||k==='birds'||k==='sparks'))))&&k!=='_flt')c[k]=o[k];o._flt={sig,c}}return o._flt.c}
+/* Medium and Low-end keep the stage alive but skip the heaviest layers: mirrored puddles, big smoke clouds, drifting dust and small critters */
+const MID_SKIP={puddlemirror:1,stormsmoke:1,fogsheet:1,kickdust:1,motes:1,moths:1};
+function aliveDraw(list,g,rc,t){const lite=S.gfx==='medium'||S.gfx==='lowend';for(const e of list){const f=ALIVE_FX[e[0]];if(!f)continue;const grp=FX_GROUP[e[0]];if(grp&&S[grp]===false)continue;if(lite&&MID_SKIP[e[0]])continue;if(e[0]==='crowd'&&S.crowdDen==='off')continue;
+  try{f(g,rc,t,e[0]==='ambfx'?ambFiltered(e[1]):e[1])}catch(_){}}}
 /* glow sprites for the studio gear, one small canvas per colour, made once */
 const GEAR_SPR=(()=>{const m=new Map();return()=>rgb=>{let c=m.get(rgb);if(!c){c=document.createElement('canvas');c.width=c.height=48;const g=c.getContext('2d'),gr=g.createRadialGradient(24,24,0,24,24,24);
   gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.18,`rgba(${rgb},1)`);gr.addColorStop(.5,`rgba(${rgb},.35)`);gr.addColorStop(1,`rgba(${rgb},0)`);g.fillStyle=gr;g.fillRect(0,0,48,48);m.set(rgb,c)}return c}})();
@@ -5309,7 +5362,10 @@ const ALIVE={
   soundhouse:[['buzz',{x:80,y:200,rx:140,ry:60,rgb:'255,90,90',drop:.3}],['neon',{at:[[80,200,150,70,'255,70,50'],[2075,560,120,160,'255,190,110'],[100,480,70,60,'255,210,150'],[640,480,70,60,'255,210,150']],a:.3,every:120,burst:.6,dead:.15}],['motes',{x0:0,x1:2496,y0:80,y1:700,n:14,size:4,rgb:'255,240,200',vx:.4,vy:-.05,a:.35}],['wave',{x0:0,x1:2496,y0:0,y1:120,amp:2,sp:.03}]],
   gathering:[['wave',{x0:700,x1:1800,y0:360,y1:985,amp:5,sp:.045}],['beams',{at:[[725,330,'90,255,120'],[815,330,'80,160,255'],[930,330,'90,255,120'],[1040,330,'255,80,255'],[1150,330,'255,140,40'],[1335,330,'80,160,255'],[1440,330,'255,80,255'],[1560,330,'255,80,255'],[1670,330,'90,255,120'],[1775,330,'90,255,120']],len:800,w:200,a:.07,swing:.35}],['motes',{x0:700,x1:1800,y0:300,y1:1100,n:20,size:5}]],
   spiritboard:[['flame',{at:[[25,640,.6],[95,620,.6],[160,650,.6],[240,680,.6],[115,830,.6],[2240,670,.6],[2330,640,.6],[2400,610,.6],[2480,640,.6],[2370,820,.6]],size:26}],['smoke',{x:1264,y:960,n:12,spread:2200,rise:200,size:130,a:.12,rate:.0018,wind:.3,rgb:'150,230,190'}],['smoke',{x:1264,y:620,n:6,spread:500,rise:500,size:120,a:.10,rate:.002,rgb:'255,150,80'}],['motes',{x0:600,x1:1900,y0:100,y1:900,n:30,size:5,rgb:'255,170,80',vx:.1,vy:.5}]],
-  graveyard:[['lightning',{x0:200,x1:2300,y0:0,y1:600,every:340,off:120,thunder:1}],['smoke',{x:2310,y:1010,n:10,spread:30,rise:160,size:70,a:.22,rate:.006,wind:.9,rgb:'170,190,200'}],['motes',{x0:0,x1:2528,y0:600,y1:1200,n:14,size:7,rgb:'190,255,200',a:.4}]],
+  graveyard:[['cinefx',{W:2528,H:1696,desat:.38,tint:['118,138,165','140,148,155',1],crush:['8,14,24',.32],vig:[1300,1050,620,1800,.8],
+      moon:[1496,280,74,'195,220,255',1],rays:{n:9,dir:Math.PI*.66,spread:1.1,len:1450,a:.07},
+      lights:[[2210,944,46,24,'255,70,50',.9,0],[2410,932,46,24,'255,70,50',.9,0],[2210,944,130,70,'255,30,20',.5,0],[2410,932,130,70,'255,30,20',.5,0],[2330,1030,520,230,'255,25,20',.32,0],[2280,1180,420,90,'255,40,30',.18,0],[690,640,320,420,'150,190,235',.07,0]],
+      haze:[880,1300,'120,150,175',.08]}],['lightning',{x0:200,x1:2300,y0:0,y1:600,every:340,off:120,thunder:1}],['smoke',{x:2310,y:1010,n:10,spread:30,rise:160,size:70,a:.22,rate:.006,wind:.9,rgb:'170,190,200'}],['motes',{x0:0,x1:2528,y0:600,y1:1200,n:14,size:7,rgb:'190,255,200',a:.4}]],
   seminartent:[['wave',{x0:0,x1:1536,y0:0,y1:380,amp:3,sp:.03}],['smoke',{x:768,y:640,n:10,spread:900,rise:250,size:120,a:.12,rate:.002,wind:.2,rgb:'200,120,110'}],['motes',{x0:200,x1:1350,y0:150,y1:700,n:22,size:4,rgb:'255,220,170'}]],
   marsh:[['fogband',{y0:630,y1:800,ym:726,a:.74,floor:.3,rgb:'132,164,168'}],['fogsheet',{y0:680,y1:770,n:22,a:.34,rgb:'172,202,204',sp:.32,rx:440,ry:38}],['fogsheet',{y0:610,y1:700,n:10,a:.14,rgb:'160,195,195',sp:.22,rx:520,ry:50}],['ripple',{x0:560,x1:1400,y0:440,y1:585,amp:2.5,sp:.04,glints:22,rgb:'170,230,220'}],['smoke',{x:960,y:520,n:10,spread:1600,rise:90,size:150,a:.12,rate:.0014,wind:.35,rgb:'130,180,180'}],['motes',{x0:200,x1:1800,y0:150,y1:650,n:18,size:6,rgb:'190,255,150',a:.6}]],
   carnival:[['smoke',{x:1660,y:1080,n:14,spread:200,rise:120,size:170,a:.18,rate:.0025,wind:-.8,rgb:'150,200,170'}],['lightning',{x0:300,x1:2300,y0:0,y1:500,every:420,off:60,rgb:'210,190,255',thunder:1}],['motes',{x0:0,x1:2528,y0:400,y1:1200,n:12,size:5,rgb:'255,240,200',vx:.6,vy:-.1,a:.3}]],
@@ -5782,8 +5838,14 @@ Object.assign(ALIVE,{
   summercamp:[
     ['ripple',{x0:0,x1:815,y0:594,y1:676,amp:2.6,sp:.07,glints:26,ga:.4,rgb:'210,225,255'}],['ripple',{x0:1180,x1:2048,y0:594,y1:676,amp:2.6,sp:.07,glints:26,ga:.4,rgb:'210,225,255'}],
     ['bogfx',{water:[150,600,800,700],clear:1}],['bogfx',{water:[1190,600,1650,700],clear:1}],
+    ['patch',{layer:'summercamp_haze',at:[170,400]}],
+    ['cinefx',{W:2048,H:1156,tint:['105,122,168','140,140,160',1],crush:['14,18,30',.28],vig:[1024,760,480,1350,.8],
+      moon:[1027,128,60,'200,215,255',1],rays:{n:8,dir:Math.PI/2,spread:1.25,len:760,a:.05},glitter:[1027,612,668,150,.4],
+      lights:[[352,812,560,250,'255,115,40',.26,1],[352,770,230,190,'255,150,70',.22,1],[160,690,220,120,'255,120,50',.1,1]],
+      haze:[560,720,'140,155,195',.07]}],
     ['homelitfx',{"layer":"summercamp_wins","ly":480,"wins":[[458,508,499,543,"lamp"],[628,521,644,540],[889,550,903,566],[1130,557,1138,580,"lamp"],[1450,525,1489,559]]}],
-    ['ambfx',{"glows":[[1023,95,150,"235,240,255",0.14,0],[345,800,110,"255,140,50",0.2,1]],"flames":[[345,815,40],[325,825,28],[368,822,26]],"sparks":[345,790,120],"smoke":[345,720],"ripples":[[420,640,1650,780],8],"fog":[480,700,"180,185,200",0.1],"ff":[[0,600,2048,900],8],"ffc":"200,220,255"}]],
+    ['ambfx',{"ripples":[[420,640,1650,780],8],"fog":[480,700,"180,185,200",0.1],"ff":[[0,600,2048,900],8],"ffc":"200,220,255"}],
+    ['firesmoke',{at:[352,745],rise:420,size:56,wind:-.12,a:.7,n:26,rgb:'150,154,166'}],['campfirefx',{fire:[352,812,1.25]}]],
   quietstreet:[
     ['puddletint',{mask:'quietstreet_puddles',W:2048,top:900,a:.55,rgb:'12,14,20',gather:2400}],['puddlemirror',{mask:'quietstreet_puddles',W:2048,H:1156,axis:830,top:900,a:.75,gather:2400}],
     ['stormfx',{sky:[0,0,2048,380],every:360,chance:.9,skyA:.26}],
@@ -6120,7 +6182,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='11-29 b24';
+const PADSEEN={};const BUILD='11-29 b25';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
@@ -7557,6 +7619,7 @@ function envConfig(stg){const e=ENV_STAGE[stg.id]||[stg.indoor?'quiet':'city'],c
   if(stg.indoor){c.fireworks=0;c.shooting=0;c.lightning=0;c.bats=c.bats?c.bats*.4:0;c.flashes=0}
   if(stg.wet){c.ripples=c.ripples||.5}else if(!stg.indoor&&!stg.dry){c.ripples=c.ripples||.35}
   if(S.envTune&&S.envTune[stg.id])Object.assign(c,S.envTune[stg.id]);
+  if(S.fxLightning===false){c.lightning=0;c.flashes=0}if(S.fxCritters===false){c.bats=0;c.fireflies=0;c.flyers=0}if(S.fxSmoke===false){c.smoke=0;c.fog=0;c.mist=0;c.dust=0}if(S.fxRain===false){c.storm=0;c.drips=0}if(S.fxPuddles===false)c.ripples=0;if(S.fxFire===false){c.embers=0}if(S.fxLights===false){c.lights=0;c.spot=0}
   return c}
 /* procedural textures, made once */
 const ENVTX=(()=>{const mk=(w,h,fn)=>{const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);return c};
@@ -7911,7 +7974,7 @@ const SEWA={nodes:null,
 /* ---------- crowd manager: the roster cheering behind the fence ---------- */
 function cageBuild(){
   const busy=new Set([G.f1&&G.f1.c.id,G.f2&&G.f2.c.id]),pool=CHARS.filter(c=>!c.villain&&c.sheet&&(CAGE.cache.has(c.id)||BUILTIN_SHEETS[c.sheet]&&BUILTIN_SHEETS[c.sheet].ok)&&!busy.has(c.id));
-  const den={low:.55,medium:.8,high:1}[S.crowdDen||'medium'],fans=[];if(!pool.length)return fans;
+  const den={off:0,low:.55,medium:.8,high:1}[S.crowdDen||'medium'],fans=[];if(!pool.length||!den)return fans;
   const uniq=pool.sort(()=>REAL_RANDOM()-.5);CAGE.queue=[];
   let pi=0;const take=()=>{const c=uniq[pi++];if(c&&!CAGE.cache.has(c.id)&&!CAGE.queue.includes(c))CAGE.queue.push(c);return c};
   CAGE.rows.forEach(([y,s],ri)=>{const n=Math.round([22,20,18][ri]*den);for(let i=0;i<n;i++){const x=40+(2416)*((i+.5+(REAL_RANDOM()-.5)*.6)/n);
@@ -7988,7 +8051,7 @@ function cageNear(g,t){const E=envK(),sh=(E.kick||0)*1.2,jx=(aH(Math.floor(t)+7)
 /* ---------- The Wet Kitty: live lights, gear and the crowd ---------- */
 const hsl=(h,s,l,a)=>`hsla(${h},${s}%,${l}%,${a})`;
 function clubBuild(){const pool=CLUB.women.map(id=>CHARS.find(c=>c.id===id)).filter(c=>c&&c.sheet&&!c.custom&&!isSoon(c)&&ASSET.sheets[c.sheet]&&c!==(G.f1&&G.f1.c)&&c!==(G.f2&&G.f2.c));
-  const den={low:.6,medium:1,high:1}[S.crowdDen||'medium'],n=Math.max(1,Math.min(pool.length,Math.round(CLUB.slots.length*den))),fans=[];if(!pool.length)return fans;
+  const den={off:0,low:.6,medium:1,high:1}[S.crowdDen||'medium'];if(!den)return[];const n=Math.max(1,Math.min(pool.length,Math.round(CLUB.slots.length*den))),fans=[];if(!pool.length)return fans;
   CAGE.queue.push(...pool.filter(c=>!CAGE.cache.has(c.id)&&!CAGE.queue.includes(c)));
   const order=pool.slice().sort(()=>REAL_RANDOM()-.5),per=Math.ceil(n/2),L=CLUB.slots.filter(q=>q[0]<1248),Rr=CLUB.slots.filter(q=>q[0]>=1248),pickEven=(a,m)=>a.filter((_,i)=>Math.floor((i+1)*m/a.length)>Math.floor(i*m/a.length)),slots=pickEven(L,per).concat(pickEven(Rr,n-per));
   slots.slice(0,order.length).forEach(([x,y,k],i)=>fans.push({c:order[i],x,y,s:.42*(k||1)*(.97+REAL_RANDOM()*.06)/Math.max(.6,charSize(order[i])||1),facing:x<1248?1:-1,anim:REAL_RANDOM()*400|0,rate:.8+REAL_RANDOM()*.5,
@@ -8074,7 +8137,7 @@ ALIVE_FX.crowd=function(g,rc,t,o){if(rc.noCrowd)return;
   const k=rc.k,W0=rc.im.width,id=STAGES[G.stage]&&STAGES[G.stage].id,key=id+'|'+(G.f1&&G.f1.c.id)+'|'+(G.f2&&G.f2.c.id)+'|'+(S.crowdDen||'medium');
   if(SC.key!==key){SC.key=key;SC.lastT=t;const busy=new Set([G.f1&&G.f1.c.id,G.f2&&G.f2.c.id]);
     const pool=CHARS.filter(c=>!c.villain&&!isSoon(c)&&c.sheet&&(CAGE.cache.has(c.id)||BUILTIN_SHEETS[c.sheet]&&BUILTIN_SHEETS[c.sheet].ok)&&!busy.has(c.id)).sort(()=>REAL_RANDOM()-.5);
-    const den={low:.6,medium:.85,high:1}[S.crowdDen||'medium'],uniq=pool;SC.fans=[];let ci=0;
+    const den={off:0,low:.6,medium:.85,high:1}[S.crowdDen||'medium'],uniq=pool;if(!den){SC.fans=[];SC.key=key;return}SC.fans=[];let ci=0;
     for(const row of o.rows){const n=Math.max(2,Math.round(row.n*den));for(let i=0;i<n;i++){const c=uniq[ci++];if(!c)break;if(!CAGE.cache.has(c.id)&&!CAGE.queue.includes(c))CAGE.queue.push(c);
       const x=W0*(row.x0+(row.x1-row.x0)*(i+.5+(REAL_RANDOM()-.5)*.5)/n);SC.fans.push({c,x,y:row.y-REAL_RANDOM()*5,s:row.s*(.96+REAL_RANDOM()*.08)/Math.max(.6,charSize(c)||1),facing:x<W0/2?1:-1,anim:REAL_RANDOM()*400|0,rate:.8+REAL_RANDOM()*.5,mode:'idle',modeT:REAL_RANDOM()*240,jy:0,vy:0,bob:REAL_RANDOM()*6.28})}}
     SC.fans.sort((a,b)=>a.y-b.y)}
@@ -10846,12 +10909,20 @@ const OPTS={
   musicVol:{l:'Music',get:()=>Math.round(S.musicVol*10),set:v=>{S.musicVol=v/10;applyVol()},min:0,max:10,fmt:v=>v,def:7},
   rainVol:{l:'Rain',get:()=>Math.round(S.rainVol*10),set:v=>{S.rainVol=v/10;applyVol()},min:0,max:10,fmt:v=>v,def:10},
   annVol:{l:'Announcer',get:()=>Math.round(S.annVol*10),set:v=>{S.annVol=v/10;applyVol()},min:0,max:10,fmt:v=>v,def:9,test:1},
+  gfx:{l:'Graphics',choices:['auto','sharp','medium','lowend'],fmt:v=>v==='sharp'?'Sharp':v==='medium'?'Medium':v==='lowend'?'Low-end':'Auto · now '+['Sharp','High','Normal','Low-end'][Math.max(0,AUTO_RES.lvl)],def:'auto',after:()=>{applyGfx();autoResSave();applyRes()}},
+  fxRain:{l:'Rain',bool:1,def:true},
+  fxLightning:{l:'Lightning and thunder',bool:1,def:true},
+  fxPuddles:{l:'Puddles and reflections',bool:1,def:true},
+  fxFire:{l:'Fire and candles',bool:1,def:true},
+  fxSmoke:{l:'Smoke, fog and dust',bool:1,def:true},
+  fxLights:{l:'Stage lights and LEDs',bool:1,def:true},
+  fxCritters:{l:'Bats, birds and fireflies',bool:1,def:true},
   sharp:{get l(){return 'Sharp graphics'+(S.lite?'':' · auto: '+['Sharp','High','Normal','Low-end'][Math.max(S.sharp===false?2:0,AUTO_RES.lvl)])},bool:1,def:true,after:()=>{if(S.sharp)autoResManual();else applyRes()}},
   lite:{l:'Low-end phone mode',bool:1,def:false,after:()=>{if(!S.lite){AUTO_RES.lvl=0;AUTO_RES.banned={};autoResSave()}applyRes()}},
   shadows:{l:'Floor shadows',bool:1,def:true},
   selCase:{l:'Fighter select: CD cases',bool:1,def:true},
   fx:{l:'Flashes and shake',bool:1,def:true},
-  crowdDen:{l:'Crowd size',choices:['low','medium','high'],fmt:v=>cap(v||'medium'),def:'medium'},
+  crowdDen:{l:'Crowds',choices:['off','low','medium','high'],fmt:v=>cap(v||'medium'),def:'medium'},
   filmFx:{l:'Film look (Slaughterhouse, Sewer)',choices:['off','low','medium','high'],fmt:v=>cap(v||'medium'),def:'medium'},
   envq:{l:'Stage effects',choices:['off','low','medium','high'],fmt:v=>cap(v||'medium'),def:'medium',after:()=>{if(G.env&&STAGES[G.stage])ENV.reset(STAGES[G.stage])}},
   blood:{l:'Blood',bool:1,def:true},
@@ -10865,7 +10936,7 @@ const OPTS={
   tSize:{l:'Button size',choices:['small','medium','large'],fmt:v=>cap(v),def:'medium',after:()=>applyTouch()},
   cpu:{l:'CPU difficulty',choices:['easy','normal','hard'],fmt:v=>cap(v),def:'normal'},
 };
-const OPT_TABS=[['controls','Controls'],['touch','Touch',['tOn','tMenus','tSize']],['audio','Audio',ANNOUNCER_ON?['vol','sfxVol','musicVol','rainVol','announcer','annVol']:['vol','sfxVol','musicVol','rainVol','annVol']],['video','Video',['sharp','lite','shadows','fx','envq','filmFx','crowdDen']],['game','Gameplay',['roundTime','need','cpu','blood','finishers']],['fighters','Fighters']];
+const OPT_TABS=[['controls','Controls'],['touch','Touch',['tOn','tMenus','tSize']],['audio','Audio',ANNOUNCER_ON?['vol','sfxVol','musicVol','rainVol','announcer','annVol']:['vol','sfxVol','musicVol','rainVol','annVol']],['video','Video',['gfx','shadows','fx','envq','fxRain','fxLightning','fxPuddles','fxFire','fxSmoke','fxLights','fxCritters','crowdDen','filmFx']],['game','Gameplay',['roundTime','need','cpu','blood','finishers']],['fighters','Fighters']];
 function optVal(k){const o=OPTS[k];if(o.get)return o.get();return S[k]}
 function optText(k){const o=OPTS[k],v=optVal(k);return o.bool?(v?'On':'Off'):o.fmt(v)}
 function optStep(k,d){
