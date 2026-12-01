@@ -1173,8 +1173,8 @@ const CHARS=[
  {id:'ek',nu:true,cut:'ek',sheet:'ek',sprite:'ek',name:"EK",title:"Red dreads, bandana",aura:'#e0302a',shoulder:-120,speed:1,power:1.02,proj:'bass',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
  {id:'trickster',nu:true,cut:'trickster',sheet:'trickster',sprite:'trickster',name:"Trickster Tha Clown",title:"555 jester cap, purple bandana",aura:'#9a3aff',shoulder:-120,speed:1,power:1.02,proj:'bass',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
  {id:'juffalo',nu:true,secret:true,unlock:'story',cut:'juffalo',sheet:'juffalo',sprite:'juffalo',name:"Juffalo Dweebiz",title:"Clown paint, tattered coat",aura:'#b45aff',shoulder:-120,speed:1,power:1.02,proj:'bass',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
- {id:'fyshbown',nu:true,cut:'fyshbown',sheet:'fyshbown',sprite:'fyshbown',name:"Fyshbown",title:"Gray beanie, purple mask, slimed orange tee",aura:'#8cff2e',shoulder:-120,speed:1.02,power:1.02,proj:'slime',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
- {id:'skyntag',nu:true,cut:'skyntag',sheet:'skyntag',sprite:'skyntag',name:"Skyntag",title:"Headband, red bandana, bone-claw necklace",aura:'#2ee6a8',shoulder:-120,speed:1.02,power:1.02,proj:'ooze',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
+ {id:'fyshbown',nu:true,blood:['#4f9e12','#7fdc1e'],stain:'lime',cut:'fyshbown',sheet:'fyshbown',sprite:'fyshbown',name:"Fyshbown",title:"Gray beanie, purple mask, slimed orange tee",aura:'#8cff2e',shoulder:-120,speed:1.02,power:1.02,proj:'slime',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
+ {id:'skyntag',nu:true,blood:['#0f8a62','#27d09a'],stain:'teal',cut:'skyntag',sheet:'skyntag',sprite:'skyntag',name:"Skyntag",title:"Headband, red bandana, bone-claw necklace",aura:'#2ee6a8',shoulder:-120,speed:1.02,power:1.02,proj:'ooze',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
  {id:'lazy',nu:true,cut:'lazy',sheet:'lazy',sprite:'lazy',name:"Lazy",title:"Green top hat, galaxy tee",aura:'#3ad45a',shoulder:-120,speed:1,power:1.02,proj:'bass',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
  {id:'tavian',nu:true,cut:'tavian',sheet:'tavian',sprite:'tavian',name:"Tavian",title:"Glasses, blue lightning",aura:'#5ac8ff',shoulder:-120,speed:1,power:1.02,proj:'bass',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
  {id:'beardedzeus',soonImg:'assets/soon_beardedzeus.webp',name:"Bearded Zeus",title:"Cowboy hat, dreads, iron fists",aura:'#ffc83a',shoulder:-120,speed:.96,power:1.12,proj:'hellfire',special:"Thunderclap",ultra:"WRATH OF ZEUS",finisher:"STRUCK DOWN",line:"Kneel before the beard."},
@@ -7258,7 +7258,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='11-30 b44';
+const PADSEEN={};const BUILD='11-30 b45';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
@@ -8198,21 +8198,24 @@ function addDecal(x,y,r,pb=0){
   if(G.decals.length>=140)G.decals.shift();
   G.decals.push({x,y,rx:r*(1.6+Math.random()*1.4),ry:r*.5,k:Math.random()*1000|0,n:0,b:G.timer,pb});
 }
+/* floor-stain colours: [r,g,b, how much r,g,b darken as it dries, alpha, shine rgb, shine alpha] */
+const STAIN={0:[110,8,14,45,-2,0,.86,'255,150,150',.22],1:[150,92,34,40,30,10,.9,'255,220,160',.26],
+  lime:[92,186,28,30,70,10,.88,'215,255,160',.28],teal:[18,150,108,6,55,40,.88,'185,255,230',.28]};
 function drawDecals(g){
   if(!S.blood)return;
   for(const d of G.decals){
     const k=d.k||0,dark=Math.max(0,Math.min(1,((d.b||0)-G.timer)/900));
-    const body=d.pb?`rgba(${150-dark*40|0},${92-dark*30|0},${34-dark*10|0},.9)`:`rgba(${110-dark*45|0},${8+dark*2|0},${14},.86)`;
+    const st=STAIN[d.pb]||STAIN[0],body=`rgba(${st[0]-dark*st[3]|0},${st[1]-dark*st[4]|0},${st[2]-dark*st[5]|0},${st[6]})`;
     g.fillStyle=body;g.beginPath();g.ellipse(d.x,d.y,d.rx,d.ry,0,0,Math.PI*2);g.fill();
     // a few splash droplets around the stain, laid flat on the floor
     for(let i=0;i<2+(k%3)+(d.n||0);i++){const a=((k*37+i*97)%628)/100,rr=d.rx*(1.15+((k+i*13)%10)/12);
       g.beginPath();g.ellipse(d.x+Math.cos(a)*rr,d.y+Math.sin(a)*rr*.26,1+((k+i)%3)*.7,.6+((k+i)%2)*.4,0,0,Math.PI*2);g.fill()}
     // wet shine on fresh blood
-    if(dark<.8){g.fillStyle=d.pb?`rgba(255,220,160,${.26*(1-dark)})`:`rgba(255,150,150,${.22*(1-dark)})`;g.beginPath();g.ellipse(d.x-d.rx*.25,d.y-d.ry*.35,d.rx*.35,Math.max(.6,d.ry*.25),0,0,Math.PI*2);g.fill()}
+    if(dark<.8){g.fillStyle=`rgba(${st[7]},${st[8]*(1-dark)})`;g.beginPath();g.ellipse(d.x-d.rx*.25,d.y-d.ry*.35,d.rx*.35,Math.max(.6,d.ry*.25),0,0,Math.PI*2);g.fill()}
   }
 }
-function bleed(x,y,n,dir=0,who){if(!S.blood)return;const bc=who&&who.c&&who.c.blood;for(let i=0;i<n;i++){const a=-Math.PI/2+(Math.random()-.5)*2.2,s=3+Math.random()*6;
-  G.parts.push({type:'blood',x,y,vx:Math.cos(a)*s+dir*2.5,vy:Math.sin(a)*s,life:90,max:90,r:1.6+Math.random()*2.6,land:GROUND-10+Math.random()*20,col:bc?bc[Math.random()<.5?0:1]:Math.random()<.5?'#7d0a12':'#a3101c',pb:bc?1:0})}}
+function bleed(x,y,n,dir=0,who){if(!S.blood)return;const bc=who&&who.c&&who.c.blood,bk=bc?(who.c.stain||1):0;for(let i=0;i<n;i++){const a=-Math.PI/2+(Math.random()-.5)*2.2,s=3+Math.random()*6;
+  G.parts.push({type:'blood',x,y,vx:Math.cos(a)*s+dir*2.5,vy:Math.sin(a)*s,life:90,max:90,r:1.6+Math.random()*2.6,land:GROUND-10+Math.random()*20,col:bc?bc[Math.random()<.5?0:1]:Math.random()<.5?'#7d0a12':'#a3101c',pb:bk})}}
 function ring(x,y,col){G.parts.push({type:'ring',x,y,life:14,max:14,col})}
 const WORDS=['CRACK','THUD','SNAP','WHAM','BREAK'];
 function word(x,y,text){G.parts.push({type:'word',x,y,vy:-.9,life:40,max:40,text:text||WORDS[Math.random()*WORDS.length|0],rot:(Math.random()-.5)*.3})}
