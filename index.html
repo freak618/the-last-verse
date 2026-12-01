@@ -7219,7 +7219,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='11-30 b42';
+const PADSEEN={};const BUILD='11-30 b43';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
@@ -11792,9 +11792,9 @@ const TRACKS=[
   {title:'Don\'t Feel Right',artist:'Siintay',src:'music/dont-feel-right.mp3',lufs:-11.1},
   {title:'Null-n-Void',artist:'Rev. Rust',src:'music/null-n-void.mp3',lufs:-7.1},
   {title:'Unhinged',artist:'Rev. Rust',src:'music/unhinged.mp3',lufs:-8.4},
-  {title:'Horrorcore Is Not Dead',artist:'ft. Dezlooca',src:'music/horrorcore-is-not-dead.mp3',lufs:-8.9},
+  {title:'Horrorcore Is Not Dead',artist:'Rook Mewsick ft. Dezlooca',src:'music/horrorcore-is-not-dead.mp3',lufs:-8.9},
   {title:'Pest Control (The Killshot)',artist:'Blynd Logyk',src:'music/pest-control.mp3',lufs:-8.8},
-  {title:'BombShackala',artist:'',src:'music/bombshackala.mp3',lufs:-10.0},
+  {title:'BombShackala',artist:'BrotherhoodX',src:'music/bombshackala.mp3',lufs:-10.0},
   {title:'Pedo Bash',artist:'Rathovgod',src:'music/pedo-bash.mp3',lufs:-15.0},
   {title:'Show Me 2',artist:'SheezyB',src:'music/show-me-2.mp3',lufs:-11.3},
   {title:'Mr. Sheffield',artist:'Ready-Made Jason',src:'music/ready-made.mp3',lufs:-8.3},
@@ -11814,20 +11814,20 @@ const TRACKS=[
   {title:'Just Waiting',artist:'BlackMasks',src:'music/just-waiting.mp3',lufs:-12.7},
   {title:'Cascade Failure',artist:'Rev. Rust',src:'music/cascade-failure.mp3',lufs:-8.7},
   {title:'No-Klipt',artist:'Rev. Rust',src:'music/no-klipt.mp3',lufs:-11.5},
-  {title:'Nightmare Fuel',artist:'ft. XO Reckless',src:'music/nightmare-fuel.mp3',lufs:-7.1},
+  {title:'Nightmare Fuel',artist:'Tha Grizza ft. Xo Reckless',src:'music/nightmare-fuel.mp3',lufs:-7.1},
   {title:'From the Ledge Looking Down',artist:'Xo Reckless (prod. HumanXi)',src:'music/from-the-ledge.mp3',lufs:-7.3},
   {title:'Tyreek Hill',artist:'RoadRunninFooly',src:'music/tyreek-hill.mp3',lufs:-13.3},
   {title:'Street Dreamz',artist:'RoadRunninFooly',src:'music/street-dreamz.mp3',lufs:-13.4},
-  {title:'Weak',artist:'NKP Nate',src:'music/weak.mp3',lufs:-13.5},
-  {title:'Flawless Victory',artist:'',src:'music/flawless-victory.mp3',lufs:-10.3},
-  {title:'Walk the Dogs',artist:'ft. SeussMace',src:'music/walk-the-dogs.mp3',lufs:-14.5},
-  {title:'Never Scared',artist:'ft. EZ six0six',src:'music/never-scared.mp3',lufs:-10.8},
-  {title:'Run It Up',artist:'',src:'music/run-it-up.mp3',lufs:-10.0},
+  {title:'Weak',artist:'NKP Nate Frog',src:'music/weak.mp3',lufs:-13.5},
+  {title:'Flawless Victory',artist:'Delidoobie & Illnickell',src:'music/flawless-victory.mp3',lufs:-10.3},
+  {title:'Walk the Dogs',artist:'NKP Nate Frog ft. SeussMace',src:'music/walk-the-dogs.mp3',lufs:-14.5},
+  {title:'Never Scared',artist:'Wayne Savage ft. EZ six0six',src:'music/never-scared.mp3',lufs:-10.8},
+  {title:'Run It Up',artist:'Wayne Savage',src:'music/run-it-up.mp3',lufs:-10.0},
   {title:'No Reciprocals',artist:'John Bodmonn',src:'music/no-reciprocals.mp3',lufs:-9.5},
-  {title:'Crazy',artist:'ft. Boondox',src:'music/crazy.mp3',lufs:-15.7},
-  {title:'FAM',artist:'',src:'music/fam.mp3',lufs:-9.0},
+  {title:'Crazy',artist:'NKP Nate Frog ft. Boondox',src:'music/crazy.mp3',lufs:-15.7},
+  {title:'FAM',artist:'Fam Over Fame ft. MidnightIn Yami',src:'music/fam.mp3',lufs:-9.0},
   {title:'Bitchwalk',artist:'NKP Nate Frog ft. Countretto',src:'music/bitchwalk.m4a',lufs:-11.0},
-  {title:'Unashamed',artist:'',src:'music/unashamed.mp3',lufs:-8.4},
+  {title:'Unashamed',artist:'Xanity',src:'music/unashamed.mp3',lufs:-8.4},
 ];
 const JB={el:null,i:-1,repeat:'all',userPaused:false,shown:-1};
 /* Where the songs can't be reached (the Claude version blocks other sites, or the player is offline), the jukebox shows no songs. */
