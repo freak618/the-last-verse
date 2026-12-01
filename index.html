@@ -858,7 +858,7 @@ body.console .knob:focus-visible{outline:3px solid #ffd21a;outline-offset:2px}
       <div class="overlay" id="ov"></div>
     </div>
     <div class="bar">
-      <span class="ch" id="ch">Rust City · 3:12 AM</span>
+      <span class="ch" id="ch">The Last Verse · 3:12 AM</span>
       <div class="knobs">
         <button class="knob" id="pauseBtn" hidden>Pause</button>
         <button class="knob" id="setBtn">Settings</button>
@@ -1791,6 +1791,30 @@ const STAGES=[
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
+ { id:'trip',name:"Higher Ground",img:'trip',ww:1000,zoom:1.12,full:{scale:1000/1672,feet:880/941,p:1,rigid:true},indoor:false,dry:true,wet:false,mirror:true,reflA:.32,ambient:[235,205,225],grade:'#2a0a3a',rim:'rgba(255,170,240,.36)',farTone:'none',shadowL:[{x:365,y:-200,a:.22},{x:1285,y:-200,a:.22}],crowd:{groups:[],front:0},
+   setup(){return{props:[],pend:[],puddles:[],throws:[]}},
+   build(g){},fg(g){},lights(){},
+ },
+ { id:'harpos',name:"Harpos",img:'harpos',ww:1420,wall:[198,1260],zoom:1.12,full:{scale:194.6/(1.14*(640-467)),feet:640/819,p:1,rigid:true},indoor:true,dry:true,wet:false,ambient:[200,168,160],grade:'#1c0c0c',rim:'rgba(255,90,80,.36)',shadowL:[{x:737,y:-200,a:.3}],farTone:'none',crowd:{groups:[],front:0},
+   setup(){return{props:[],pend:[],puddles:[],throws:[]}},
+   build(g){},fg(g){},lights(){},
+ },
+ { id:'standrews',name:"St. Andrews Hall",img:'standrews',ww:1110,zoom:1.12,full:{scale:194.6/(1.113*(730-505)),feet:730/819,p:1,rigid:true},indoor:true,dry:true,wet:false,mirror:true,reflA:.14,ambient:[205,140,150],grade:'#220a12',rim:'rgba(255,80,110,.4)',shadowL:[{x:728,y:-200,a:.3}],farTone:'none',crowd:{groups:[],front:0},
+   setup(){return{props:[],pend:[],puddles:[],throws:[]}},
+   build(g){},fg(g){},lights(){},
+ },
+ { id:'russell',name:"Russell Industrial",img:'russell',ww:1220,wall:[121,1094],zoom:1.12,full:{scale:194.6/(1.64*(660-520)),feet:660/819,p:1,rigid:true},indoor:true,dry:true,wet:false,ambient:[212,214,218],grade:'#2a2c30',rim:'rgba(235,240,255,.3)',shadowL:[{x:740,y:-200,a:.32}],farTone:'none',crowd:{groups:[],front:0},
+   setup(){return{props:[],pend:[],puddles:[],throws:[]}},
+   build(g){},fg(g){},lights(){},
+ },
+ { id:'fillmore',name:"The Fillmore",img:'fillmore',ww:1330,wall:[182,1075],zoom:1.12,full:{scale:194.6/(1.55*(620-484)),feet:620/819,p:1,rigid:true},indoor:true,dry:true,wet:false,mirror:true,reflA:.3,ambient:[235,175,145],grade:'#2a1008',rim:'rgba(255,190,140,.36)',shadowL:[{x:735,y:-200,a:.26}],farTone:'none',crowd:{groups:[],front:0},
+   setup(){return{props:[],pend:[],puddles:[],throws:[]}},
+   build(g){},fg(g){},lights(){},
+ },
+ { id:'masonic',name:"Masonic Temple",img:'masonic',ww:1500,wall:[290,1250],zoom:1.12,full:{scale:194.6/(1.113*(651-485)),feet:651/792,p:1,rigid:true},indoor:true,dry:true,wet:false,mirror:true,reflA:.34,ambient:[220,175,238],grade:'#1e0a28',rim:'rgba(240,150,255,.4)',shadowL:[{x:718,y:-200,a:.26}],farTone:'none',crowd:{groups:[],front:0},
+   setup(){return{props:[],pend:[],puddles:[],throws:[]}},
+   build(g){},fg(g){},lights(){},
+ },
  { id:'motel',name:'Vacancy Motel',img:'motel',extra:['motel_parts','motel_puddles','motel_ice'],ww:1234,zoom:1.12,full:{scale:0.6*2096/2720,feet:1040/1536,p:1,rigid:true},indoor:false,dry:false,wet:true,reflA:.34,ambient:[95,105,140],grade:'#16203a',rim:'rgba(255,70,60,.34)',farTone:'none',shadowL:[{x:2545,y:-260,a:.3}],crowd:{groups:[],front:0},
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
@@ -2228,7 +2252,7 @@ const STAGES=[
  },
 ];
 // the stage list, shuffled into one fixed random order (the same for everyone, so online matches agree); new stages go at the end
-const STAGE_ORDER=['cemetery','platform','foresttrail','conservatory','oldmill','soundhouse','studio','alley','moonshine','midway','deadwood','poolbowl','cage','theater','bodega','lowrider','barn','deserthwy','cluballey','clownclub','huntspoint','ritual','dungeon','trailerclearing','velvet','drivein2','pops','swamp','killerbasement','cabin','quietstreet','warehouse','junkyard','backroom','skatepark','bjj','killroom','recordstore','bowling','bonfire','spiritboard','slayhouse','campground','aftermath','nu_studio','bloodmoon','motel','hallowicked','bayou','riverfront','dragonhouse','ghostcarnival','sewer','honkytonk','lookout','marsh','nu_ring','redroom','oldschool','monsterarena','juggalette','church','nightpier','jeckel','hellpit','drivein','carnival','neonpark','court','overpass','slaughter','asylum','lakedock','freakoff','chapel','courtyard','club','gravegate','nu_bigtop','attic','barnstage','gathering','logcabin','graveyard','summercamp','motelpool','seminartent','deadacre','afterparty','inferno','popsinside','block','morgue','nashville','dojo','playhouse','backwoods','riddlebox','delray','bonealtar','funhouse','mansion','trailerpark','trainyard','mirrors','laundromat','deadmall','nightstreet','campfire','neontunnel','rooftop','hauntedhouse','tacolot','belltower','crowroof','bloodvip','growhouse','growbase','karate','retrotv','vamprave','methlab','comicpage','smokevan','garageband','checkpoint','deadpath','hexcabin','bloodswamp','killfm','pizzeria'];
+const STAGE_ORDER=['cemetery','platform','foresttrail','conservatory','oldmill','soundhouse','studio','alley','moonshine','midway','deadwood','poolbowl','cage','theater','bodega','lowrider','barn','deserthwy','cluballey','clownclub','huntspoint','ritual','dungeon','trailerclearing','velvet','drivein2','pops','swamp','killerbasement','cabin','quietstreet','warehouse','junkyard','backroom','skatepark','bjj','killroom','recordstore','bowling','bonfire','spiritboard','slayhouse','campground','aftermath','nu_studio','bloodmoon','motel','hallowicked','bayou','riverfront','dragonhouse','ghostcarnival','sewer','honkytonk','lookout','marsh','nu_ring','redroom','oldschool','monsterarena','juggalette','church','nightpier','jeckel','hellpit','drivein','carnival','neonpark','court','overpass','slaughter','asylum','lakedock','freakoff','chapel','courtyard','club','gravegate','nu_bigtop','attic','barnstage','gathering','logcabin','graveyard','summercamp','motelpool','seminartent','deadacre','afterparty','inferno','popsinside','block','morgue','nashville','dojo','playhouse','backwoods','riddlebox','delray','bonealtar','funhouse','mansion','trailerpark','trainyard','mirrors','laundromat','deadmall','nightstreet','campfire','neontunnel','rooftop','hauntedhouse','tacolot','belltower','crowroof','bloodvip','growhouse','growbase','karate','retrotv','vamprave','methlab','comicpage','smokevan','garageband','checkpoint','deadpath','hexcabin','bloodswamp','killfm','pizzeria','trip','harpos','standrews','russell','fillmore','masonic'];
 STAGES.sort((a,b)=>{const x=STAGE_ORDER.indexOf(a.id),y=STAGE_ORDER.indexOf(b.id);return(x<0?1e4:x)-(y<0?1e4:y)});
 
 function getCache(stg,key,make){if(!stg[key])stg[key]=make();return stg[key]}
@@ -2413,7 +2437,7 @@ function stageLoaded(k){const stg=STAGES[k];if(!stg)return true;const ok=im=>!im
 function stageNeed(k){const stg=STAGES[k],im=stg&&STIMG[stg.img];if(im&&!im._go)stageStart(im,true);if(stg&&stg.extra)for(const e of stg.extra){const x=STIMG[e];if(x&&!x._go)stageStart(x,true)}}
 for(const k in ASSET.stages)stagePic(k,ASSET.stages[k]);
 /* newer stage paintings ship as files next to the page instead of inside it */
-const STAGE_FILES={pizzeria:'pizzeria',pizzeria_slime:'pizzeria_slime',lookout_win:'lookout_win',foresttrail_puddles:'foresttrail_puddles',trailerpark_sky:'trailerpark_sky',nashville_puddles:'nashville_puddles',summercamp_wins:'summercamp_wins',summercamp_haze:'summercamp_haze',kb_frzbody:'kb_frzbody',kb_frzlid:'kb_frzlid',kb_frzlock:'kb_frzlock',church_halo:'church_halo',church_sil:'church_sil',hellpit_plate:'hellpit_plate',hellpit_cageA:'hellpit_cageA',hellpit_cageB:'hellpit_cageB',hellpit_cageC:'hellpit_cageC',hellpit_cageD:'hellpit_cageD',hellpit_cageE:'hellpit_cageE',killfm:'killfm',deadpath:'deadpath',hexcabin:'hexcabin',hexcabin_cand:'hexcabin_cand',bloodswamp:'bloodswamp',smokevan:'smokevan',garageband:'garageband',checkpoint:'checkpoint',comicpage:'comicpage',methlab:'methlab',belltower:'belltower',crowroof:'crowroof',bloodvip:'bloodvip',growhouse:'growhouse',growbase:'growbase',karate:'karate',retrotv:'retrotv',vamprave:'vamprave',belltower_bell:'belltower_bell',lakedock_blue:'lakedock_blue',lakedock_green:'lakedock_green',redroom_cand:'redroom_cand',backroom_cand:'backroom_cand',backroom_under:'backroom_under',backroom_swing:'backroom_swing',drivein2_mask:'drivein2_mask',ritual_cand:'ritual_cand',bloodvip_pools:'bloodvip_pools',crowroof_sky:'crowroof_sky',crowroof_fire:'crowroof_fire',belltower_sky:'belltower_sky',belltower_win:'belltower_win',belltower_wall:'belltower_wall',deserthwy_sky:'deserthwy_sky',deserthwy_fore:'deserthwy_fore',moonshine_haze:'moonshine_haze',cemetery_fore:'cemetery_fore',rooftop_puddles:'rooftop_puddles',rooftop_cityglow:'rooftop_cityglow',campfire_haze:'campfire_haze',trainyard_fore:'trainyard_fore',bonealtar_haze:'bonealtar_haze',playhouse_toys:'playhouse_toys',playhouse_wall:'playhouse_wall',deadacre_millbg:'deadacre_millbg',deadacre_blades:'deadacre_blades',seminartent_hay:'seminartent_hay',delray_puddles:'delray_puddles',deadacre_puddles:'deadacre_puddles',bonealtar_puddles:'bonealtar_puddles',campfire_puddles:'campfire_puddles',moonshine_puddles:'moonshine_puddles',deadwood_puddles:'deadwood_puddles',deserthwy_puddles:'deserthwy_puddles',trailerclearing_puddles:'trailerclearing_puddles',drivein2_puddles:'drivein2_puddles',quietstreet_puddles:'quietstreet_puddles',bloodmoon_puddles:'bloodmoon_puddles',bayou_puddles:'bayou_puddles',ghostcarnival_puddles:'ghostcarnival_puddles',gravegate_puddles:'gravegate_puddles',nightpier_puddles:'nightpier_puddles',court_puddles:'court_puddles',neonpark_puddles:'neonpark_puddles',carnival:'jg_carnival',funhouse:'jg_funhouse',delray:'jg_delray',campground:'jg_campground',mansion:'jg_mansion',hellpit:'jg_hellpit',alley:'alley',hauntedhouse:'hauntedhouse',neontunnel:'neontunnel',midway:'midway',warehouse:'warehouse',juggalette:'juggalette',deadmall:'deadmall',mirrors:'mirrors',riddlebox:'riddlebox',motel:'motel_v2',cabin:'cabin',backwoods:'backwoods',backwoods_win:'backwoods_win',jeckel:'jeckel',hallowicked:'hallowicked',hallowicked_win:'hallowicked_win',morgue:'morgue_v2',rooftop:'rooftop',killerbasement:'killerbasement',swamp:'swamp',drivein:'drivein_alive',drivein_sky:'drivein_sky',asylum:'asylum_v2',junkyard:'junkyard',junkyard_parts:'junkyard_parts',cemetery:'cemetery_v2',cemetery_parts:'cemetery_parts',trailerpark:'trailerpark',barn:'barn',barn_corn:'barn_corn',ghostcarnival:'ghostcarnival',dojo:'dojo',dojo_parts:'dojo_parts',bjj:'bjj',bjj_parts:'bjj_parts',aftermath:'aftermath',aftermath_puddles:'aftermath_puddles',huntspoint:'huntspoint',playhouse:'playhouse',velvet:'velvet',inferno:'inferno',playhouse_parts:'playhouse_parts',huntspoint_puddles:'huntspoint_puddles',dragonhouse:'dragonhouse',dragonhouse_lan:'dragonhouse_lan',afterparty:'afterparty',clownclub:'clownclub',backroom:'backroom',backroom_glow:'backroom_glow',freakoff:'freakoff',freakoff_glow:'freakoff_glow',courtyard:'courtyard',courtyard_puddles:'courtyard_puddles',platform:'platform',platform_puddles:'platform_puddles',nightstreet:'nightstreet',nightstreet_puddles:'nightstreet_puddles',oldmill:'oldmill',trainyard:'trainyard',trainyard_puddles:'trainyard_puddles',cluballey:'cluballey',cluballey_puddles:'cluballey_puddles',chapel:'chapel',tacolot:'tacolot',slaughterhouse:'slaughterhouse',slaughterhouse_meat:'slaughterhouse_meat',slaughterhouse_puddles:'slaughterhouse_puddles',redroom:'redroom',slayhouse:'slayhouse',slayhouse_meat:'slayhouse_meat',slayhouse_puddles:'slayhouse_puddles',skatepark:'skatepark',neonpark:'neonpark',neonpark_glow:'neonpark_glow',poolbowl:'poolbowl',honkytonk:'honkytonk',honkytonk_glow:'honkytonk_glow',barnstage:'barnstage',nashville:'nashville',nashville_glow:'nashville_glow',bonfire:'bonfire',lakedock:'lakedock',motelpool:'motelpool',logcabin:'logcabin',bayou:'bayou',moonshine:'moonshine',trailerclearing:'trailerclearing',campfire:'campfire',foresttrail:'foresttrail',lookout:'lookout',deadwood:'deadwood',bloodmoon:'bloodmoon',bonealtar:'bonealtar',gravegate:'gravegate',summercamp:'summercamp',quietstreet:'quietstreet',deadacre:'deadacre',nightpier:'nightpier',deserthwy:'deserthwy',oldschool:'oldschool',laundromat:'laundromat',drivein2:'drivein2',monsterarena:'monsterarena',church:'church',church_pent:'church_pent',ritual:'ritual',dungeon:'dungeon_v2',dungeon_runes:'dungeon_runes',bowling:'bowling_v2',studio:'studio',bodega:'bodega',bodega_cat:'bodega_cat',lowrider:'lowrider',lowrider_parts:'lowrider_parts',block:'block',block_puddles:'block_puddles',block_wins:'block_wins',recordstore:'recordstore',court:'court',court_parts:'court_parts',attic:'attic',attic_parts:'attic_parts',jeckel_parts:'jeckel_parts',motel_parts:'motel_parts',motel_puddles:'motel_puddles',motel_ice:'motel_ice',riddlebox_parts:'riddlebox_parts',nu_ring:'ring_lv',nu_ring_front:'ring_lv_front',killroom:'killroom',killroom_wet:'killroom_wet',killroom_spec:'killroom_spec',killroom_blood:'killroom_blood',nu_bigtop:'nu_bigtop',nu_studio:'nu_studio',theater:'theater',theater_over:'theater_over'};
+const STAGE_FILES={harpos:'harpos',standrews:'standrews',russell:'russell',fillmore:'fillmore',masonic:'masonic',trip:'trip',pizzeria:'pizzeria',pizzeria_slime:'pizzeria_slime',lookout_win:'lookout_win',foresttrail_puddles:'foresttrail_puddles',trailerpark_sky:'trailerpark_sky',nashville_puddles:'nashville_puddles',summercamp_wins:'summercamp_wins',summercamp_haze:'summercamp_haze',kb_frzbody:'kb_frzbody',kb_frzlid:'kb_frzlid',kb_frzlock:'kb_frzlock',church_halo:'church_halo',church_sil:'church_sil',hellpit_plate:'hellpit_plate',hellpit_cageA:'hellpit_cageA',hellpit_cageB:'hellpit_cageB',hellpit_cageC:'hellpit_cageC',hellpit_cageD:'hellpit_cageD',hellpit_cageE:'hellpit_cageE',killfm:'killfm',deadpath:'deadpath',hexcabin:'hexcabin',hexcabin_cand:'hexcabin_cand',bloodswamp:'bloodswamp',smokevan:'smokevan',garageband:'garageband',checkpoint:'checkpoint',comicpage:'comicpage',methlab:'methlab',belltower:'belltower',crowroof:'crowroof',bloodvip:'bloodvip',growhouse:'growhouse',growbase:'growbase',karate:'karate',retrotv:'retrotv',vamprave:'vamprave',belltower_bell:'belltower_bell',lakedock_blue:'lakedock_blue',lakedock_green:'lakedock_green',redroom_cand:'redroom_cand',backroom_cand:'backroom_cand',backroom_under:'backroom_under',backroom_swing:'backroom_swing',drivein2_mask:'drivein2_mask',ritual_cand:'ritual_cand',bloodvip_pools:'bloodvip_pools',crowroof_sky:'crowroof_sky',crowroof_fire:'crowroof_fire',belltower_sky:'belltower_sky',belltower_win:'belltower_win',belltower_wall:'belltower_wall',deserthwy_sky:'deserthwy_sky',deserthwy_fore:'deserthwy_fore',moonshine_haze:'moonshine_haze',cemetery_fore:'cemetery_fore',rooftop_puddles:'rooftop_puddles',rooftop_cityglow:'rooftop_cityglow',campfire_haze:'campfire_haze',trainyard_fore:'trainyard_fore',bonealtar_haze:'bonealtar_haze',playhouse_toys:'playhouse_toys',playhouse_wall:'playhouse_wall',deadacre_millbg:'deadacre_millbg',deadacre_blades:'deadacre_blades',seminartent_hay:'seminartent_hay',delray_puddles:'delray_puddles',deadacre_puddles:'deadacre_puddles',bonealtar_puddles:'bonealtar_puddles',campfire_puddles:'campfire_puddles',moonshine_puddles:'moonshine_puddles',deadwood_puddles:'deadwood_puddles',deserthwy_puddles:'deserthwy_puddles',trailerclearing_puddles:'trailerclearing_puddles',drivein2_puddles:'drivein2_puddles',quietstreet_puddles:'quietstreet_puddles',bloodmoon_puddles:'bloodmoon_puddles',bayou_puddles:'bayou_puddles',ghostcarnival_puddles:'ghostcarnival_puddles',gravegate_puddles:'gravegate_puddles',nightpier_puddles:'nightpier_puddles',court_puddles:'court_puddles',neonpark_puddles:'neonpark_puddles',carnival:'jg_carnival',funhouse:'jg_funhouse',delray:'jg_delray',campground:'jg_campground',mansion:'jg_mansion',hellpit:'jg_hellpit',alley:'alley',hauntedhouse:'hauntedhouse',neontunnel:'neontunnel',midway:'midway',warehouse:'warehouse',juggalette:'juggalette',deadmall:'deadmall',mirrors:'mirrors',riddlebox:'riddlebox',motel:'motel_v2',cabin:'cabin',backwoods:'backwoods',backwoods_win:'backwoods_win',jeckel:'jeckel',hallowicked:'hallowicked',hallowicked_win:'hallowicked_win',morgue:'morgue_v2',rooftop:'rooftop',killerbasement:'killerbasement',swamp:'swamp',drivein:'drivein_alive',drivein_sky:'drivein_sky',asylum:'asylum_v2',junkyard:'junkyard',junkyard_parts:'junkyard_parts',cemetery:'cemetery_v2',cemetery_parts:'cemetery_parts',trailerpark:'trailerpark',barn:'barn',barn_corn:'barn_corn',ghostcarnival:'ghostcarnival',dojo:'dojo',dojo_parts:'dojo_parts',bjj:'bjj',bjj_parts:'bjj_parts',aftermath:'aftermath',aftermath_puddles:'aftermath_puddles',huntspoint:'huntspoint',playhouse:'playhouse',velvet:'velvet',inferno:'inferno',playhouse_parts:'playhouse_parts',huntspoint_puddles:'huntspoint_puddles',dragonhouse:'dragonhouse',dragonhouse_lan:'dragonhouse_lan',afterparty:'afterparty',clownclub:'clownclub',backroom:'backroom',backroom_glow:'backroom_glow',freakoff:'freakoff',freakoff_glow:'freakoff_glow',courtyard:'courtyard',courtyard_puddles:'courtyard_puddles',platform:'platform',platform_puddles:'platform_puddles',nightstreet:'nightstreet',nightstreet_puddles:'nightstreet_puddles',oldmill:'oldmill',trainyard:'trainyard',trainyard_puddles:'trainyard_puddles',cluballey:'cluballey',cluballey_puddles:'cluballey_puddles',chapel:'chapel',tacolot:'tacolot',slaughterhouse:'slaughterhouse',slaughterhouse_meat:'slaughterhouse_meat',slaughterhouse_puddles:'slaughterhouse_puddles',redroom:'redroom',slayhouse:'slayhouse',slayhouse_meat:'slayhouse_meat',slayhouse_puddles:'slayhouse_puddles',skatepark:'skatepark',neonpark:'neonpark',neonpark_glow:'neonpark_glow',poolbowl:'poolbowl',honkytonk:'honkytonk',honkytonk_glow:'honkytonk_glow',barnstage:'barnstage',nashville:'nashville',nashville_glow:'nashville_glow',bonfire:'bonfire',lakedock:'lakedock',motelpool:'motelpool',logcabin:'logcabin',bayou:'bayou',moonshine:'moonshine',trailerclearing:'trailerclearing',campfire:'campfire',foresttrail:'foresttrail',lookout:'lookout',deadwood:'deadwood',bloodmoon:'bloodmoon',bonealtar:'bonealtar',gravegate:'gravegate',summercamp:'summercamp',quietstreet:'quietstreet',deadacre:'deadacre',nightpier:'nightpier',deserthwy:'deserthwy',oldschool:'oldschool',laundromat:'laundromat',drivein2:'drivein2',monsterarena:'monsterarena',church:'church',church_pent:'church_pent',ritual:'ritual',dungeon:'dungeon_v2',dungeon_runes:'dungeon_runes',bowling:'bowling_v2',studio:'studio',bodega:'bodega',bodega_cat:'bodega_cat',lowrider:'lowrider',lowrider_parts:'lowrider_parts',block:'block',block_puddles:'block_puddles',block_wins:'block_wins',recordstore:'recordstore',court:'court',court_parts:'court_parts',attic:'attic',attic_parts:'attic_parts',jeckel_parts:'jeckel_parts',motel_parts:'motel_parts',motel_puddles:'motel_puddles',motel_ice:'motel_ice',riddlebox_parts:'riddlebox_parts',nu_ring:'ring_lv',nu_ring_front:'ring_lv_front',killroom:'killroom',killroom_wet:'killroom_wet',killroom_spec:'killroom_spec',killroom_blood:'killroom_blood',nu_bigtop:'nu_bigtop',nu_studio:'nu_studio',theater:'theater',theater_over:'theater_over'};
 /* these four stages used to be painted in code every time the game opened (several seconds on a phone);
    the same pictures now ship as files, and the painting code only runs if a file can't load */
 for(const[k,f,paint]of[['sewer','p_sewer',()=>paintSewer()],['cage','p_cage',()=>paintCage()],['club','p_club',()=>paintClub()]]){
@@ -2938,21 +2962,80 @@ const ALIVE_FX={
         g.globalAlpha=(o.peak||.3)*Math.sin(Math.PI*(s+.5)/n)*pw;g.drawImage(B,0,sy,W,ey-sy,rc.x,rc.y+sy*k,W*k,(ey-sy)*k)}}
     g.restore()},
   // slime drips: a bead swells at the tip of a painted drip, stretches on a thin string, lets go and splats where it lands
-  slimedrip(g,rc,t,o){const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k;g.save();
+  slimedrip(g,rc,t,o){const C0=o.col||'120,220,40',HI=o.hi||'230,255,180',k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k;g.save();
     o.at.forEach(([x,y,fy],i)=>{const per=(o.every||160)+aH(i*3.7)*140,tt=t+aH(i)*per,f=tt%per,grow=per*.5,fall=Math.sqrt(2*(fy-y-6)/.32);
       if(f<grow){const u=f/grow,r=1.4+u*2.4,sy=y+u*u*6;
-        if(u>.4){g.strokeStyle='rgba(120,220,40,.9)';g.lineWidth=Math.max(1,1.6*k);g.beginPath();g.moveTo(X(x),Y(y));g.lineTo(X(x),Y(sy));g.stroke()}
-        g.fillStyle='#78d41e';g.beginPath();g.ellipse(X(x),Y(sy),r*k,(r+u*2.2)*k,0,0,6.283);g.fill();
-        g.fillStyle='rgba(230,255,180,.85)';g.beginPath();g.arc(X(x-r*.35),Y(sy-r*.35),Math.max(.6,r*.32*k),0,6.283);g.fill()}
+        if(u>.4){g.strokeStyle=`rgba(${C0},.9)`;g.lineWidth=Math.max(1,1.6*k);g.beginPath();g.moveTo(X(x),Y(y));g.lineTo(X(x),Y(sy));g.stroke()}
+        g.fillStyle=`rgb(${C0})`;g.beginPath();g.ellipse(X(x),Y(sy),r*k,(r+u*2.2)*k,0,0,6.283);g.fill();
+        g.fillStyle=`rgba(${HI},.85)`;g.beginPath();g.arc(X(x-r*.35),Y(sy-r*.35),Math.max(.6,r*.32*k),0,6.283);g.fill()}
       else if(f<grow+fall){const ff=f-grow,py=y+6+.16*ff*ff,st=Math.min(13,4+ff*.55);
-        if(ff<7){g.strokeStyle=`rgba(120,220,40,${.8*(1-ff/7)})`;g.lineWidth=Math.max(1,1.2*k);g.beginPath();g.moveTo(X(x),Y(y));g.lineTo(X(x),Y(py-st*.5));g.stroke()}
-        g.fillStyle='#78d41e';g.beginPath();g.ellipse(X(x),Y(py),3*k,st*.5*k,0,0,6.283);g.fill();
-        g.fillStyle='rgba(230,255,180,.8)';g.beginPath();g.arc(X(x-1),Y(py-st*.18),Math.max(.6,1*k),0,6.283);g.fill()}
+        if(ff<7){g.strokeStyle=`rgba(${C0},${.8*(1-ff/7)})`;g.lineWidth=Math.max(1,1.2*k);g.beginPath();g.moveTo(X(x),Y(y));g.lineTo(X(x),Y(py-st*.5));g.stroke()}
+        g.fillStyle=`rgb(${C0})`;g.beginPath();g.ellipse(X(x),Y(py),3*k,st*.5*k,0,0,6.283);g.fill();
+        g.fillStyle=`rgba(${HI},.8)`;g.beginPath();g.arc(X(x-1),Y(py-st*.18),Math.max(.6,1*k),0,6.283);g.fill()}
       else{const v=(f-grow-fall)/((per-grow-fall)||1);
         if(v<.25){const w=v/.25;for(let j=0;j<4;j++){const a=-Math.PI*(.15+.7*aH(i*5+j+Math.floor(t/per))),d=6+w*18*(.6+aH(i+j*2)*.6);
-            g.fillStyle=`rgba(130,230,50,${.9*(1-w)})`;g.beginPath();g.arc(X(x+Math.cos(a)*d),Y(fy+Math.sin(a)*d*.8+w*w*10),Math.max(.6,1.6*k),0,6.283);g.fill()}}
-        const pa=.75*(1-v);g.fillStyle=`rgba(110,210,35,${pa})`;g.beginPath();g.ellipse(X(x),Y(fy+1),(5+Math.min(1,v*4)*9)*k,(1.6+Math.min(1,v*4)*1.8)*k,0,0,6.283);g.fill();
-        g.fillStyle=`rgba(225,255,170,${pa*.7})`;g.beginPath();g.ellipse(X(x-3),Y(fy),(2+Math.min(1,v*4)*3)*k,.8*k,0,0,6.283);g.fill()}});
+            g.fillStyle=`rgba(${C0},${.9*(1-w)})`;g.beginPath();g.arc(X(x+Math.cos(a)*d),Y(fy+Math.sin(a)*d*.8+w*w*10),Math.max(.6,1.6*k),0,6.283);g.fill()}}
+        const pa=.75*(1-v);g.fillStyle=`rgba(${C0},${pa})`;g.beginPath();g.ellipse(X(x),Y(fy+1),(5+Math.min(1,v*4)*9)*k,(1.6+Math.min(1,v*4)*1.8)*k,0,0,6.283);g.fill();
+        g.fillStyle=`rgba(${HI},${pa*.7})`;g.beginPath();g.ellipse(X(x-3),Y(fy),(2+Math.min(1,v*4)*3)*k,.8*k,0,0,6.283);g.fill()}});
+    g.restore()},
+  // the sun's rays turn slowly back and forth (the face, and the joint and smoke crossing the rays, stay put); skip = angle ranges left alone
+  tripsun(g,rc,t,o){const im=rc.im,k=rc.k;if(!dmReady(im))return;const R=o.r1+6,S=R*2;
+    if(!o._c){o._c=dmCv(S,S);o._m=dmCv(S,S);const m=o._m.getContext('2d'),gr=m.createRadialGradient(R,R,o.r0-6,R,R,o.r1);
+      gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(.12,'#000');gr.addColorStop(.82,'#000');gr.addColorStop(1,'rgba(0,0,0,0)');m.fillStyle=gr;m.fillRect(0,0,S,S);
+      m.globalCompositeOperation='destination-out';for(const[a0,a1]of o.skip||[]){for(let f=0;f<10;f++){const e=(10-f)*1.6;m.globalAlpha=.16;m.beginPath();m.moveTo(R,R);m.arc(R,R,R+2,(a0-e)*Math.PI/180,(a1+e)*Math.PI/180);m.closePath();m.fill()}}}
+    const c=o._c,q=c.getContext('2d'),a=Math.sin(t*.008)*(o.deg||2.5)*Math.PI/180;q.globalCompositeOperation='source-over';q.clearRect(0,0,S,S);
+    q.save();q.translate(R,R);q.rotate(a);q.drawImage(im,o.x-R,o.y-R,S,S,-R,-R,S,S);q.restore();q.globalCompositeOperation='destination-in';q.drawImage(o._m,0,0);
+    g.drawImage(c,rc.x+(o.x-R)*k,rc.y+(o.y-R)*k,S*k,S*k)},
+  // the floating eyeballs look around and blink: the iris drifts inside the white, and a dark lid sweeps down and up now and then
+  // at: [iris x, iris y, iris r, eye x, eye y, eye rx, eye ry]
+  tripeyes(g,rc,t,o){const im=rc.im,k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k;if(!dmReady(im))return;
+    if(!o._e){o._e=o.at.map(([ix,iy,ir])=>{const P=ir+3,S=P*2,c=dmCv(S,S),q=c.getContext('2d');q.drawImage(im,ix-P,iy-P,S,S,0,0,S,S);q.globalCompositeOperation='destination-in';
+        const gr=q.createRadialGradient(P,P,ir-1,P,P,ir+2);gr.addColorStop(0,'#000');gr.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=gr;q.fillRect(0,0,S,S);
+        // the white behind the iris: fill the iris hole by smearing the veiny white around it inward, so a moved iris shows eye, not a flat disc
+        let col='245,215,215',plate=null;try{const M=P+10,W2=M*2,pc=dmCv(W2,W2),pq=pc.getContext('2d');pq.drawImage(im,ix-M,iy-M,W2,W2,0,0,W2,W2);const D=pq.getImageData(0,0,W2,W2),d=D.data;
+          let r=0,gg=0,b=0,n=0;for(let y=0;y<W2;y++)for(let x=0;x<W2;x++){const dx=x-M,dy=y-M,dd=Math.hypot(dx,dy);
+            if(dd>ir+4&&dd<ir+9){const p=(y*W2+x)*4;if(d[p]+d[p+1]+d[p+2]>420){r+=d[p];gg+=d[p+1];b+=d[p+2];n++}}}
+          if(n>8)col=`${r/n|0},${gg/n|0},${b/n|0}`;const src=new Uint8ClampedArray(d);
+          for(let y=0;y<W2;y++)for(let x=0;x<W2;x++){const dx=x-M,dy=y-M,dd=Math.hypot(dx,dy);if(dd>ir+2.5)continue;const a=Math.atan2(dy,dx);
+            let best=-1;for(let rr=ir+5;rr<=ir+9;rr++){const sx=Math.round(M+Math.cos(a+dd*.05)*rr),sy=Math.round(M+Math.sin(a+dd*.05)*rr),q2=(sy*W2+sx)*4;if(src[q2]+src[q2+1]+src[q2+2]>360){best=q2;break}}
+            const p=(y*W2+x)*4;if(best>=0){d[p]=src[best];d[p+1]=src[best+1];d[p+2]=src[best+2]}else{const cc=col.split(',');d[p]=+cc[0];d[p+1]=+cc[1];d[p+2]=+cc[2]}d[p+3]=255}
+          pq.putImageData(D,0,0);pq.globalCompositeOperation='destination-in';const g2=pq.createRadialGradient(M,M,ir+1,M,M,ir+4);g2.addColorStop(0,'#000');g2.addColorStop(1,'rgba(0,0,0,0)');pq.fillStyle=g2;pq.fillRect(0,0,W2,W2);plate={c:pc,M}}catch(e){}
+        return{c,P,col,plate}})}
+    g.save();o.at.forEach(([ix,iy,ir,ex,ey,rx,ry],i)=>{const E=o._e[i],ph=t*.006+i*1.7,mx=Math.sin(ph)*.55+Math.sin(ph*2.3+i)*.25,my=Math.sin(ph*.8+i*2)*.35;
+      const lim=Math.max(2,Math.min(rx,ry)-ir-6)*.45,dx=mx*lim,dy=my*lim;
+      g.save();g.beginPath();g.ellipse(X(ex),Y(ey),(rx-4)*k,(ry-4)*k,0,0,6.283);g.clip();
+      if(E.plate)g.drawImage(E.plate.c,X(ix-E.plate.M),Y(iy-E.plate.M),E.plate.M*2*k,E.plate.M*2*k);
+      else{g.fillStyle=`rgb(${E.col})`;g.beginPath();g.arc(X(ix),Y(iy),(ir+1.5)*k,0,6.283);g.fill()}
+      g.drawImage(E.c,X(ix-E.P+dx),Y(iy-E.P+dy),E.P*2*k,E.P*2*k);
+      const per=260+aH(i*3.1)*240,f=(t+aH(i)*per)%per,bl=f<14?Math.sin(f/14*Math.PI):0;
+      if(bl>0){const edge=ey-ry+ry*2.1*bl,c=E.col.split(',').map(v=>+v),lc=c.map(v=>v*.86|0).join(','),dc=c.map(v=>v*.62|0).join(',');
+        const lg=g.createLinearGradient(0,Y(ey-ry),0,Y(edge));lg.addColorStop(0,`rgb(${dc})`);lg.addColorStop(1,`rgb(${lc})`);
+        g.fillStyle=lg;g.beginPath();g.moveTo(X(ex-rx),Y(ey-ry-2));g.lineTo(X(ex+rx),Y(ey-ry-2));g.lineTo(X(ex+rx),Y(edge-ry*.25*bl));
+        g.quadraticCurveTo(X(ex),Y(edge+ry*.35*bl),X(ex-rx),Y(edge-ry*.25*bl));g.closePath();g.fill();
+        g.strokeStyle='rgb(18,6,14)';g.lineWidth=Math.max(1.2,2.6*k);g.beginPath();g.moveTo(X(ex-rx),Y(edge-ry*.25*bl));g.quadraticCurveTo(X(ex),Y(edge+ry*.35*bl),X(ex+rx),Y(edge-ry*.25*bl));g.stroke()}
+      g.restore()});g.restore()},
+  // a row of bulbs chasing: a bright pulse runs along them (and back, with back:true) while the rest glow low
+  chase(g,rc,t,o){const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k,n=o.pts.length,r=o.r||14;g.save();g.globalCompositeOperation='lighter';
+    let ph=(t*(o.sp||.05))%(o.back?2*n:n);if(o.back&&ph>=n)ph=2*n-ph;
+    o.pts.forEach(([x,y],i)=>{const c=o.cols?o.cols[i%o.cols.length]:o.rgb,d=Math.min(Math.abs(i-ph),n-Math.abs(i-ph)),lv=.35+.65*Math.exp(-d*d*1.6);
+      glow(g,X(x),Y(y),r*4*k,c,.22*lv);glow(g,X(x),Y(y),r*1.6*k,c,.55*lv);glow(g,X(x),Y(y),r*.6*k,'255,250,245',.9*lv)});g.restore()},
+  // a shine that slides across a metal sign or badge every few seconds, clipped to its box
+  sheen(g,rc,t,o){const im=rc.im,k=rc.k,[x0,y0,x1,y1]=o.r,w=x1-x0,h=y1-y0,u=((t*(o.sp||.004))%1)*2.2-.6;if(u<-.3||u>1.3||!dmReady(im))return;
+    if(!o._c)o._c=dmCv(w,h);const q=o._c.getContext('2d');q.globalCompositeOperation='copy';q.drawImage(im,x0,y0,w,h,0,0,w,h);
+    // multiply by a slanted white band on black: only the bright metal under the band lights up, the dark wall around it stays dark
+    const cx=u*w,gr=q.createLinearGradient(cx-34,0,cx+34,0);gr.addColorStop(0,'#000');gr.addColorStop(.5,'#fff');gr.addColorStop(1,'#000');
+    q.save();q.globalCompositeOperation='multiply';q.setTransform(1,0,-.35,1,h*.175,0);q.fillStyle=gr;q.fillRect(-w,0,w*3,h);q.restore();
+    g.save();g.globalCompositeOperation='lighter';g.globalAlpha=o.a||.5;g.drawImage(o._c,rc.x+x0*k,rc.y+y0*k,w*k,h*k);g.restore()},
+  // a projector screen: light that shifts and flickers softly across it, as if footage is playing
+  screenglow(g,rc,t,o){const k=rc.k,[x0,y0,x1,y1]=o.r,w=x1-x0,h=y1-y0;g.save();g.beginPath();g.rect(rc.x+x0*k,rc.y+y0*k,w*k,h*k);g.clip();g.globalCompositeOperation='lighter';
+    const sc=Math.floor(t/180),fl=.75+.25*Math.sin(t*.31)*Math.sin(t*.07),a=(o.a||.08)*fl;
+    for(let i=0;i<3;i++){const cx=x0+w*(.2+.6*aH(sc*3+i)),cy=y0+h*(.25+.5*aH(sc*5+i+.3)),cols=['180,200,255','255,220,180','200,255,220'];
+      glow(g,rc.x+(cx+Math.sin(t*.01+i)*30)*k,rc.y+cy*k,w*.45*k,cols[(sc+i)%3],a)}
+    if(aH(Math.floor(t/4)*1.7)<.04){g.fillStyle=`rgba(255,255,255,${a*.8})`;g.fillRect(rc.x+x0*k,rc.y+y0*k,w*k,h*k)}g.restore()},
+  // a mirror ball's light: coloured spots wheel slowly round the walls and floor (the ball itself is painted)
+  discospots(g,rc,t,o){const k=rc.k,[bx,by]=o.ball,n=o.n||12;g.save();g.globalCompositeOperation='lighter';
+    for(let i=0;i<n;i++){const a=t*.004+i*6.283/n,ry=aH(i+.4),x=bx+Math.cos(a)*(400+aH(i)*500),y=o.y0+(o.y1-o.y0)*ry+Math.sin(a*1.3)*30,s=y>600?1.6:1;
+      if(x<0||x>rc.im.width)continue;g.save();g.translate(rc.x+x*k,rc.y+y*k);g.scale(1,y>600?.45:.8);glow(g,0,0,10*s*k,o.cols[i%o.cols.length],(o.a||.15)*(.7+.3*Math.sin(t*.05+i)));g.restore()}
     g.restore()},
   buzz(g,rc,t,o){const k=rc.k,c=Math.floor(t/7),off=aH(c+(o.seed||0))<(o.drop||.12);g.save();
     if(off){g.globalCompositeOperation='source-over';g.fillStyle=`rgba(0,0,0,${o.dark||.35})`;g.beginPath();g.ellipse(rc.x+o.x*k,rc.y+o.y*k,o.rx*k,o.ry*k,0,0,Math.PI*2);g.fill()}
@@ -6700,6 +6783,58 @@ Object.assign(ALIVE,{
     ['rainpane',{at:[0,190,252,368],n:28}],
     ['moths',{rgb:'rgba(20,24,14,.92)',n:4,at:[[600,760],[1600,780],[240,612],[1340,612]]}],
   ],
+  trip:[
+    ['tripsun',{x:866,y:240,r0:158,r1:236,deg:2.6,skip:[[-62,48]]}],
+    ['lamps',{soft:true,at:[[866,240,300,280,'255,190,60',.16,0]]}],
+    ['tripeyes',{at:[[506,236,29,470,240,66,60],[1281,74,28,1287,75,66,50],[1480,111,39,1525,110,90,75],[1313,312,19,1330,312,45,37],[637,435,25,630,440,60,48]]}],
+    ['lamps',{at:[[1108,372,26,22,'255,120,40',.5,4]]}],
+    ['smoke',{x:1110,y:360,rise:260,wind:.28,spread:14,size:26,n:9,rate:.0035,a:.16,rgb:'255,225,255'}],
+    ['cascade',{r:[780,580,840,655],n:40,sp:2.4,a:.55}],
+    ['cascade',{r:[978,560,1052,690],n:70,sp:2.6,a:.6}],
+    ['ripple',{x0:850,x1:1170,y0:688,y1:808,amp:2.2,sp:.06,glints:14,ga:.3,rgb:'255,240,255'}],
+    ['ripple',{x0:0,x1:1672,y0:812,y1:941,amp:5,sp:.045,glints:30,ga:.35,rgb:'255,255,255'}],
+    ['slimedrip',{col:'255,200,20',hi:'255,250,200',at:[[172,462,640],[212,467,640],[191,432,640],[231,440,640],[143,412,640]],every:200}],
+    ['blink',{pts:[[365,455],[85,520],[165,595],[432,560],[492,592],[1590,425],[1440,490],[1350,650],[1450,718],[1280,742],[765,752],[1212,760],[1240,690]],cols:['255,80,200','255,170,40','180,90,255','80,220,255'],size:34,a:.32,sp:.012}],
+    ['blink',{x0:300,x1:1650,y0:30,y1:560,n:34,cols:['255,90,220','120,230,255','255,230,90','140,255,120','200,120,255'],size:7,a:.85,sp:.03}],
+  ],
+  harpos:[
+    ['beams',{at:[[420,128,'255,235,205'],[514,128,'255,235,205'],[737,132,'255,248,230'],[938,132,'255,200,200'],[1048,130,'255,70,80']],len:560,w:300,a:.11,swing:.06,sp:.008}],
+    ['lamps',{at:[[420,122,36,30,'255,235,205',.32,2],[514,122,36,30,'255,235,205',.32,0],[737,122,50,42,'255,250,235',.5,0],[938,126,42,36,'255,200,200',.42,0],[1048,124,48,40,'255,60,70',.55,0]]}],
+    ['lamps',{soft:true,at:[[737,560,330,70,'255,240,215',.12,0],[1048,600,220,60,'255,60,70',.1,0]]}],
+    ['lamps',{at:[[1012,458,5,5,'255,60,40',.7,4],[985,458,4,4,'90,255,120',.6,0]]}],
+    ['motes',{x0:380,x1:1100,y0:150,y1:520,n:22,size:4,rgb:'255,235,210',a:.4,vx:.05,vy:.04}],
+  ],
+  standrews:[
+    ['chase',{pts:[[510,137],[586,136],[665,136],[814,136],[869,136],[947,136]],rgb:'255,50,80',r:16,sp:.06}],
+    ['chase',{pts:[[587,225],[652,222],[702,219],[771,220],[833,222],[885,225]],cols:['190,80,255','255,50,90','190,80,255','190,80,255','255,50,90','190,80,255'],r:13,sp:.045,back:true}],
+    ['beams',{at:[[398,74,'255,190,220'],[452,78,'255,230,240'],[1060,76,'255,240,255'],[1025,72,'255,200,230']],len:640,w:280,a:.055,swing:.1,sp:.01,lean:[.35,.25,-.3,-.22]}],
+    ['lamps',{at:[[398,70,26,24,'255,190,220',.45,0],[452,76,22,20,'255,230,240',.35,0],[1060,74,28,26,'255,240,255',.5,0]]}],
+    ['sheen',{r:[662,296,812,460],sp:.004,a:.5}],
+    ['lamps',{soft:true,at:[[730,740,420,60,'255,60,80',.1,3],[400,770,200,40,'255,80,90',.08,3],[1060,770,200,40,'255,80,90',.08,3]],bt:34}],
+  ],
+  russell:[
+    ['lamps',{at:[[437,74,34,24,'255,250,235',.42,5],[741,60,44,30,'255,250,235',.5,5],[1033,76,34,24,'255,250,235',.42,5],[968,163,22,16,'255,250,235',.36,5]]}],
+    ['beams',{at:[[437,82,'255,250,235'],[741,68,'255,250,235'],[1033,84,'255,250,235']],len:520,w:240,a:.045,swing:.04,sp:.02}],
+    ['screenglow',{r:[535,262,930,500],a:.08}],
+    ['lamps',{at:[[1188,425,16,16,'255,40,40',.7,2]]}],
+    ['lamps',{soft:true,at:[[1188,600,90,20,'255,40,40',.12,2]]}],
+    ['motes',{x0:300,x1:1450,y0:120,y1:560,n:28,size:4,rgb:'235,235,240',a:.35,vx:.04,vy:.03}],
+  ],
+  fillmore:[
+    ['blink',{pts:[[232,109],[263,105],[188,36],[239,46],[160,70],[224,80],[108,54],[143,75],[267,76],[452,193],[434,174],[465,172],[420,194],[464,197],[481,184],[391,177],[409,165],[410,175],[733,104],[708,153],[715,165],[754,147],[745,173],[732,145],[725,60],[755,183],[779,149],[933,180],[970,180],[941,192],[959,172],[963,192],[926,191],[946,216],[952,194],[974,197],[1081,175],[1069,192],[1020,189],[1043,185],[1034,202],[1054,202],[1007,202],[1083,195],[1031,188],[1109,160],[1137,162],[1116,182],[1183,167],[1093,168],[1169,155],[1165,188],[1149,166],[1081,175],[1291,86],[1257,73],[1219,45],[1235,101],[1240,76],[1257,40],[1301,42],[1190,74],[1295,57]],cols:['255,250,230','255,235,200','230,240,255'],size:7,a:.95,sp:.025}],
+    ['lamps',{soft:true,at:[[190,80,120,80,'255,220,160',.12,0],[437,185,70,50,'255,220,160',.1,0],[735,130,80,90,'255,220,160',.12,0],[955,190,50,40,'255,220,160',.08,0],[1045,195,55,40,'255,220,160',.08,0],[1140,165,70,55,'255,220,160',.1,0],[1262,80,110,80,'255,220,160',.12,0]]}],
+    ['flame',{at:[[1131,476,0.35],[1166,482,0.35],[1244,489,0.35],[1204,495,0.35],[1405,505,0.35],[1295,505,0.35],[1344,507,0.35]],size:30}],
+    ['lamps',{at:[[1131,474,22,26,"255,170,70",0.35,1],[1166,480,22,26,"255,170,70",0.35,1],[1244,487,22,26,"255,170,70",0.35,1],[1204,493,22,26,"255,170,70",0.35,1],[1405,503,22,26,"255,170,70",0.35,1],[1295,503,22,26,"255,170,70",0.35,1],[1344,505,22,26,"255,170,70",0.35,1]]}],
+    ['lamps',{at:[[527,221,14,14,'255,220,80',.6,0],[568,232,14,14,'120,190,255',.6,3],[596,219,12,12,'255,255,255',.5,0],[654,236,14,14,'255,110,200',.6,3],[728,222,14,14,'120,200,255',.6,0],[803,222,12,12,'255,240,220',.5,3],[841,251,16,16,'120,200,255',.6,0],[858,219,12,12,'255,255,255',.5,0],[887,234,14,14,'255,220,80',.6,3],[922,237,14,14,'255,110,200',.6,0],[945,219,12,12,'255,255,255',.5,3],[995,218,12,12,'120,200,255',.5,0]],bt:36}],
+    ['discospots',{ball:[733,30],cols:['255,120,200','120,200,255','255,230,120','160,255,200'],n:16,y0:240,y1:819,a:.3}],
+  ],
+  masonic:[
+    ['roundbulbs',{b:[[523,266],[573,267],[620,266],[665,267],[779,267],[825,267],[877,267],[926,268]],r:12}],
+    ['blink',{pts:[[462,89],[421,118],[479,102],[442,178],[467,111],[421,167],[420,190],[408,162],[373,108],[398,156],[391,124],[468,173],[726,249],[677,215],[725,266],[678,235],[688,199],[735,237],[712,236],[770,235],[678,204],[772,268],[769,215],[742,257],[988,86],[988,102],[1045,124],[1012,107],[1043,195],[1043,169],[1034,166],[1000,103],[1013,183],[1056,157],[1092,104],[1073,179]],cols:['255,240,255','240,220,255','255,255,255'],size:7,a:.9,sp:.025}],
+    ['lamps',{soft:true,at:[[421,145,80,70,'255,220,240',.12,0],[725,240,60,50,'255,220,240',.12,0],[1043,145,80,70,'255,220,240',.12,0]]}],
+    ['beams',{at:[[523,266,"230,170,255"],[573,267,"230,170,255"],[620,266,"230,170,255"],[665,267,"230,170,255"],[779,267,"230,170,255"],[825,267,"230,170,255"],[877,267,"230,170,255"],[926,268,"230,170,255"]],len:430,w:150,a:.04,swing:.05,sp:.012}],
+    ['lamps',{soft:true,at:[[720,690,380,70,'255,140,255',.1,0]]}],
+  ],
   riddlebox:[
     ['riddlefx',{M:{"pA":[0,0,738,441,760,93],"wheel":[0,443,358,361,783,167],"pL":[360,443,112,232,1556,52],"t5":[474,443,87,223,1393,228],"t2":[563,443,132,203,1201,227],"lant":[697,443,64,197,1579,69],"pC":[763,443,140,187,97,360],"t3":[0,806,128,170,1085,319],"clown":[130,806,94,168,1509,355],"arm":[226,806,128,164,107,372],"t1":[356,806,119,163,1073,117],"t4":[477,806,110,141,1295,324]},wheel:[962,347.5],arm:[218,450],lant:[1611,69],
       toys:['t1','t2','t3','t4','t5'],eyes:[[12,410],[53,410],[1533,434],[1575,434]],
@@ -7271,7 +7406,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='12-01 b48';
+const PADSEEN={};const BUILD='12-01 b49';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
@@ -10330,7 +10465,7 @@ function netSendRaw(m){
 function netPingLoop(){if(!NET.dc||NET.dc.readyState!=='open')return;netSendRaw({t:'p',ts:performance.now()});setTimeout(netPingLoop,1000)}
 function netChStatus(){
   const how=NET.link==='direct'?`direct${NET.ping?` · ${NET.ping} ms`:''}`:NET.api&&NET.api.sig?'relay':'via Claude';
-  chEl.textContent=`Rust City · Online · ${how}`;
+  chEl.textContent=`The Last Verse · Online · ${how}`;
 }
 
 /* --- rollback --- */
@@ -10902,7 +11037,7 @@ function net4Begin(st){
   N4.view='fight';
   withNetRand(()=>startMatch(cs[0],cs[2],{stage:st.stage}));
   tick=0;beginFight();N4.live=true;acc=0;setPres4({start:N4.role==='host'?st:null});
-  chEl.textContent='Rust City · Online 2v2';
+  chEl.textContent='The Last Verse · Online 2v2';
   const mate=cs[N4.mySlot^1],mateName=N4.cpu[N4.mySlot^1]?'the CPU':N4.names[N4.mySlot^1];
   G.toast={text:`You: ${cs[N4.mySlot].name} (${N4.mySlot<2?'left':'right'} team) · partner ${mate.name}, ${mateName}`,t:0};
 }
@@ -11269,12 +11404,12 @@ function feFrame(){
 function ensureDemo(){if(G.mode!=='title'||!G.demo||!G.f1)startDemo();G.mode='title'}
 function fePress(){
   if(typeof netLeave==='function')netLeave();
-  G.paused=false;G.importOpen=false;chEl.textContent='Rust City · 3:12 AM';G.mode='title';ensureDemo();
+  G.paused=false;G.importOpen=false;chEl.textContent='The Last Verse · 3:12 AM';G.mode='title';ensureDemo();
   feShow(`<div class="fe fe-title">${feEmbers(34)}
       <div class="fe-tlogo"><span class="the">The</span><span>Last</span><span>Verse</span></div>
       <p class="fe-quote">“Every block gets its last verse.”</p>
       <p class="fe-press">Press any button</p>
-      <p class="fe-copy">Rust City · Black Vinyl Records</p></div>`,{clear:true});
+      <p class="fe-copy">Black Vinyl Records</p></div>`,{clear:true});
   feLater(()=>annPlay('m-lastverse'),500);
   FE.codeBuf='';
   FE.cur={id:'press',noRepeat:true,
@@ -11732,7 +11867,7 @@ let TN=null; /* {field:[16 chars], you:char|null, rounds:[[{a,b,w}]]} */
 function tnBust(c,cls=''){const art=bust(c),cv=document.createElement('canvas');cv.width=art.width;cv.height=art.height;cv.getContext('2d').drawImage(art,0,0);if(cls)cv.className=cls;return cv}
 function tnLive(){return TN&&!TN.champ}
 function feTourney(){
-  ensureDemo();G.type='tourney';G.paused=false;chEl.textContent='Rust City · Battle of the Bands';
+  ensureDemo();G.type='tourney';G.paused=false;chEl.textContent='The Last Verse · Battle of the Bands';
   const roster=playable().filter(c=>!c.custom||true).sort((a,b)=>(a.cameo?1:0)-(b.cameo?1:0)||(a.sheet?0:1)-(b.sheet?0:1));
   const pick=FE.tnPick||(FE.tnPick=[]);let you=FE.tnYou||null;
   for(let i=pick.length-1;i>=0;i--)if(!roster.includes(pick[i]))pick.splice(i,1);
@@ -11780,7 +11915,7 @@ function tnAlive(){if(!TN||!TN.you)return false;for(let r=0;r<4;r++)for(const m 
 function feBracket(){
   if(!TN){feTourney();return}
   if(TN.champ){feChampion();return}
-  ensureDemo();G.type='tourney';G.paused=false;chEl.textContent='Rust City · Battle of the Bands · Bracket';
+  ensureDemo();G.type='tourney';G.paused=false;chEl.textContent='The Last Verse · Battle of the Bands · Bracket';
   const nx=tnNext(),mine=nx&&TN.you&&(nx.m.a===TN.you||nx.m.b===TN.you),alive=tnAlive();
   const box=(m,r,i)=>{const cur=nx&&nx.r===r&&nx.i===i;const slot=c=>c?`<span class="tn-s${m.w===c?' w':m.w?' l':''}${c===TN.you?' me':''}" data-c="${CHARS.indexOf(c)}"><i></i><em>${esc(c.name)}</em></span>`:`<span class="tn-s tbd"><i></i><em>—</em></span>`;
     return `<div class="tn-m${cur?' cur':''}">${slot(m.a)}${slot(m.b)}</div>`};
@@ -11815,7 +11950,7 @@ function tnFight(nx,watch){
   const m=nx.m;let c1=m.a,c2=m.b;if(!watch&&c2===TN.you){c1=m.b;c2=m.a}
   TN.at={r:nx.r,i:nx.i,c1,c2};G.type='tourney';G.pick=[c1,c2];
   const stage=nx.r===3?Math.max(0,STAGES.findIndex(x=>x.id==='popsinside')):rndStage();
-  chEl.textContent='Rust City · Battle of the Bands · '+TN_ROUND[nx.r];
+  chEl.textContent='The Last Verse · Battle of the Bands · '+TN_ROUND[nx.r];
   feVS({c1,c2,stage,go:()=>{const lvl=CPU_LVL[S.cpu]||.6;startMatch(c1,c2,{ai1:watch?new AI(lvl):null,ai2:new AI(lvl),stage,need:S.need||2});beginFight()}});
 }
 function tnResult(w){
@@ -11832,7 +11967,7 @@ function tnResult(w){
   document.getElementById('tnBack').onclick=()=>{SFX.navok();feBracket()};document.getElementById('tnBack').focus({preventScroll:true});
 }
 function feChampion(){
-  ensureDemo();G.type='tourney';chEl.textContent='Rust City · Battle of the Bands · Champion';
+  ensureDemo();G.type='tourney';chEl.textContent='The Last Verse · Battle of the Bands · Champion';
   const c=TN.champ,you=TN.you&&c===TN.you;SFX.bell();
   REC.tourney=(REC.tourney||0)+1;if(you){REC.tourneyWins=(REC.tourneyWins||0)+1}saveRec();
   feShow(`<div class="fe fe-end">${feEmbers(40)}<div class="fe-endart" id="endArt"></div><div class="fe-endtx"><span class="chip">Battle of the Bands champion</span><h2 class="fe-h">${esc(c.name)}</h2>
@@ -12020,7 +12155,7 @@ function feJukebox({pause=false}={}){
 function feIntro(){
   if(FE.introDone){fePress();try{jbIntroStart()}catch(e){}return}FE.introDone=true;
   if(typeof netLeave==='function')netLeave();
-  G.paused=false;G.importOpen=false;G.mode='title';chEl.textContent='Rust City · 3:12 AM';ensureDemo();
+  G.paused=false;G.importOpen=false;G.mode='title';chEl.textContent='The Last Verse · 3:12 AM';ensureDemo();
   feShow(`<div class="fe fe-introbg"></div>`,{clear:true});
   document.querySelectorAll('.fe-intro,.fe-mature').forEach(e=>e.remove());
   /* boot: the mature-audiences card waits for a button. The press sets off an explosion (the intro's fireball,
@@ -12064,7 +12199,7 @@ function feAttract(){
   G.mode='title';ensureDemo();let k=0;
   const P=playable();
   const cards=()=>{const c=rnd(P);return[
-    {html:`<div class="fe-acard fe-story"><span class="chip">Rust City · Open mic night</span><h2>Everybody wants the headline slot.</h2><p>Pop's is booking one act to close the biggest show Rust City has ever seen. You're nobody yet, the last name on the open-mic list at the Conservatory. Every name above yours on the bill is a fight. Climb it.</p></div>`},
+    {html:`<div class="fe-acard fe-story"><span class="chip">Open mic night</span><h2>Everybody wants the headline slot.</h2><p>Pop's is booking one act to close the biggest show the scene has ever seen. You're nobody yet, the last name on the open-mic list at the Conservatory. Every name above yours on the bill is a fight. Climb it.</p></div>`},
     {html:`<div class="fe-acard fe-recs"><span class="chip">Hall of Records</span><h2>Who climbed highest</h2>${recTable()}</div>`},
     {demo:true},
   ]};
@@ -12122,7 +12257,7 @@ const FE_CATS=()=>[
     {id:'mirror',name:'Mirror Match',glyph:'◑',desc:'Fight yourself. The CPU copies your pick.'}]}]:[]),
 ];
 function feMain(){
-  G.mode='title';G.netStage=false;G.n4Stage=false;G.paused=false;ensureDemo();chEl.textContent='Rust City · Main menu';
+  G.mode='title';G.netStage=false;G.n4Stage=false;G.paused=false;ensureDemo();chEl.textContent='The Last Verse · Main menu';
   const cats=FE_CATS();FE.cat=clamp(FE.cat,0,cats.length-1);
   feShow(`<div class="fe fe-main">${feEmbers(18)}
       <div class="fe-live" id="feLive" hidden aria-live="polite"><span class="dot"></span><b>0</b><i>players online</i></div>
@@ -12392,7 +12527,7 @@ function showLadderCard(){feLadder({})}
 function feLadder({climb=false}){
   const isTower=isTowerT(G.type),L=ladder(),opp=L.order[L.i],boss=L.i===L.order.length-1;
   G.mode='story';
-  chEl.textContent=isTower?`Rust City · Tower ${L.i+1}/${L.order.length}`:`Rust City · Tour ${L.i+1}/${L.order.length}`;
+  chEl.textContent=isTower?`The Last Verse · Tower ${L.i+1}/${L.order.length}`:`The Last Verse · Tour ${L.i+1}/${L.order.length}`;
   const label=isTower?(boss?'Top floor':'Floor '+(L.i+1)+' of '+L.order.length):(boss?'The headline show':'Fight '+(L.i+1)+' of '+L.order.length)+(L.ranks?' · '+L.ranks[L.i]:'');
   const quote=boss&&opp.bossLine&&G.type!=='tower'?opp.bossLine:opp.line;
   const intro=!isTower&&L.beats?L.beats[L.i]:!isTower&&L.i===0?'Every name above yours on the bill is a fight.':isTower&&L.i===0?'One round per floor. Lose once and you start over.':'';
@@ -12468,7 +12603,7 @@ function endMatch(w){
         if(G.type==='story'){REC.story=(REC.story||0)+1;saveRec();earn('story')}
         const unlock=unlocks[0]||'';
         const head=G.type==='tower'?(G.btower?'Top of your tower':'Top of the tower'):'Headliner';
-        const body=G.type==='tower'?`${G.c1.name} cleared all ${L.order.length} floors without losing once.`:`${G.c1.name} closed the show on Pop's Main Stage. From the bottom of the open-mic list to the top of the bill, Rust City knows the name now.`;
+        const body=G.type==='tower'?`${G.c1.name} cleared all ${L.order.length} floors without losing once.`:`${G.c1.name} closed the show on Pop's Main Stage. From the bottom of the open-mic list to the top of the bill, everybody knows the name now.`;
         feShow(`<div class="fe fe-end">${feEmbers(40)}<div class="fe-endart" id="endArt"></div><div class="fe-endtx"><span class="chip">Ending</span><h2 class="fe-h">${head}</h2><p class="fe-lq">${esc(body)}</p>
           ${unlock?`<div class="unlock"><div id="unlockArt"></div><p class="ov-p"><span class="chip">New fighter unlocked</span><br><b>${esc(unlocks.map(c=>c.name).join(' and '))}</b> ${unlocks.length>1?'join':'joins'} the roster.</p></div>`:''}
           <div class="row"><button class="btn red" data-act="mode" data-m="${G.type}">Again</button><button class="btn" data-back data-act="title">Main menu</button></div></div></div>`);
@@ -12622,7 +12757,7 @@ function feWatchFight(){
 function launchPicked(stage){
   if(G.netStage){netStageDone(stage);return}
   if(G.n4Stage){n4StageDone(stage);return}
-  chEl.textContent={pvp:'Rust City · 2 Players',cpu:'Rust City · Vs CPU',training:'Rust City · Training',watch:'Rust City · Spectating'}[G.type]||chEl.textContent;
+  chEl.textContent={pvp:'The Last Verse · 2 Players',cpu:'The Last Verse · Vs CPU',training:'The Last Verse · Training',watch:'The Last Verse · Spectating'}[G.type]||chEl.textContent;
   const go=()=>{
     if(G.type==='training'){G.dummy='stand';G.lastCombo=null;startMatch(G.pick[0],G.pick[1],{stage});beginFight();return}
     startMatch(G.pick[0],G.pick[1],{ai1:G.type==='watch'?new AI(CPU_LVL[S.cpu]||.6):null,ai2:G.type==='cpu'||G.type==='featcpu'||G.type==='watch'?new AI(CPU_LVL[S.cpu]||.6):null,stage,need:S.need||2});beginFight()};
