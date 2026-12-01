@@ -7258,7 +7258,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='11-30 b45';
+const PADSEEN={};const BUILD='11-30 b46';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
@@ -11444,7 +11444,7 @@ function edSize(v){const c=G.pick[0];S.charTune=S.charTune||{};S.charTune[c.id]=
    this device (S.life); "Export" gives text to send to Claude, who pastes it
    into STAGE_LIFE below so everyone gets it.
    ===================================================================== */
-const STAGE_LIFE={};
+const STAGE_LIFE={"pizzeria":{"look":{"tint":"#ffc7a8","tintA":0.35,"dark":0.08,"darkCol":"#2a1830","desat":0.1,"vig":0.35,"haze":0.25,"hazeCol":"#ffd7c2"},"light":{"amb":[255,204,212],"rim":"rgba(255,190,150,0.00)"},"rain":{"slant":-0.54,"n":2},"env":{"lightning":2,"flashes":0.3,"thunder":0.15,"mist":0,"dust":0.3,"drips":2},"glitch":{"every":0},"fx":[{"n":"slimedrip","o":{"at":[[1030,179,849],[1041,173,849],[920,196,849],[920,196,849],[1244,453,849],[921,187,849]],"every":172},"ax":1030,"ay":179,"dx":0,"dy":0,"s":1.74,"src":"pizzeria","lk":"at","base":{"at":[[1030,179,566],[1041,173,566],[920,196,566],[920,196,566]],"every":170},"colm":{"at.2":1.5}}],"mod":{"0":{"layer":"pizzeria_slime","a":0.28,"peak":0.41,"band":246,"speed":0.17}}}};  // baked-in Life-tab settings (dev mode); a player's own S.life still wins
 const SLF={v:0,cache:new Map(),rc:null,m:null,sid:'',place:false,sel:0,applied:''};
 const lifeOf=id=>(S.life&&S.life[id])||STAGE_LIFE[id]||null;
 const lfClone=o=>JSON.parse(JSON.stringify(o==null?{}:o,(k,v)=>k&&k[0]==='_'?undefined:v));
