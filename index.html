@@ -149,7 +149,20 @@ kbd{font-family:var(--body);font-weight:700;font-size:13px;background:#1f1e24;co
 .lb-name input{background:#141317;color:#fff3d6;border:2px solid var(--ash);border-radius:2px;padding:.3em .5em;font-size:max(14px,1.6cqw);width:12em}
 .lb-pub{display:flex;gap:.4em;align-items:center;color:#cfc6b4;font-size:max(12px,1.3cqw)}
 .lb-rooms{display:grid;grid-template-columns:1.6fr 1fr;gap:1em;width:min(96%,900px);text-align:left}.lb-rooms h4{margin:0 0 .3em;color:#ffd21a;font-size:max(11px,1.3cqw);letter-spacing:.08em;text-transform:uppercase}
-.lb-row.lb-room{grid-template-columns:minmax(7em,1fr) 2.6em 2.6em 5em auto}.lb-room b{white-space:normal;overflow-wrap:anywhere}
+.lb-row.lb-room{grid-template-columns:minmax(7em,1fr) 4.6em 2.6em 5em auto}
+.lb-mode{color:#ffd21a;font-weight:700}
+.lb-modes{display:flex;gap:1em;justify-content:center;flex-wrap:wrap;margin:.6em 0}
+.lb-modeb{display:flex;flex-direction:column;gap:.25em;align-items:center;min-width:12em;padding:.8em 1.2em}
+.lb-modeb b{font-size:max(16px,2.2cqw);letter-spacing:.06em}.lb-modeb span{font-size:max(11px,1.25cqw);font-weight:400;opacity:.9;text-transform:none}
+.lb-roommode{color:#ffd21a;font-weight:700;letter-spacing:.1em;margin-top:0}
+.lb-codes{margin-top:.2em}.lb-codes .btn{opacity:.85}
+.lb-row.lb-room b{white-space:normal;overflow:visible;overflow-wrap:anywhere;line-height:1.15}
+.lb-rooms .lb-wr{grid-template-columns:1fr auto;grid-template-areas:"n n" "s b";row-gap:.1em}
+.lb-rooms .lb-wr>b{grid-area:n;white-space:normal;overflow:visible;overflow-wrap:anywhere;line-height:1.15}
+.lb-rooms .lb-wr>.lb-ws{grid-area:s}
+.lb-rooms .lb-wr>:nth-child(3){grid-area:b}
+.lb-rooms .lb-who{width:auto}
+@container (max-width:760px){.lb-rooms{grid-template-columns:1.45fr 1fr;gap:.6em;width:98%}.lb-row.lb-room{grid-template-columns:minmax(4.5em,1fr) auto auto auto;gap:.4em;padding:.3em .45em}.lb-row.lb-room .lb-st{display:none}.lb-row.lb-room .btn{padding:.35em .7em}}.lb-room b{white-space:normal;overflow-wrap:anywhere}
 .lb-people{display:flex;flex-wrap:wrap;gap:.3em;max-height:38cqh;overflow-y:auto;align-content:flex-start}
 .lb-p{background:rgba(10,9,12,.8);border:1px solid var(--ash);border-radius:3px;padding:.15em .5em;color:#fff3d6;font-size:max(11px,1.3cqw)}.lb-p.menus{opacity:.65}.lb-p.fighting{border-color:#ffd21a}.lb-p.hosting{border-color:#7dff9a}
 .lb-who{width:min(92%,640px);text-align:left}.lb-who h4{margin:0 0 .3em;color:#ffd21a;font-size:max(11px,1.3cqw);letter-spacing:.08em;text-transform:uppercase}
@@ -7258,7 +7271,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='11-30 b46';
+const PADSEEN={};const BUILD='11-30 b47';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
@@ -10158,22 +10171,27 @@ const chatCol=n=>{let h=0;for(const c of String(n))h=(h*31+c.charCodeAt(0))>>>0;
 function showNetMenu(msg){
   G.mode='select';G.type='online';G.importOpen=false;
   showOv(`<h2 class="ov-h">Online</h2>
-    <p class="ov-small">${window.claude?'Fight a friend over the internet. You both need this game open in Claude and signed in, so invite them from the Share menu first. Two tabs of your own work for testing.':'Fight friends over the internet. Host a 1v1 and send the four-letter code, or host a 2v2 tag-team room for up to four players (five-letter code; the CPU fills any open spot). Friends pick Online and type the code in.'}</p>
-    <div class="row"><button class="btn red" data-act="nethost">Host 1v1</button><button class="btn red" data-act="net4host">Host 2v2 (4 players)</button><button class="btn" data-act="netjoinform">Join with a code</button><button class="btn" data-act="title">Back</button></div>
+    <p class="ov-small">${lbOn()?'Create a room and it shows up below under your name. Anyone online can jump in with Join.':window.claude?'Fight a friend over the internet. You both need this game open in Claude and signed in, so invite them from the Share menu first. Two tabs of your own work for testing.':'Fight friends over the internet. Host a 1v1 and send the four-letter code, or host a 2v2 tag-team room for up to four players (five-letter code; the CPU fills any open spot). Friends pick Online and type the code in.'}</p>
+    ${lbOn()?'':`<div class="row"><button class="btn red" data-act="nethost">Host 1v1</button><button class="btn red" data-act="net4host">Host 2v2 (4 players)</button><button class="btn" data-act="netjoinform">Join with a code</button><button class="btn" data-act="title">Back</button></div>`}
     ${lbOn()?`<div class="row lb-name"><label for="lbName">Screen name</label><input id="lbName" maxlength="16" value="${esc(chatName())}" autocomplete="off" spellcheck="false"><button class="btn" data-act="lbname">Save</button></div>
-    <div class="row"><button class="btn red" data-act="lbfind">Find Match</button><button class="btn red" data-act="lbrooms">Rooms</button><button class="btn red" data-act="lbtours">Tournaments</button></div>
-    <div class="lb-who"><h4>Online now <span id="lbWhoN"></span></h4><div class="lb-whol" id="lbWho" role="list"><p class="ov-small">Connecting…</p></div></div>
-    <label class="lb-pub"><input type="checkbox" id="lbPub"${S.roomPublic===false?'':' checked'}> Show rooms I host in the room list</label>
-    <p class="ov-small" id="lbCount">Connecting to the lobby…</p><p class="ov-small" id="lbNote" aria-live="polite"></p>`:''}
+    <div class="row"><button class="btn red" data-act="lbmake">Create Room</button><button class="btn red" data-act="lbfind">Find Match</button><button class="btn red" data-act="lbtours">Tournaments</button><button class="btn" data-act="title">Back</button></div>
+    <div class="lb-rooms"><div><h4>Open rooms</h4><div class="lb-list" id="lbRoomList"><p class="ov-small">Connecting…</p></div></div>
+      <div class="lb-who"><h4>Online now <span id="lbWhoN"></span></h4><div class="lb-whol" id="lbWho" role="list"><p class="ov-small">Connecting…</p></div></div></div>
+    <p class="ov-small" id="lbCount">Connecting to the lobby…</p><p class="ov-small" id="lbNote" aria-live="polite"></p>
+    <div class="row lb-codes"><button class="btn sm" data-act="netjoinform">Join with a code</button></div>`:''}
     <div class="row" id="netJoinRow" hidden><input id="netCode" class="netcode" maxlength="5" autocomplete="off" spellcheck="false" placeholder="CODE" aria-label="Room code"><button class="btn red" data-act="netjoin">Join</button></div>
     <p class="ov-p" id="netStatus" aria-live="polite">${msg||''}</p>`);
-  if(lbOn()){lbView('menu');if(!LB.replaced)lbConnect();lbWhoDraw();lbRedraw(LB.replaced?'The lobby is open in another tab. Press Find Match or Tournaments to use it here.':null)}
+  if(lbOn()){lbView('menu');if(!LB.replaced)lbConnect();lbWhoDraw();lbRoomsDraw();lbRedraw(LB.replaced?'The lobby is open in another tab. Press Find Match or Tournaments to use it here.':null)}
 }
 function showNetLobby(){
   if(NET.lobby){showOv(`<h2 class="ov-h">${NET.lobby.kind==='tour'?esc(NET.lobby.tname||'Tournament'):'Quick match'}</h2><p class="ov-p">vs ${esc(NET.lobby.opp||'')}</p><p class="ov-p" id="netStatus" aria-live="polite">Connecting…</p><div class="row"><button class="btn" data-act="title">Cancel</button></div>`);return}
-  showOv(`<h2 class="ov-h">${NET.role==='host'?'Your room':'Joining'}</h2>
+  if(lbOn()&&!LB.priv){const host=NET.role==='host'?chatName():LB.joinHost;   // a listed room: no code, just the name and mode
+    showOv(`<h2 class="ov-h">${host?esc(host)+'’s room':'Joining a room'}</h2><p class="ov-small lb-roommode">1v1</p>
+    <p class="ov-p" id="netStatus" aria-live="polite">${NET.role==='host'?'Your room is listed in Online for everyone. Waiting for someone to join…':'Joining…'}</p>
+    <div class="row"><button class="btn" data-act="title">${NET.role==='host'?'Close room':'Cancel'}</button></div>`);return}
+  showOv(`<h2 class="ov-h">${NET.role==='host'?(lbOn()?'Private room':'Your room'):'Joining'}</h2>
     <p class="ov-logo" style="font-size:calc(9 * var(--cqw,1cqw));letter-spacing:.12em">${esc(NET.code)}</p>
-    <p class="ov-p" id="netStatus" aria-live="polite">${NET.role==='host'?'Send this code to your friend. Waiting for them to join…':'Looking for the host…'}</p>
+    <p class="ov-p" id="netStatus" aria-live="polite">${NET.role==='host'?(lbOn()?'This room isn’t listed. Share the code (on stream or with a friend). Waiting for them to join…':'Send this code to your friend. Waiting for them to join…'):'Looking for the host…'}</p>
     <div class="row"><button class="btn" data-act="title">Cancel</button></div>`);
 }
 function netLeavePrompt(){
@@ -10425,7 +10443,7 @@ Object.assign(ACT,{
   nethost(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ';let c='';for(let i=0;i<4;i++)c+=A[REAL_RANDOM()*A.length|0];netOpen('host',c)},
   netjoinform(){const r=document.getElementById('netJoinRow');r.hidden=false;const i=document.getElementById('netCode');i.focus();
     i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ACT.netjoin()}}},
-  netjoin(){const v=(document.getElementById('netCode').value||'').toUpperCase().replace(/[^A-Z]/g,'');
+  netjoin(){LB.priv=true;LB.joinHost='';const v=(document.getElementById('netCode').value||'').toUpperCase().replace(/[^A-Z]/g,'');
     if(v.length===5){net4Open('guest',v);return}
     if(v.length!==4){netStatus('Room codes are four letters (1v1) or five letters (2v2).');return}netOpen('guest',v)},
   netstay(){hideOv()},
@@ -10472,7 +10490,7 @@ function lbRooms(){lbView('rooms');LB.want=true;LB.note='';
   showOv(`<h2 class="ov-h">Rooms</h2><p class="ov-small" id="lbCount"></p>
     <div class="lb-rooms"><div><h4>Open rooms</h4><div class="lb-list" id="lbRoomList"></div></div><div><h4>Online now</h4><div class="lb-people" id="lbPeople"></div><p class="ov-small lb-key">🏠 hosting · ⚔️ fighting · 🔎 searching · 🎮 playing</p></div></div>
     <p class="ov-small" id="lbNote" aria-live="polite"></p>
-    <div class="row"><button class="btn red" data-act="nethost">Host 1v1</button><button class="btn red" data-act="net4host">Host 2v2</button><button class="btn" data-act="lbback">Back</button></div>`);
+    <div class="row"><button class="btn red" data-act="lbmake">Create Room</button><button class="btn" data-act="lbback">Back</button></div>`);
   lbRoomsDraw();lbRedraw()}
 /* everyone online, with a Challenge button to ask a specific player for a fight */
 function lbWhoDraw(){const el=document.getElementById('lbWho');if(!el)return;const P=((LB.rooms||{}).people||[]).slice();
@@ -10491,13 +10509,13 @@ function lbInvShow(m){let d=document.getElementById('lbInv');if(!d){d=document.c
 function lbInvHide(){clearTimeout(LB.invT);const d=document.getElementById('lbInv');if(d)d.hidden=true}
 function lbRoomsDraw(){const el=document.getElementById('lbRoomList'),pe=document.getElementById('lbPeople');if(!el)return;const R=LB.rooms||{rooms:[],people:[]};
   const st={open:'Waiting',full:'Full',fight:'Fighting'};
-  el.innerHTML=R.rooms.length?R.rooms.map(r=>`<div class="lb-row lb-room"><b>${esc(r.host)}</b><span>${r.kind}</span><span>${r.n}/${r.max}</span><span class="lb-st ${r.st==='open'?'open':'live'}">${st[r.st]||''}</span>
-      ${r.st==='open'&&!(NET.room&&NET.code===r.code)&&!(N4.room&&N4.code===r.code)?`<button class="btn" data-act="lbrjoin" data-code="${esc(r.code)}">Join</button>`:'<span></span>'}</div>`).join('')
-    :`<p class="ov-small">${LB.ok?'No open rooms right now. Host one below and it shows up here for everyone.':'Connecting…'}</p>`;
+  el.innerHTML=R.rooms.length?R.rooms.map(r=>`<div class="lb-row lb-room"><b>${esc(r.host)}’s room</b><span class="lb-mode">${r.kind==='2v2'?'2v2 Tag':'1v1'}</span><span>${r.n}/${r.max}</span><span class="lb-st ${r.st==='open'?'open':'live'}">${st[r.st]||''}</span>
+      ${r.st==='open'&&!(NET.room&&NET.code===r.code)&&!(N4.room&&N4.code===r.code)?`<button class="btn red" data-act="lbrjoin" data-code="${esc(r.code)}" data-host="${esc(r.host)}">Join</button>`:'<span></span>'}</div>`).join('')
+    :`<p class="ov-small">${LB.ok?'No open rooms right now. Press Create Room and yours shows up here for everyone.':'Connecting…'}</p>`;
   if(pe){const ic={hosting:'🏠',fighting:'⚔️',searching:'🔎',playing:'🎮',menus:'·'},lab={hosting:'hosting',fighting:'fighting',searching:'searching',playing:'playing',menus:'in menus'};
     pe.innerHTML=(R.people||[]).map(p=>`<span class="lb-p ${p.st}" title="${lab[p.st]||''}">${ic[p.st]||''} ${esc(p.name)}${p.name===chatName()?' (you)':''}</span>`).join('')||''}}
 /* the room I'm hosting, as the lobby should list it */
-function lbMyRoom(){if(S.roomPublic===false)return null;
+function lbMyRoom(){if(LB.priv)return null;
   if(NET.room&&NET.role==='host'&&!NET.lobby&&NET.code)return{code:NET.code,kind:'1v1',n:NET.opp?2:1,st:G.mode==='fight'?'fight':NET.opp?'full':'open'};
   if(N4.room&&N4.role==='host'&&N4.code){const n=1+(N4.peers?N4.peers.size:0);return{code:N4.code,kind:'2v2',n,st:N4.live?'fight':n>=4?'full':'open'}}
   return null}
@@ -10512,7 +10530,7 @@ function lbClose(){LB.want=false;LB.quick=false;LB.view='';if(LB.ws){const w=LB.
 const lbBusy=()=>!!(NET.room||N4.room);
 function lbMsg(m){
   if(m.t==='n'){LB.online=m.online;lbLive();return}
-  if(m.t==='rooms'){LB.rooms=m;LB.online=m.online;lbLive();if(LB.view==='rooms'){lbRoomsDraw();lbRedraw()}if(LB.view==='menu')lbWhoDraw();return}
+  if(m.t==='rooms'){LB.rooms=m;LB.online=m.online;lbLive();if(LB.view==='rooms'){lbRoomsDraw();lbRedraw()}if(LB.view==='menu'){lbWhoDraw();lbRoomsDraw()}return}
   if(m.t==='invite'){if(lbBusy()||G.mode==='fight'){lbSend({t:'answer',from:m.from,yes:false});return}lbInvShow(m);return}
   if(m.t==='invgone'){lbInvHide();return}
   if(m.t==='invsent'){LB.out={to:m.to,name:m.name};LB.note=`Waiting for ${m.name} to answer…`;lbWhoDraw();lbRedraw();return}
@@ -10534,7 +10552,6 @@ function lbMsg(m){
   if(m.t==='err'){LB.note=m.m;lbRedraw();return}
   if(m.t==='replaced'){LB.want=false;LB.ws=null;LB.replaced=true;if(LB.view&&!NET.room)showNetMenu();return}
 }
-document.addEventListener('change',e=>{if(e.target&&e.target.id==='lbPub'){S.roomPublic=e.target.checked;saveS()}});
 document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='lbName'){e.stopPropagation();if(e.key==='Enter'){e.preventDefault();ACT.lbname()}}},true);
 function lbRedraw(note){if(note!=null)LB.note=note;
   const c=document.getElementById('lbCount');if(c)c.textContent=LB.ok?`${LB.online} online${LB.queued?` · ${LB.queued} searching`:''}`:'Connecting to the lobby…';
@@ -10596,12 +10613,20 @@ Object.assign(ACT,{
   lbcancel(){LB.quick=false;lbSend({t:'cancel'});showNetMenu()},
   lbtours(){LB.replaced=false;LB.note='';lbConnect();lbTours()},
   lbback(){showNetMenu()},
+  /* Create Room: pick the mode; the room is listed under your name. Private = not listed, share a code (handy for streams) */
+  lbmake(){showOv(`<h2 class="ov-h">Create a room</h2>
+    <p class="ov-small">It shows up in Online as <b>${esc(chatName())}’s room</b> and anyone can join.</p>
+    <div class="lb-modes"><button class="btn red lb-modeb" data-act="lbmk" data-k="1"><b>1v1</b><span>You against one player</span></button>
+      <button class="btn red lb-modeb" data-act="lbmk" data-k="2"><b>2v2 Tag Team</b><span>Up to 4 players · the CPU fills empty spots</span></button></div>
+    <label class="lb-pub"><input type="checkbox" id="lbPriv"${LB.privPick?' checked':''}> Private room: don’t list it, give me a code to share instead (good for streams)</label>
+    <div class="row"><button class="btn" data-act="lbback">Back</button></div>`)},
+  lbmk(d){const c=document.getElementById('lbPriv');LB.priv=LB.privPick=!!(c&&c.checked);LB.joinHost='';if(d.k==='2')ACT.net4host();else ACT.nethost()},
   lbrooms(){LB.replaced=false;lbConnect();lbRooms()},
   lbinv(d){if(LB.out)return;LB.note='';lbSend({t:'invite',to:d.id})},
   lbuninv(){lbSend({t:'uninvite'});LB.out=null;LB.note='Challenge cancelled.';lbWhoDraw();lbRedraw()},
   lbinvyes(d){lbInvHide();lbSend({t:'answer',from:d.from,yes:true})},
   lbinvno(d){lbInvHide();lbSend({t:'answer',from:d.from,yes:false})},
-  lbrjoin(d){const c=String(d.code||'').toUpperCase();if(!c)return;lbView('');if(c.length===5)net4Open('guest',c);else netOpen('guest',c)},
+  lbrjoin(d){const c=String(d.code||'').toUpperCase();if(!c)return;LB.joinHost=d.host||'';LB.priv=false;lbView('');if(c.length===5)net4Open('guest',c);else netOpen('guest',c)},
   lbname(){const i=document.getElementById('lbName');const n=chatClean(String(i&&i.value||'').trim()).slice(0,16);if(n.length<2){LB.note='Pick a name with at least 2 letters.';lbRedraw();return}
     if(LB.ok)lbSend({t:'name',name:n});else{S.chatName=n;saveS();LB.note='Saved.';lbRedraw()}},
   lbtcreate(){const n=(document.getElementById('lbTName')||{}).value||'',size=+(document.getElementById('lbTSize')||{}).value||8,bo=+(document.getElementById('lbTBo')||{}).value||1;
@@ -10824,8 +10849,9 @@ function net4ShowLobby(msg){
       return`<div class="n4slot cpu${k?' set':''}"><b>CPU</b><span>${k?esc(k.name):'Random fighter'}</span>${can?`<span class="n4cpub"><button class="btn sm" data-act="n4cpu" data-s="${s}">Choose</button>${k?`<button class="btn sm" data-act="n4cpu" data-s="${s}" data-r="1">Random</button>`:''}</span>`:''}</div>`}
     return`<div class="n4slot${me?' me':''}"><b>${esc(n4Name(id))}${me?' (you)':''}${host(id)?' · host':''}</b><span>${c?esc(c.name):'Picking a fighter…'}</span></div>`};
   const direct=[...N4.links.values()].filter(l=>l.dc&&l.dc.readyState==='open').length;
-  showOv(`<h2 class="ov-h" style="margin:0">2v2 Room · <span class="ov-logo" style="font-size:inherit;letter-spacing:.14em;display:inline">${esc(N4.code)}</span></h2>
-    <p class="ov-small">${N4.role==='host'?'Send this five-letter code to up to three friends. Open spots are played by the CPU.':'Tag-team rules: one fighter per team on stage, the one waiting calls a tag with their tag button.'}</p>
+  const listed=lbOn()&&!LB.priv,hn=N4.role==='host'?chatName():(LB.joinHost||n4Name(N4.hostId));
+  showOv(`<h2 class="ov-h" style="margin:0">${listed?`${esc(hn)}’s room · 2v2 Tag Team`:`2v2 Room · <span class="ov-logo" style="font-size:inherit;letter-spacing:.14em;display:inline">${esc(N4.code)}</span>`}</h2>
+    <p class="ov-small">${N4.role==='host'?(listed?'Your room is listed in Online for everyone. Up to three players can join; open spots are played by the CPU.':'Share this five-letter code with up to three players (on stream or with friends). Open spots are played by the CPU.'):'Tag-team rules: one fighter per team on stage, the one waiting calls a tag with their tag button.'}</p>
     <div class="n4teams"><div class="n4team"><h3>Left team</h3>${card(0)}${card(1)}</div><div class="n4team"><h3>Right team</h3>${card(2)}${card(3)}</div></div>
     <p class="ov-p" id="netStatus" aria-live="polite">${esc(msg||(N4.role==='host'?R.why:R.ok?'Waiting for the host to start the match…':R.why))}</p>
     <div class="row"><button class="btn red" data-act="n4pick">${N4.myPick?'Change fighter':'Pick your fighter'}</button><button class="btn" data-act="n4switch">Switch team</button>${N4.role==='host'?`<button class="btn" data-act="n4stage">Stage: ${esc(N4.stage?((STAGES.find(x=>x.id===N4.stage)||{}).name||'Random'):'Random')}</button><button class="btn red" data-act="n4start"${R.ok?'':' disabled'}>Start match</button>`:''}<button class="btn" data-act="title">Leave</button></div>
