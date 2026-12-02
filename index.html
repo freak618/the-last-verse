@@ -1815,9 +1815,9 @@ const STAGES=[
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
- { id:'football',name:"Night Game",img:'football',ww:1410,wall:[60,1350],zoom:1.12,full:{scale:194.6/(1.22*(1280-1000)),feet:1280/1664,p:1,rigid:true},indoor:false,dry:true,wet:false,ambient:[205, 215, 235],grade:'#141c2c',rim:'rgba(210,225,255,.42)',farTone:'none',shadowL:[{x:253,y:-200,a:.34},{x:1156,y:-200,a:.34}],crowd:{groups:[],front:0},
+ { id:'football',name:"Night Game",img:'football',ww:1410,wall:[60,1350],zoom:1.12,full:{scale:194.6/(1.22*(1280-1000)),feet:1280/1664,p:1,rigid:true},indoor:false,dry:false,wet:false,ambient:[205, 215, 235],grade:'#141c2c',rim:'rgba(210,225,255,.42)',farTone:'none',shadowL:[{x:253,y:-200,a:.34},{x:1156,y:-200,a:.34}],crowd:{groups:[],front:0},
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
-   build(g){},fg(g){},lights(){},
+   build(g){},fg(g){},lights(){if(!G.f1||!G.f2)return;for(const f of[G.f1,G.f2])addLight(f.x,GROUND-170,330,[215,228,255],.6,{cast:true})},
  },
  { id:'motel',name:'Vacancy Motel',img:'motel',extra:['motel_parts','motel_puddles','motel_ice'],ww:1234,zoom:1.12,full:{scale:0.6*2096/2720,feet:1040/1536,p:1,rigid:true},indoor:false,dry:false,wet:true,reflA:.34,ambient:[95,105,140],grade:'#16203a',rim:'rgba(255,70,60,.34)',farTone:'none',shadowL:[{x:2545,y:-260,a:.3}],crowd:{groups:[],front:0},
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
@@ -3053,6 +3053,41 @@ const ALIVE_FX={
     for(let i=0;i<n;i++){const a=t*.004+i*6.283/n,ry=aH(i+.4),x=bx+Math.cos(a)*(400+aH(i)*500),y=o.y0+(o.y1-o.y0)*ry+Math.sin(a*1.3)*30,s=y>600?1.6:1;
       if(x<0||x>rc.im.width)continue;g.save();g.translate(rc.x+x*k,rc.y+y*k);g.scale(1,y>600?.45:.8);glow(g,0,0,10*s*k,o.cols[i%o.cols.length],(o.a||.15)*(.7+.3*Math.sin(t*.05+i)));g.restore()}
     g.restore()},
+  // Night Game: the two floodlights track the fighters, each throwing a beam and a pool of light on whoever is on its side (rain sparkles inside the beams)
+  followspot(g,rc,t,o){if(!G.f1||!G.f2||!rc.k)return;const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k,fy=o.feet,hw=o.pool;
+    const L=G.f1.x<=G.f2.x?G.f1:G.f2,R=L===G.f1?G.f2:G.f1,tg=[(L.x-rc.x)/k,(R.x-rc.x)/k];
+    if(!o.p||o.st!==G.stage){o.p=tg.slice();o.st=G.stage}for(let i=0;i<2;i++)o.p[i]+=(tg[i]-o.p[i])*.16;
+    g.save();g.globalCompositeOperation='lighter';
+    o.src.forEach(([sx,sy],i)=>{const tx=o.p[i],fl=.93+.04*Math.sin(t*.7+i*2)+.03*aH(Math.floor(t/3)*1.7+i);
+      const gr=g.createLinearGradient(X(sx),Y(sy),X(tx),Y(fy));gr.addColorStop(0,`rgba(${o.rgb},${.26*fl})`);gr.addColorStop(.55,`rgba(${o.rgb},${.09*fl})`);gr.addColorStop(1,`rgba(${o.rgb},${.16*fl})`);
+      g.fillStyle=gr;g.beginPath();g.moveTo(X(sx-34),Y(sy));g.lineTo(X(sx+34),Y(sy));g.lineTo(X(tx+hw*.7),Y(fy-8));g.lineTo(X(tx-hw*.7),Y(fy-8));g.closePath();g.fill();
+      g.save();g.translate(X(tx),Y(fy));g.scale(1,.2);glow(g,0,0,hw*k,o.rgb,.55*fl);glow(g,0,0,hw*.55*k,'255,255,255',.18*fl);g.restore();
+      g.strokeStyle=`rgba(${o.rgb},.5)`;g.lineWidth=Math.max(1,1.3*k);g.beginPath();
+      for(let j=0;j<46;j++){const u=((aH(j*3.7+i)+t*(.018+aH(j+i*5)*.01))%1),cx=sx+(tx-sx)*u+(aH(j*1.9+i)-.5)*(68+hw*1.4*u),cy=sy+(fy-sy)*u;g.moveTo(X(cx),Y(cy));g.lineTo(X(cx-4),Y(cy+26))}
+      g.stroke()});
+    g.restore()},
+  // Night Game press box: warm lights in the booth windows (one flickering blue like a TV), two announcers' silhouettes, light spilling out
+  booth(g,rc,t,o){const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k;g.save();g.globalCompositeOperation='lighter';
+    o.panes.forEach(([x0,y0,x1,y1],i)=>{const tv=i===o.tv,lv=tv?.55+.45*aH(Math.floor(t/7)*2.3+i):.88+.06*Math.sin(t*.04+i*1.7),c=tv?'130,175,255':'255,190,110';
+      const gr=g.createLinearGradient(0,Y(y0),0,Y(y1));gr.addColorStop(0,`rgba(${c},${.5*lv})`);gr.addColorStop(1,`rgba(${c},${.82*lv})`);g.fillStyle=gr;g.fillRect(X(x0),Y(y0),(x1-x0)*k,(y1-y0)*k)});
+    glow(g,X(1120),Y(716),190*k,'255,185,105',.13);glow(g,X(1120),Y(760),150*k,'255,185,105',.05);
+    g.globalCompositeOperation='source-over';g.fillStyle='rgba(14,10,8,.92)';
+    o.people.forEach(([x,y],i)=>{const b=Math.sin(t*.035+i*2.4)*1.3,tn=Math.sin(t*.011+i)*2;g.beginPath();g.ellipse(X(x+tn),Y(y+b),5.2*k,6*k,0,0,Math.PI*2);g.fill();
+      g.beginPath();g.moveTo(X(x-11),Y(732));g.quadraticCurveTo(X(x-10),Y(y+b+7),X(x+tn),Y(y+b+6));g.quadraticCurveTo(X(x+10),Y(y+b+7),X(x+11),Y(732));g.closePath();g.fill()});
+    g.restore()},
+  // Night Game scoreboard: real LED digits — rounds won for each side, the round clock, the round number
+  scoreboard(g,rc,t,o){const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k;
+    const SEG=[0x3f,0x06,0x5b,0x4f,0x66,0x6d,0x7d,0x07,0x7f,0x6f];
+    const dig=(cx,cy,hh,v,c)=>{const w=hh*.52,th=hh*.13,m=SEG[v]||0,s=[[0,-hh/2,w,th],[w/2,-hh/4,th,hh/2],[w/2,hh/4,th,hh/2],[0,hh/2,w,th],[-w/2,hh/4,th,hh/2],[-w/2,-hh/4,th,hh/2],[0,0,w,th]];
+      s.forEach(([dx,dy,ww,hh2],j)=>{const on=m>>j&1,horiz=ww>hh2;g.fillStyle=on?`rgba(${c},.95)`:`rgba(${c},.07)`;g.shadowBlur=on?7*k:0;
+        const x0=cx+dx-(horiz?ww/2-th*.6:ww/2),y0=cy+dy-(horiz?hh2/2:hh2/2-th*.6),w0=horiz?ww-th*1.2:ww,h0=horiz?hh2:hh2-th*1.2;g.fillRect(X(x0),Y(y0),w0*k,h0*k)})};
+    const num=(cx,cy,hh,n,nd,c)=>{const sp=hh*.72;let st=String(n).padStart(nd,' ');for(let i=0;i<nd;i++){const ch=st[i],x=cx+(i-(nd-1)/2)*sp;dig(x,cy,hh,ch===' '?-1:+ch,c)}};
+    g.save();g.shadowColor='rgba(255,90,40,.9)';
+    const W0=G.wins||[0,0],tr=G.type==='training'||G.edit,tm=tr?0:Math.max(0,Math.min(99,Math.ceil((G.timer||0)/60))),rd=Math.min(9,G.round||1);
+    num(o.home[0],o.home[1],o.home[2],W0[0]||0,2,'255,60,40');num(o.guest[0],o.guest[1],o.guest[2],W0[1]||0,2,'255,60,40');
+    g.shadowColor='rgba(255,170,40,.9)';const lowT=!tr&&tm<=10&&Math.floor(t/15)%2;
+    if(!lowT)num(o.clock[0],o.clock[1],o.clock[2],tr?88:tm,2,'255,180,50');else num(o.clock[0],o.clock[1],o.clock[2],tm,2,'255,90,40');
+    num(o.round[0],o.round[1],o.round[2],rd,1,'255,180,50');g.restore()},
   buzz(g,rc,t,o){const k=rc.k,c=Math.floor(t/7),off=aH(c+(o.seed||0))<(o.drop||.12);g.save();
     if(off){g.globalCompositeOperation='source-over';g.fillStyle=`rgba(0,0,0,${o.dark||.35})`;g.beginPath();g.ellipse(rc.x+o.x*k,rc.y+o.y*k,o.rx*k,o.ry*k,0,0,Math.PI*2);g.fill()}
     else{g.globalCompositeOperation='lighter';glow(g,rc.x+o.x*k,rc.y+o.y*k,o.rx*k,o.rgb,.10+.05*Math.sin(t*.9))}
@@ -6043,14 +6078,15 @@ const STUDIO_GEAR=[[268,394,1.2,"255,128,50","b",0],[267,396,1.3,"255,120,50","b
 const ALIVE={
   football:[
     ['fogsheet',{y0:300,y1:620,n:6,a:.05,rgb:'150,165,195',sp:.06,rx:520,ry:70}],
-    ['lightning',{x0:200,x1:2300,y0:0,y1:560,every:620}],
-    ['beams',{at:[[453,300,'215,225,255'],[2040,300,'215,225,255']],lean:[-.35,.35],len:1300,w:760,a:.04,swing:.015,sp:.006}],
-    ['lamps',{soft:true,at:[[453,265,330,300,'215,228,255',.2,2],[2040,268,330,300,'215,228,255',.2,2],[1507,191,130,130,'235,240,220',.12,0]]}],
+    ['blink',{x0:300,x1:2300,y0:60,y1:560,n:40,a:.55,sp:.02,size:5,cols:['235,240,255','255,245,225']}],
+    ['lamps',{soft:true,at:[[453,265,330,300,'215,228,255',.2,2],[2040,268,330,300,'215,228,255',.2,2],[1507,191,130,130,'235,240,220',.08,0]]}],
     ['lamps',{at:[[453,265,95,75,'240,246,255',.32,2],[2040,268,95,75,'240,246,255',.32,2]]}],
     ['motes',{x0:340,x1:570,y0:150,y1:390,n:22,size:4,rgb:'255,250,225',vx:.7,vy:.5,a:.7}],
     ['motes',{x0:1925,x1:2155,y0:150,y1:390,n:22,size:4,rgb:'255,250,225',vx:.7,vy:.5,a:.7}],
-    ['blink',{x0:1410,x1:1715,y0:675,y1:785,n:26,a:.3,sp:.008,cols:['255,180,80','255,90,60']}],
-    ['fogsheet',{y0:1040,y1:1230,n:8,a:.08,rgb:'195,210,225',sp:.14,rx:440,ry:46}]],
+    ['booth',{panes:[[1015,697,1049,732],[1052,697,1086,732],[1091,697,1124,732],[1127,697,1159,732],[1162,697,1191,732],[1195,697,1224,732]],tv:4,people:[[1069,719],[1141,720]]}],
+    ['scoreboard',{home:[1452,730,40],guest:[1670,730,40],clock:[1561,707,32],round:[1561,773,22]}],
+    ['fogsheet',{y0:1040,y1:1230,n:8,a:.08,rgb:'195,210,225',sp:.14,rx:440,ry:46}],
+    ['followspot',{src:[[453,300],[2040,300]],feet:1280,pool:280,rgb:'220,232,255'}]],
   riverfront:[['ripple',{x0:0,x1:2320,y0:700,y1:850,amp:3,sp:.05,glints:34,rgb:'190,210,255'}],['lightning',{x0:0,x1:2320,y0:0,y1:520,every:300,thunder:1}],['smoke',{x:1800,y:880,n:8,spread:900,rise:120,size:140,a:.12,rate:.0015,wind:.4,rgb:'150,165,200'}]],
   conservatory:[['beams',{at:[[550,0,'200,90,255'],[1250,0,'90,255,150'],[1350,0,'90,190,255'],[1600,0,'120,140,255'],[1930,0,'90,255,200']],len:900,w:300,a:.06,swing:.22}],['smoke',{x:250,y:850,n:9,spread:240,rise:260,size:140,a:.16,rate:.003,wind:.25,rgb:'120,110,200'}],['smoke',{x:2250,y:850,n:9,spread:240,rise:260,size:140,a:.16,rate:.003,wind:-.25,rgb:'120,110,200'}],['flame',{at:[[470,240,.5],[900,200,.5],[2100,160,.5]],size:30}],['motes',{x0:200,x1:2300,y0:100,y1:850,n:26,size:6,rgb:'255,220,160'}]],
   popsinside:[['beams',{at:[[870,240,'255,230,190'],[1000,340,'190,150,255'],[1130,340,'255,220,180'],[1330,340,'190,150,255'],[1460,340,'255,220,180'],[1560,240,'255,230,190']],len:600,w:260,a:.07,swing:.3}],['smoke',{x:1250,y:880,n:12,spread:900,rise:260,size:170,a:.14,rate:.0022,wind:.2,rgb:'150,120,210'}],['motes',{x0:800,x1:1700,y0:300,y1:850,n:22,size:5,rgb:'220,210,255'}]],
@@ -7432,7 +7468,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='12-01 b53';
+const PADSEEN={};const BUILD='12-01 b54';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
@@ -8870,6 +8906,7 @@ const ENV_PRESET={
 };
 /* stage -> preset, plus any stage-specific changes */
 const ENV_STAGE={
+  football:['quiet',{storm:.8,lightning:1,thunder:1,ripples:.6,mist:.5,dust:0,lights:0}],
   riverfront:['city',{ripples:.8,debris:.4,flashes:0}], pops:['city',{spot:0,fireworks:0,storm:1,flyers:3,debris:1.6,lightning:1,thunder:1,flashes:0,fog:.5,ripples:.9,bats:0,dust:0}],
   conservatory:['quiet',{mist:.9}], popsinside:['venue'], soundhouse:['quiet',{lights:0,dust:.3,mist:.4,fog:.5,ripples:.7,lightning:1,thunder:1,bolt:0,power:1.6}],
   gathering:['festival'], spiritboard:['cemetery',{lightning:0,embers:1}], graveyard:['cemetery',{bats:4}],img18:['cemetery',{bats:4}],img00:['city',{fog:1.2,bats:4,lights:.6}],
@@ -9974,7 +10011,7 @@ function stageThumb(k,w=480){
 /* stage-select thumbnails: one small sheet with every stage on it (240x135 each), so the menu never has to load
    all the full stage pictures just to show their thumbnails. A stage missing from the sheet falls back to the old way. */
 var SS_TH={im:null,map:{"riverfront":[0,0],"pops":[240,0],"conservatory":[480,0],"popsinside":[720,0],"soundhouse":[960,0],"gathering":[1200,0],"spiritboard":[1440,0],"graveyard":[1680,0],"seminartent":[1920,0],"marsh":[2160,0],"carnival":[0,135],"funhouse":[240,135],"delray":[480,135],"campground":[720,135],"mansion":[960,135],"hellpit":[1200,135],"overpass":[1440,135],"img00":[1680,135],"img18":[1920,135],"alley":[2160,135],"hauntedhouse":[0,270],"neontunnel":[240,270],"midway":[480,270],"warehouse":[720,270],"juggalette":[960,270],"deadmall":[1200,270],"mirrors":[1440,270],"riddlebox":[1680,270],"motel":[1920,270],"cabin":[2160,270],"backwoods":[0,405],"jeckel":[240,405],"hallowicked":[480,405],"morgue":[720,405],"rooftop":[960,405],"killerbasement":[1200,405],"swamp":[1440,405],"drivein":[1680,405],"asylum":[1920,405],"junkyard":[2160,405],"cemetery":[240,540],"trailerpark":[480,540],"barn":[720,540],"ghostcarnival":[960,540],"dojo":[1200,540],"bjj":[1440,540],"aftermath":[1680,540],"huntspoint":[1920,540],"playhouse":[2160,540],"velvet":[0,675],"inferno":[240,675],"dragonhouse":[480,675],"church":[720,675],"ritual":[960,675],"dungeon":[1200,675],"bowling":[1440,675],"studio":[1680,675],"bodega":[1920,675],"lowrider":[2160,675],"block":[0,810],"recordstore":[240,810],"court":[480,810],"attic":[720,810],"nu_ring":[960,810],"nu_bigtop":[1200,810],"nu_studio":[1440,810],"slaughter":[1680,810],"sewer":[1920,810],"cage":[2160,810],"club":[0,945],"theater":[240,945],"killroom":[480,945],"afterparty":[720,945],"clownclub":[960,945],"backroom":[1200,945],"freakoff":[1440,945],"courtyard":[1680,945],"platform":[1920,945],"nightstreet":[2160,945],"oldmill":[0,1080],"trainyard":[240,1080],"cluballey":[480,1080],"chapel":[720,1080],"tacolot":[960,1080],"skatepark":[1200,1080],"neonpark":[1440,1080],"poolbowl":[1680,1080],"honkytonk":[1920,1080],"barnstage":[2160,1080],"nashville":[0,1215],"bonfire":[240,1215],"lakedock":[480,1215],"motelpool":[720,1215],"logcabin":[960,1215],"bayou":[1200,1215],"moonshine":[1440,1215],"trailerclearing":[1680,1215],"campfire":[1920,1215],"foresttrail":[2160,1215],"lookout":[0,1350],"deadwood":[240,1350],"bloodmoon":[480,1350],"bonealtar":[720,1350],"gravegate":[960,1350],"summercamp":[1200,1350],"quietstreet":[1440,1350],"deadacre":[1680,1350],"nightpier":[1920,1350],"deserthwy":[2160,1350],"oldschool":[0,1485],"laundromat":[240,1485],"drivein2":[480,1485],"monsterarena":[720,1485],"slayhouse":[960,1485],"redroom":[1200,1485],"belltower":[0,540],"crowroof":[1440,1485],"bloodvip":[1680,1485],"growhouse":[1920,1485],"growbase":[2160,1485],"karate":[0,1620],"retrotv":[240,1620],"vamprave":[480,1620],"methlab":[720,1620],"comicpage":[960,1620],"smokevan":[1200,1620],"garageband":[1440,1620],"checkpoint":[1920,1620],"deadpath":[1680,1620],"hexcabin":[2160,1620],"bloodswamp":[0,1755],"killfm":[240,1755],"pizzeria":[480,1755],"tripmelt":[720,1755],"tripshroom":[960,1755],"tripmirror":[1200,1755],"trip":[1440,1755],"harpos":[1680,1755],"standrews":[1920,1755],"russell":[2160,1755],"fillmore":[0,1890],"masonic":[240,1890],"football":[480,1890]}};
-function ssThumbs(){if(!SS_TH.im){SS_TH.im=new Image();SS_TH.im.onerror=()=>{SS_TH.err=1};SS_TH.im.src='stages/thumbs-9241728a.webp'}return SS_TH.im}
+function ssThumbs(){if(!SS_TH.im){SS_TH.im=new Image();SS_TH.im.onerror=()=>{SS_TH.err=1};SS_TH.im.src='stages/thumbs-04a9f4ed.webp'}return SS_TH.im}
 ssThumbs();
 function ssThumbDraw(id,c){const p=SS_TH.map[id],im=ssThumbs();if(!p)return false;const g=c.getContext('2d');
   const go=()=>{c._sheet=1;g.drawImage(im,p[0],p[1],240,135,0,0,c.width,c.height)};
