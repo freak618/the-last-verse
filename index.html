@@ -1137,7 +1137,7 @@ const CHARS=[
  {id:'lossaint',nu:true,cut:'lossaint',sheet:'lossaint',sprite:'lossaint',name:"Lossaint",title:"NY cap, FB Benjaminz tank",aura:'#c8c8c8',shoulder:-120,speed:1.02,power:1.04,proj:'bass',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
  {id:'xshaxwnax',nu:true,cut:'xshaxwnax',sheet:'xshaxwnax',sprite:'xshaxwnax',name:"XshaXwnaX",title:"Bubble braids, WBN chain",aura:'#ff2a8a',shoulder:-120,speed:1.06,power:0.98,proj:'bass',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
  {id:'smokeroxx',nu:true,cut:'smokeroxx',sheet:'smokeroxx',sprite:'smokeroxx',name:"Smokeroxx",title:"Juggalo jersey, fishnets",aura:'#d0202a',shoulder:-120,speed:1.0,power:1.02,proj:'bass',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
- {id:'jgorey',nu:true,cut:'jgorey',sheet:'jgorey',sprite:'jgorey',name:"J Gorey",title:"Grin mask, number 17",aura:'#8a8a9a',shoulder:-120,speed:1.04,power:1.02,proj:'bass',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
+ {id:'jgorey',nu:true,cut:'jgorey',sheet:'jgorey',sprite:'jgorey',name:"J Word",title:"Grin mask, number 17",aura:'#8a8a9a',shoulder:-120,speed:1.04,power:1.02,proj:'bass',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
  {id:'jinx',nu:true,cut:'jinx',sheet:'jinx',sprite:'jinx',name:"Jinx",title:"Bunny ears, red corset",aura:'#3aa0ff',shoulder:-120,speed:1.08,power:0.96,proj:'bass',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
  {id:'psychokandy',nu:true,cut:'psychokandy',sheet:'psychokandy',sprite:'psychokandy',name:"Psychokandy",title:"Candy dreads, red tee",aura:'#ff4a9a',shoulder:-120,speed:1.06,power:0.98,proj:'bass',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
  {id:'eyez',nu:true,cut:'eyez',sheet:'eyez',sprite:'eyez',name:"Eyez",title:"Glitter paint, ICP hoodie",aura:'#ff3a3a',shoulder:-120,speed:1.04,power:0.98,proj:'bass',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
@@ -7895,7 +7895,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='12-02 b60';
+const PADSEEN={};const BUILD='12-02 b61';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
