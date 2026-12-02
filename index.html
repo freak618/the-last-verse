@@ -3409,10 +3409,10 @@ const ALIVE_FX={
     g.restore()},
   // Mars background pair: astronaut standing right beside a kneeling alien girl, both looping their own animations
   marscrew(g,rc,t,o){const M=STIMG.mars_crew;if(!M||!M.ok||!rc.k)return;const k=rc.k;g.save();g.filter='brightness(.74) saturate(.9)';
-    const draw=(F,fps,x,y,h,key)=>{const P=crowdPos(key);if(P){x=P.x;y=P.y}const f=F[Math.floor(t/fps)%F.length],s=h/o.ref[F===o.astro?0:1]*k,X=rc.x+x*k,Y=rc.y+y*k;
+    const draw=(F,fps,x,y,h,key)=>{const P=crowdPos(key);if(P&&P.x!=null){x=P.x;y=P.y}const f=F[Math.floor(t/fps)%F.length],s=h/o.ref[F===o.astro?0:1]*k,X=rc.x+x*k,Y=rc.y+y*k;
       g.fillStyle='rgba(20,0,0,.35)';g.beginPath();g.ellipse(X,Y,f[2]*s*.42,5*k,0,0,Math.PI*2);g.fill();
-      g.drawImage(M,f[0],f[1],f[2],f[3],X-f[4]*s,Y-f[5]*s,f[2]*s,f[3]*s);g.filter='none';const u=s/k;drgReg(g,rc,key,x,y,x-f[4]*u,y-f[5]*u,f[2]*u,f[3]*u);g.filter='brightness(.74) saturate(.9)'};
-    draw(o.alien,8,o.al[0],o.al[1],o.al[2],'alien');draw(o.astro,10,o.as[0],o.as[1],o.as[2],'astro');g.restore()},
+      g.drawImage(M,f[0],f[1],f[2],f[3],X-f[4]*s,Y-f[5]*s,f[2]*s,f[3]*s);g.filter='none';const u=s/k;drgReg(g,rc,key,x,y,x-f[4]*u,y-f[5]*u,f[2]*u,f[3]*u,'m');g.filter='brightness(.74) saturate(.9)'};
+    const D=[[crowdZ('alien',0),()=>draw(o.alien,8,o.al[0],o.al[1],o.al[2],'alien')],[crowdZ('astro',1),()=>draw(o.astro,10,o.as[0],o.as[1],o.as[2],'astro')]];D.sort((a,b)=>a[0]-b[0]).forEach(d=>d[1]());g.restore()},
   // Ferris wheel lights: bulbs round the rim and along every spoke, chasing and changing colour like a real fairground wheel
   wheellights(g,rc,t,o){const k=rc.k,X=x=>rc.x+x*k,Y=y=>rc.y+y*k,[cx,cy]=o.c,C=o.cols||['255,70,90','255,210,60','80,220,255','255,120,230','120,255,140'];g.save();g.globalCompositeOperation='lighter';
     const mode=Math.floor(t/420)%3,b=(x,y,i,j,sz)=>{if(o.ymax&&y>o.ymax)return;const c=C[(mode===1?j:i+Math.floor(t*.05))%C.length];let lv;
@@ -7895,7 +7895,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='12-02 b58';
+const PADSEEN={};const BUILD='12-02 b59';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
@@ -9728,12 +9728,12 @@ function cageStep(dt){if(CAGE.queue.length){for(let i=0;i<2&&CAGE.queue.length;i
     else if((f.modeT-=dt)<=0){const h=CAGE.hype;f.mode=r()<.15+h*.5?'cheer':r()<.25+h*.4?'bounce':'idle';f.modeT=80+r()*260;if(f.mode==='bounce'&&r()<.3){f.mode='jump';f.vy=-2.2-r()*1.2}}
     if(f.mode==='jump'){f.vy+=.45*dt;f.jy+=f.vy*dt;if(f.jy>=0){f.jy=0;if(f.modeT>40){f.vy=-2.2-r()*1.4}else{f.mode='cheer'}}f.modeT-=dt}
     else f.jy=0}}
-function cageFan(g,rc,f,t){const k=rc.k,PP=crowdPos(f.key),fx=PP?PP.x:f.x,fy=PP?PP.y:f.y,X=rc.x+fx*k,Y=rc.y+fy*k,sync=CAGE.sync>0;
+function cageFan(g,rc,f,t){const k=rc.k,PP=crowdPos(f.key),fx=PP&&PP.x!=null?PP.x:f.x,fy=PP&&PP.y!=null?PP.y:f.y,X=rc.x+fx*k,Y=rc.y+fy*k,sync=CAGE.sync>0;
   let st=f.mode==='cheer'||f.mode==='jump'||sync?'win':'idle',dy=f.jy*k;
   if((f.mode==='bounce'||sync)&&crowdHop())dy-=Math.abs(Math.sin((sync?t*.18:t*.2+f.bob)))*7*k;else dy-=Math.sin(t*.05+f.bob)*2*k;
   const C=CAGE.cache.get(f.c.id);if(!C)return;const L=C[st],fr=L[Math.floor(f.anim/9)%L.length],q=f.s/(.55*R);
   g.save();g.translate(X,Y+dy);g.scale(f.facing*q,q);g.drawImage(fr.cv,-fr.ax,-fr.ay);g.restore();
-  {const u=q/k;drgReg(g,rc,f.key,fx,fy,fx-(f.facing>0?fr.ax:fr.cv.width-fr.ax)*u,fy-fr.ay*u,fr.cv.width*u,fr.cv.height*u)}}
+  {const u=q/k;drgReg(g,rc,f.key,fx,fy,fx-(f.facing>0?fr.ax:fr.cv.width-fr.ax)*u,fy-fr.ay*u,fr.cv.width*u,fr.cv.height*u,'c'+f.row)}}
 ALIVE_FX.cage=function(g,rc,t,o){
   const k=rc.k,E=envK(),P=(x,y)=>[rc.x+x*k,rc.y+y*k],key=(G.f1&&G.f1.c.id)+'|'+(G.f2&&G.f2.c.id)+'|'+(S.crowdDen||'medium');
   if(CAGE.key!==key||!CAGE.fans.length){CAGE.fans=cageBuild();CAGE.key=key;CAGE.lastT=t}
@@ -9749,7 +9749,7 @@ ALIVE_FX.cage=function(g,rc,t,o){
     g.fillStyle=on?'#ff3a4a':'#3a1014';g.fillText('CAGE MATCH',px,py);if(on){g.globalCompositeOperation='lighter';glow(g,px,py-25*k,300*k,'255,40,60',.22+.06*Math.sin(t*.2)+CAGE.hype*.15)}}
   g.globalCompositeOperation='source-over';
   // --- the crowd: the roster on the risers, darker the further back
-  for(let ri=0;ri<3;ri++){if(!rc.noCrowd)for(const f of CAGE.fans)if(f.row===ri)cageFan(g,rc,f,t);
+  for(let ri=0;ri<3;ri++){if(!rc.noCrowd)for(const f of CAGE.fans.filter(f=>f.row===ri).sort((a,b)=>crowdZ(a.key,a.y)-crowdZ(b.key,b.y)))cageFan(g,rc,f,t);
     const[a,b]=P(0,CAGE.rows[ri][0]-380),[c,d]=P(2496,CAGE.rows[ri][0]+40);g.fillStyle=`rgba(6,5,10,${[.42,.3,.2][ri]})`;g.fillRect(a,b,c-a,d-b)}
   // camera flashes in the crowd
   g.globalCompositeOperation='lighter';if(!rc.noCrowd){const n=Math.round(2+CAGE.hype*6);for(let i=0;i<n;i++){const c=Math.floor(t/7)+i*13;if(aH(c)<.3){const f=CAGE.fans[(c*7)%Math.max(1,CAGE.fans.length)];if(f){const[px,py]=P(f.x+20,f.y-260*f.s/.5);glow(g,px,py,40*k,'255,255,255',.9)}}}}
@@ -9870,9 +9870,14 @@ ALIVE_FX.club=function(g,rc,t,o){
    own win animations. Same cached frames as the Cage, so it costs almost nothing to draw. */
 /* Developer Mode: drag single crowd people (and Mars background pair) where you want them. Spots are picture pixels per stage, saved in S.crowdPos; bake exports into CROWD_POS. */
 const CROWD_POS={};
-const DRG={list:[],sel:null};
+const DRG={list:[],sel:null,pick:null};
+function crowdZ(key,d){const P=crowdPos(key);return P&&P.z!=null?P.z:d}
+function cpSet(sid,key,o){const L=((S.crowdPos=S.crowdPos||{})[sid]=S.crowdPos[sid]||{});L[key]={...(L[key]||{}),...o}}
+function drgName(key){if(key==='astro')return'Astronaut';if(key==='alien')return'Alien girl';const m=/^([rc])(\d+)_(\d+)$/.exec(key||'');return m?`Row ${+m[2]+1}, person ${+m[3]+1}`:key}
+function drgLayer(a){const P=DRG.pick;if(!P)return;const keys=[];for(const i of DRG.list)if(i.grp===P.grp&&!keys.includes(i.key))keys.push(i.key);let idx=keys.indexOf(P.key);if(idx<0)return;keys.splice(idx,1);
+  idx=a==='ztop'?keys.length:a==='zbot'?0:a==='zf'?Math.min(keys.length,idx+1):Math.max(0,idx-1);keys.splice(idx,0,P.key);keys.forEach((k,r)=>cpSet(P.sid,k,{z:r}));saveS()}
 function crowdPos(key){const sid=STAGES[G.stage]&&STAGES[G.stage].id,L=S.crowdPos&&S.crowdPos[sid];return(L&&L[key])||(CROWD_POS[sid]&&CROWD_POS[sid][key])||null}
-function drgReg(g,rc,key,x,y,x0,y0,w,h){if(!G.edit||!ED.drag)return;DRG.list.push({key,x,y,x0,y0,w,h});const k=rc.k,on=DRG.sel&&DRG.sel.key===key;
+function drgReg(g,rc,key,x,y,x0,y0,w,h,grp){if(!G.edit||!ED.drag)return;DRG.list.push({key,x,y,x0,y0,w,h,grp});const k=rc.k,on=(DRG.sel&&DRG.sel.key===key)||(DRG.pick&&DRG.pick.key===key);
   g.save();g.globalCompositeOperation='source-over';g.setLineDash(on?[]:[6,4]);g.lineWidth=on?3:1.5;g.strokeStyle=on?'#ffd23a':'rgba(120,220,255,.9)';g.strokeRect(rc.x+x0*k,rc.y+y0*k,w*k,h*k);g.restore()}
 const STAGE_CROWD={  /* rows of fans: feet line y (picture pixels), span x0..x1 (fraction of width), count, size */
   campground:{rows:[{y:1002,x0:.58,x1:.92,n:8,s:0.30},{y:1020,x0:.55,x1:.95,n:9,s:0.32},{y:1038,x0:.60,x1:.90,n:7,s:0.34}]},
@@ -9893,14 +9898,14 @@ ALIVE_FX.crowd=function(g,rc,t,o){if(rc.noCrowd)return;
   let dt=t-SC.lastT;if(dt<0||dt>10)dt=1;SC.lastT=t;const r=REAL_RANDOM;if(CAGE.queue.length)cageCacheOne(CAGE.queue.shift());
   SC.hype=Math.max(0,SC.hype-.0015*dt);SC.sync=0;
   g.save();let frontDone=!o.front;const front=()=>{frontDone=true;const L=STIMG[o.front];if(L&&L.ok)g.drawImage(L,rc.x+o.frontAt[0]*k,rc.y+o.frontAt[1]*k,L.width*k,L.height*k)};
-  const ey=f=>{const P=crowdPos(f.key);return P?P.y:f.y};for(const f of SC.fans.slice().sort((a,b)=>(b.stage?1:0)-(a.stage?1:0)||ey(a)-ey(b))){if(!frontDone&&!f.stage)front();f.anim+=dt*f.rate;if(!crowdHop()){if(f.next==='jump')f.next='cheer';if(f.mode==='jump'||f.mode==='bounce'){f.mode='cheer';f.jy=0}}
+  const ey=f=>{const P=crowdPos(f.key);return P&&P.y!=null?P.y:f.y},oz=f=>crowdZ(f.key,ey(f));for(const f of SC.fans.slice().sort((a,b)=>(b.stage?1:0)-(a.stage?1:0)||oz(a)-oz(b))){if(!frontDone&&!f.stage)front();f.anim+=dt*f.rate;if(!crowdHop()){if(f.next==='jump')f.next='cheer';if(f.mode==='jump'||f.mode==='bounce'){f.mode='cheer';f.jy=0}}
     if(f.next){f.delay-=dt;if(f.delay<=0){f.mode=f.next;f.modeT=f.hold;f.next=null;if(f.mode==='jump')f.vy=-2.6-r()*1.2}}
     else if((f.modeT-=dt)<=0){const q=r();if(crowdHop()&&q<.12+SC.hype*.2){f.mode='jump';f.vy=-2.2-r()*1.4;f.modeT=30+r()*60}else{f.mode=q<.45+SC.hype*.4?'cheer':r()<.3?'bounce':'idle';f.modeT=60+r()*260}}
     if(f.mode==='jump'){f.vy+=.45*dt;f.jy+=f.vy*dt;if(f.jy>=0){f.jy=0;if(f.modeT>40)f.vy=-2.2-r()*1.2;else f.mode='cheer'}f.modeT-=dt}else f.jy=0;
     const C=CAGE.cache.get(f.c.id);if(!C)continue;const sync=SC.sync>0,st=f.mode==='idle'&&!sync?'idle':'win';let dy=f.jy;
     if((f.mode==='bounce'||sync)&&crowdHop())dy-=Math.abs(Math.sin(sync?t*.18:t*.2+f.bob))*6;else dy-=Math.sin(t*.05+f.bob)*2;
-    const L=C[st],fr=L[Math.floor(f.anim/9)%L.length],q=f.s/(.55*R),P=crowdPos(f.key),fx=P?P.x:f.x,fy=P?P.y:f.y;g.save();g.translate(rc.x+fx*k,rc.y+fy*k+dy);g.scale(f.facing*q,q);g.drawImage(fr.cv,-fr.ax,-fr.ay);g.restore();
-    {const u=q/k;drgReg(g,rc,f.key,fx,fy,fx-(f.facing>0?fr.ax:fr.cv.width-fr.ax)*u,fy-fr.ay*u,fr.cv.width*u,fr.cv.height*u)}}
+    const L=C[st],fr=L[Math.floor(f.anim/9)%L.length],q=f.s/(.55*R),P=crowdPos(f.key),fx=P&&P.x!=null?P.x:f.x,fy=P&&P.y!=null?P.y:f.y;g.save();g.translate(rc.x+fx*k,rc.y+fy*k+dy);g.scale(f.facing*q,q);g.drawImage(fr.cv,-fr.ax,-fr.ay);g.restore();
+    {const u=q/k;drgReg(g,rc,f.key,fx,fy,fx-(f.facing>0?fr.ax:fr.cv.width-fr.ax)*u,fy-fr.ay*u,fr.cv.width*u,fr.cv.height*u,f.stage?'s':'g')}}
   if(!frontDone)front();g.restore()};
 for(const id in STAGE_CROWD){(ALIVE[id]=ALIVE[id]||[]).push(['crowd',STAGE_CROWD[id]])}
 /* a cameo: one roster character standing in the background with their idle animation (hidden while they are one of the fighters) */
@@ -12043,7 +12048,7 @@ function edPanel(){
   if(!P){P=document.createElement('div');P.id='stEd';P.className='sted';frameEl.appendChild(P);
     P.addEventListener('pointerdown',e=>e.stopPropagation());
     P.addEventListener('input',e=>{const r=e.target.closest('input[type=range]');if(!r)return;if(r.dataset.o){edObjSet(r.dataset.o,+r.value);return}if(r.dataset.c){edSize(+r.value);return}if(r.dataset.sh){edShape(r.dataset.sh,+r.value);return}if(r.dataset.mt){ED.mTarget=+r.value;const e=P.querySelector('[data-v="mt"]');if(e)e.textContent=r.value;return}edSet(r.dataset.k,+r.value)});
-    P.addEventListener('change',e=>{if(e.target.dataset.e==='sweep')G.edSweep=e.target.checked;if(e.target.dataset.e==='drag'){ED.drag=e.target.checked;DRG.sel=null}if(e.target.dataset.e==='measure')ED.measure=e.target.checked;if(e.target.dataset.e==='lineup'){ED.lineup=e.target.checked;if(ED.lineup)ED.measure=true;edPanel()}if(e.target.dataset.e==='danim'){G.dummy=e.target.value;const f=G.f2;if(f){f.stun=0;f.bstun=0;f.down=null;f.atk=null;f.vx=0}G.dummyAI.timer=0}if(e.target.dataset.e==='slow')ED.slow=+e.target.value||0;if(e.target.dataset.o==='k')edObjKind(e.target.value);if(e.target.dataset.o==='addk')ED.addK=e.target.value});
+    P.addEventListener('change',e=>{if(e.target.dataset.e==='sweep')G.edSweep=e.target.checked;if(e.target.dataset.e==='drag'){ED.drag=e.target.checked;DRG.sel=null;DRG.pick=null;edPanel()}if(e.target.dataset.e==='measure')ED.measure=e.target.checked;if(e.target.dataset.e==='lineup'){ED.lineup=e.target.checked;if(ED.lineup)ED.measure=true;edPanel()}if(e.target.dataset.e==='danim'){G.dummy=e.target.value;const f=G.f2;if(f){f.stun=0;f.bstun=0;f.down=null;f.atk=null;f.vx=0}G.dummyAI.timer=0}if(e.target.dataset.e==='slow')ED.slow=+e.target.value||0;if(e.target.dataset.o==='k')edObjKind(e.target.value);if(e.target.dataset.o==='addk')ED.addK=e.target.value});
     P.addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(!b||b.tagName==='INPUT')return;const a=b.dataset.e;
       if(a==='prev')edGo(ED.si-1);else if(a==='next')edGo(ED.si+1);
       else if(a==='fprev'||a==='fnext'){const pl=playable(),i=pl.indexOf(G.pick[0]),n=pl[(i+(a==='fnext'?1:-1)+pl.length)%pl.length];G.pick[0]=n;if(G.pick[1]===n)G.pick[1]=pl.find(c=>c!==n);edGo(ED.si)}
@@ -12052,7 +12057,8 @@ function edPanel(){
       else if(a==='fold'){ED.open=!ED.open;edPanel()}
       else if(a==='reset'){const st=STAGES[ED.si];if(S.stageTune)delete S.stageTune[st.id];if(S.charTune)delete S.charTune[G.pick[0].id];if(S.charShape)delete S.charShape[G.pick[0].id];if(S.charStage&&S.charStage[st.id])delete S.charStage[st.id][G.pick[0].id];saveS();applyTune(st);WW=st.ww;edPanel()}
       else if(a==='copy')edCopy();
-      else if(a==='creset'){const st=STAGES[ED.si];if(S.crowdPos)delete S.crowdPos[st.id];saveS()}
+      else if(a==='ztop'||a==='zf'||a==='zb'||a==='zbot')drgLayer(a);
+      else if(a==='creset'){DRG.pick=null;const st=STAGES[ED.si];if(S.crowdPos)delete S.crowdPos[st.id];saveS()}
       else if(a==='spck')spkOpen();
       else if(a==='scm')scmOpen(STAGES[ED.si].id);
       else if(a==='mfit')edFit();else if(a==='mset'){const b=idleBox(G.pick[0]);if(b){ED.mTarget=Math.round(b.h);edPanel()}}else if(a==='mauto'){ED.mTarget=0;edPanel()}
@@ -12081,7 +12087,7 @@ function edPanel(){
       <label class="sted-r"><span>Target height<em data-v="mt">${measTarget()}</em></span><input type="range" data-mt="1" min="150" max="460" step="1" value="${measTarget()}"></label>
       <div class="sted-b"><button data-e="mfit">Fit to target</button><button data-e="mset">Target = this fighter</button><button data-e="mauto">Target = roster middle</button></div></div>
       ${edObjHTML()}
-      ${(STAGE_CROWD[st.id]||st.id==='cage'||st.id==='mars')?`<div class="sted-m"><label class="sted-c"><input type="checkbox" data-e="drag"${ED.drag?' checked':''}> Move crowd: click and drag people</label><div class="sted-b"><button data-e="creset">Put crowd back</button></div></div>`:''}
+      ${(STAGE_CROWD[st.id]||st.id==='cage'||st.id==='mars')?`<div class="sted-m"><label class="sted-c"><input type="checkbox" data-e="drag"${ED.drag?' checked':''}> Move crowd: click and drag people</label>${ED.drag?`<div class="sted-r"><span>Selected<em>${DRG.pick&&DRG.pick.sid===st.id?esc(drgName(DRG.pick.key)):'click a person'}</em></span></div><div class="sted-b"><button data-e="ztop">Bring to front</button><button data-e="zf">Forward one</button><button data-e="zb">Back one</button><button data-e="zbot">Send to back</button></div>`:''}<div class="sted-b"><button data-e="creset">Put crowd back</button></div></div>`:''}
       <label class="sted-c"><input type="checkbox" data-e="sweep"${G.edSweep?' checked':''}> Sweep the camera end to end</label>
       <p class="sted-i" id="edInfo"></p>
       <div class="sted-b"><button data-e="reset">Reset stage + fighter</button><button data-e="copy">Copy settings</button><button data-e="spck">Sprite checker</button><button data-e="scm">Screen manager</button><button data-e="exit">Exit</button><button data-e="lock">Lock &amp; exit</button></div>
@@ -12293,7 +12299,7 @@ function lifeAct(a,d){const st=STAGES[ED.si],L=()=>lifeEdit(st.id);
 }
 /* tapping the stage while placing or moving */
 function drgDown(e){if(!G.edit||!ED.drag||!DRG.list.length)return false;const p=lifePt(e);if(!p)return false;
-  for(let i=DRG.list.length-1;i>=0;i--){const it=DRG.list[i];if(p.x>=it.x0&&p.x<=it.x0+it.w&&p.y>=it.y0&&p.y<=it.y0+it.h){DRG.sel={key:it.key,sid:SLF.sid,ox:p.x-it.x,oy:p.y-it.y};return true}}return false}
+  for(let i=DRG.list.length-1;i>=0;i--){const it=DRG.list[i];if(p.x>=it.x0&&p.x<=it.x0+it.w&&p.y>=it.y0&&p.y<=it.y0+it.h){DRG.sel={key:it.key,sid:SLF.sid,ox:p.x-it.x,oy:p.y-it.y};const ch=!DRG.pick||DRG.pick.key!==it.key;DRG.pick={key:it.key,sid:SLF.sid,grp:it.grp};if(ch)edPanel();return true}}return false}
 function lifeTap(e){if(!G.edit||!SLF.place||ED.tab!=='life')return false;const pt=lifePt(e);if(!pt)return false;const st=STAGES[ED.si],l=lifeEdit(st.id);
   if(SLF.place==='add'){const cat=lifeCat(),pc=cat.find(c=>c.n===(ED.lpick||cat[0].n));if(!pc)return false;const [sid,i]=pc.from[Math.min(ED.lfrom||0,pc.from.length-1)];
     const o=lfClone(ALIVE[sid][i][1]),lk=lifeListKey(o);
@@ -12329,7 +12335,7 @@ function lifeBind(P){if(P._life)return;P._life=1;
     if(b.dataset.le==='tab'){ED.tab=b.dataset.k;SLF.place=false;edPanel();return}lifeAct(b.dataset.le,b.dataset)},true);
   P.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.sec&&d.open)ED.lsec=d.dataset.sec},true);
   frameEl.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('#stEd'))return;if(drgDown(e)||lifeTap(e)){e.preventDefault();e.stopPropagation()}},true);
-  addEventListener('pointermove',e=>{if(!DRG.sel)return;const p=lifePt(e);if(!p)return;e.preventDefault();const L=((S.crowdPos=S.crowdPos||{})[DRG.sel.sid]=S.crowdPos[DRG.sel.sid]||{});L[DRG.sel.key]={x:Math.round(p.x-DRG.sel.ox),y:Math.round(p.y-DRG.sel.oy)}},true);
+  addEventListener('pointermove',e=>{if(!DRG.sel)return;const p=lifePt(e);if(!p)return;e.preventDefault();cpSet(DRG.sel.sid,DRG.sel.key,{x:Math.round(p.x-DRG.sel.ox),y:Math.round(p.y-DRG.sel.oy)})},true);
   addEventListener('pointerup',e=>{if(!DRG.sel)return;DRG.sel=null;saveS();e.stopPropagation()},true);
 }
 function edInfo(){const el=document.getElementById('edInfo');if(!el)return;const st=STAGES[ED.si],F=st.full,im=F&&STIMG[st.img];
