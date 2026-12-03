@@ -7897,7 +7897,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='12-02 b63';
+const PADSEEN={};const BUILD='12-02 b64';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
@@ -8030,9 +8030,9 @@ class Fighter{
     if(this.down){this.down.t++;this.atk=null;this.block=false;this.stun=0;this.bstun=0;this.buf=null;this.physics();
       if(this.down.t>=DOWN_T.fall+DOWN_T.lie+DOWN_T.up&&this.ground){this.down=null;this.vx=0}this.prev={...inp};return}
     if(this.landT>0)this.landT--;
-    /* finisher combo: down, down, toward the rival, then punch */
+    /* finisher combo: down, down, toward the rival, then punch (a missed second down still counts, so slow screens don't eat it) */
     {const fw=this.facing>0?'right':'left',s=this.fseq||(this.fseq=[]);if(pressed('down'))s.push(['d',this.anim]);if(pressed(fw))s.push(['f',this.anim]);while(s.length>3)s.shift();
-     if(pressed('punch')&&s.length===3&&s[0][0]==='d'&&s[1][0]==='d'&&s[2][0]==='f'&&this.anim-s[0][1]<=70&&canFinish(this,opp)){this.fseq=[];startFinisher(this,opp);this.prev={...inp};return}}
+     if(pressed('punch')&&s.length>=2&&s[s.length-2][0]==='d'&&s[s.length-1][0]==='f'&&this.anim-s[s.length-2][1]<=70&&canFinish(this,opp)){this.fseq=[];startFinisher(this,opp);this.prev={...inp};return}}
     for(const a of['punch','kick','special','ultra','finish'])if(pressed(a))this.buf={a,t:8};
     if(this.tagIn>0)this.tagIn--;
     if(pressed('assist')&&tagSwap(this))return;   /* this fighter has just left the stage */
@@ -8100,13 +8100,18 @@ class Fighter{
     if(this.atk&&f>=m.startup+m.active+m.recover)this.atk=null;
   }
 }
-function canFinish(a,b){return a.meter>=100&&b.hp<=25&&b.hp>0&&!b.ko&&!b.down&&!a.atk&&a.stun===0&&a.ground&&!G.roundEnd&&!G.fin&&G.lock===0}
+/* the finisher only exists after the match-winning knockout: the loser stays up, dazed, for a few seconds.
+   Training keeps the old rule (full meter, rival under 25%) so it can be practised. */
+function canFinish(a,b){if(G.fin||!a.ground||a.atk||a.stun>0)return false;
+  if(G.finWin)return a===G.finWin.att&&b===G.finWin.def;
+  return G.type==='training'&&a.meter>=100&&b.hp<=25&&b.hp>0&&!b.ko&&!b.down&&!G.roundEnd&&G.lock===0}
+const FINWIN_T=420;
 function hitLight(x,y,c,r=200,i=1){G.flashes.push({x,y,c,r,i,life:10})}
 function applyHit(att,tgt,dmg,kb,stun,srcX,heavy){
   dmg*=(tgt&&tgt.c&&tgt.c.frail)||1;
   if(tgt&&tgt.tagIn>0)return;                      /* a moment's cover while a feature steps in */
   if(tagOn()&&att){const i=att===G.f1?0:att===G.f2?1:-1;if(i>=0&&G.boost[i]>0)dmg*=TAG_BOOST_MUL}
-  if(G.roundEnd||G.fin||tgt.ko||tgt.down)return;
+  if(G.roundEnd||G.fin||G.finWin||tgt.ko||tgt.down)return;
   tgt.hitN=(tgt.hitN||0)+1;
   const dir=Math.sign(tgt.x-srcX)||-tgt.facing;
   const hx=tgt.x-dir*18,hy=tgt.y-96;
@@ -8130,6 +8135,10 @@ function applyHit(att,tgt,dmg,kb,stun,srcX,heavy){
   if(tgt.hp<=0){if(G.type==='training')tgt.hp=1;else{tgt.hp=0;KO(att,tgt,'K.O.',dir)}}
 }
 function KO(att,tgt,text,dir){
+  if(G.finWin&&!KO.skip)return;
+  if(!KO.skip&&!G.fin&&!G.demo&&G.type!=='training'&&S.finishers!==false&&(G.wins[att===G.f1?0:1]+1>=G.need||G.round>=5)){
+    if(tgt.held)dropHeld(tgt);tgt.hp=0;tgt.down=null;tgt.atk=null;tgt.block=false;tgt.bstun=0;tgt.stun=FINWIN_T+60;tgt.hitMax=0;tgt.vx=0;tgt.dazed=true;
+    G.finWin={att,def:tgt,t:0,text,dir};G.hitstop=14;G.shake=10;GL.barrelKick=.07;sfx('ko');crowdEvent('ko',tgt.x,1);return}
   if(tgt.held)dropHeld(tgt);LIFE.scare(tgt.x,1.6);tgt.ko=true;tgt.koT=0;tgt.vx=dir*9;tgt.vy=-9;tgt.stun=999;bleed(tgt.x,tgt.y-90,22,dir,tgt);hitLight(tgt.x,tgt.y-90,[255,120,90],320,1);
   G.roundEnd={t:0,winner:att,text};ENV.onBig(tgt.x,1);G.wins[att===G.f1?0:1]++;G.hitstop=14;G.shake=10;GL.barrelKick=.07;sfx('ko');crowdEvent('ko',tgt.x,1);
 }
@@ -9039,6 +9048,7 @@ function tagTick(){
 }
 function startRound(){
   FATAL.reset();FATAL.preload();
+  FATAL.reset();FATAL.preload();G.finWin=null;
   if(tagOn()){G.act=[0,0];G.teamHP=G.team.map(t=>[100,t[1]?100:0]);G.tagCD=[0,0];G.boost=[0,0];G.benchCap=[100,100]}
   G.f1=new Fighter(tagChar(0),WW/2-180,1);G.f2=new Fighter(tagChar(1),WW/2+180,-1);
   const cr=G.demo?[null,null]:(G.crew||[null,null]);G.f1.crewId=cr[0]||null;G.f2.crewId=cr[1]||null;
@@ -9224,7 +9234,6 @@ function step(i){const cx=FV.cx,fat=FV.fat,c=new Rec();CUR=cx;cx.over=[];cx.text
   else fat.fx(cx,t,c,c);
   cx.P.step();cx.P.draw(c);
   const ov=new Rec();ov.screen=true;for(const f of cx.over)f(ov,ov);
-  if(i<INTRO+6&&fl(i/6)%2===0)text(cx,'FINISH THEM OFF?',80,70,[255,236,200],255,true);
   if(t>48&&!cx.st.blank)text(cx,'FATALITY',100,60,[235,30,30],255,true);
   if(cx.shake>0){FV.shk=mx(FV.shk,cx.shake);cx.shake-=1}
   FV.frame={ops:c.ops,top:ov.ops,fills:ov.fills,pre:pre?pre.fills:null,texts:cx.texts,sops:cx.sops,pose};CUR=null}
@@ -10485,6 +10494,7 @@ return API})();
 
 /*FATAL-END*/
 function startFinisher(att,def){
+  G.finWin=null;def.dazed=false;
   att.meter=0;att.atk=null;att.vx=0;def.vx=0;def.atk=null;
   if(!S.finishers){launchFinished(att,def);endFinisher(att);return}
   {const F=FATAL.start(att,def);if(F){G.fin=F;sfx('fin');crowdEvent('super',def.x,1);return}}
@@ -10534,6 +10544,8 @@ function update(){
   if(stg.tick)stg.tick(G.env,tick);
   for(const p of G.env.pend)if(stg.id!=='warehouse')stepPend(p);
   if(G.fin){updateFinisher();updateParts();return}
+  if(G.finWin){const F=G.finWin;F.t++;F.def.hp=0;F.def.stun=Math.max(F.def.stun,2);F.def.hitMax=0;
+    if(F.t>=FINWIN_T){G.finWin=null;F.def.dazed=false;KO.skip=true;try{KO(F.att,F.def,F.text,F.dir)}finally{KO.skip=false}}}
   const locked=G.lock>0||G.roundEnd;
   let i1=locked?NONE:G.type==='online'?NET.in[0]:G.ai1?G.ai1.get(G.f1,G.f2):p1Input();
   if(G.coop&&G.own&&!locked){const on=sideOwner(0),P=p1Input(),Q=p2Input();i1=on==='p2'?Q:P;
@@ -10541,6 +10553,7 @@ function update(){
     const bench=on==='p2'?P:Q,was=G.coopBench||{};if(bench.assist&&!was.assist)tagSwap(G.f1);G.coopBench={...bench}}
   let i2=locked?NONE:G.type==='online'?NET.in[1]:G.ai2?G.ai2.get(G.f2,G.f1):G.type==='training'?dummyInput(G.f2,G.f1):p2Input();
   if(G.net4&&G.type==='online'&&!locked){const r=net4Inputs();i1=r[0];i2=r[1]}
+  if(G.finWin){if(G.finWin.def===G.f1)i1=NONE;else if(G.finWin.def===G.f2)i2=NONE}
   {const M=G.mods||{},a=M.noblock?{...i1,down:false}:i1,b=M.noblock?{...i2,down:false}:i2;G.f1.update(a,G.f2);G.f2.update(b,G.f1);
    if(M.nometer)G.f1.meter=G.f2.meter=0;if(M.bottomless){G.f1.meter=Math.min(100,G.f1.meter+1.2);G.f2.meter=Math.min(100,G.f2.meter+1.2)}}
   separate(G.f1,G.f2);
@@ -10552,7 +10565,7 @@ function update(){
   }
   tagTick();
   if(G.lock>0){G.lock--;if(G.lock===0&&!G.demo)G.banner={text:'Fight',t:0}}
-  if(!G.roundEnd&&G.lock===0&&G.type!=='training'&&!G.noTimer){
+  if(!G.roundEnd&&!G.finWin&&G.lock===0&&G.type!=='training'&&!G.noTimer){
     G.timer--;
     if(G.timer<=0){G.timer=0;const a=teamHealth(0),b=teamHealth(1);const w=a===b?null:(a>b?G.f1:G.f2);G.roundEnd={t:0,winner:w,text:'Time'};if(w)G.wins[w===G.f1?0:1]++}
   }
@@ -10635,7 +10648,7 @@ function segBar(x,y,w,h,val,segs,cols,right){
   ctx.restore();
 }
 function meterRow(f,right,hint,opp){
-  const y=H-34,ex=f.meter/100,full=f.meter>=100,ready=full&&opp.hp<=25&&!opp.ko,lv=Math.floor(f.meter/33.34),W2=250,bx=right?W-36-W2:36;
+  const y=H-34,ex=f.meter/100,full=f.meter>=100,ready=G.finWin?G.finWin.att===f:(G.type==='training'&&full&&opp.hp<=25&&!opp.ko),lv=Math.floor(f.meter/33.34),W2=250,bx=right?W-36-W2:36;
   const pulse=.5+.5*Math.sin(tick*.2);
   segBar(bx,y,W2,14,ex,3,full?['#fff8d8','#ffe060','#ff9a1a','#c85a00']:['#e0f8ff','#5ad0ff','#1a7aff','#0a3aaa'],right);
   if(full){ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.25+.25*pulse;slant(ctx,bx-3,y-3,W2+6,20,13,right);ctx.strokeStyle='#ffd04a';ctx.lineWidth=3;ctx.stroke();ctx.restore()}
@@ -10705,6 +10718,7 @@ function drawHUD(){
     if(G.lastCombo)gtext(ctx,`LAST COMBO: ${G.lastCombo.hits} HITS · ${G.lastCombo.dmg} DAMAGE`,W/2,132,16,{font:HB,italic:true,sp:1,fill:['#ffe0d0','#ffa080'],lw:3})}
   comboHUD(f1,24,false);comboHUD(f2,W-24,true);
   meterRow(f1,false,h1,f2);meterRow(f2,true,h2,f1);
+  if(G.finWin&&!G.demo){const t=G.finWin.t,s=Math.min(1,t/10);gtext(ctx,'FINISH THEM OFF?',W/2,H/2-110,Math.round(40+30*s),{font:HB,italic:true,sp:4,fill:Math.floor(tick/8)%2?['#ffffff','#ffc8b8','#ff3a1a']:['#ffe0d0','#ff3a1a','#a80808'],lw:5,glow:'rgba(255,30,20,.9)'})}
 }
 // big announcer words: a dark band sweeps across, the word slams in with a metal face and a hot glow
 function bannerWord(top,main,t,dur,o={}){
@@ -12403,7 +12417,7 @@ function netChStatus(){
 }
 
 /* --- rollback --- */
-const SNAP_KEYS=['f1','f2','projs','parts','decals','assists','ripples','flashes','env','round','wins','timer','roundEnd','fin','superFlash','hitstop','shake','lock','banner','lastCombo','netOver'];
+const SNAP_KEYS=['f1','f2','projs','parts','decals','assists','ripples','flashes','env','round','wins','timer','roundEnd','fin','finWin','superFlash','hitstop','shake','lock','banner','lastCombo','netOver'];
 let SHARED=new WeakSet();
 function snapClone(v,memo){
   if(v===null||typeof v!=='object')return v;
