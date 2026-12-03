@@ -7893,7 +7893,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='12-02 b65';
+const PADSEEN={};const BUILD='12-03 b66';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
@@ -9069,7 +9069,7 @@ function afterRound(){
   G.round++;startRound();
 }
 /*FATAL-BEGIN*/
-const PROP_FILE="stages/fatal_props-faa02044.webp",PROP_META={"demonhand":[0,0,528,930],"press":[530,0,718,780],"hook":[1250,0,246,780],"pendulum":[1498,0,254,780],"demonhead":[1754,0,555,705],"skeleton":[2311,0,227,630],"hatchet":[2540,0,210,624],"volcanicvent":[2752,0,595,559],"sawblade":[3349,0,542,540],"bell":[0,932,471,540],"fridge":[473,932,319,513],"zombiehands":[794,932,540,495],"coffin":[1336,932,227,495],"bloodportal":[1565,932,476,477],"charnelpit":[2043,932,549,470],"diamondblade":[2594,932,459,462],"skelhand":[3055,932,236,450],"spikes":[3293,932,546,450],"plaguebog":[0,1474,598,440],"infernalrift":[600,1474,518,435],"acidvat":[1120,1474,436,420],"fleshshambler":[1558,1474,574,396],"chipper":[2134,1474,535,390],"clownboot":[2671,1474,595,382],"fleshmass":[3268,1474,451,372],"abyssalvoid":[0,1916,514,364],"rustedsaw":[516,1916,369,360],"dumpster":[887,1916,413,357],"boulder":[1302,1916,339,324],"offeringmound":[1643,1916,592,321],"chandelier":[2237,1916,222,315],"neonsign":[2461,1916,340,315],"spider":[2803,1916,241,300],"wreckball":[3046,1916,151,292],"razorball":[3199,1916,295,292],"tomb":[3496,1916,169,264],"spikelog":[0,2282,600,255],"oildrum":[602,2282,162,249],"safe":[766,2282,236,231],"icicle":[1004,2282,63,225],"shears":[1069,2282,450,216],"gore_4":[1521,2282,185,165],"anvil":[1708,2282,237,150],"chainsaw":[1947,2282,480,146],"nailblock":[2429,2282,156,132],"roundbomb":[2587,2282,88,98],"molotov":[2677,2282,84,98],"acidsoda":[2763,2282,37,98],"heart":[2802,2282,62,96],"cutoffwheel":[2866,2282,96,96],"dynobundle":[2964,2282,120,90],"c4":[3086,2282,89,75],"skull":[3177,2282,55,72],"pipebomb":[3234,2282,100,72],"mine":[3336,2282,100,72],"shuriken":[3438,2282,67,63],"grenade":[3507,2282,37,60]};
+const PROP_FILE="stages/fatal_props-a4674182.webp",PROP_META={"demonhand":[0,0,528,930],"press":[530,0,718,780],"hook":[1250,0,246,780],"pendulum":[1498,0,254,780],"demonhead":[1754,0,555,705],"skeleton":[2311,0,200,630],"hatchet":[2513,0,210,624],"volcanicvent":[2725,0,595,559],"sawblade":[3322,0,542,540],"bell":[0,932,471,540],"fridge":[473,932,319,513],"zombiehands":[794,932,540,495],"coffin":[1336,932,227,495],"bloodportal":[1565,932,476,477],"charnelpit":[2043,932,549,470],"diamondblade":[2594,932,459,462],"skelhand":[3055,932,236,450],"spikes":[3293,932,546,450],"ribcage":[0,1474,366,450],"skullspine":[368,1474,149,450],"gutpile2":[519,1474,630,442],"plaguebog":[1151,1474,598,440],"infernalrift":[1751,1474,518,435],"acidvat":[2271,1474,436,420],"fleshshambler":[2709,1474,574,396],"chipper":[3285,1474,535,390],"clownboot":[0,1926,595,382],"fleshmass":[597,1926,451,372],"abyssalvoid":[1050,1926,514,364],"rustedsaw":[1566,1926,369,360],"dumpster":[1937,1926,413,357],"carcassden":[2352,1926,593,330],"boulder":[2947,1926,339,324],"offeringmound":[3288,1926,592,321],"chandelier":[0,2310,222,315],"neonsign":[224,2310,340,315],"spider":[566,2310,241,300],"wreckball":[809,2310,151,292],"razorball":[962,2310,295,292],"tomb":[1259,2310,169,264],"spikelog":[1430,2310,600,255],"oildrum":[2032,2310,162,249],"safe":[2196,2310,236,231],"icicle":[2434,2310,63,225],"gore_0":[2499,2310,108,225],"shears":[2609,2310,450,216],"gore_4":[3061,2310,185,165],"anvil":[3248,2310,237,150],"chainsaw":[3487,2310,480,146],"organ_kidney":[3969,2310,93,135],"organ_gut1":[0,2627,117,135],"organ_gut2":[119,2627,116,135],"organ_gutbone":[237,2627,87,135],"nailblock":[326,2627,156,132],"organ_liver":[484,2627,166,120],"roundbomb":[652,2627,88,98],"molotov":[742,2627,84,98],"acidsoda":[828,2627,37,98],"heart":[867,2627,62,96],"cutoffwheel":[931,2627,96,96],"dynobundle":[1029,2627,120,90],"c4":[1151,2627,89,75],"skull":[1242,2627,66,72],"pipebomb":[1310,2627,100,72],"mine":[1412,2627,100,72],"shuriken":[1514,2627,67,63],"grenade":[1583,2627,37,60]};
 /* ==================== FATALITIES ====================
    97 finishing moves drawn in code over the loser's own sprite (plus a few prop pictures).
    Each move plays in its own picture space: 1280x720, floor at y=640, loser standing at x=800,
@@ -9146,9 +9146,11 @@ class Parts{constructor(){this.p=[];this.splats=[]}
     if(this.splats.length>600)this.splats.splice(0,this.splats.length-400)}
   draw(c){const sp=this.splats.slice(-400),dots=[],imgs=[];
     for(const q of this.p){if(q.img){let al=1;if(q.life<20&&q.kind==='fadeimg')al=mx(0,q.life/20);imgs.push([q.img,q.x,q.y,q.a,al])}
-      else{let al=240;if(q.kind==='smoke'||q.kind==='spark'||q.kind==='dust'||q.kind==='rain')al=clamp(q.life/25,0,1)*(q.kind==='smoke'?150:230);dots.push([q.x,q.y,q.r,q.col,al,q.kind==='rain'?[q.vx,q.vy]:null])}}
+      else{let al=240;if(q.kind==='smoke'||q.kind==='spark'||q.kind==='dust'||q.kind==='rain')al=clamp(q.life/25,0,1)*(q.kind==='smoke'?150:230);dots.push([q.x,q.y,q.r,q.col,al,q.kind==='rain'?[q.vx,q.vy]:null,q.kind,q.rest?0:q.vx,q.rest?0:q.vy])}}
     c.fn(g=>{for(const[x,y,r,col]of sp){g.fillStyle=rgba(col,220);g.beginPath();g.ellipse(x,y,mx(.1,r),mx(.1,r*.3),0,0,2*PI);g.fill()}});
-    c.fn(g=>{for(const[x,y,r,col,al,rv]of dots){if(rv){g.strokeStyle=rgba(col,al);g.lineWidth=mx(1,r|0);g.beginPath();g.moveTo(x,y);g.lineTo(x-rv[0]*2,y-rv[1]*2);g.stroke()}
+    c.fn(g=>{for(const[x,y,r,col,al,rv,kd,vx,vy]of dots){if(rv){g.strokeStyle=rgba(col,al);g.lineWidth=mx(1,r|0);g.beginPath();g.moveTo(x,y);g.lineTo(x-rv[0]*2,y-rv[1]*2);g.stroke()}
+        else if(kd==='smoke'){const rr=mx(2,r*1.9),gr=g.createRadialGradient(x,y,0,x,y,rr);gr.addColorStop(0,rgba(col,al*.55));gr.addColorStop(1,rgba(col,0));g.fillStyle=gr;g.fillRect(x-rr,y-rr,rr*2,rr*2)}
+        else if(kd==='blood'&&r>1.2&&(vx||vy)){/* flying blood: a round drop with a short thin tail behind it */const sp_=Math.hypot(vx,vy),rr=r*.85;g.fillStyle=rgba(col,al);g.beginPath();g.arc(x,y,rr,0,2*PI);g.fill();if(sp_>2){const L=mn(rr*2.6,sp_*.5)/sp_;g.strokeStyle=rgba(col,al*.85);g.lineCap='round';g.lineWidth=rr*.9;g.beginPath();g.moveTo(x,y);g.lineTo(x-vx*L,y-vy*L);g.stroke()}}
         else{g.fillStyle=rgba(col,al);g.beginPath();g.arc(x,y,mx(.3,r),0,2*PI);g.fill()}}
       for(const[im,x,y,a,al]of imgs){g.save();g.globalAlpha=al;g.translate(x,y);if(a)g.rotate(-a*DEG);g.drawImage(im,-im.width/2,-im.height/2);g.restore()}})}}
 function isRed(c){return c&&c[0]>90&&c[1]<60&&c[2]<60}
@@ -9171,7 +9173,7 @@ function FLAME(sz,heat,col){const key=fl(heat*8)+'|'+(col?col.join(','):'');let 
   g2(b.c).putImageData(b.d,0,0);im=b.c;FLC.set(key,im);return im}
 function flames(c,x,y0,h,w,t,n=50,fadev=1,col=null,seed=0){const L=[];for(let j=0;j<fl(n*fadev);j++){const ph=((j*.137+t*.045+seed)%1+1)%1,fx=x+(((j*37)%100)/100-.5)*w+sin(t*.3+j)*6,fy=y0-ph*h,
     sz=mx(8,fl((h*.5-ph*h*.32)*(.7+.3*((j*13)%10)/10))+20);L.push([FLAME(sz,1-ph,col),fx-sz/2,fy-sz*.75,sz])}
-  c.fn(g=>{for(const[im,X,Y,S]of L)g.drawImage(im,X,Y,S,S)})}
+  c.fn(g=>{const o=g.globalCompositeOperation,oa=g.globalAlpha;g.globalCompositeOperation='lighter';g.globalAlpha=oa*.5;for(const[im,X,Y,S]of L)g.drawImage(im,X,Y,S,S);g.globalCompositeOperation=o;g.globalAlpha=oa})}
 function lightning(d,x0,y0,x1,y1,col=[190,220,255],w=5,seed=0,branches=2){const r=Rng(seed);
   const bolt=(xa,ya,xb,yb,wd,depth)=>{const n=10,pts=[[xa,ya]];for(let i=1;i<n;i++){const f=i/n;pts.push([xa+(xb-xa)*f+r.uniform(-28,28),ya+(yb-ya)*f+r.uniform(-10,10)])}pts.push([xb,yb]);
     for(const[ww,al]of[[wd*4,60],[wd*2,120],[wd,255]])d.line(pts,[...col,al],ww);d.line(pts,[255,255,255,255],mx(1,wd>>1));
@@ -9181,7 +9183,7 @@ function text(cx,s,size,y,col=[255,60,40],a=255,top=false){cx.texts.push({s,size
 const shadow=(d,x,w=150,a=110)=>d.ellipse([x-w/2,GY-14,x+w/2,GY+14],[0,0,0,a]);
 function gore_pool(d,x,t,t0=0,w0=60,grow=2,mxw=110){if(t>t0){const k=mn(mxw,(t-t0)*grow);d.ellipse([x-w0-k,GY-4,x+w0+k,GY+12],[...BLOODC,230])}}
 function pool(d,x,t,t0=0,w0=60,g=2,mxw=110){if(t>t0){const k=mn(mxw,(t-t0)*g);d.ellipse([x-w0-k,GY-4,x+w0+k,GY+12],[...BLOODC,230])}}
-function bonePiece(sz,h=9,out=[80,30,30]){const b=cv(sz,h),g=g2(b);g.fillStyle='rgb(225,210,180)';g.strokeStyle=rgba(out);g.lineWidth=1;g.beginPath();g.roundRect?g.roundRect(.5,1.5,sz-1,h-3,3):g.rect(.5,1.5,sz-1,h-3);g.fill();g.stroke();return b}
+function bonePiece(sz,h=9,out=[80,30,30]){const rb=typeof realBone==='function'&&realBone(sz);if(rb)return rb;const b=cv(sz,h),g=g2(b);g.fillStyle='rgb(225,210,180)';g.strokeStyle=rgba(out);g.lineWidth=1;g.beginPath();g.roundRect?g.roundRect(.5,1.5,sz-1,h-3,3):g.rect(.5,1.5,sz-1,h-3);g.fill();g.stroke();return b}
 function bones_burst(cx,x,y,n=14){for(let i=0;i<n;i++)cx.P.add(x,y,U(-14,14),U(-18,-4),0,null,{img:bonePiece(RI(22,44)),vr:U(-30,30)})}
 /* ---------- the loser's frames, rendered from their sprite sheet at picture-space scale ---------- */
 const FRC=new Map();
@@ -9241,8 +9243,8 @@ function e_burn(cx,t,c,d,col=null){const im=cx.L,ax=cx.lax,ay=cx.lay,w=im.width,
   const ch=mn(1,t/28);if(!st.bn||st.bnw!==w*h){st.bn=noise(w,h,3);st.bnw=w*h}const N=st.bn,th=(t-34)/36,on=t>34;
   const out=mapPix(im,(i,x,y,D)=>{D[i]=D[i]*(1-ch)+25*ch;D[i+1]=D[i+1]*(1-ch)+18*ch;D[i+2]=D[i+2]*(1-ch)+14*ch;if(on&&N[y*w+x]*.6+(1-y/h)*.4<th)D[i+3]=0});
   put(c,out,LX-ax+(t<34?sin(t*.4)*4:0),GY-ay);
-  if(34<t&&t<72)for(let k=0;k<6;k++)cx.P.add(LX+U(-70,70),GY-ay+U(0,h),U(-1,1),U(-1.5,0),U(2,4),[60,55,50],{life:40,g:.05,kind:'dust'});
-  if(t<76)flames(c,LX,GY,h*.95,w*.55,t,55,t<50?1:mx(0,(76-t)/26),col);
+  if(34<t&&t<72)for(let k=0;k<4;k++)cx.P.add(LX+U(-70,70),GY-ay+U(0,h),U(-1,1),U(-3,-1),U(1.5,2.5),[255,U(110,180),40],{life:RI(14,30),g:-.03,kind:'spark'});
+  if(t<76)flames(c,LX,GY,h*.95,w*.55,t,34,t<50?1:mx(0,(76-t)/26),col);
   if(t>40)d.ellipse([LX-60,GY-6-mn(18,(t-40)*.5),LX+60,GY+10],[55,50,46,255]);
   if(t%3===0&&t<70)smoke(cx.P,LX,GY-h*.8,1)}
 function e_shock(cx,t,c,d,col=[170,210,255],sky=false){const im=cx.L,w=im.width,h=im.height,ax=cx.lax,ay=cx.lay,st=cx.st;
@@ -9255,8 +9257,8 @@ function e_shock(cx,t,c,d,col=[170,210,255],sky=false){const im=cx.L,w=im.width,
     const out=mapPix(im,(i,x,y,D)=>{D[i]=D[i]*.12+8;D[i+1]=D[i+1]*.12+8;D[i+2]=D[i+2]*.12+8;if(N[y*w+x]*.5+(1-y/h)*.5<tt/30)D[i+3]=0});put(c,out,LX-ax,GY-ay);
     if(tt<30){smoke(cx.P,LX,GY-h*(1-tt/30),2);for(let k=0;k<4;k++)cx.P.add(LX+U(-60,60),GY-h*(1-tt/30),U(-2,2),U(-2,1),U(2,4),[30,28,26],{life:50,kind:'dust',g:.3})}
     d.ellipse([LX-55,GY-4-mn(14,tt*.5),LX+55,GY+10],[30,28,26,255])}}
-function cutLR(im){const b=bbox(im)||[0,0,im.width,im.height],m=fl((b[0]+b[2])/2),l=copy(im),r=copy(im);g2(l).clearRect(m,0,im.width,im.height);g2(r).clearRect(0,0,m,im.height);return[l,r,m]}
-function cutTB(im,cut){const tp=copy(im),bt=copy(im);g2(tp).clearRect(0,cut,im.width,im.height);g2(bt).clearRect(0,0,im.width,cut);return[tp,bt]}
+function cutLR(im){const b=bbox(im)||[0,0,im.width,im.height],m=fl((b[0]+b[2])/2),l=copy(im),r=copy(im);g2(l).clearRect(m,0,im.width,im.height);g2(r).clearRect(0,0,m,im.height);const bw=mx(8,(b[2]-b[0])*.09);gutEdge(l,'v',m,'L',bw,11);gutEdge(r,'v',m,'R',bw,12);return[l,r,m]}
+function cutTB(im,cut){const tp=copy(im),bt=copy(im);g2(tp).clearRect(0,cut,im.width,im.height);g2(bt).clearRect(0,0,im.width,cut);gutEdge(tp,'h',cut,'T',10,13);gutEdge(bt,'h',cut,'B',10,14);return[tp,bt]}
 function e_halves(cx,t,c,d){const st=cx.st,im=cx.L,ax=cx.lax,ay=cx.lay,h=im.height,w=im.width;
   if(!st.hl){[st.hl,st.hr,st.hm]=cutLR(im)}const x0=LX-ax,y0=GY-ay,m=st.hm;
   if(t<8){put(c,im,x0,y0);d.line([x0+m,y0+h*(1-t/8),x0+m,GY],[255,255,255,230],4);if(t%2===0)bloodburst(cx.P,x0+m,y0+h*(1-t/8),8,6,6)}
@@ -9278,7 +9280,7 @@ function e_acid(cx,t,c,d,col=[120,255,40]){const im=cx.L,w=im.width,h=im.height,
   if(t%2===0){const bx=LX+U(-pr*.8,pr*.8);d.ellipse([bx-5,GY-2,bx+5,GY+6],[...col,255])}}
 function flashOver(cx,key,col,per){if((cx.st[key]||0)>0){cx.st[key]--;const f=cx.st[key];cx.over.push((c2,d2)=>d2.rectangle([0,0,W,H],[...col,per*f]))}}
 function e_explode(cx,t,c,d,col=null,cw=8,ch=10,speed=14,vxbias=0){
-  if(t===0){chunks(cx.P,cx.L,LX-cx.lax,GY-cx.lay,cw,ch,speed,20,null,LX,GY-cx.lay*.5,vxbias);bloodburst(cx.P,LX,GY-180,120,16+abs(vxbias),20);if(vxbias)for(const q of cx.P.p)q.vx+=vxbias*.6;cx.st.flash=4}
+  if(t===0){chunks(cx.P,cx.L,LX-cx.lax,GY-cx.lay,cw,ch,speed,20,null,LX,GY-cx.lay*.5,vxbias);gibOut(cx,LX,GY-cx.lay*.5,14,speed,18);bloodburst(cx.P,LX,GY-180,120,16+abs(vxbias),20);if(vxbias)for(const q of cx.P.p)q.vx+=vxbias*.6;cx.st.flash=4}
   flashOver(cx,'flash',[255,220,200],18)}
 function iceOf(im,col){return mapPix(im,(i,x,y,D)=>{const l=(D[i]+D[i+1]+D[i+2])/3;D[i]=l*.4+col[0]*.6+30;D[i+1]=l*.4+col[1]*.6+30;D[i+2]=l*.4+col[2]*.6+30})}
 function e_freeze(cx,t,c,d,col=[150,210,255]){const im=cx.L,w=im.width,h=im.height,ax=cx.lax,ay=cx.lay,st=cx.st;
@@ -9336,7 +9338,7 @@ function e_sink(cx,t,c,d,col=[10,8,12],glow=null,speed=1,bubbles=true,delay=0){c
   if(tt>0&&tt<30&&tt%4===0)bloodburst(cx.P,LX,GY-6,6,4,5)}
 function e_split(cx,t,c,d,ang=.35,fire=false){const st=cx.st,im=cx.L,ax=cx.lax,ay=cx.lay,h=im.height,w=im.width;
   if(!st.top){const p=pix(im),a=p.d,tp=new Uint8ClampedArray(a),bt=new Uint8ClampedArray(a);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const cut=y<h*.45+(x-w/2)*ang,i=(y*w+x)*4+3;if(cut)bt[i]=0;else tp[i]=0}
-    const P1=blank(w,h);P1.d.data.set(tp);g2(P1.c).putImageData(P1.d,0,0);const P2=blank(w,h);P2.d.data.set(bt);g2(P2.c).putImageData(P2.d,0,0);st.top=P1.c;st.bot=P2.c;bloodburst(cx.P,LX,GY-h*.45,70,12,14)}
+    const P1=blank(w,h);P1.d.data.set(tp);g2(P1.c).putImageData(P1.d,0,0);const P2=blank(w,h);P2.d.data.set(bt);g2(P2.c).putImageData(P2.d,0,0);st.top=P1.c;st.bot=P2.c;gutDiag(st.top,h*.45,w/2,ang,-1);gutDiag(st.bot,h*.45,w/2,ang,1);bloodburst(cx.P,LX,GY-h*.45,70,12,14)}
   const x0=LX-ax,y0=GY-ay;
   if(t<28)put(c,st.bot,x0,y0);else{const r=rot(st.bot,-mn(90,(t-28)*7),true);put(c,r,x0+(t-28)*2,GY-r.height+mn(40,(t-28)*3))}
   if(t<5){const yc=y0+h*.45;for(const[wd,al]of[[16,90],[8,170],[3,255]])d.line([LX-170,yc-170*ang,LX+170,yc+170*ang],[255,255,255,al*(1-t/5)],wd)}
@@ -10430,6 +10432,802 @@ const B7=[[257,'Hand from Above','win',m_handabove,0,0],
  [300,'Barrel Bomb','win',m_barrelbomb,0,1],[301,'Ceiling Crusher','win',m_ceiling,0,0],[302,'Spike Walls','win',m_spikewalls,0,0],[303,'Saw Drop','win',m_sawdrop,0,1],[304,'Electric Floor','win',m_efloor,0,1],
  [305,'Mine Field','win',m_mines,0,1],[306,'Loading...','special',m_loading,1,0]];
 for(const[n,nm,mv,fx,stay,props]of B7)reg(n,nm,mv,fx,{stay,props});
+/* ---------- batch 8: fifty more (307-356), all drawn in code ---------- */
+const bb7=cx=>bbox(cx.L)||[0,0,cx.L.width,cx.L.height];
+const top7=cx=>sy0(cx)+bb7(cx)[1];
+const hgt7=cx=>{const b=bb7(cx);return b[3]-b[1]};
+const stand7=(cx,c,j=0,im=cx.L,dx=0,dy=0)=>put(c,im,sx0(cx)+dx+(j?U(-j,j):0),sy0(cx)+dy);
+function memo7(cx,key,f){if(!cx.st[key])cx.st[key]=f();return cx.st[key]}
+function sink7(cx,c,dy,im=cx.L,dx=0){const vis=fl(cx.lay-dy);if(vis>1)put(c,crop(im,0,0,im.width,mn(im.height,vis)),sx0(cx)+dx,sy0(cx)+dy)}
+const rgbS=(c,a=1)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
+function glowC(g,x,y,r,col,a){const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,rgbS(col,a));gr.addColorStop(1,rgbS(col,0));g.fillStyle=gr;g.fillRect(x-r,y-r,r*2,r*2)}
+function inkPoly(g,pts,fill,lw=3,stroke='#0a0606'){g.beginPath();g.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)g.lineTo(pts[i][0],pts[i][1]);g.closePath();if(fill){g.fillStyle=fill;g.fill()}if(lw){g.lineWidth=lw;g.strokeStyle=stroke;g.stroke()}}
+function inkEll(g,x,y,rx,ry,fill,lw=3,stroke='#0a0606',a0=0,a1=2*PI){g.beginPath();g.ellipse(x,y,mx(.1,rx),mx(.1,ry),0,a0,a1);if(fill){g.fillStyle=fill;g.fill()}if(lw){g.lineWidth=lw;g.strokeStyle=stroke;g.stroke()}}
+function inkRect(g,x,y,w,h,fill,lw=3,stroke='#0a0606'){if(fill){g.fillStyle=fill;g.fillRect(x,y,w,h)}if(lw){g.lineWidth=lw;g.strokeStyle=stroke;g.strokeRect(x,y,w,h)}}
+const redTint=(cx,a)=>memo7(cx,'rt'+fl(a*10),()=>tint(cx.L,[120,0,0],a));
+function teeth7(g,x0,x1,y,h,n,dir,col='#f1ead8'){const w=(x1-x0)/n;for(let i=0;i<n;i++){const a=x0+i*w;inkPoly(g,[[a,y],[a+w,y],[a+w/2,y+dir*h*(.7+.3*((i*7)%3)/2)]],col,2)}}
+function bat7(g,x,y,s,fl_,col='#0b080e'){g.save();g.translate(x,y);g.fillStyle=col;g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(-s*.5,-s*.6*fl_-s*.2,-s*1.3,-s*.9*fl_);g.quadraticCurveTo(-s*.9,-s*.2*fl_+s*.1,-s*.6,s*.05);g.quadraticCurveTo(-s*.3,s*.1,0,s*.18);
+  g.quadraticCurveTo(s*.3,s*.1,s*.6,s*.05);g.quadraticCurveTo(s*.9,-s*.2*fl_+s*.1,s*1.3,-s*.9*fl_);g.quadraticCurveTo(s*.5,-s*.6*fl_-s*.2,0,0);g.fill();g.beginPath();g.ellipse(0,s*.05,s*.16,s*.22,0,0,2*PI);g.fill();g.restore()}
+function crow7(g,x,y,s,fl_,dir=1){g.save();g.translate(x,y);g.scale(dir,1);g.fillStyle='#0a080c';g.beginPath();g.moveTo(-s*.2,0);g.quadraticCurveTo(-s*.7,-s*.9*fl_,-s*1.6,-s*.5*fl_+s*.1);g.quadraticCurveTo(-s*.8,s*.05,-s*.2,s*.15);
+  g.lineTo(s*.2,s*.15);g.quadraticCurveTo(s*.8,s*.05,s*1.6,-s*.5*fl_+s*.1);g.quadraticCurveTo(s*.7,-s*.9*fl_,s*.2,0);g.fill();g.beginPath();g.ellipse(0,s*.08,s*.5,s*.16,0,0,2*PI);g.fill();g.fillStyle='#d8b030';g.beginPath();g.moveTo(s*.48,0);g.lineTo(s*.78,s*.06);g.lineTo(s*.48,s*.12);g.fill();g.restore()}
+function sparks7(cx,x,y,n,col=[255,200,90]){for(let k=0;k<n;k++)cx.P.add(x,y,U(-7,7),U(-8,1),U(1.5,2.5),col,{life:RI(8,16),kind:'spark'})}
+function stripes7(im,n){const w=im.width,out=[];for(let i=0;i<n;i++){const x0=fl(i*w/n),x1=fl((i+1)*w/n);out.push([crop(im,x0,0,x1,im.height),x0])}return out}
+
+/* 308 Chain Drag: burning chains shoot up, wrap them and yank them under */
+function m_chaindrag(cx,t,c,d){const im=cx.L,h=im.height,b=bb7(cx),T=top7(cx),H_=hgt7(cx),R=Rng(13),anc=[[-150,.3],[150,.35],[-110,.62],[120,.7],[-60,.9],[80,.15]].map(([dx,f])=>[LX+dx,GY+4,LX+(dx>0?1:-1)*R.uniform(20,40),T+H_*f]);
+  const reach=mn(1,t/12),drag=t>30?ipow(t-30,1.6)*1.3:0,dy=mn(h+40,drag);hellRing(cx,t,d,170);
+  if(dy<h)sink7(cx,c,dy,tint(im,[255,80,10],mn(.4,t/40)),t>12&&t<34?U(-4,4):0);
+  c.fn(g=>{anc.forEach(([fx,fy,tx,ty],i)=>{const k=clamp(reach*1.4-i*.08,0,1);drawChain(g,fx,fy,fx+(tx-fx)*k,fy+(ty+dy-fy)*k,.9)})});
+  if(t<60)flames(c,LX,GY+10,140,320,t,26,mn(1,t/10));if(t===12){for(const a of anc)sparks7(cx,a[2],a[3],8);cx.shake=8}if(t>30&&t<60&&t%4===0)bloodburst(cx.P,LX+U(-40,40),GY-6,10,6,9)}
+/* 309 Hell Elevator: a rusty cage rises out of a fire pit around them, then drops */
+function m_elevator(cx,t,c,d){const im=cx.L,h=im.height,T=top7(cx),cw=200,ch=GY-T+60,rise=mn(1,t/16),drop=t>34?ipow(t-34,1.7)*1.4:0,cy=GY+ch-(ch)*rise+drop;
+  d.ellipse([LX-150,GY-12,LX+150,GY+22],[20,4,0,255]);c.fn(g=>glowC(g,LX,GY,190,[255,80,0],.55));
+  if(t<34)stand7(cx,c,t>18?3:0);else sink7(cx,c,drop,tint(im,[255,90,20],.3),U(-2,2));
+  c.fn(g=>{g.save();g.beginPath();g.rect(0,-2000,W,GY+2014);g.clip();const x0=LX-cw/2,y0=cy-ch;inkRect(g,x0,y0,cw,10,'#5a3018',3);for(let i=0;i<=7;i++){const x=x0+i*cw/7;inkRect(g,x-3,y0,6,ch,'#6b3a1c',2)}inkRect(g,x0,y0+ch*.5,cw,6,'#5a3018',2);drawChain(g,LX,-400,LX,y0,1.2);g.restore()});
+  if(t>30&&t<70)flames(c,LX,GY+12,180,300,t,34,1);if(t===34){text(cx,'GOING DOWN',44,GY-h-60,[255,200,90]);cx.shake=10}if(t===44)text(cx,'AAAAAHHH!',36,GY-60,[255,255,255])}
+/* 313 Soul Vacuum: a red vortex pulls their ghost out and the empty body flops */
+function m_soulvac(cx,t,c,d){const im=cx.L,T=top7(cx),vy=T-140;
+  c.fn(g=>{const op=mn(1,t/10)*(t>70?mx(0,(84-t)/14):1);g.save();g.translate(LX,vy);for(let i=0;i<6;i++){g.rotate(t*.12+i);g.strokeStyle=rgbS([255,40+i*20,40],.5*op);g.lineWidth=8-i;g.beginPath();g.ellipse(0,0,140-i*18,40-i*5,0,0,PI*1.4);g.stroke()}g.restore();glowC(g,LX,vy,120,[255,40,40],.4*op)});
+  const grey=memo7(cx,'grey',()=>lumMix(im,[120,120,125],1,.7));
+  if(t<28)stand7(cx,c,2);else{const k=mn(1,(t-28)/12),r=rot(grey,-90*k*k,true);put(c,r,LX-cx.lax-(r.width-im.width)*.2,GY-r.height+((r.height-im.height)>0?0:0));if(t===40){cx.shake=6;smoke(cx.P,LX,GY-10,6,[120,110,110])}}
+  if(t>=10&&t<56){const k=mn(1,(t-10)/40),gh=memo7(cx,'gh',()=>fade(tint(im,[255,230,230],.6),.55)),s=1-k*.6,img=resize(gh,mx(4,gh.width*s*(1-k*.4)),mx(4,gh.height*(s+k*.8)));put(c,img,LX-img.width/2+sin(t*.5)*8*k,sy0(cx)-(sy0(cx)-vy)*k*k-img.height*k*.3)}
+  if(t===54){text(cx,'SOUL TAKEN',40,vy-60,[255,90,90]);for(let k=0;k<30;k++)cx.P.add(LX,vy,U(-6,6),U(-6,6),3,[255,120,120],{life:20,g:0,kind:'spark'})}}
+/* 314 Conveyor Belt: a hook drags them sideways off screen through a strip curtain */
+function m_conveyor(cx,t,c,d){const im=cx.L,ch=chest(cx,.25),go=t>12?ipow(t-12,1.5)*2.2:0,cxr=LX+340;
+  c.fn(g=>{inkRect(g,LX-400,GY-6,900,16,'#2a2a30',3);for(let x=LX-400+((t*8)%30);x<LX+500;x+=30){g.strokeStyle='#55555c';g.lineWidth=2;g.beginPath();g.moveTo(x,GY-4);g.lineTo(x,GY+8);g.stroke()}g.strokeStyle='#666';g.lineWidth=6;g.beginPath();g.moveTo(LX-400,-40);g.lineTo(LX+600,-40);g.stroke()});
+  const x=LX+go,vis=mn(im.width,mx(0,cxr-(x-cx.lax)));if(vis>1)put(c,crop(tint(im,[100,0,0],t>12?.2:0),0,0,vis,im.height),x-cx.lax,sy0(cx)+(t>12?sin(t*.6)*3:0));
+  c.fn(g=>{const hx=t<12?LX:x;drawChain(g,hx,-40,hx,ch-8,.9);drawHook(g,hx,ch,0,1,t>=12?1:0);for(let i=0;i<9;i++){const sx=cxr+i*14,sw=(x>cxr-80&&x<cxr+200)?sin(t*.8+i)*14:0;g.fillStyle=`rgba(190,200,210,.55)`;g.beginPath();g.moveTo(sx,-40);g.lineTo(sx+12,-40);g.lineTo(sx+12+sw,GY);g.lineTo(sx+sw,GY);g.fill();g.strokeStyle='rgba(60,60,70,.8)';g.lineWidth=1.5;g.stroke()}});
+  if(t===12){bloodburst(cx.P,LX,ch,40,6,6);cx.shake=6}if(x>cxr-40&&x<cxr+300&&t%3===0)bloodburst(cx.P,cxr+30,U(GY-300,GY-40),12,9,6);if(t===60)text(cx,'PROCESSED',40,GY-380,[255,255,255])}
+/* 317 Rack of Hooks: a rail of hooks swings in and carries them off like laundry */
+function m_rack(cx,t,c,d){const im=cx.L,T=top7(cx),ch=T+hgt7(cx)*.18,rail=ch-160,go=t>22?ipow(t-22,1.6)*1.8:0,hooks=[-260,-130,0,130,260];
+  const swing=t>22?sin((t-22)*.35)*mx(0,1-(t-22)/40)*.3:0;
+  if(t<14)stand7(cx,c);else{const r=rot(redTint(cx,.2),swing*57,false,[cx.lax,bb7(cx)[1]+20]);put(c,r,sx0(cx)+go,sy0(cx)-mn(40,(t-14)*5))}
+  c.fn(g=>{const rx=t<14?(t-14)*-30:go;g.strokeStyle='#3a3a40';g.lineWidth=8;g.beginPath();g.moveTo(-400,rail);g.lineTo(W+600,rail);g.stroke();for(const hx of hooks){const x=LX+hx+(hx===0?(t<14?(14-t)*-30:go):rx);drawChain(g,x,rail,x,ch-(t>=14?mn(40,(t-14)*5):0)-8,.8);drawHook(g,x,ch-(t>=14?mn(40,(t-14)*5):0),0,1,hx===0&&t>=14?1:0)}});
+  if(t===14){bloodburst(cx.P,LX,ch,50,7,8);cx.shake=8}if(t>14&&t<70&&t%2===0)cx.P.add(LX+go+U(-10,10),ch+20,U(-1,1),2,U(3,5))}
+/* 318 Tenderizer: a giant meat mallet pounds them flat */
+function m_tender(cx,t,c,d){const im=cx.L,h=im.height,hits=[10,22,34,46],n=hits.filter(x=>t>=x).length,s=mx(.12,1-n*.22),T=GY-h*s;
+  const img=memo7(cx,'tz'+n,()=>resize(tint(im,[120,0,0],n*.08),im.width*(1+n*.25),mx(4,h*s)));put(c,img,LX-img.width/2,GY-img.height);
+  let ph=0;for(const x of hits)if(t>=x-8&&t<x+4)ph=t<x?(t-x+8)/8:1-(t-x)/4;const my=T-260+260*ph*ph;
+  c.fn(g=>{g.save();g.translate(LX,my);inkRect(g,-14,-360,28,300,'#6a3a1c',3);inkRect(g,-90,-70,180,90,'#9ea2aa',4);for(let i=0;i<6;i++)for(let j=0;j<2;j++)inkPoly(g,[[-80+i*30,20],[-65+i*30,20],[-72+i*30,34]],'#7a7e86',1.5);g.restore()});
+  for(const x of hits)if(t===x){bloodburst(cx.P,LX,GY-10,50,12,10);cx.shake=10;text(cx,'BAM',40,GY-200-n*20,[255,230,180])}if(t>10)d.ellipse([LX-90-n*20,GY-4,LX+90+n*20,GY+12],[...BLOODC,230])}
+/* 319 Fan Blades: a huge industrial fan rolls in and turns them into red mist */
+function m_fan(cx,t,c,d){const im=cx.L,fx=t<16?LX+700-(700-260)*(t/16):LX+260,fy=GY-260,pull=t>18?mn(1,(t-18)/12):0;
+  if(t<30){const s=1-pull*.15;put(c,resize(im,im.width*s,im.height),sx0(cx)+pull*120,sy0(cx)-pull*40)}
+  if(t===30){for(let k=0;k<160;k++)cx.P.add(fx+U(-40,40),fy+U(-120,120),U(-26,-6),U(-6,6),U(10,22),[200,20,24],{life:RI(30,60),g:0,kind:'smoke'});bloodburst(cx.P,fx,fy,140,24,10);for(const q of cx.P.p.slice(-140))q.vx=-abs(q.vx)*1.6;cx.shake=14}
+  c.fn(g=>{inkRect(g,fx-30,fy,60,GY-fy,'#3a3a40',3);inkEll(g,fx,fy,190,190,'#22242a',5);g.save();g.translate(fx,fy);g.rotate(t*.9);for(let i=0;i<4;i++){g.rotate(PI/2);inkEll(g,0,-90,40,90,t>30?'#8a2020':'#7a7e86',3)}g.restore();
+    g.strokeStyle='#0a0606';g.lineWidth=3;for(let r=60;r<190;r+=32){g.beginPath();g.arc(fx,fy,r,0,2*PI);g.stroke()}for(let i=0;i<12;i++){const a=i/12*2*PI;g.beginPath();g.moveTo(fx,fy);g.lineTo(fx+cos(a)*190,fy+sin(a)*190);g.stroke()}inkEll(g,fx,fy,24,24,'#55585e',3)});
+  if(t>30)cx.over.push((c2,d2)=>d2.rectangle([0,0,W,H],[150,0,0,mx(0,60-(t-30)*2)]))}
+/* 323 Drill from Below: a giant drill bit corkscrews up through them */
+function m_drill(cx,t,c,d){const T=top7(cx),H_=hgt7(cx),up=t<6?0:mn(GY-T+80,(t-6)*14),tipY=GY+40-up;
+  if(t<22)stand7(cx,c,t>6?6:0,t>8?redTint(cx,.3):cx.L);else e_explode(cx,t-22,c,d,null,8,10,14);
+  c.fn(g=>{g.save();g.beginPath();g.rect(0,-3000,W,GY+3008);g.clip();const bw=90;inkPoly(g,[[LX,tipY],[LX+bw/2,tipY+220],[LX-bw/2,tipY+220]],'#9ea2aa',4);g.save();g.beginPath();g.moveTo(LX,tipY);g.lineTo(LX+bw/2,tipY+220);g.lineTo(LX-bw/2,tipY+220);g.closePath();g.clip();
+    for(let i=-6;i<14;i++){const y=tipY+((i*26+t*14)%(26*20));g.strokeStyle='#4a4e56';g.lineWidth=7;g.beginPath();g.moveTo(LX-bw,y);g.lineTo(LX+bw,y+30);g.stroke()}g.restore();inkRect(g,LX-bw/2,tipY+220,bw,700,'#5a5e66',4);g.restore()});
+  if(t>6&&t<60)for(let k=0;k<2;k++)cx.P.add(LX+U(-50,50),GY-2,U(-8,8),U(-8,-2),U(3,6),[110,90,70],{life:20,kind:'dust',g:.3});if(t>8&&t<22&&t%2===0){bloodburst(cx.P,LX,tipY,14,10,10);cx.shake=4}}
+/* 327 Tornado: a twister spins them up, flings them apart and drops the shoes */
+function m_tornado(cx,t,c,d){const im=cx.L,T=top7(cx),op=t<8?t/8:t<70?1:mx(0,(80-t)/10),lift=t>14?mn(400,ipow(t-14,1.5)*3):0;
+  if(t<38){const r=rot(im,t>10?(t-10)*30:0,true);put(c,r,LX-r.width/2+sin(t*.6)*30*(t>10),GY-r.height/2-im.height/2-lift)}
+  if(t===38){chunks(cx.P,im,LX-cx.lax,GY-400-cx.lay*.5,7,9,24,10);bloodburst(cx.P,LX,GY-500,120,22,10);cx.shake=8}
+  c.fn(g=>{for(let i=0;i<26;i++){const f=i/25,y=GY-f*720,w=30+f*f*320,a=t*.5+i*.7;g.strokeStyle=`rgba(140,135,130,${(.25+.3*f)*op})`;g.lineWidth=6;g.beginPath();g.ellipse(LX+sin(t*.1+f*3)*30*f,y,w,w*.18,0,a,a+PI*1.3);g.stroke()}});
+  if(t%2===0&&t<70)cx.P.add(LX+U(-200,200),GY-U(0,600),U(-6,6),U(-3,1),U(2,4),[120,100,80],{life:20,kind:'dust',g:0});
+  if(t===58)for(const sx of[-30,30])cx.P.add(LX+sx,-40,U(-1,1),4,0,null,{img:memo7(cx,'shoe',()=>{const s=cv(40,20),g=g2(s);g.fillStyle='#1a1414';g.beginPath();g.ellipse(22,12,18,7,0,0,2*PI);g.fill();g.fillRect(4,4,14,10);return s}),vr:15})}
+/* 328 Sinkhole: the ground crumbles away and they fall into darkness, waving */
+function m_sinkhole(cx,t,c,d){const im=cx.L,h=im.height,R_=mn(200,t*14),dy=t>14?mn(h+60,ipow(t-14,1.9)*1.2):0;
+  d.ellipse([LX-R_-20,GY-10-R_*.06,LX+R_+20,GY+18+R_*.06],[70,50,35,255]);d.ellipse([LX-R_,GY-6-R_*.05,LX+R_,GY+14+R_*.05],[4,2,2,255]);
+  if(dy<h){const wav=t>14?sin(t*.9)*8:0;sink7(cx,c,dy,cx.L,wav)}if(t<70&&t%2===0)for(let k=0;k<3;k++){const a=U(0,2*PI);cx.P.add(LX+cos(a)*R_,GY+sin(a)*R_*.08,-cos(a)*2,U(0,2),U(3,7),[120,90,60],{life:20,kind:'dust',g:.4})}
+  if(t===16){text(cx,'BYE!',40,GY-h-40,[255,255,255]);cx.shake=8}if(t>16&&t<40&&t%6===0)smoke(cx.P,LX,GY,2,[110,90,70],R_*.6)}
+/* 329 Ball Lightning: glowing orbs circle them, then all strike at once */
+function m_orbs(cx,t,c,d){const T=top7(cx),H_=hgt7(cx),cy=T+H_*.5,N=5,conv=t<26?0:mn(1,(t-26)/6),col=[150,200,255];
+  if(t<32)stand7(cx,c,t>18?2:0);else e_shock(cx,t-32,c,d,col);
+  c.fn(g=>{if(t>=34)return;for(let i=0;i<N;i++){const a=t*.25+i*2*PI/N,r=(170-t*1.5)*(1-conv),x=LX+cos(a)*r,y=cy+sin(a)*r*.5;glowC(g,x,y,40,col,.7);glowC(g,x,y,14,[255,255,255],1);if(t%3===i%3){const R_=Rng(t*7+i);lightning({line:(p,f,w)=>{g.strokeStyle=rgbS(f,f[3]/255);g.lineWidth=w;g.beginPath();g.moveTo(p[0][0],p[0][1]);for(const q of p)g.lineTo(q[0],q[1]);g.stroke()}},x,y,x+R_.uniform(-40,40),y+R_.uniform(-40,40),col,2,t*7+i,0)}}});
+  if(t===32){cx.shake=12;cx.over.push((c2,d2)=>d2.rectangle([0,0,W,H],[200,230,255,150]))}}
+/* 330 Sandstorm: the sand blasts the skin off and the skeleton collapses */
+function m_sandstorm(cx,t,c,d){const[sk,sx,sy]=skel_for(cx),op=t<10?t/10:t<70?1:mx(0,(80-t)/10);cx.over.push((c2,d2)=>d2.rectangle([0,0,W,H],[200,160,100,50*op]));
+  if(t<44){put(c,sk,sx,sy);e_dust(cx,t*1.25,c,d,[210,170,110])}else if(t<54)put(c,sk,sx+U(-2,2),sy);else collapse_bones(cx,t-54,c,d,LX);
+  for(let k=0;k<6;k++)cx.P.add(U(LX-500,LX+500),GY-U(0,500),U(-18,-10),U(-1,1),U(1.5,3),[220,190,130],{life:30,g:0,kind:'rain'})}/* 332 Blizzard Shatter: they freeze in the wind, a gust knocks them over and they shatter */
+function m_blizzard(cx,t,c,d){const st=cx.st,im=cx.L,op=t<10?t/10:t<70?1:mx(0,(80-t)/10);cx.over.push((c2,d2)=>d2.rectangle([0,0,W,H],[200,225,255,55*op]));
+  const ice=memo7(cx,'ice',()=>iceOf(im,[160,210,255]));
+  if(t<32)e_freeze(cx,mn(31,t),c,d);else if(t<46){const k=(t-32)/14,a=PI/2*k*k;c.fn(g=>{g.translate(LX+cx.lax*.3,GY);g.rotate(-a);g.drawImage(ice,-cx.lax-cx.lax*.3,-cx.lay)})}
+  if(t===46){const ly=rot(ice,90,true);chunks(cx.P,ly,LX-ly.width,GY-ly.height,10,5,8,10,null,null,null,-2,20);for(let k=0;k<50;k++)cx.P.add(LX-U(0,200),GY-U(0,30),U(-4,3),U(-5,-1),U(1.5,3),[235,248,255],{life:40,kind:'spark'});cx.shake=12;text(cx,'SHATTER',44,GY-200,[220,240,255])}
+  for(let k=0;k<5;k++)cx.P.add(U(LX-200,LX+700),GY-U(0,600),U(-14,-8),U(1,3),U(1.5,3),[245,250,255],{life:40,g:0,kind:'spark'})}
+/* 334 Crow Swarm: crows cover them, fly away and leave bones */
+function m_crows(cx,t,c,d){const T=top7(cx),H_=hgt7(cx),R=Rng(77),N=40,B=[];for(let i=0;i<N;i++)B.push([R.uniform(-1,1),R.uniform(0,1),R.uniform(0,6.28),R.uniform(.7,1.3)]);const[sk,sx,sy]=skel_for(cx);
+  const cover=t<14?t/14:t<40?1:mx(0,1-(t-40)/16);if(t<26)stand7(cx,c,t>10?3:0,t>12?redTint(cx,.3):cx.L);else if(t<60)put(c,sk,sx,sy);else collapse_bones(cx,t-60,c,d,LX);
+  c.fn(g=>{for(const[u,v,ph,s]of B){const a=t*.15*s+ph,hx=LX+u*90,hy=T+v*H_,ox=hx+cos(a)*700*(1-cover)+cos(a*2)*20,oy=hy+sin(a)*300*(1-cover)-(t>40?(t-40)*14*s:0)+sin(a*3)*10;crow7(g,ox,oy,22*s,sin(t*.8+ph),cos(a)>0?1:-1)}});
+  if(t>14&&t<40&&t%4===0)bloodburst(cx.P,LX+U(-50,50),T+U(0,H_),8,5,5);gore_pool(d,LX,t,20,40,2,90)}
+/* 339 Bat Cloud Lift: hundreds of bats lift them up and drop them */
+function m_batlift(cx,t,c,d){const im=cx.L,T=top7(cx),N=46,up=t<12?0:t<40?ipow(t-12,1.5)*4:0,fallK=t>=40&&t<52?(t-40)/12:0;let y=-up;
+  if(t>=40&&t<52)y=-600+600*fallK*fallK;
+  if(t<52)stand7(cx,c,t<12?2:0,cx.L,0,y);else e_crush(cx,t-52+4,c,d);
+  c.fn(g=>{const R=Rng(23);const disp=t<40?0:(t-40)*30;for(let i=0;i<N;i++){const t0=R.uniform(0,10),u=R.uniform(-1,1),v=R.uniform(0,1),a=R.uniform(0,6.28);if(t<t0)continue;const k=mn(1,(t-t0)/10),x=LX+u*120+cos(a+t*.2)*(400*(1-k)+disp),y2=T+v*hgt7(cx)+y+sin(a+t*.3)*(200*(1-k)+disp*.6)-disp*.4;bat7(g,x,y2,18+((i*7)%9),sin(t*.9+i))}});
+  if(t===52){text(cx,'SPLAT',50,GY-160,[255,200,200]);cx.shake=14;bloodburst(cx.P,LX,GY-20,120,16,10)}}
+/* 343 Coin Burst: they burst into spinning gold coins */
+function m_coins(cx,t,c,d){const im=cx.L,gold=memo7(cx,'gold',()=>lumMix(im,[255,200,40],1,.4));
+  if(t<18){put(c,lumMix(im,[255,200,40],t/18,.4),sx0(cx),sy0(cx));if(t%2===0)sparkleBody(cx,[255,240,150],3)}
+  if(t===18){const C=memo7(cx,'coinbig',()=>{const s=cv(26,26),g=g2(s);g.fillStyle='#ffd23c';g.strokeStyle='#8a6000';g.lineWidth=2.5;g.beginPath();g.arc(13,13,11,0,2*PI);g.fill();g.stroke();g.fillStyle='#fff3a0';g.fillRect(9,7,3,10);return s});
+    for(let k=0;k<140;k++)cx.P.add(LX+U(-60,60),GY-im.height*U(.1,.9),U(-12,12),U(-20,-4),0,null,{img:C,vr:U(-40,40)});bloodburst(cx.P,LX,GY-160,40,10,10);cx.shake=8;text(cx,'KA-CHING!',54,GY-im.height-40,[255,220,60])}
+  if(t>18&&t<60)text(cx,'+1000',36,GY-im.height-100-(t-18)*2,[255,255,255],mx(0,255-(t-18)*6));
+  if(t>24)c.fn(g=>{for(let i=0;i<22;i++){const x=LX-120+((i*53)%240),y=GY-6-((i*7)%3)*6;inkEll(g,x,y,12,5,'#ffd23c',2,'#8a6000')}})}
+/* 346 Balloon Pop: they inflate like a balloon, float up and pop */
+function m_balloon(cx,t,c,d){const im=cx.L,k=mn(1,t/24),fl_=t>24?mn(400,ipow(t-24,1.4)*6):0;
+  if(t<46){const img=memo7(cx,'bl'+fl(k*10),()=>resize(tint(im,[255,120,170],k*.3),im.width*(1+k*1.4),im.height*(1+k*.5)));put(c,img,LX-img.width/2+sin(t*.2)*10*(t>24),GY-img.height-fl_);c.fn(g=>{if(t<24)return;g.strokeStyle='#eee';g.lineWidth=2;g.beginPath();g.moveTo(LX,GY-fl_);g.quadraticCurveTo(LX+30,GY-fl_*.5,LX,GY);g.stroke()})}
+  if(t===46){bloodburst(cx.P,LX,GY-im.height*1.2-fl_,200,20,16);const sh=memo7(cx,'shred',()=>solid(16,10,[230,90,140]));for(let k2=0;k2<24;k2++)cx.P.add(LX,GY-im.height-fl_,U(-12,12),U(-14,4),0,null,{img:sh,vr:U(-30,30)});cx.shake=14;text(cx,'POP!',60,GY-im.height-fl_-60,[255,255,255])}
+  if(t>4&&t<24&&t%6===0)text(cx,'ffffff',28,GY-im.height-40,[220,220,255])}
+/* 349 Melt: they melt into a puddle with their eyes still blinking */
+function m_melt(cx,t,c,d){const st=cx.st,im=cx.L,w=im.width,h=im.height,k=mn(1,t/44);
+  if(!st.mcols){st.mcols=[];for(let x=0;x<w;x+=4)st.mcols.push([x,RND()*.6+.7])}
+  if(k<1){c.fn(g=>{for(const[x,sp]of st.mcols){const sh=mn(1,k*sp),nh=h*(1-sh),dy=h-nh;if(nh<2)continue;g.drawImage(im,x,0,4,h,sx0(cx)+x,sy0(cx)+dy+sh*20,4,nh)}})}
+  const pw=40+k*170;d.ellipse([LX-pw,GY-8-k*6,LX+pw,GY+14],[150,90,110,mn(255,k*400)]);d.ellipse([LX-pw*.7,GY-6-k*4,LX+pw*.6,GY+6],[190,130,150,mn(255,k*300)]);
+  if(t>40)c.fn(g=>{const bl=(t%40)>36?.15:1;for(const ex of[-22,22]){inkEll(g,LX+ex,GY-6,12,12*bl,'#f4f0e8',2);if(bl>.5)inkEll(g,LX+ex+sin(t*.1)*4,GY-6,5,5,'#111',0)}});
+  if(t%4===0&&t<44)cx.P.add(LX+U(-w*.3,w*.3),GY-h*(1-k),0,2,U(2,4),[170,100,120]);if(t===50)text(cx,'*blink*',30,GY-60,[255,255,255])}
+const B8=[[308,'Chain Drag','win',m_chaindrag,0,0],[309,'Hell Elevator','win',m_elevator,0,0],[313,'Soul Vacuum','special',m_soulvac,1,0],[314,'Conveyor Belt','win',m_conveyor,0,0],[317,'Rack of Hooks','win',m_rack,0,0],[318,'Tenderizer','win',m_tender,0,0],[319,'Fan Blades','win',m_fan,0,0],[323,'Drill from Below','win',m_drill,0,0],[327,'Tornado','special',m_tornado,1,0],[328,'Sinkhole','win',m_sinkhole,0,0],[329,'Ball Lightning','special',m_orbs,1,1],[330,'Sandstorm','win',m_sandstorm,0,1],[332,'Blizzard Shatter','special',m_blizzard,1,0],[334,'Crow Swarm','win',m_crows,0,1],[339,'Bat Cloud Lift','win',m_batlift,0,0],[343,'Coin Burst','special',m_coins,1,0],[346,'Balloon Pop','special',m_balloon,1,0],
+ [349,'Melt','special',m_melt,1,0]];
+for(const[n,nm,mv,fx,stay,props]of B8)reg(n,nm,mv,fx,{stay,props});
+/* ---------- batch 9 (357-406): more of the kinds that were kept: swarms, body changes, dragged away, cartoon gags, weather, retro ---------- */
+/* swarm: N things fly in from all around, cover the body, then scatter. draw(g,x,y,s,i,a) */
+function swarm9(cx,t,N,seed,tin,tout,draw,spread=700,body=1){const T=top7(cx),H_=hgt7(cx),cover=t<tin?ipow(t/tin,.8):t<tout?1:mx(0,1-(t-tout)/18);
+  return g=>{const R=Rng(seed);for(let i=0;i<N;i++){const u=R.uniform(-1,1),v=R.uniform(0,1),ph=R.uniform(0,6.28),s=R.uniform(.7,1.3),a=t*.12*s+ph,hx=LX+u*72*body*(1-.2*v),hy=T+v*H_,
+    x=hx+cos(a)*spread*(1-cover)+cos(a*2.3)*10,y=hy+sin(a)*spread*.45*(1-cover)-(t>tout?(t-tout)*9*s:0)+sin(a*3)*7;draw(g,x,y,s,i,a)}}}
+/* 361 Locust Strip: a locust cloud strips them down to the bones */
+function m_locust(cx,t,c,d){const[sk,sx,sy]=skel_for(cx);if(t<24)stand7(cx,c,t>8?3:0,t>12?redTint(cx,.3):cx.L);else if(t<62)put(c,sk,sx,sy);else collapse_bones(cx,t-62,c,d,LX);
+  if(t>=18&&t<30)e_dust(cx,(t-18)*4+4,c,d,[140,40,30]);c.fn(swarm9(cx,t,90,361,16,44,(g,x,y,s,i,a)=>{g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);inkEll(g,0,0,10,3.5,'#6a7a30',1);g.fillStyle='rgba(210,210,180,.6)';g.beginPath();g.ellipse(-1,-3,9,2.5,0,0,2*PI);g.fill();g.strokeStyle='#3a4018';g.lineWidth=1.2;g.beginPath();g.moveTo(2,2);g.lineTo(-6,8);g.stroke();g.restore()},800));
+  cx.over.push((c2,d2)=>d2.rectangle([0,0,W,H],[60,60,20,t<50?mn(50,t*2):mx(0,50-(t-50)*3)]))}
+/* 372 Popcorn: they heat up, wobble and pop into a pile of popcorn */
+function m_popcorn(cx,t,c,d){const im=cx.L,heat=mn(1,t/30),T=top7(cx);
+  if(t<34)stand7(cx,c,heat*6,tint(im,[255,120,40],heat*.4));if(t<34&&t>10&&t%3===0)text(cx,'pop',22+heat*10,T+U(0,hgt7(cx)),[255,255,230]);
+  if(t===34){const pc=memo7(cx,'pop',()=>{const s=cv(22,20),g=g2(s);g.fillStyle='#fffbe8';g.strokeStyle='#5a4a2a';g.lineWidth=1.5;for(const[x,y,r]of[[8,10,7],[14,8,6],[11,14,6]]){g.beginPath();g.arc(x,y,r,0,2*PI);g.fill();g.stroke()}g.fillStyle='#e8b040';g.fillRect(9,14,4,3);return s});
+    for(let i=0;i<160;i++)cx.P.add(LX+U(-50,50),GY-U(0,im.height),U(-10,10),U(-16,-2),0,null,{img:pc,vr:U(-30,30)});bloodburst(cx.P,LX,GY-100,40,10,10);cx.shake=10;text(cx,'POPPED',50,T-60,[255,240,180])}
+  if(t>40)c.fn(g=>{const R=Rng(372);for(let i=0;i<40;i++){const x=LX+R.uniform(-120,120),y=GY-6-R.uniform(0,30)*(1-abs(x-LX)/130);inkEll(g,x,y,8,7,'#fffbe8',1.5,'#5a4a2a')}})}
+/* 383 UFO Beam: a saucer beams them up, then drops what's left */
+function m_ufo(cx,t,c,d){const im=cx.L,T=top7(cx),ux=t<12?LX+600-(600)*(t/12):t<60?LX:LX-(t-60)*40,uy=T-200-(t>60?(t-60)*10:0),up=t>16?mn(T-uy+im.height,ipow(t-16,1.5)*2.2):0;
+  c.fn(g=>{if(t>12&&t<46){const gr=g.createLinearGradient(0,uy,0,GY);gr.addColorStop(0,'rgba(150,255,150,.5)');gr.addColorStop(1,'rgba(150,255,150,.15)');g.fillStyle=gr;g.beginPath();g.moveTo(ux-40,uy+20);g.lineTo(ux+40,uy+20);g.lineTo(ux+130,GY);g.lineTo(ux-130,GY);g.fill()}});
+  if(t<46){const s=t>16?mx(.2,1-(t-16)/40):1,img=memo7(cx,'uf'+fl(s*10),()=>resize(tint(im,[150,255,150],t>16?.3:0),mx(2,im.width*s),mx(2,im.height*s)));put(c,img,LX-img.width/2+sin(t*.3)*6,GY-img.height-up)}
+  c.fn(g=>{g.save();g.translate(ux,uy);inkEll(g,0,6,150,30,'#8a9aa6',5);inkEll(g,0,-14,64,40,'rgba(150,220,255,.7)',4,'#0a0606',PI,2*PI);for(let i=0;i<7;i++){const x=-120+i*40,on=(fl(t/3)+i)%3===0;inkEll(g,x,16,7,7,on?'#ffe860':'#806020',2);if(on)glowC(g,x,16,22,[255,230,90],.6)}g.restore()});
+  if(t===52){const sk=memo7(cx,'bones',()=>bonePiece(46));for(let i=0;i<6;i++)cx.P.add(LX+U(-30,30),uy+40,U(-2,2),U(2,5),0,null,{img:sk,vr:U(-20,20)});text(cx,'REJECTED',40,uy-80,[150,255,150])}if(t===16)text(cx,'*VWOOOM*',36,uy-80,[150,255,150])}
+/* 395 Boxing Glove: a spring-loaded glove punches them clean off the screen */
+function m_glove(cx,t,c,d){const im=cx.L,T=top7(cx),hy=T+hgt7(cx)*.3,ext=t<10?0:t<14?(t-10)/4:t<30?1:mx(0,1-(t-30)/8),gx=W+200-(W+200-(LX+60))*ext;
+  if(t<14)stand7(cx,c);else if(t<44){const k=(t-14)/30,r=rot(redTint(cx,.2),-k*900,true);put(c,r,LX-r.width/2-k*1300,GY-im.height/2-r.height/2-sin(k*PI)*300)}
+  c.fn(g=>{g.strokeStyle='#5a5e66';g.lineWidth=6;g.beginPath();for(let i=0;i<=10;i++)g.lineTo(gx+60+i*(W+400-gx)/10,hy+(i%2?-20:20));g.stroke();g.save();g.translate(gx,hy);inkEll(g,0,0,70,58,'#d8242a',5);inkEll(g,-30,-30,28,22,'#d8242a',4);inkRect(g,50,-34,40,68,'#f2f2f2',4);g.restore()});
+  if(t===14){text(cx,'POW!',60,T-80,[255,240,90]);cx.shake=16;bloodburst(cx.P,LX+20,hy,100,16,10);for(const q of cx.P.p.slice(-100))q.vx=-abs(q.vx)-6}if(t===40)text(cx,'K.O.',40,GY-500,[255,255,255])}
+/* 379 Trapdoor: a lever drops them through a trapdoor onto spikes */
+function m_trapdoor(cx,t,c,d){const im=cx.L,h=im.height,open=t<12?0:mn(1,(t-12)/4),dy=t>12?mn(h+80,ipow(t-12,1.9)*1.6):0;
+  c.fn(g=>{g.save();g.translate(WX+120,GY);inkRect(g,-6,-90,12,90,'#5a5e66',3);g.rotate(t<10?-.5:.5);inkRect(g,-4,-80,8,80,'#8a5a2a',2);inkEll(g,0,-84,10,10,'#c8242a',2);g.restore();
+    inkRect(g,LX-140,GY,280,14,'#100808',0);if(open<1){for(const sd of[-1,1]){g.save();g.translate(LX+sd*140,GY);g.scale(sd,1);g.rotate(-open*PI/2*-1);inkRect(g,-140,-2,140,14,'#6a4a2a',3);g.restore()}}else{for(const sd of[-1,1])inkRect(g,LX+sd*140-7,GY,14,120,'#6a4a2a',3)}});
+  if(dy<h+80)sink7(cx,c,dy,cx.L);if(t===10)text(cx,'*CLICK*',34,WX+120,[255,255,255]);if(t===26){text(cx,'*SHUNK*',44,GY-120,[255,220,200]);cx.shake=10;bloodburst(cx.P,LX,GY+4,100,12,16);for(const q of cx.P.p.slice(-100))q.vy=-abs(q.vy)}if(t>26&&t<50&&t%5===0)bloodburst(cx.P,LX+U(-80,80),GY,6,4,8)}
+const B9=[[361,'Locust Strip','win',m_locust,0,1],
+ [372,'Popcorn','special',m_popcorn,1,0],[379,'Trapdoor','win',m_trapdoor,0,0],[383,'UFO Beam','win',m_ufo,0,0],[395,'Boxing Glove','win',m_glove,0,0]];
+for(const[n,nm,mv,fx,stay,props]of B9)reg(n,nm,mv,fx,{stay,props});
+/* ---------- batch 10 (407-456): body horror, only the loser's own sprite + blood, glow, smoke, ash ---------- */
+/* draw the sprite row by row; f(fr,y) -> [dx,dy,sx,alpha] with fr = 0 at top of body, 1 at feet; sx scales around the body's centre line */
+function rowsD(cx,c,im,f,st=3,ox=0,oy=0,clipY=null){const b=bb7(cx),w=im.width,X=sx0(cx)+ox,Y=sy0(cx)+oy,y0=b[1],y1=b[3],H_=mx(1,y1-y0);
+  c.fn(g=>{if(clipY!=null){g.save();g.beginPath();g.rect(-3000,-3000,8000,clipY+3000);g.clip()}for(let y=y0;y<y1;y+=st){const r=f((y-y0)/H_,y);if(!r)continue;const dx=r[0]||0,dy=r[1]||0,sx=r[2]==null?1:r[2],a=r[3]==null?1:r[3];if(a<=.01||sx<=.01)continue;const ww=w*sx;g.globalAlpha=mn(1,a);g.drawImage(im,0,y,w,st,X+cx.lax-cx.lax*sx+dx,Y+y+dy,ww,st+.6)}g.globalAlpha=1;if(clipY!=null)g.restore()})}
+/* column version; f(fr,x) -> [dx,dy,sy,alpha], sy scales from the feet */
+const bodyX=cx=>sx0(cx)+cx.lax, fracY=(cx,f)=>top7(cx)+hgt7(cx)*f;
+function partBelow(cx,f){const b=bb7(cx),y=fl(b[1]+(b[3]-b[1])*f);return memo7(cx,'pb'+fl(f*100),()=>crop(cx.L,0,y,cx.L.width,cx.L.height))}
+function partAbove(cx,f){const b=bb7(cx),y=fl(b[1]+(b[3]-b[1])*f);return memo7(cx,'pa'+fl(f*100),()=>crop(cx.L,0,0,cx.L.width,y))}
+const pale10=(cx,k)=>memo7(cx,'pale'+fl(k*8),()=>lumMix(cx.L,[226,214,206],k*.75,.75));
+function m_spaghetti(cx,t,c,d){const im=cx.L,k=mn(1,t/30);if(t<34){const img=memo7(cx,'sp'+fl(k*12),()=>resize(t>10?tint(im,[150,0,0],k*.35):im,mx(4,im.width*(1-k*.82)),mx(4,im.height*(1+k*3.2))));put(c,img,LX-img.width/2+sin(t*.5)*k*6,GY-img.height)}
+  else{const bot=partBelow(cx,.8);put(c,bot,sx0(cx),sy0(cx)+bb7(cx)[1]+(bb7(cx)[3]-bb7(cx)[1])*.8);if(t===34){text(cx,'*TWANG*',44,GY-420,[255,230,220]);cx.shake=10}if(t>36&&t<64)for(let q=0;q<4;q++)cx.P.add(LX+U(-120,120),-20,U(-1,1),U(4,8),U(3,6))}gore_pool(d,LX,t,36,40,3,120)}
+/* 409 Accordion: crushed down in folds, blood bursting at every fold */
+function m_accordion(cx,t,c,d){const hits=[8,16,24,32],n=hits.filter(x=>t>=x).length,s=1-n*.2,im=n?redTint(cx,n*.08):cx.L,lay=cx.lay,b=bb7(cx);
+  rowsD(cx,c,im,(fr,y)=>{const yy=lay-(lay-y)*s,fold=n?(fl(fr*(n*2+1))%2?1:-1)*n*7:0;return[fold,yy-y,1+n*.08,1]},2);
+  for(const x of hits)if(t===x){bloodburst(cx.P,LX,GY-(b[3]-b[1])*s*.5,40,11,10);cx.shake=8}if(t===34)text(cx,'*CRUNCH*',44,GY-200,[255,230,220]);gore_pool(d,LX,t,8,60,3,120)}
+/* 413 Mitosis: the body bulges, splits into two, and both halves burst */
+function m_mitosis(cx,t,c,d){const im=cx.L,sep=t<14?0:mn(1,(t-14)/18);if(t<14){const k=t/14;rowsD(cx,c,im,fr=>[0,0,1+k*.45*sin(fr*PI),1],2)}
+  else if(t<36){const a=memo7(cx,'mi',()=>fade(tint(im,[255,120,120],.2),.9)),dx=sep*120;put(c,a,sx0(cx)-dx,sy0(cx));put(c,a,sx0(cx)+dx,sy0(cx));c.fn(g=>{glowC(g,LX,fracY(cx,.5),70+dx,[200,30,40],.45*(1-sep*.6));g.strokeStyle='rgba(150,0,10,.8)';g.lineWidth=3;for(let i=0;i<6;i++){const y=fracY(cx,.15+i*.14);g.beginPath();g.moveTo(LX-dx,y);g.quadraticCurveTo(LX,y+sin(t*.4+i)*20,LX+dx,y);g.stroke()}})}
+  if(t===36){for(const sd of[-1,1]){chunks(cx.P,im,sx0(cx)+sd*120,sy0(cx),8,10,14,12);bloodburst(cx.P,LX+sd*120,fracY(cx,.5),100,14,12)}cx.shake=14;text(cx,'*SPLIT*',46,top7(cx)-60,[255,200,200])}gore_pool(d,LX,t,36,60,4,150)}
+/* 416 Rot Away: they rot green and the flesh sloughs off down to the bones */
+function m_rot(cx,t,c,d){const k=mn(1,t/34),[sk,sx,sy]=skel_for(cx);if(t<28)stand7(cx,c,0,memo7(cx,'rot'+fl(k*8),()=>lumMix(cx.L,[90,110,50],k*.8,.45)));else if(t<60){put(c,sk,sx,sy);if(t<40)put(c,memo7(cx,'rotf'+fl((t-28)/3),()=>fade(lumMix(cx.L,[90,110,50],.8,.45),1-(t-28)/12)),sx0(cx),sy0(cx))}else collapse_bones(cx,t-60,c,d,LX);
+  if(t>10&&t<44&&t%2===0)for(let q=0;q<3;q++)cx.P.add(bodyX(cx)+U(-45,45),fracY(cx,U(.1,.9)),U(-1,1),U(0,2),U(3,6),[90+U(0,30),100,50]);if(t>6&&t<60&&t%5===0)smoke(cx.P,bodyX(cx),fracY(cx,.3),1,[110,130,70],40);d.ellipse([LX-60-k*60,GY-6,LX+60+k*60,GY+12],[70,80,40,mn(230,t*8)])}
+/* 417 Boil Over: blisters swell and boil all over the body until it bursts */
+function m_boilover(cx,t,c,d){const k=mn(1,t/40),B=[[.12,0],[.3,1.7],[.45,3.1],[.6,.9],[.78,2.4],[.9,4]];if(t<44){const im=memo7(cx,'bo'+fl(k*6),()=>tint(cx.L,[255,70,50],k*.5));rowsD(cx,c,im,fr=>{let s=1;for(const[fb,ph]of B)s+=k*.3*mx(0,sin(t*.45+ph))*Math.exp(-ipow((fr-fb)/.05,2));return[0,0,s,1]},2);
+    c.fn(g=>{const R=Rng(fl(t/2));for(let i=0;i<fl(4+k*10);i++)glowC(g,bodyX(cx)+R.uniform(-40,40),fracY(cx,R.uniform(.05,.95)),6+k*8,[255,150,120],.5)});if(t%2===0)cx.P.add(bodyX(cx)+U(-50,50),fracY(cx,U(0,1)),U(-.5,.5),U(-3,-1),U(4,8),[220,220,225],{life:20,g:0,kind:'smoke'})}
+  else{if(t===44){text(cx,'*POP*',50,top7(cx)-50,[255,200,180]);cx.shake=12}e_explode(cx,t-44,c,d,null,8,10,14)}}
+/* 423 Head Swell: the head swells to huge size and pops */
+function m_headswell(cx,t,c,d){const k=mn(1,t/34),hf=.22;if(t<38){const im=memo7(cx,'hs'+fl(k*6),()=>tint(cx.L,[255,80,80],k*.4));rowsD(cx,c,im,fr=>fr<hf?[sin(t*1.5)*k*3,-(hf-fr)*hgt7(cx)*k*1.6,1+k*1.8*Math.sqrt(mx(0,1-fr/hf)),1]:[0,0,1,1],2);if(t>20)c.fn(g=>glowC(g,bodyX(cx),fracY(cx,.06)-k*40,60+k*60,[255,60,60],.3))}
+  else{const bot=partBelow(cx,hf),r=rot(bot,-mn(90,mx(0,t-46)*8),true);put(c,r,sx0(cx)-mn(40,mx(0,t-46)*4),GY-r.height);if(t<60&&t%2===0)cx.P.add(bodyX(cx),fracY(cx,hf),U(-3,3),U(-10,-5),U(4,7))}
+  if(t===38){bloodburst(cx.P,bodyX(cx),fracY(cx,.05)-40,180,18,14);cx.shake=14;text(cx,'*POP*',56,top7(cx)-80,[255,200,200])}gore_pool(d,LX,t,38,60,3,130)}
+/* 424 Belly Bloat: the belly balloons out and bursts open */
+function m_bellybloat(cx,t,c,d){const k=mn(1,t/36);if(t<40){const im=memo7(cx,'bl'+fl(k*6),()=>tint(cx.L,[255,110,110],k*.3));rowsD(cx,c,im,fr=>[sin(t*.9)*k*2,0,1+k*1.9*Math.exp(-ipow((fr-.5)/.16,2)),1],2)}
+  else{if(t===40){text(cx,'*BLORT*',48,top7(cx)-50,[255,200,180]);cx.shake=14;bloodburst(cx.P,bodyX(cx),fracY(cx,.5),200,20,10)}e_explode(cx,t-40,c,d,null,8,10,16)}}
+/* 426 Floor Pull: something below stretches them down through the floor */
+function m_floorpull(cx,t,c,d){const k=mn(1,t/26),im=t>8?redTint(cx,.15):cx.L,b=bb7(cx),down=t>26?ipow(t-26,1.7)*1.6:0;
+  c.fn(g=>{g.save();g.beginPath();g.rect(-3000,-3000,8000,GY+3000);g.clip();const sy=1+k*2.4,top=top7(cx)+down,hh=hgt7(cx)*sy;g.drawImage(im,0,b[1],im.width,b[3]-b[1],sx0(cx)+sin(t*.4)*k*4,top,im.width,hh);g.restore()});
+  if(t>6&&t<50&&t%2===0)bloodburst(cx.P,LX+U(-50,50),GY-4,6,6,6);if(t===14)text(cx,'*SHLUURP*',40,top7(cx)-50,[255,220,220]);gore_pool(d,LX,t,6,50,3,120)}
+/* 431 Static: their body breaks up into TV static and blinks out */
+function m_static(cx,t,c,d){const k=mn(1,t/40),grey=memo7(cx,'stg',()=>lumMix(cx.L,[180,180,180],.85,.9));if(t<46)rowsD(cx,c,(t%4<2&&k>.3)?grey:cx.L,(fr,y)=>{const R=Rng(fl(y/3)*131+t);const j=R.uniform(-1,1)*k*k*60;return R.uniform(0,1)<k*.5?null:[j,0,1,1-(t>38?(t-38)/8:0)]},3);
+  else if(t<52)c.fn(g=>{g.fillStyle='rgba(255,255,255,.9)';g.fillRect(LX-mx(2,90-(t-46)*15),fracY(cx,.5),mx(4,180-(t-46)*30),3)});if(t>20&&t<46&&t%3===0)bloodburst(cx.P,bodyX(cx)+U(-40,40),fracY(cx,U(0,1)),6,4,4);if(t===46)text(cx,'NO SIGNAL',40,top7(cx)-50,[220,220,220])}
+/* 432 Offset: a perfect cut down the middle, one half slides up and the other slides down */
+function m_offset(cx,t,c,d){const b=bb7(cx),cut=fl(cx.lax),L_=memo7(cx,'ofl',()=>crop(cx.L,0,0,cut,cx.L.height)),Rr=memo7(cx,'ofr',()=>crop(cx.L,cut,0,cx.L.width,cx.L.height)),u=t<10?0:mn(1,(t-10)/16),fall=t>34?ipow(t-34,1.7)*1.4:0;
+  if(t<6){stand7(cx,c);return}c.fn(g=>{if(t<10){g.strokeStyle='rgba(220,0,0,.9)';g.lineWidth=2;g.beginPath();g.moveTo(bodyX(cx),top7(cx));g.lineTo(bodyX(cx),GY);g.stroke()}});
+  const upL=mn(u*90,90)-mn(fall,GY),downR=mn(u*90,90);put(c,L_,sx0(cx)-u*10,sy0(cx)-u*90+fall*1.1);c.fn(g=>{g.save();g.beginPath();g.rect(-3000,-3000,8000,GY+3000);g.clip();g.drawImage(Rr,sx0(cx)+cut+u*10,sy0(cx)+downR+fall*.6);g.restore()});if(t>8&&t<40&&t%2===0)bloodburst(cx.P,bodyX(cx),fracY(cx,U(0,1)),8,5,4);if(t===12){cx.shake=8;text(cx,'*SHHK*',40,top7(cx)-50,[255,230,220])}gore_pool(d,LX,t,12,40,3,110)}
+/* 433 Blood Rise: all their blood rises out of them into the sky, leaving a pale husk that falls to bones */
+function m_bloodrise(cx,t,c,d){const k=mn(1,t/40),[sk,sx,sy]=skel_for(cx);if(t<44)stand7(cx,c,k>.5?1:0,pale10(cx,k),0,-mn(30,t));else if(t<56)put(c,sk,sx,sy);else collapse_bones(cx,t-56,c,d,LX);
+  if(t>=44&&t<52)put(c,memo7(cx,'brf'+(t-44),()=>fade(pale10(cx,1),1-(t-44)/8)),sx0(cx),sy0(cx)-30);if(t<46)for(let q=0;q<5;q++)cx.P.add(bodyX(cx)+U(-45,45),fracY(cx,U(0,1))-mn(30,t),U(-.5,.5),U(-4,-1),U(3,6),null,{g:-.25});
+  if(t===12)text(cx,'*hhhhhh*',34,top7(cx)-50,[255,200,200]);cx.over.push((c2,d2)=>d2.rectangle([0,0,W,H],[120,0,0,mn(40,t)]))}
+/* 434 Heart Burst: the heart glows through the chest, beats faster and faster, then bursts out */
+function m_heartburst(cx,t,c,d){const hy=fracY(cx,.32),hx=bodyX(cx)+8,per=mx(4,16-t*.3),beat=t<40?mx(0,1-((t%per)/per)*3):0,sw=t<40?1+beat*.08:1;
+  if(t<40){const im=memo7(cx,'hb'+fl(t/8),()=>tint(cx.L,[255,90,90],t/120));rowsD(cx,c,im,fr=>[0,0,1+beat*.12*Math.exp(-ipow((fr-.32)/.12,2)),1],2);c.fn(g=>{glowC(g,hx,hy,40+beat*40+t,[255,30,40],.4+beat*.5);glowC(g,hx,hy,14+beat*10,[255,180,180],.6+beat*.4)})}
+  else e_explode(cx,t-40,c,d,null,8,10,16);if(t===40){bloodburst(cx.P,hx,hy,200,20,10);cx.shake=14;text(cx,'*THUMP*',48,top7(cx)-50,[255,160,160])}if(t<40&&t%fl(per)===0)cx.shake=3}
+/* 435 Light Burst: cracks of light split across them, beams shoot out, they explode into ash */
+function m_lightburst(cx,t,c,d){const k=mn(1,t/34),R=Rng(435),cr=[];for(let i=0;i<10;i++){const a=R.uniform(0,6.28);cr.push([a,R.uniform(.3,1),R.uniform(0,.6)])}
+  if(t<38){stand7(cx,c,t>24?2:0,memo7(cx,'lb'+fl(k*5),()=>lumMix(cx.L,[255,250,220],k*.35,.8)));c.fn(g=>{const cx_=bodyX(cx),cy_=fracY(cx,.38);for(const[a,len,t0]of cr){const kk=clamp((k-t0)/(1-t0),0,1);if(kk<=0)continue;const ex=cx_+cos(a)*70*len*kk,ey=cy_+sin(a)*170*len*kk;g.strokeStyle='rgba(255,250,220,.95)';g.lineWidth=3;g.beginPath();g.moveTo(cx_,cy_);g.lineTo((cx_+ex)/2+sin(a*5)*8,(cy_+ey)/2);g.lineTo(ex,ey);g.stroke();
+    if(kk>.7){const bl=(kk-.7)/.3;g.fillStyle=`rgba(255,250,210,${.25*bl})`;g.beginPath();g.moveTo(ex,ey);g.lineTo(ex+cos(a)*600-sin(a)*30*bl,ey+sin(a)*600+cos(a)*30*bl);g.lineTo(ex+cos(a)*600+sin(a)*30*bl,ey+sin(a)*600-cos(a)*30*bl);g.fill()}}glowC(g,cx_,cy_,60+k*120,[255,250,210],.5*k)})}
+  else e_dust(cx,(t-38)*2+8,c,d,[60,55,50]);if(t===38){cx.over.push((c2,d2)=>d2.rectangle([0,0,W,H],[255,255,240,230]));cx.shake=12}}
+/* 437 Freeze-Dry: frozen, then freeze-dried to white powder that blows away like snow */
+function m_freezedry(cx,t,c,d){if(t<28)e_freeze(cx,t,c,d);else if(t<40)put(c,memo7(cx,'fdw'+fl((t-28)/3),()=>lumMix(iceOf(cx.L,[150,210,255]),[245,248,255],(t-28)/12,.9)),sx0(cx),sy0(cx));else{const wh=memo7(cx,'fdw4',()=>lumMix(iceOf(cx.L,[150,210,255]),[245,248,255],1,.9));if(t<44)put(c,wh,sx0(cx),sy0(cx));if(t===44)for(let q=0;q<220;q++)cx.P.add(sx0(cx)+cx.lax+U(-50,50),fracY(cx,U(0,1)),U(2,9),U(-3,1),U(1.5,3.5),[245,248,255],{life:RI(40,70),kind:'spark',g:.03})}
+  if(t===40)text(cx,'*CRACKLE*',36,top7(cx)-50,[230,240,255])}
+/* 438 Flesh Cube: crushed by an invisible force into a cube of flesh that drops and splats */
+function m_fleshcube(cx,t,c,d){const im=cx.L,k=mn(1,t/28),cs=150,w=im.width+(cs-im.width)*k,h=im.height+(cs-im.height)*k,wob=t<30?sin(t*.9)*(1-k)*8:0;
+  if(t<36){const img=memo7(cx,'fc'+fl(k*10),()=>resize(tint(im,[150,10,20],k*.55),mx(4,w),mx(4,h)));put(c,img,LX-img.width/2+wob,GY-img.height-(t>28?(t-28)*12:0))}else if(t<40){const img=memo7(cx,'fc10',()=>resize(tint(im,[150,10,20],.55),cs,cs));put(c,img,LX-cs/2,GY-cs-(40-t)*20)}else{const img=memo7(cx,'fcs',()=>resize(tint(im,[150,10,20],.6),cs*1.8,cs*.4));put(c,img,LX-img.width/2,GY-img.height)}
+  if(t%6===0&&t<30){bloodburst(cx.P,LX,GY-h*.5,16,9,6);cx.shake=4}if(t===40){bloodburst(cx.P,LX,GY-20,120,16,8);cx.shake=14;text(cx,'*SPLAT*',50,GY-220,[255,200,200])}gore_pool(d,LX,t,10,60,3,140)}
+/* 439 Rubber Snap: stretched out sideways like rubber, then snapped back so hard they burst */
+function m_rubber(cx,t,c,d){const im=cx.L,ph=t<20?t/20:t<26?1-(t-20)/6*1.7:-.7+Math.sin((t-26)*.8)*.7*Math.exp(-(t-26)*.06),sx=mx(.2,1+ph*1.6),sy=mx(.35,1-ph*.4);
+  if(t<40){const img=memo7(cx,'rb'+fl(sx*10)+'_'+fl(sy*10),()=>resize(t>20?tint(im,[255,90,90],.2):im,mx(4,im.width*sx),mx(4,im.height*sy)));put(c,img,LX-img.width/2,GY-img.height)}else e_explode(cx,t-40,c,d,null,8,10,16);
+  if(t===20){text(cx,'*TWANG*',46,GY-cx.lay-40,[255,240,220]);cx.shake=10}if(t===40){bloodburst(cx.P,LX,GY-cx.lay*.5,160,18,10);cx.shake=14}}
+/* 446 Band Fling: they break into bands from the feet up, each one flung off spinning */
+function m_bandfling(cx,t,c,d){const N=8,b=bb7(cx),bands=memo7(cx,'bf',()=>{const o=[];for(let i=0;i<N;i++){const y0=fl(b[1]+(b[3]-b[1])*i/N),y1=fl(b[1]+(b[3]-b[1])*(i+1)/N);o.push([crop(cx.L,0,y0,cx.L.width,y1),y0])}return o});
+  c.fn(g=>{for(let i=0;i<N;i++){const[pc,y0]=bands[i],dl=(N-1-i)*3+6,u=mx(0,t-dl),dir=i%2?1:-1,x=sx0(cx)+dir*u*14,y=sy0(cx)+y0-u*6+.5*.9*u*u*.5,a=dir*u*.12;if(y>GY+200)continue;g.save();g.translate(x+cx.lax,y+pc.height/2);g.rotate(a);g.drawImage(pc,-cx.lax,-pc.height/2);g.restore()}});
+  for(let i=0;i<N;i++)if(t===(N-1-i)*3+6){bloodburst(cx.P,bodyX(cx),top7(cx)+hgt7(cx)*(i+.5)/N,20,9,8);cx.shake=4}gore_pool(d,LX,t,6,60,3,130)}
+/* 449 Vaporize: they glow white hot and vanish in a flash, leaving only a scorched shadow */
+function m_vapor(cx,t,c,d){const k=mn(1,t/32),wh=memo7(cx,'vw'+fl(k*8),()=>lumMix(cx.L,[255,255,240],k*.95,.95)),scorch=memo7(cx,'vs',()=>resize(tint(cx.L,[12,8,6],1),cx.L.width*1.25,cx.L.height*.12));
+  if(t<36){stand7(cx,c,k>.5?2:0,wh);c.fn(g=>glowC(g,bodyX(cx),fracY(cx,.5),100+k*200,[255,250,220],.2+k*.6))}if(t===36){cx.over.push((c2,d2)=>d2.rectangle([0,0,W,H],[255,255,245,255]));cx.shake=12}
+  if(t>=36){c.fn(g=>{g.globalAlpha=.85;g.drawImage(scorch,LX-scorch.width/2,GY-scorch.height+4);g.globalAlpha=1});if(t<70&&t%2===0)smoke(cx.P,LX+U(-60,60),GY-10,1,[200,200,205],60)}if(t<36&&t%2===0)cx.P.add(bodyX(cx)+U(-50,50),fracY(cx,U(0,1)),U(-.5,.5),U(-4,-2),U(5,9),[230,230,235],{life:24,g:0,kind:'smoke'});if(t===44)text(cx,'*VAPORIZED*',40,GY-200,[255,240,200])}
+/* 451 Smoke Away: they turn to smoke from the feet up and drift away */
+function m_smokeaway(cx,t,c,d){const k=t<8?0:(t-8)/40;rowsD(cx,c,t>8?memo7(cx,'sm',()=>lumMix(cx.L,[90,90,95],.5,.6)):cx.L,fr=>{const u=k*1.3-(1-fr);return u>0?[sin(fr*12+t*.3)*u*30,-u*80,1+u*.6,mx(0,1-u*2)]:[0,0,1,1]},2);
+  if(t>8&&t<60)for(let q=0;q<3;q++)cx.P.add(bodyX(cx)+U(-45,45),fracY(cx,mx(0,1-k*1.3)+U(-.05,.05)),U(-1,1),U(-3,-1),U(8,16),[100,100,108],{life:RI(30,50),g:0,kind:'smoke'})}
+/* 453 Shockwave Tear: rings of force ripple up through them, the third one tears them apart */
+function m_shockwave(cx,t,c,d){const P=[4,16,28];if(t<36){rowsD(cx,c,t>16?redTint(cx,.2):cx.L,fr=>{let s=1,dx=0;for(const p of P){const pos=1-(t-p)/12;if(t<p||pos<-.2)continue;const gss=Math.exp(-ipow((fr-pos)/.06,2));s+=gss*(.35+P.indexOf(p)*.25);dx+=gss*sin(t)*6}return[dx,0,s,1]},2);c.fn(g=>{for(const p of P){const pos=1-(t-p)/12;if(t<p||pos<0)continue;g.strokeStyle=`rgba(255,240,230,${.7})`;g.lineWidth=3;g.beginPath();g.ellipse(bodyX(cx),fracY(cx,pos),90,14,0,0,2*PI);g.stroke()}})}
+  else e_explode(cx,t-36,c,d,null,4,8,16);for(const p of P)if(t===p){cx.shake=6;bloodburst(cx.P,bodyX(cx),GY-10,10,8,6)}if(t===36){cx.shake=14;bloodburst(cx.P,bodyX(cx),fracY(cx,.5),140,16,10)}}
+/* 454 Negative: their colours invert and flicker, then they implode into a point */
+function m_negative(cx,t,c,d){const inv=memo7(cx,'inv',()=>{const s=cv(cx.L.width,cx.L.height),g=g2(s);g.filter='invert(1) hue-rotate(180deg)';g.drawImage(cx.L,0,0);return s});
+  if(t<34){const on=t>6&&(t%6<3||t>24);stand7(cx,c,t>24?2:0,on?inv:cx.L);if(t>24)cx.over.push((c2,d2)=>d2.rectangle([0,0,W,H],[0,0,0,60]))}else{const save=cx.L;cx.L=inv;e_implode(cx,t-34,c,d);cx.L=save}if(t===34){cx.shake=10;text(cx,'*VWUMP*',44,top7(cx)-50,[220,220,255])}}
+/* 455 Sinew Snap: they are pulled apart at the waist, raw sinew stretching until it snaps */
+function m_sinew(cx,t,c,d){const b=bb7(cx),wf=.5,top=partAbove(cx,wf),bot=partBelow(cx,wf),wy=sy0(cx)+b[1]+(b[3]-b[1])*wf,k=t<8?0:mn(1,(t-8)/24),gap=k*150,snap=t>=34,fly=snap?ipow(t-34,1.6)*3:0;
+  put(c,bot,sx0(cx),wy+(snap?0:0));if(t>=40){}c.fn(g=>{const ty=wy-gap-fly;g.save();g.translate(bodyX(cx),ty);g.rotate(snap?(t-34)*.08:0);g.drawImage(top,-cx.lax,-(wy-sy0(cx)));g.restore();
+    if(!snap&&gap>2){const R=Rng(455);for(let i=0;i<9;i++){const x0=bodyX(cx)+R.uniform(-40,40),x1=bodyX(cx)+R.uniform(-30,30),w=R.uniform(2,6)*(1-k*.6);g.strokeStyle=i%3?'rgba(170,20,30,.95)':'rgba(230,200,190,.9)';g.lineWidth=w;g.beginPath();g.moveTo(x0,wy+4);g.quadraticCurveTo((x0+x1)/2+sin(t*.6+i)*8,wy-gap/2,x1,wy-gap-2);g.stroke()}}});
+  if(t>8&&t<34&&t%3===0)cx.P.add(bodyX(cx)+U(-30,30),wy-gap*.5,U(-1,1),U(0,2),U(3,5));if(t===34){bloodburst(cx.P,bodyX(cx),wy-gap*.5,160,14,12);cx.shake=14;text(cx,'*SNAP*',52,wy-gap-120,[255,200,200])}gore_pool(d,LX,t,10,60,3,140)}
+const B10=[[408,'Spaghettify','special',m_spaghetti,1,0],[409,'Accordion','special',m_accordion,1,0],[413,'Mitosis','special',m_mitosis,1,0],[416,'Rot Away','special',m_rot,1,0],
+ [417,'Boil Over','special',m_boilover,1,0],[423,'Head Swell','special',m_headswell,1,0],[424,'Belly Bloat','special',m_bellybloat,1,0],[426,'Floor Pull','special',m_floorpull,1,0],
+ [431,'Static','special',m_static,1,0],
+ [432,'Offset','special',m_offset,1,0],[433,'Blood Rise','special',m_bloodrise,1,1],[434,'Heart Burst','special',m_heartburst,1,0],[435,'Light Burst','special',m_lightburst,1,0],[437,'Freeze-Dry','special',m_freezedry,1,0],[438,'Flesh Cube','special',m_fleshcube,1,0],[439,'Rubber Snap','special',m_rubber,1,0],[446,'Band Fling','special',m_bandfling,1,0],
+ [449,'Vaporize','special',m_vapor,1,0],[451,'Smoke Away','special',m_smokeaway,1,0],
+ [453,'Shockwave Tear','special',m_shockwave,1,0],[454,'Negative','special',m_negative,1,0],[455,'Sinew Snap','special',m_sinew,1,0]];
+for(const[n,nm,mv,fx,stay,props]of B10)reg(n,nm,mv,fx,{stay,props});
+/* ---------- batch 11 (457-506): lightning, fire, ice, guts, bones and ash. The insides come from the game's own painted gore pile, never drawn shapes ---------- */
+let GUTSOL=null,GIBL=null,ICYG=null,GUTG=null;
+/* wet, red grade so the painted pile reads as fresh meat at fighter size */
+const wetG=im=>mapPix(im,(i,x,y,D)=>{const r=D[i],g=D[i+1],b=D[i+2],l=(r+g+b)/3;D[i]=(l+(r-l)*1.5+12)*.93;D[i+1]=(l+(g-l)*1.3-14)*.9;D[i+2]=(l+(b-l)*1.3-8)*.9});
+function GUTS(){if(GUTG)return GUTG;const s=prop('gutpile2',{w:420,raw:1});if(s.width<20)return s;GUTG=s;return GUTG}
+/* the solid middle of the painted gut pile: used as the texture for every opened body */
+function gutSolid(){if(GUTSOL)return GUTSOL;const s=GUTS();if(s.width<20)return s;GUTSOL=crop(s,s.width*.22,s.height*.36,s.width*.78,s.height*.74);return GUTSOL}
+/* small torn pieces of that painting, flung as gore */
+function gibs(){if(GIBL)return GIBL;const s=gutSolid();if(s.width<20)return[];const R=Rng(4571),l=[];
+  for(let i=0;i<22;i++){const z=fl(R.uniform(28,62)),x=fl(R.uniform(0,s.width-z)),y=fl(R.uniform(0,s.height-z)),o=cv(z,z),g=g2(o);g.beginPath();
+    for(let k=0;k<11;k++){const a=k/11*2*PI,r=z*.5*R.uniform(.55,.98),px=z/2+cos(a)*r,py=z/2+sin(a)*r;if(k)g.lineTo(px,py);else g.moveTo(px,py)}
+    g.closePath();g.save();g.clip();g.drawImage(s,-x,-y);g.restore();g.lineWidth=2;g.strokeStyle='rgba(35,4,6,.85)';g.stroke();l.push(o)}const OR=['organ_kidney','organ_liver','organ_gut1','organ_gut2','organ_gutbone'];for(let r=0;r<2;r++)for(const n of OR){const p=prop(n,{h:90,raw:1});if(p.width<4)continue;const h=fl(R.uniform(40,62));l.push(resize(p,p.width*h/p.height,h))}GIBL=l;return l}
+function icyGibs(){if(ICYG)return ICYG;const G=gibs();if(!G.length)return[];ICYG=G.map(im=>lumMix(im,[175,215,255],.75,.55));return ICYG}
+function gibOut(cx,x,y,n,sp=10,up=12,icy=false){const G=icy?icyGibs():gibs();if(!G.length)return;for(let i=0;i<n;i++)cx.P.add(x+U(-14,14),y+U(-14,14),U(-sp,sp),U(-up,-1),0,null,{img:G[RI(0,G.length-1)],vr:U(-25,25)})}
+/* a heap of guts on the floor, growing with k */
+function gutPile(c,x,k,w=200,im=null){const p=im||GUTS();if(p.width<20||k<=0)return;const ww=w*(.55+.45*k),hh=p.height*w/p.width*k;c.fn(g=>g.drawImage(p,x-ww/2,GY-hh+8,ww,hh))}
+/* the whole body as raw flesh: the sprite's own shape and ink, filled with the gore painting */
+function fleshOf(cx,im=cx.L,key='fl'){return memo7(cx,key,()=>{const o=copy(im),g=g2(o),b=bb7(cx),T=gutSolid(),w=b[2]-b[0],h=b[3]-b[1];g.globalCompositeOperation='source-atop';
+  g.drawImage(T,b[0]-8,b[1],w+16,h*.52);g.drawImage(T,b[0]-8,b[1]+h*.48,w+16,h*.52);g.globalCompositeOperation='multiply';g.globalAlpha=.5;g.drawImage(im,0,0);return o})}
+/* charred skin; cracks of embers glow through while it is still hot */
+const vein=(x,y)=>abs(sin(x*.19+sin(y*.11)*2.2)+sin(y*.15+sin(x*.07)*1.8));
+function charOf(cx,k,hot=1,im=cx.L,key=''){const q=fl(clamp(k,0,1)*6),hq=fl(hot*4);return memo7(cx,'ch'+key+q+'_'+hq,()=>{const kk=q/6,hh=hq/4;return mapPix(im,(i,x,y,D)=>{const l=(D[i]+D[i+1]+D[i+2])/3;
+  D[i]=D[i]*(1-kk)+(30+l*.12)*kk;D[i+1]=D[i+1]*(1-kk)+(22+l*.1)*kk;D[i+2]=D[i+2]*(1-kk)+(18+l*.08)*kk;if(hh>0&&kk>.3){const v=vein(x,y);if(v<.16*kk){const e=(1-v/(.16*kk))*hh;D[i]+=(255-D[i])*e;D[i+1]+=(130-D[i+1])*e;D[i+2]+=(30-D[i+2])*e}}})})}
+/* glowing cracks on unburnt skin */
+function veinsOf(cx,k){const q=fl(clamp(k,0,1)*6);return memo7(cx,'vn'+q,()=>{const kk=q/6;return mapPix(cx.L,(i,x,y,D)=>{const v=vein(x,y);if(v<.2*kk){const e=1-v/(.2*kk);D[i]+=(255-D[i])*e;D[i+1]+=(150-D[i+1])*e;D[i+2]+=(50-D[i+2])*e*.5}})})}
+const ashOf=(cx,col=[128,124,120])=>memo7(cx,'ash'+col[0],()=>lumMix(cx.L,col,1,.4));
+function ashHeap(c,cx,k,col=[128,124,120]){if(k<=0)return;const a=memo7(cx,'ah'+col[0],()=>{const b=bb7(cx),cr=crop(ashOf(cx,col),b[0],b[1],b[2],b[3]);return resize(cr,(b[2]-b[0])*1.6,mx(10,(b[3]-b[1])*.12))});
+  c.fn(g=>g.drawImage(a,bodyX(cx)-a.width/2,GY-a.height*k+6,a.width,a.height*k))}
+/* a band of guts painted on a cut edge of any picture (used by the older cut fatalities too) */
+function gutEdge(im,mode,v,side,bw=10,seed=3){const T=gutSolid();if(T.width<20)return im;const g=g2(im),w=im.width,h=im.height,R=Rng(seed),N=18,L=mode==='v'?h:w;g.save();g.beginPath();
+  if(mode==='v'){const s=side==='L'?-1:1;g.moveTo(v,0);for(let i=0;i<=N;i++)g.lineTo(v+s*bw*R.uniform(.45,1),i/N*L);g.lineTo(v,h)}else{const s=side==='T'?-1:1;g.moveTo(0,v);for(let i=0;i<=N;i++)g.lineTo(i/N*L,v+s*bw*R.uniform(.45,1));g.lineTo(w,v)}
+  g.closePath();g.clip();g.globalCompositeOperation='source-atop';if(mode==='v'){g.drawImage(T,v-bw*1.5,0,bw*3,h*.5);g.drawImage(T,v-bw*1.5,h*.5,bw*3,h*.5)}else g.drawImage(T,0,v-bw*1.5,w,bw*3);g.restore();return im}
+/* the same along a slanted cut y = y0 + (x - x0) * ang; dir -1 paints the piece above the line, 1 the piece below */
+function gutDiag(im,y0,x0,ang,dir,bw=11){const T=gutSolid();if(T.width<20)return im;const g=g2(im),w=im.width,R=Rng(17),N=18;g.save();g.beginPath();g.moveTo(0,y0+(0-x0)*ang);g.lineTo(w,y0+(w-x0)*ang);
+  for(let i=N;i>=0;i--){const x=i/N*w;g.lineTo(x,y0+(x-x0)*ang+dir*bw*R.uniform(.45,1))}g.closePath();g.clip();g.globalCompositeOperation='source-atop';g.drawImage(T,0,y0-abs(ang)*w-bw*2,w,abs(ang)*w*2+bw*4);g.restore();return im}
+/* real bones cut from the painted skeleton, for every flying bone */
+let RBONE=null;const RBC=new Map();
+function realBone(sz){if(!RBONE){const s=prop('skeleton',{h:420,raw:1});if(s.width<20)return null;RBONE=[[.18,.5,.4,.71],[.58,.5,.8,.71],[.2,.71,.42,.92],[.58,.71,.78,.92],[.05,.19,.22,.38],[.8,.19,.97,.38],[.02,.37,.2,.52],[.82,.37,1,.52]].map(([a,b,c,e])=>{const p=crop(s,s.width*a,s.height*b,s.width*c,s.height*e);return layIm(p.width&&p.height?crop(p,...(bbox(p)||[0,0,p.width,p.height])):p,1)})}
+  const k=(sz|0)%8+'|'+(sz|0);let im=RBC.get(k);if(im)return im;const src=RBONE[(sz|0)%8],L=sz*1.7;im=resize(src,L,src.height*L/src.width);RBC.set(k,im);return im}
+/* the painted bloody skeleton, sized and placed like the body */
+function skelR(cx){const bb=bbox(cx.L)||[0,0,cx.L.width,cx.L.height],h=bb[3]-bb[1],sk=prop('skeleton',{h:fl(h),raw:1});return[sk,LX-cx.lax+(bb[0]+bb[2])/2-sk.width/2,GY-cx.lay+bb[1]]}
+const ivorySkel=cx=>memo7(cx,'isk',()=>{const[sk]=skelR(cx);return lumMix(sk,[232,222,200],.4,.75)});
+const charSkel=cx=>memo7(cx,'csk',()=>{const[sk]=skelR(cx);return lumMix(sk,[62,50,42],.7,.55)});
+const bloodSkel=cx=>memo7(cx,'bsk',()=>{const[sk]=skelR(cx);return tint(sk,[120,6,10],.12)});
+/* fire is drawn additively so it glows over the body instead of hiding it like a wall */
+function fireL(c,x,y0,h,w,t,n=40,fv=1,col=null,seed=0){if(fv<=0)return;flames(c,x,y0,h,w,t,n,fv,col,seed)}
+const withL=(cx,im,f)=>{const s=cx.L;cx.L=im;f();cx.L=s};
+const ember=(cx,x,y,n=1)=>{for(let q=0;q<n;q++)cx.P.add(x+U(-6,6),y+U(-6,6),U(-1.2,1.2),U(-3.5,-1),U(1.5,2.6),[255,U(110,180),40],{life:RI(14,32),kind:'spark',g:-.03})};
+const ashFlakes=(cx,n,col=[95,92,90])=>{for(let q=0;q<n;q++)cx.P.add(bodyX(cx)+U(-50,50),fracY(cx,U(0,1)),U(-1.5,1.5),U(-2,.5),U(1.5,3.5),col,{life:RI(30,60),kind:'dust',g:.07})};
+const flashS=(cx,col,a)=>cx.over.push((c2,d2)=>d2.rectangle([0,0,W,H],[...col,a]));
+/* any picture standing at (x,y) toppling around a point on the floor: dir 1 falls away from the winner */
+function topple(c,im,x,y,px,ang,dir=1){c.fn(g=>{g.save();g.beginPath();g.rect(-3000,-3000,8000,GY+6+3000);g.clip();g.translate(px,GY);g.rotate(dir*ang);g.drawImage(im,x-px,y-GY);g.restore()})}
+const tang=(u,sp=.0045)=>mn(PI/2*.97,u>0?u*u*sp:0);
+const pivot=(cx,dir)=>{const b=bb7(cx);return bodyX(cx)+dir*(b[2]-b[0])*.32};
+/* any picture crumbling to dust from the top down */
+function crumble(cx,c,im,x,y,t,dur=40,col=[90,86,82],key='cr'){const w=im.width,h=im.height,th=t/dur;if(th>=1.02)return;
+  const N=memo7(cx,key+'n',()=>{const r=noise(w,h,5);for(let yy=0;yy<h;yy++)for(let xx=0;xx<w;xx++)r[yy*w+xx]=r[yy*w+xx]*.3+(yy/h)*.7;return r});
+  put(c,mapPix(im,(i,xx,yy,D)=>{if(N[yy*w+xx]<th)D[i+3]=0}),x,y);const bb=bbox(im)||[0,0,w,h],ey=y+h*mn(1,th);
+  if(th<1&&ey>y+bb[1])for(let q=0;q<5;q++)cx.P.add(x+(bb[0]+bb[2])/2+U(-(bb[2]-bb[0])*.4,(bb[2]-bb[0])*.4),ey+U(-6,6),U(-1.5,1.5),U(-1.5,.5),U(2,4),col,{life:RI(30,50),kind:'dust',g:.12})}
+/* tear the sprite along a ragged line; both parts keep the sprite's size and get a band of guts on the torn edge */
+function tearTB(cx,f,key='w',im=cx.L,tex=null,sl=0){return memo7(cx,'tt'+key,()=>{const b=bb7(cx),yc=b[1]+(b[3]-b[1])*f,xm=(b[0]+b[2])/2,R=Rng(fl(f*1000)+7),N=16,pts=[];for(let i=0;i<=N;i++)pts.push([i/N*im.width,yc+(i/N*im.width-xm)*sl+R.uniform(-9,9)]);
+  const T=tex||gutSolid(),bw=mx(10,(b[3]-b[1])*.06);
+  const mk=up=>{const o=cv(im.width,im.height),g=g2(o),e=up?-2:im.height+2;g.save();g.beginPath();g.moveTo(-2,e);for(const p of pts)g.lineTo(p[0],p[1]);g.lineTo(im.width+2,e);g.closePath();g.clip();g.drawImage(im,0,0);g.restore();
+    g.save();g.globalCompositeOperation='source-atop';g.beginPath();g.moveTo(pts[0][0],pts[0][1]);for(const p of pts)g.lineTo(p[0],p[1]);for(let i=N;i>=0;i--)g.lineTo(pts[i][0],pts[i][1]+(up?-1:1)*bw*(.6+.4*sin(i*1.7)));g.closePath();g.clip();
+    const ex=abs(sl)*im.width*.5;g.drawImage(T,b[0]-10,yc-bw*1.4-ex,b[2]-b[0]+20,bw*2.8+ex*2);g.restore();g.save();g.globalCompositeOperation='source-atop';g.strokeStyle='rgba(70,0,6,.9)';g.lineWidth=3;g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();g.restore();return o};
+  return[mk(true),mk(false),yc]})}
+function tearLR(cx,key='v',im=cx.L,tex=null){return memo7(cx,'tl'+key,()=>{const b=bb7(cx),xc=(b[0]+b[2])/2,R=Rng(733),N=18,pts=[];for(let i=0;i<=N;i++)pts.push([xc+R.uniform(-7,7),i/N*im.height]);
+  const T=tex||gutSolid(),bw=mx(9,(b[2]-b[0])*.1);
+  const mk=lf=>{const o=cv(im.width,im.height),g=g2(o),e=lf?-2:im.width+2;g.save();g.beginPath();g.moveTo(e,-2);for(const p of pts)g.lineTo(p[0],p[1]);g.lineTo(e,im.height+2);g.closePath();g.clip();g.drawImage(im,0,0);g.restore();
+    g.save();g.globalCompositeOperation='source-atop';g.beginPath();g.moveTo(pts[0][0],pts[0][1]);for(const p of pts)g.lineTo(p[0],p[1]);for(let i=N;i>=0;i--)g.lineTo(pts[i][0]+(lf?-1:1)*bw*(.6+.4*sin(i*1.3)),pts[i][1]);g.closePath();g.clip();
+    g.drawImage(T,xc-bw*1.4,b[1],bw*2.8,(b[3]-b[1])*.5);g.drawImage(T,xc-bw*1.4,b[1]+(b[3]-b[1])*.5,bw*2.8,(b[3]-b[1])*.5);g.restore();
+    g.save();g.globalCompositeOperation='source-atop';g.strokeStyle='rgba(70,0,6,.9)';g.lineWidth=3;g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();g.restore();return o};
+  return[mk(true),mk(false),xc]})}
+/* ragged holes torn in the body, showing guts (and whatever inner() paints) through them */
+function holePts(cx,h,k){const b=bb7(cx),R=Rng(h[4]||11),x=sx0(cx)+b[0]+(b[2]-b[0])*h[0],y=sy0(cx)+b[1]+(b[3]-b[1])*h[1],o=[];for(let i=0;i<14;i++){const a=i/14*2*PI,r=R.uniform(.7,1.15)*k;o.push([x+cos(a)*h[2]*r,y+sin(a)*h[3]*r])}return o}
+function holed(cx,c,holes,k,im=cx.L,inner=null,key='h'){const q=fl(clamp(k,0,1)*10),kk=q/10;if(kk<=0){put(c,im,sx0(cx),sy0(cx));return}const P=holes.map(h=>holePts(cx,h,kk)),T=gutSolid(),X=sx0(cx),Y=sy0(cx);
+  c.fn(g=>{for(let j=0;j<P.length;j++){const p=P[j],h=holes[j];g.save();g.beginPath();p.forEach((v,i)=>i?g.lineTo(v[0],v[1]):g.moveTo(v[0],v[1]));g.closePath();g.clip();g.fillStyle='#3a0306';g.fillRect(p[0][0]-h[2]*3,p[0][1]-h[3]*3,h[2]*6,h[3]*6);
+    const cx_=(p[0][0]+p[7][0])/2,cy_=(p[3][1]+p[10][1])/2;g.drawImage(T,cx_-h[2]*1.3,cy_-h[3]*1.3,h[2]*2.6,h[3]*2.6);if(inner)inner(g,j);const gr=g.createRadialGradient(cx_,cy_,h[2]*.3,cx_,cy_,h[2]*1.2);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(30,0,0,.7)');g.fillStyle=gr;g.fillRect(cx_-h[2]*2,cy_-h[3]*2,h[2]*4,h[3]*4);g.restore()}});
+  const cut=memo7(cx,key+q+(im===cx.L?'':im.width+'x'),()=>{const o=copy(im),g=g2(o);for(const p of P){g.globalCompositeOperation='destination-out';g.beginPath();p.forEach((v,i)=>i?g.lineTo(v[0]-X,v[1]-Y):g.moveTo(v[0]-X,v[1]-Y));g.closePath();g.fill();
+    g.globalCompositeOperation='source-atop';g.strokeStyle='rgba(90,0,8,.95)';g.lineWidth=5;g.stroke()}return o});put(c,cut,X,Y)}
+/* a rope of intestine: torn gore pieces strung along a curve */
+function gutRope(c,x0,y0,x1,y1,sag,ph=0){const G=gibs();if(!G.length)return;const L=Math.hypot(x1-x0,y1-y0),n=mx(2,fl(L/11)),pts=[];for(let i=0;i<=n;i++){const u=i/n;pts.push([x0+(x1-x0)*u+sin(u*9+ph)*4,y0+(y1-y0)*u+sag*4*u*(1-u),G[i%G.length]])}
+  c.fn(g=>{for(let i=0;i<pts.length;i++){const[x,y,im]=pts[i];g.save();g.translate(x,y);g.rotate(i*1.3);g.drawImage(im,-9,-9,18,18);g.restore()}})}
+function layIm(im,dir){const o=cv(im.height,im.width),g=g2(o);g.translate(o.width/2,o.height/2);g.rotate(dir*PI/2);g.drawImage(im,-im.width/2,-im.height/2);return o}
+const arcs=(cx,d,t,col=[190,215,255],n=3)=>{for(let k=0;k<n;k++){const r=Rng(t*7+k);lightning(d,bodyX(cx)+r.uniform(-45,45),fracY(cx,r.uniform(0,.9)),bodyX(cx)+r.uniform(-45,45),fracY(cx,r.uniform(.1,1)),col,2,t*3+k,0)}};
+
+/* 457 Skeleton Strike: a bolt from the sky; they flicker between flesh and bone, then stand as a smoking charred skeleton that falls apart */
+function m_skelstrike(cx,t,c,d){const[sk,sx,sy]=skelR(cx);
+  if(t<4)stand7(cx,c);else if(t<30){if((t>>1)%2){put(c,memo7(cx,'xsk',()=>lumMix(sk,[205,230,255],.55,.7)),sx,sy);c.fn(g=>glowC(g,bodyX(cx),fracY(cx,.45),220,[150,200,255],.45))}else stand7(cx,c,4,memo7(cx,'wfl',()=>lumMix(cx.L,[235,245,255],.7,.8)));
+    if(t<26&&t%3!==2)lightning(d,LX+(t%5-2)*26,-10,bodyX(cx),top7(cx)+20,[205,225,255],7,t);arcs(cx,d,t)}
+  else if(t<64){put(c,charSkel(cx),sx,sy);if(t%2===0)smoke(cx.P,bodyX(cx)+U(-30,30),fracY(cx,U(.1,.8)),1,[60,58,58],20);if(t<46&&t%2===0)ember(cx,bodyX(cx)+U(-30,30),fracY(cx,U(.1,.9)))}else collapse_bones(cx,t-64,c,d,LX);
+  if(t===4){cx.shake=16;flashS(cx,[230,240,255],210);text(cx,'*KRA-KOOM*',50,top7(cx)-60,[220,235,255])}if(t===30){ashFlakes(cx,90,[45,42,40]);bloodburst(cx.P,bodyX(cx),fracY(cx,.5),40,8,6,[40,10,10])}
+  if(t>4)d.ellipse([LX-100,GY-6,LX+100,GY+12],[22,18,16,200])}
+/* 458 Chain Lightning: a stream of lightning from the winner chars them black, and they blow away as ash */
+function m_chainash(cx,t,c,d){const k=mn(1,t/34);if(t<38){stand7(cx,c,t<34?3:0,charOf(cx,k));if(t<34&&t%3!==2){lightning(d,cx.wx+60,GY-190,bodyX(cx),fracY(cx,.35),[190,215,255],5,t);lightning(d,bodyX(cx),fracY(cx,.35),bodyX(cx)+60*sin(t),GY,[190,215,255],2,t+50,0)}
+    if(t%2===0)smoke(cx.P,bodyX(cx),fracY(cx,.2),1,[70,68,66],30);if(t>20&&t%2===0)ember(cx,bodyX(cx)+U(-30,30),fracY(cx,U(0,1)))}
+  else withL(cx,charOf(cx,1,0),()=>e_dust(cx,(t-38)*1.4+6,c,d,[95,90,86]));ashHeap(c,cx,clamp((t-40)/30,0,1));if(t===38){cx.shake=8;text(cx,'*FWSSSH*',40,top7(cx)-50,[200,200,200])}}
+/* 459 Thunder Split: one huge bolt splits them down the middle; the burning halves fall apart */
+function m_thundersplit(cx,t,c,d){const[l,r]=tearLR(cx,'ts',charOf(cx,.35,1)),X=sx0(cx),Y=sy0(cx);
+  if(t<8){stand7(cx,c);if(t>3)lightning(d,bodyX(cx),-10,bodyX(cx),GY,[230,240,255],9,t)}else{const u=t-8;topple(c,l,X-mn(20,u*2),Y,pivot(cx,-1),tang(u-4,.006),-1);topple(c,r,X+mn(20,u*2),Y,pivot(cx,1),tang(u-4,.006),1);
+    if(u<50){fireL(c,bodyX(cx)-30-mn(130,u*8),GY,60,50,t,10,1);fireL(c,bodyX(cx)+30+mn(130,u*8),GY,60,50,t,10,1)}if(u<30&&u%2===0)bloodburst(cx.P,bodyX(cx),fracY(cx,U(.2,.8)),10,6,8)}
+  if(t===8){cx.shake=18;flashS(cx,[240,245,255],230);gibOut(cx,bodyX(cx),fracY(cx,.45),10,6,10);text(cx,'*KRAKK*',54,top7(cx)-60,[230,240,255])}gore_pool(d,LX,t,12,40,3,140)}
+/* 460 Overcharge: electricity builds in them until they burst into charred meat */
+function m_overcharge(cx,t,c,d){const k=mn(1,t/36);if(t<38){const on=t%3<2;stand7(cx,c,1+k*5,on?memo7(cx,'oc'+fl(k*5),()=>lumMix(cx.L,[180,215,255],k*.55,.8)):charOf(cx,k*.6,1));arcs(cx,d,t,[190,220,255],2+fl(k*5));c.fn(g=>glowC(g,bodyX(cx),fracY(cx,.45),80+k*140,[150,200,255],.2+k*.4));if(t%6===0)cx.shake=3}
+  else withL(cx,charOf(cx,.8,1),()=>e_explode(cx,t-38,c,d,null,9,11,17));if(t===38){gibOut(cx,bodyX(cx),fracY(cx,.45),26,14,16);ember(cx,bodyX(cx),fracY(cx,.5),40);cx.shake=16;flashS(cx,[220,235,255],200);text(cx,'*BZZZT-POP*',46,top7(cx)-60,[210,230,255])}
+  if(t>38&&t<90&&t%3===0)smoke(cx.P,LX+U(-120,120),GY-10,1,[60,58,58],20);gore_pool(d,LX,t,38,60,4,150)}
+/* 461 Tesla Cage: arcs leap from the floor into them; they cook, smoking, and fall stiff */
+function m_tesla(cx,t,c,d){const k=mn(1,t/40),im=charOf(cx,k*.85,.6);if(t<42){stand7(cx,c,t<40?4:0,im);if(t%3!==2){lightning(d,LX-170,GY,bodyX(cx),fracY(cx,.3+.2*sin(t)),[180,210,255],4,t);lightning(d,LX+170,GY,bodyX(cx),fracY(cx,.5+.2*cos(t)),[180,210,255],4,t+99)}if(t%2===0)smoke(cx.P,bodyX(cx),fracY(cx,U(0,.6)),1,[80,78,78],30)}
+  else{topple(c,im,sx0(cx),sy0(cx),pivot(cx,1),tang(t-42),1);if(t%3===0&&t<110)smoke(cx.P,LX+U(0,180),GY-20,1,[70,68,66],20);if(t===61){cx.shake=10;ashFlakes(cx,30)}}if(t===6)text(cx,'*ZZZRRRT*',42,top7(cx)-50,[200,225,255])}
+/* 462 Arc Burst: a surge blows the upper body apart into burnt meat, leaving the smoking legs standing */
+function m_arcburst(cx,t,c,d){const[top,bot]=tearTB(cx,.58,'ab',charOf(cx,.5,1));if(t<24){stand7(cx,c,4,memo7(cx,'ab0',()=>lumMix(cx.L,[200,225,255],.35,.8)));arcs(cx,d,t,[200,225,255],4)}
+  else{put(c,bot,sx0(cx),sy0(cx));if(t<70&&t%2===0)smoke(cx.P,bodyX(cx),fracY(cx,.58),1,[60,58,58],16);if(t<60&&t%2===0)bloodburst(cx.P,bodyX(cx),fracY(cx,.58),5,4,10)}
+  if(t===24){chunks(cx.P,top,sx0(cx),sy0(cx),8,8,16,18,null,bodyX(cx),fracY(cx,.4));chunks(cx.P,fleshOf(cx),sx0(cx),sy0(cx),5,5,12,16,null,bodyX(cx),fracY(cx,.4));gibOut(cx,bodyX(cx),fracY(cx,.35),24,15,18);bloodburst(cx.P,bodyX(cx),fracY(cx,.35),160,18,16);cx.shake=18;flashS(cx,[220,235,255],200);text(cx,'*BLAMM*',54,top7(cx)-60,[220,235,255])}
+  gore_pool(d,LX,t,26,50,3,140)}
+/* 463 Bolt Rain: bolt after bolt strikes, each one blasting more of them away to ash */
+function m_boltrain(cx,t,c,d){const S=[6,14,22,30,38],n=S.filter(x=>t>=x).length,cut=n*.2,im=charOf(cx,n*.2,1);
+  if(n<5)rowsD(cx,c,im,fr=>fr<cut?null:[0,0,1,1],2);else ashHeap(c,cx,mn(1,(t-38)/16));
+  S.forEach((s,i)=>{if(t>=s&&t<s+4)lightning(d,bodyX(cx)+(i%2?30:-30),-10,bodyX(cx),fracY(cx,i*.2+.05),[215,230,255],7,s);if(t===s){cx.shake=10;flashS(cx,[230,240,255],150);for(let q=0;q<40;q++)cx.P.add(bodyX(cx)+U(-45,45),fracY(cx,i*.2+U(0,.2)),U(-4,4),U(-6,0),U(1.5,3.5),[70,66,62],{life:RI(30,60),kind:'dust',g:.1});ember(cx,bodyX(cx),fracY(cx,i*.2+.1),12);bloodburst(cx.P,bodyX(cx),fracY(cx,i*.2+.1),12,8,8,[60,10,10])}});
+  if(t>40&&t<90&&t%3===0)smoke(cx.P,LX+U(-60,60),GY-10,1,[70,68,66],30);if(t===38)text(cx,'*KRAK KRAK KRAK*',38,GY-260,[220,235,255])}
+/* 464 Ball Lightning: a ball of lightning bores straight through their chest and out the back */
+function m_ballthrough(cx,t,c,d){const hy=fracY(cx,.36),bx=t<14?cx.wx+60+(bodyX(cx)-cx.wx-60)*t/14:bodyX(cx)+(t-14)*30,H=[[.5,.34,26,24,7]];
+  if(t<14)stand7(cx,c);else if(t<38){holed(cx,c,H,mn(1,(t-14)/4),charOf(cx,.15,1),null,'bh');if(t%2===0)smoke(cx.P,bodyX(cx),hy,1,[80,78,78],10)}else{const u=t-38;topple(c,memo7(cx,'bhc',()=>{const o=copy(charOf(cx,.15,1)),g=g2(o),p=holePts(cx,H[0],1);g.globalCompositeOperation='destination-out';g.beginPath();p.forEach((v,i)=>i?g.lineTo(v[0]-sx0(cx),v[1]-sy0(cx)):g.moveTo(v[0]-sx0(cx),v[1]-sy0(cx)));g.fill();g.globalCompositeOperation='source-atop';g.strokeStyle='rgba(90,0,8,.95)';g.lineWidth=5;g.stroke();return o}),sx0(cx),sy0(cx),pivot(cx,1),tang(u),1)}
+  if(t<40)c.fn(g=>{glowC(g,bx,hy,70,[160,210,255],.8);glowC(g,bx,hy,22,[240,250,255],1)});if(t<40&&t%2===0)lightning(d,bx,hy,bx+U(-50,50),hy+U(-50,50),[190,220,255],2,t,0);
+  if(t===14){cx.shake=14;bloodburst(cx.P,bodyX(cx)+20,hy,120,16,6);for(const q of cx.P.p)if(q.vx<0)q.vx=-q.vx;gibOut(cx,bodyX(cx)+30,hy,14,12,8);text(cx,'*THOOM*',46,top7(cx)-60,[210,230,255])}gore_pool(d,LX+40,t,14,40,3,130)}
+/* 465 Immolation: fire climbs them from the feet, burns the flesh away, and the burning skeleton falls in a heap */
+function m_immolate(cx,t,c,d){const k=mn(1,t/40),[,sx,sy]=skelR(cx),h=hgt7(cx);if(t<44)stand7(cx,c,t>10?2:0,charOf(cx,k,1));else if(t<70){put(c,charSkel(cx),sx,sy);if(t<52)put(c,memo7(cx,'imf'+(t-44>>1),()=>fade(charOf(cx,1,1),1-(t-44)/8)),sx0(cx),sy0(cx))}else collapse_bones(cx,t-70,c,d,LX);
+  const fh=t<44?h*mn(1.1,t/30):t<70?h:mx(40,h-(t-70)*8);if(t<110)fireL(c,bodyX(cx),GY,fh,70,t,22,t<90?1:mx(0,(110-t)/20));if(t%3===0)smoke(cx.P,bodyX(cx),mn(GY-fh,top7(cx))-30,1,[95,92,90],30);if(t%2===0)ember(cx,bodyX(cx)+U(-40,40),GY-U(0,fh));
+  if(t===10)text(cx,'*WHOOOSH*',42,top7(cx)-50,[255,190,100]);if(t===70)cx.shake=6;d.ellipse([LX-90,GY-6,LX+90,GY+12],[24,18,14,mn(200,t*6)])}
+/* 466 Inferno Pillar: a roaring column of fire swallows them; when it dies, a charred skeleton crumbles to ash */
+function m_pillar(cx,t,c,d){const[,sx,sy]=skelR(cx),k=t<50?1:mx(0,1-(t-50)/14);if(t<20)stand7(cx,c,2,charOf(cx,t/20,1));else if(t<70)put(c,charSkel(cx),sx,sy);else crumble(cx,c,charSkel(cx),sx,sy,t-70,36,[70,66,62],'pc');
+  if(t<64){fireL(c,bodyX(cx),GY,620*mn(1,t/8),140,t,60,k);c.fn(g=>glowC(g,bodyX(cx),GY-200,300,[255,140,40],.35*k))}if(t>50&&t%3===0)smoke(cx.P,bodyX(cx),top7(cx)-20,1,[95,92,90],40);if(t===2){cx.shake=12;text(cx,'*FWOOOOM*',50,GY-430,[255,180,80])}ashHeap(c,cx,clamp((t-80)/20,0,1))}
+/* 467 Combust: smoke pours out of them, embers glow through cracks, then they burst into flame from the inside */
+function m_combust(cx,t,c,d){const k=mn(1,t/30);if(t<34){stand7(cx,c,t>20?3:0,veinsOf(cx,k));if(t%2===0)smoke(cx.P,bodyX(cx),fracY(cx,U(.1,.7)),1,[90,88,88],30);c.fn(g=>glowC(g,bodyX(cx),fracY(cx,.45),60+k*80,[255,140,40],.15+k*.3))}
+  else if(t<46){stand7(cx,c,4,charOf(cx,(t-34)/12,1));fireL(c,bodyX(cx),GY,hgt7(cx)*1.1,80,t,50,1)}else withL(cx,charOf(cx,1,1),()=>e_explode(cx,t-46,c,d,null,9,11,15));
+  if(t===46){gibOut(cx,bodyX(cx),fracY(cx,.45),18,13,15);ember(cx,bodyX(cx),fracY(cx,.5),60);cx.shake=16;flashS(cx,[255,200,120],180);text(cx,'*KA-FWOOM*',50,top7(cx)-60,[255,190,90])}if(t>46&&t<100)fireL(c,LX,GY,60,220,t,24,mx(0,1-(t-46)/54));gore_pool(d,LX,t,46,50,3,120)}
+
+/* 469 Melt to Bone: the heat melts their flesh so it slides off the skeleton into a puddle; then the bones go */
+function m_meltbone(cx,t,c,d){const[,sx,sy]=skelR(cx),k=clamp((t-12)/40,0,1),fl_=memo7(cx,'mbf',()=>{const o=copy(cx.L),g=g2(o);g.globalCompositeOperation='source-atop';g.globalAlpha=.55;g.drawImage(fleshOf(cx),0,0);return o});
+  if(t<70)put(c,bloodSkel(cx),sx,sy);else collapse_bones(cx,t-70,c,d,LX);
+  if(t<12)stand7(cx,c,0,memo7(cx,'mb0',()=>tint(cx.L,[255,90,40],.25)));else if(k<1)rowsD(cx,c,fl_,fr=>{const u=k*1.6-(1-fr)*.6;return u>0?[sin(fr*20+t*.3)*u*6,u*hgt7(cx)*(1-fr*.5)*.9,1+u*.5,mx(0,1-u*.6)]:[0,0,1,1]},2,0,0,GY);
+  gutPile(c,LX,k,190);c.fn(g=>glowC(g,bodyX(cx),fracY(cx,.5),180,[255,120,40],.25*(1-k*.6)));if(t===14)text(cx,'*SSSSSLLLRRP*',40,top7(cx)-50,[255,180,120]);gore_pool(d,LX,t,14,60,3,150)}
+
+/* 471 Blue Flame: blue fire burns so hot they turn white and fall to pale ash */
+function m_blueflame(cx,t,c,d){const k=mn(1,t/36),BL=[90,150,255];if(t<40)stand7(cx,c,2,memo7(cx,'bf'+fl(k*6),()=>lumMix(cx.L,[235,240,255],k*.9,.6)));else withL(cx,memo7(cx,'bf6',()=>lumMix(cx.L,[235,240,255],.9,.6)),()=>e_dust(cx,(t-40)*1.3+6,c,d,[210,212,218]));
+  if(t<60)fireL(c,bodyX(cx),GY,hgt7(cx)*1.15,80,t,28,t<44?1:mx(0,(60-t)/16),BL);c.fn(g=>glowC(g,bodyX(cx),fracY(cx,.5),200,[120,170,255],.3*(t<44?1:mx(0,(60-t)/16))));ashHeap(c,cx,clamp((t-44)/20,0,1),[205,205,210]);if(t===6)text(cx,'*FWOOSH*',42,top7(cx)-50,[150,190,255])}
+
+
+/* 474 Frozen Guts: frozen solid and shattered, frozen guts and a frozen heart skidding across the floor */
+function m_frozenguts(cx,t,c,d){e_freeze(cx,t,c,d);if(t===32){gibOut(cx,bodyX(cx),fracY(cx,.45),22,12,12,true);const ht=memo7(cx,'fh',()=>lumMix(prop('heart',{h:64}),[170,210,255],.55,.6));cx.P.add(bodyX(cx),fracY(cx,.35),-6,-10,0,null,{img:ht,vr:12});cx.shake=14;text(cx,'*KSSSHH*',48,top7(cx)-60,[220,240,255])}
+  if(t>32)d.ellipse([LX-140,GY-5,LX+140,GY+12],[190,225,255,mn(170,(t-32)*12)])}
+/* 475 Frost Fall: frost creeps up them from the feet; frozen stiff they tip over and smash on the floor */
+function m_frostfall(cx,t,c,d){const ice=memo7(cx,'ffi',()=>iceOf(cx.L,[150,210,255])),line=GY-hgt7(cx)*mn(1.05,t/26),dir=-1,pv=pivot(cx,dir);
+  if(t<30){stand7(cx,c);c.fn(g=>{g.save();g.beginPath();g.rect(-3000,line,8000,3000);g.clip();g.drawImage(ice,sx0(cx),sy0(cx));g.restore()});if(t%2===0)sparkleBody(cx,[230,245,255],2)}
+  else if(t<48)topple(c,ice,sx0(cx),sy0(cx),pv,tang(t-30,.006),dir);
+  if(t===47){const ly=layIm(ice,dir),b=bb7(cx);chunks(cx.P,ly,pv-b[3],GY-(ice.width-b[0]),12,6,9,14,null,pv-hgt7(cx)*.5,GY-30);gibOut(cx,pv-hgt7(cx)*.5,GY-30,10,8,10,true);for(let q=0;q<60;q++)cx.P.add(pv-U(0,hgt7(cx)),GY-U(0,30),U(-6,6),U(-8,-1),U(1.5,3),[235,248,255],{life:40,kind:'spark'});cx.shake=16;flashS(cx,[220,240,255],150);text(cx,'*SHATTER*',50,GY-240,[220,240,255])}
+  if(t>47)d.ellipse([pv-hgt7(cx)-40,GY-5,pv+40,GY+12],[190,225,255,mn(170,(t-47)*14)])}
+/* 476 Ice Spikes: spears of ice burst from the floor straight through them; the blood freezes on the ice */
+function m_icespikes(cx,t,c,d){const S=[[-34,.95,4],[10,1.2,7],[44,.85,10],[-8,.7,13]],ic=memo7(cx,'isp',()=>flipTB(prop('icicle',{h:300,raw:1}))),fr=memo7(cx,'ifz',()=>lumMix(cx.L,[160,200,240],.45,.6)),k=clamp((t-16)/30,0,1);
+  stand7(cx,c,0,t<16?cx.L:fr,0,-mn(30,mx(0,t-8)*4));const L=[];for(const[dx,s,t0]of S){const u=mn(1,mx(0,t-t0)/4);if(u>0)L.push([bodyX(cx)+dx,s,u])}
+  c.fn(g=>{for(const[x,s,u]of L){const h=ic.height*s*.85*u,w=ic.width*s*.42;g.drawImage(ic,x-w/2,GY-h+6,w,h)}});
+  for(const[dx,s,t0]of S)if(t===t0){bloodburst(cx.P,bodyX(cx)+dx,fracY(cx,.4),40,9,12);cx.shake=8}if(t===4)text(cx,'*SHUNK*',46,top7(cx)-80,[220,240,255]);if(t>8&&t<40&&t%3===0)bloodburst(cx.P,bodyX(cx)+U(-30,30),fracY(cx,U(.3,.6)),4,3,2,[130,30,50]);
+  if(t>16&&t%4===0)sparkleBody(cx,[230,245,255],2);gore_pool(d,LX,t,6,40,2,90);if(t>20)d.ellipse([LX-130,GY-5,LX+130,GY+12],[200,230,255,mn(120,(t-20)*6)])}
+
+/* 478 Cryo Crack: frozen solid, they crack down the middle and the halves fall open on frozen guts */
+function m_cryocrack(cx,t,c,d){const ice=memo7(cx,'cci',()=>iceOf(cx.L,[150,210,255])),tex=memo7(cx,'cct',()=>lumMix(gutSolid(),[170,210,250],.45,.6)),[l,r]=tearLR(cx,'cc',ice,tex),X=sx0(cx),Y=sy0(cx);
+  if(t<22){stand7(cx,c);c.fn(g=>{g.save();g.beginPath();g.rect(-3000,GY-hgt7(cx)*mn(1.05,t/16),8000,3000);g.clip();g.drawImage(ice,X,Y);g.restore()})}else if(t<30){put(c,ice,X,Y);c.fn(g=>{g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=3;g.beginPath();g.moveTo(bodyX(cx),top7(cx));g.lineTo(bodyX(cx),top7(cx)+hgt7(cx)*mn(1,(t-22)/6));g.stroke()})}
+  else{const u=t-30;topple(c,l,X-mn(14,u),Y,pivot(cx,-1),tang(u,.005),-1);topple(c,r,X+mn(14,u),Y,pivot(cx,1),tang(u,.005),1);if(u===19){cx.shake=12;for(const s of[-1,1])gibOut(cx,bodyX(cx)+s*hgt7(cx)*.5,GY-20,6,6,8,true)}}
+  if(t===30){cx.shake=10;text(cx,'*KRAKK*',48,top7(cx)-60,[220,240,255])}if(t%3===0&&t<60)sparkleBody(cx,[235,248,255],2);if(t>20)d.ellipse([LX-200,GY-5,LX+200,GY+12],[190,225,255,mn(150,(t-20)*8)])}
+/* 479 Frostbite: frozen, they break off piece by piece from the top, each piece smashing on the floor */
+function m_frostbit2(cx,t,c,d){const ice=memo7(cx,'fbi',()=>iceOf(cx.L,[150,210,255])),N=5,b=bb7(cx),parts=memo7(cx,'fbp',()=>{const o=[];for(let i=0;i<N;i++){const y0=fl(b[1]+(b[3]-b[1])*i/N),y1=fl(b[1]+(b[3]-b[1])*(i+1)/N);o.push([crop(ice,0,y0,ice.width,y1),y0])}return o});
+  if(t<20){stand7(cx,c);c.fn(g=>{g.save();g.beginPath();g.rect(-3000,GY-hgt7(cx)*mn(1.05,t/16),8000,3000);g.clip();g.drawImage(ice,sx0(cx),sy0(cx));g.restore()});return}
+  for(let i=0;i<N;i++){const[pc,y0]=parts[i],t0=20+i*8,u=t-t0,dir=i%2?1:-1,Y=sy0(cx)+y0;if(u<0){put(c,pc,sx0(cx),Y);continue}const fallH=GY-(Y+pc.height),tl=Math.sqrt(2*fallH/1.2),land=u>=tl;
+    if(!land){const dy=.6*u*u;c.fn(g=>{g.save();g.translate(bodyX(cx)+dir*u*3,Y+pc.height/2+dy);g.rotate(dir*u*.06);g.drawImage(pc,-cx.lax,-pc.height/2);g.restore()})}
+    if(land&&u-1<tl){chunks(cx.P,pc,sx0(cx)+dir*u*3,GY-pc.height,8,3,8,10,null,bodyX(cx)+dir*u*3,GY);gibOut(cx,bodyX(cx)+dir*u*3,GY-10,3,6,8,true);bloodburst(cx.P,bodyX(cx)+dir*u*3,GY-10,10,5,6,[130,30,50]);cx.shake=7}}
+  if(t===28)text(cx,'*CRACK*',44,top7(cx)-50,[220,240,255]);d.ellipse([LX-140,GY-5,LX+140,GY+12],[190,225,255,mn(150,(t-20)*8)])}
+/* 482 Torn in Half: ripped apart at the waist; the guts string out between the halves, snap, and spill */
+function m_torn(cx,t,c,d){const[top,bot,yc]=tearTB(cx,.5,'tn'),X=sx0(cx),Y=sy0(cx),k=t<6?0:mn(1,(t-6)/22),snap=t>=30,u=t-30,wy=Y+yc;
+  const tx=snap?-u*7:-k*30,ty=snap?-k*120-u*8+.5*1.1*u*u:-k*120,ang=snap?-u*.07:-k*.15;
+  if(t<46)put(c,bot,X,Y);else topple(c,bot,X,Y,pivot(cx,1),tang(t-46),1);
+  const hit=snap&&wy+ty>GY-40;if(!hit||!cx.st.tnL){if(hit){cx.st.tnL=[tx,ty,ang];cx.shake=10;bloodburst(cx.P,bodyX(cx)+tx,GY-20,60,10,6)}}
+  const[TX,TY,TA]=cx.st.tnL||[tx,ty,ang];c.fn(g=>{g.save();g.beginPath();g.rect(-3000,-3000,8000,GY+3006);g.clip();g.translate(bodyX(cx)+TX,wy+TY);g.rotate(TA);g.drawImage(top,-cx.lax,-yc);g.restore()});
+  if(!snap&&k>0){gutRope(c,bodyX(cx)-10,wy-2,bodyX(cx)+tx-6,wy+ty+6,30*k,t*.3);gutRope(c,bodyX(cx)+14,wy,bodyX(cx)+tx+18,wy+ty+4,50*k,t*.4+2)}
+  if(t>6&&t<30&&t%3===0)bloodburst(cx.P,bodyX(cx),wy-k*60,6,5,4);if(t===30){gibOut(cx,bodyX(cx),wy-60,16,10,10);bloodburst(cx.P,bodyX(cx),wy-60,140,14,12);cx.shake=14;text(cx,'*SHRRRIP*',52,wy-220,[255,200,200])}
+  if(t===24)text(cx,'*nnnggHH*',34,wy-240,[255,220,220]);gutPile(c,LX+30,clamp((t-30)/20,0,1),170);gore_pool(d,LX,t,30,60,4,160)}
+/* 483 Disembowel: the belly tears open and the guts pour out onto the floor; they fall into them */
+function m_disembowel(cx,t,c,d){const H=[[.5,.5,34,30,48]],k=mn(1,t/14),hy=fracY(cx,.5);if(t<46)holed(cx,c,H,k,cx.L,null,'db');else{topple(c,memo7(cx,'dbc',()=>{const o=copy(cx.L),g=g2(o),p=holePts(cx,H[0],1),X=sx0(cx),Y=sy0(cx);g.save();g.beginPath();p.forEach((v,i)=>i?g.lineTo(v[0]-X,v[1]-Y):g.moveTo(v[0]-X,v[1]-Y));g.closePath();g.clip();g.globalCompositeOperation='source-atop';g.drawImage(gutSolid(),bodyX(cx)-X-45,hy-Y-40,90,80);g.restore();return o}),sx0(cx),sy0(cx),pivot(cx,-1),tang(t-46),-1)}
+  if(t>=12&&t<44&&t%2===0)gibOut(cx,bodyX(cx)-6,hy+10,2,3,-1);if(t>10&&t<44&&t%3===0)bloodburst(cx.P,bodyX(cx),hy+14,6,3,1);gutPile(c,LX-10,clamp((t-14)/30,0,1),180);
+  if(t===2){bloodburst(cx.P,bodyX(cx),hy,60,8,6);cx.shake=10;text(cx,'*SHLUCK*',46,top7(cx)-50,[255,200,200])}if(t===65)cx.shake=8;gore_pool(d,LX,t,10,60,3,160)}
+/* 484 Ribcage Rip: the chest is torn open down to the ribs, the heart beating inside, then it is ripped out */
+function m_ribrip(cx,t,c,d){const[sk,sx,sy]=skelR(cx),H=[[.5,.3,40,46,84]],k=mn(1,t/10),hy=fracY(cx,.3),ht=prop('heart',{h:64}),out=t>=30,beat=1+(out?0:.12*mx(0,sin(t*.9)));
+  const rc=prop('ribcage',{h:fl(hgt7(cx)*.36),raw:1}),rcx=bodyX(cx)-rc.width/2,rcy=hy-rc.height*.42;const inner=g=>{g.drawImage(rc,rcx,rcy);if(!out){const w=ht.width*.6*beat,h=ht.height*.6*beat;g.drawImage(ht,bodyX(cx)-w/2+4,hy-h/2+8,w,h)}};
+  if(t<46)holed(cx,c,H,k,cx.L,inner,'rr');else topple(c,memo7(cx,'rrc',()=>{const o=copy(cx.L),g=g2(o),p=holePts(cx,H[0],1),X=sx0(cx),Y=sy0(cx);g.save();g.beginPath();p.forEach((v,i)=>i?g.lineTo(v[0]-X,v[1]-Y):g.moveTo(v[0]-X,v[1]-Y));g.closePath();g.clip();g.globalCompositeOperation='source-atop';g.fillStyle='#3a0306';g.fillRect(0,0,o.width,o.height);g.drawImage(rc,rcx-X,rcy-Y);g.restore();return o}),sx0(cx),sy0(cx),pivot(cx,1),tang(t-46),1);
+  if(out){const u=t-30,x=bodyX(cx)+(cx.wx+70-bodyX(cx))*mn(1,u/10),y=hy-sin(mn(1,u/10)*PI)*80+(u>10?mn(GY-30-hy,(u-10)*u*.3):0);if(y<GY)c.fn(g=>g.drawImage(ht,x-ht.width/2,y-ht.height/2));if(u>12&&y>=GY-31&&!cx.st.rrH){cx.st.rrH=1;bloodburst(cx.P,x,GY-10,30,6,4)}if(cx.st.rrH)c.fn(g=>g.drawImage(ht,cx.wx+70-ht.width/2,GY-ht.height+6))}
+  if(t===2){bloodburst(cx.P,bodyX(cx),hy,80,10,8);cx.shake=10;text(cx,'*KRRRACK*',46,top7(cx)-50,[255,200,200])}if(t===30){bloodburst(cx.P,bodyX(cx),hy,120,14,12);cx.shake=12;text(cx,'*SHLUKK*',46,top7(cx)-50,[255,200,200])}if(t>2&&t<44&&t%4===0)bloodburst(cx.P,bodyX(cx),hy+30,5,3,2);gore_pool(d,LX,t,8,50,3,140)}
+/* 485 Spine Rip: the head is torn off with the spine still hanging from it; the body drops like a sack */
+function m_spinerip(cx,t,c,d){const[sk,sx,sy]=skelR(cx),[head,body,yc]=tearTB(cx,.21,'sr'),b=bb7(cx),sp=memo7(cx,'srs',()=>{const ss=prop('skullspine',{h:fl(hgt7(cx)*.62),raw:1});return crop(ss,0,ss.height*.36,ss.width,ss.height)}),X=sx0(cx),Y=sy0(cx);
+  const k=t<4?0:mn(1,(t-4)/16),lift=k*sp.height*.9,u=t-24,hx=u>0?-u*8:0,hy=-lift+(u>0?-u*6+.5*.9*u*u:0),ang=u>0?-u*.09:0,land=Y+yc+hy+sp.height>GY;
+  if(land&&!cx.st.srL){cx.st.srL=[hx,hy,ang];cx.shake=8;bloodburst(cx.P,bodyX(cx)+hx,GY-20,40,8,6)}const[HX,HY,HA]=cx.st.srL||[hx,hy,ang];
+  if(t<26)put(c,body,X,Y);else topple(c,body,X,Y+mn(60,(t-26)*6),pivot(cx,1),tang(t-30),1);
+  c.fn(g=>{g.save();g.beginPath();g.rect(-3000,-3000,8000,GY+3006);g.clip();g.translate(bodyX(cx)+HX,Y+yc+HY);g.rotate(HA);g.drawImage(sp,-sp.width/2,-4);g.drawImage(head,-cx.lax,-yc);g.restore()});
+  if(t>4&&t<30&&t%2===0)bloodburst(cx.P,bodyX(cx),Y+yc,8,4,6);if(t===8){cx.shake=10;text(cx,'*SHHRRRK*',46,top7(cx)-80,[255,200,200])}gore_pool(d,LX,t,8,60,3,150)}
+/* 486 Riddled: wound after wound tears open across them until the whole body bursts into guts */
+function m_riddled(cx,t,c,d){const H=[[.4,.32,20,18,3],[.62,.55,22,20,5],[.35,.7,18,16,9],[.6,.18,16,14,12],[.5,.45,24,22,15]],T=[4,10,16,22,28];const n=T.filter(x=>t>=x).length;
+  if(t<38)holed(cx,c,H.slice(0,mx(1,n)),n?1:0,cx.L,null,'rd'+n);else{if(t===38){chunks(cx.P,fleshOf(cx),sx0(cx),sy0(cx),6,7,15,16,null,bodyX(cx),fracY(cx,.45));chunks(cx.P,cx.L,sx0(cx),sy0(cx),6,8,15,16,null,bodyX(cx),fracY(cx,.45));gibOut(cx,bodyX(cx),fracY(cx,.45),30,15,16);bloodburst(cx.P,bodyX(cx),fracY(cx,.45),200,18,14);cx.shake=18;text(cx,'*SPLURCH*',52,top7(cx)-60,[255,200,200])}gutPile(c,LX,clamp((t-40)/14,0,1),220)}
+  T.forEach((x,i)=>{if(t===x){bloodburst(cx.P,sx0(cx)+bb7(cx)[0]+(bb7(cx)[2]-bb7(cx)[0])*H[i][0],fracY(cx,H[i][1]),40,9,8);gibOut(cx,sx0(cx)+bb7(cx)[0]+(bb7(cx)[2]-bb7(cx)[0])*H[i][0],fracY(cx,H[i][1]),3,6,8);cx.shake=6}});gore_pool(d,LX,t,6,60,4,170)}
+/* 487 Quartered: torn into four pieces that fly apart, every edge raw */
+function m_quarter(cx,t,c,d){const[top,bot,yc]=tearTB(cx,.47,'q'),[tl,tr]=tearLR(cx,'qt',top),[bl,br]=tearLR(cx,'qb',bot),X=sx0(cx),Y=sy0(cx),u=mx(0,t-8);
+  if(t<8){stand7(cx,c,t>2?4:0);c.fn(g=>{g.strokeStyle='rgba(150,0,10,.9)';g.lineWidth=3;g.beginPath();g.moveTo(bodyX(cx),top7(cx));g.lineTo(bodyX(cx),GY);g.moveTo(bodyX(cx)-60,Y+yc);g.lineTo(bodyX(cx)+60,Y+yc);g.stroke()});return}
+  const fly=(im,dir)=>{const lim=GY-(Y+yc)+10,dy=mn(lim,-u*12+.5*1.2*u*u),dx=dir*mn(230,u*9),a=dir*mn(1.4,u*.1);c.fn(g=>{g.save();g.beginPath();g.rect(-3000,-3000,8000,GY+3006);g.clip();g.translate(bodyX(cx)+dx,Y+yc+dy);g.rotate(a);g.drawImage(im,-cx.lax,-yc);g.restore()})};
+  fly(tl,-1);fly(tr,1);topple(c,bl,X-mn(40,u*4),Y,pivot(cx,-1)-mn(40,u*4),tang(u,.006),-1);topple(c,br,X+mn(40,u*4),Y,pivot(cx,1)+mn(40,u*4),tang(u,.006),1);
+  if(t===8){gibOut(cx,bodyX(cx),Y+yc,24,12,14);bloodburst(cx.P,bodyX(cx),Y+yc,220,18,14);cx.shake=18;text(cx,'*RRRIPP*',54,top7(cx)-60,[255,200,200])}gutPile(c,LX,clamp((t-14)/16,0,1),150);gore_pool(d,LX,t,8,80,5,220)}
+/* 488 Peeled: their skin peels away in strips from the head down, leaving raw flesh that slumps to the floor */
+function m_peel(cx,t,c,d){const k=clamp((t-4)/34,0,1),F=fleshOf(cx),R=Rng(488);if(t<44)put(c,F,sx0(cx),sy0(cx));else rowsD(cx,c,F,fr=>{const u=clamp((t-44)/16,0,1);return[0,hgt7(cx)*u*(1-fr)*.8,1+u*.6*(fr),1]},2,0,0,GY);
+  if(t<44)rowsD(cx,c,cx.L,(fr,y)=>{const u=k*1.25-fr;if(u<=0)return[0,0,1,1];const side=((y>>3)%2?1:-1);return[side*u*120,u*u*60,1+u*.5,mx(0,1-u*2.2)]},2);
+  gutPile(c,LX,clamp((t-48)/16,0,1),200);if(t>4&&t<44&&t%3===0){bloodburst(cx.P,bodyX(cx)+U(-40,40),fracY(cx,k),5,4,4)}if(t===8)text(cx,'*SKRRRRCH*',40,top7(cx)-50,[255,200,200]);gore_pool(d,LX,t,10,60,3,150)}
+/* 489 Hollowed: their insides are pulled out through the belly one by one; the empty body crumples */
+function m_hollow(cx,t,c,d){const H=[[.5,.5,28,26,22]],hy=fracY(cx,.5),G=gibs(),sk=prop('gore_0',{h:150,raw:1}),ht=prop('heart',{h:64}),sh=mx(.55,1-mx(0,t-12)/60),pale=pale10(cx,mn(1,mx(0,t-10)/40));
+  if(t<54){const im=memo7(cx,'hw'+fl(sh*20),()=>{const o=cv(cx.L.width,cx.L.height),g=g2(o),w=cx.L.width*sh;g.drawImage(pale,cx.lax-cx.lax*sh,0,w,cx.L.height);return o});holed(cx,c,H,mn(1,t/8),im,null,'hw'+fl(sh*20))}else topple(c,pale,sx0(cx),sy0(cx)+mn(30,(t-54)*3),pivot(cx,-1),tang(t-54),-1);
+  const items=[[12,ht,60],[18,G[23]||G[0],52],[22,G[24]||G[3],58],[26,sk,120],[32,G[22]||G[5],48],[36,G[25]||G[8],58],[40,G[26]||G[11],58]];
+  for(const[t0,im,s]of items){if(!im)continue;const u=t-t0;if(u<0)continue;const p=mn(1,u/12),x=bodyX(cx)+(cx.wx+40-bodyX(cx))*p,y=hy-sin(p*PI)*120+(p>=1?mn(GY-hy-s*.3,(u-12)*(u-12)*.8):0);const w=s*(im.width/mx(1,im.height));c.fn(g=>g.drawImage(im,x-w/2,y-s/2,w,s));if(u===0)bloodburst(cx.P,bodyX(cx),hy,20,6,6)}
+  if(t===4){bloodburst(cx.P,bodyX(cx),hy,60,8,6);text(cx,'*SHLORP*',44,top7(cx)-50,[255,200,200])}gore_pool(d,LX,t,10,50,3,140)}
+
+/* 491 Ripped Apart: pulled from every side, the body splits along raw seams and comes apart in pieces */
+function m_ripapart(cx,t,c,d){const k=mn(1,t/24),im=memo7(cx,'rpa',()=>{const o=copy(cx.L),g=g2(o),b=bb7(cx),R=Rng(491),T=gutSolid();g.globalCompositeOperation='source-atop';for(let i=0;i<6;i++){g.save();g.beginPath();let x=b[0]+R.uniform(0,b[2]-b[0]),y=b[1]+R.uniform(0,b[3]-b[1]);g.moveTo(x,y);const pts=[[x,y]];for(let j=0;j<5;j++){x+=R.uniform(-30,30);y+=R.uniform(-30,30);pts.push([x,y])}for(const p of pts)g.lineTo(p[0],p[1]);for(let j=pts.length-1;j>=0;j--)g.lineTo(pts[j][0]+7,pts[j][1]+5);g.closePath();g.clip();g.drawImage(T,b[0],b[1],b[2]-b[0],b[3]-b[1]);g.restore()}return o});
+  if(t<26){rowsD(cx,c,t>8?im:cx.L,fr=>[sin(fr*13+t)*k*5,0,1+k*.35,1],2);if(t%4===0)bloodburst(cx.P,bodyX(cx)+U(-40,40),fracY(cx,U(0,1)),8,6,5)}
+  if(t===26){chunks(cx.P,im,sx0(cx),sy0(cx),4,5,16,14,null,bodyX(cx),fracY(cx,.5),0,30);gibOut(cx,bodyX(cx),fracY(cx,.45),26,14,14);bloodburst(cx.P,bodyX(cx),fracY(cx,.45),220,18,14);cx.shake=18;text(cx,'*RRRRIP*',54,top7(cx)-60,[255,200,200])}if(t===12)text(cx,'*nnngh*',34,top7(cx)-50,[255,220,220]);gutPile(c,LX,clamp((t-28)/14,0,1),200);gore_pool(d,LX,t,26,70,5,220)}
+/* 492 Split Open: they unzip from the skull down, the halves peel apart on their insides, and fall */
+function m_splitopen(cx,t,c,d){const[l,r]=tearLR(cx,'so'),X=sx0(cx),Y=sy0(cx),k=clamp((t-4)/22,0,1);
+  if(t<34){const f=s=>fr=>{const u=mx(0,k*1.25-fr);return[s*u*u*90,0,1,1]};c.fn(g=>{const gap=k*90;if(gap>2){g.save();g.beginPath();g.moveTo(bodyX(cx),GY-hgt7(cx)*mx(0,1-k*1.25));g.lineTo(bodyX(cx)-gap,top7(cx));g.lineTo(bodyX(cx)+gap,top7(cx));g.closePath();g.clip();g.drawImage(gutSolid(),bodyX(cx)-gap,top7(cx),gap*2,hgt7(cx)*.7);g.restore()}});rowsD(cx,c,l,f(-1),2);rowsD(cx,c,r,f(1),2)}
+  else{const u=t-34;topple(c,l,X-60,Y,pivot(cx,-1)-60,tang(u,.006),-1);topple(c,r,X+60,Y,pivot(cx,1)+60,tang(u,.006),1);if(u===0)gibOut(cx,bodyX(cx),fracY(cx,.5),18,6,6)}
+  if(t>4&&t<34&&t%2===0)bloodburst(cx.P,bodyX(cx),fracY(cx,mx(0,1-k*1.25)),10,6,8);if(t===6)text(cx,'*ZZZRRRIP*',44,top7(cx)-60,[255,200,200]);gutPile(c,LX,clamp((t-36)/16,0,1),150);gore_pool(d,LX,t,8,60,4,190)}
+/* 493 Inside Out: their body turns inside out into a writhing lump of flesh that slumps into a pile */
+function m_insideout(cx,t,c,d){const k=mn(1,t/30),F=fleshOf(cx);if(t<30){rowsD(cx,c,cx.L,fr=>[sin(fr*10+t*.6)*k*14,0,1-k*.2,1-k],2);rowsD(cx,c,F,fr=>[sin(fr*10+t*.6+2)*k*16,0,1+k*.3*sin(fr*7+t*.4),k],2)}
+  else if(t<52){const u=(t-30)/22;rowsD(cx,c,F,fr=>[sin(fr*10+t*.6)*(1-u)*14,hgt7(cx)*u*(1-fr)*.85,1+u*.8*fr,1],2,0,0,GY)}if(t>=44)gutPile(c,LX,clamp((t-44)/12,0,1),210);
+  if(t===30){cx.shake=10;bloodburst(cx.P,bodyX(cx),fracY(cx,.5),100,10,10);bones_burst(cx,bodyX(cx),fracY(cx,.5),6);text(cx,'*SHLLORRP*',44,top7(cx)-50,[255,200,200])}if(t%5===0&&t<50)bloodburst(cx.P,bodyX(cx)+U(-40,40),fracY(cx,U(.2,.9)),6,5,4);gore_pool(d,LX,t,20,60,4,170)}
+/* 494 Flesh Slide: all their flesh slides off the skeleton in one wet sheet; the bare skeleton stands, then drops */
+function m_fleshslide(cx,t,c,d){const[,sx,sy]=skelR(cx),k=clamp((t-8)/30,0,1),F=memo7(cx,'fsf',()=>{const o=copy(cx.L),g=g2(o);g.globalCompositeOperation='source-atop';g.globalAlpha=.35;g.drawImage(fleshOf(cx),0,0);return o});
+  if(t<70)put(c,bloodSkel(cx),sx,sy);else collapse_bones(cx,t-70,c,d,LX);if(t<8)stand7(cx,c,t>3?2:0);else if(k<1)rowsD(cx,c,F,fr=>{const dy=ipow(k,1.6)*hgt7(cx)*1.05;return[sin(fr*14)*k*6,dy,1+k*.3,1]},2,0,0,GY);
+  gutPile(c,LX,k,190);if(t>8&&t<40&&t%2===0)bloodburst(cx.P,bodyX(cx)+U(-30,30),fracY(cx,U(0,.4)),6,2,0);if(t===10)text(cx,'*SHLUUUUP*',44,top7(cx)-50,[255,200,200]);gore_pool(d,LX,t,14,60,3,150)}
+/* 495 Skeleton Escape: their skeleton tears itself out of the body; the empty skin sags to the floor, the bones fall */
+function m_skelescape(cx,t,c,d){const[sk,sx,sy]=skelR(cx),bs=bloodSkel(cx),k=clamp((t-6)/24,0,1),sk_dx=-k*110,sk_dy=-sin(k*PI)*40,sag=clamp((t-10)/30,0,1),P=pale10(cx,.6);
+  rowsD(cx,c,t<10?cx.L:P,fr=>[sin(fr*8)*sag*10,ipow(sag,1.4)*hgt7(cx)*(1-fr)*.9,1+sag*.6*fr,1],2,0,0,GY);
+  if(t>=6&&t<56)put(c,bs,sx+sk_dx,sy+sk_dy);else if(t>=56)collapse_bones(cx,t-56,c,d,LX-110);if(t>6&&t<30&&t%2===0){bloodburst(cx.P,bodyX(cx)-30,fracY(cx,U(.1,.8)),8,6,6);gibOut(cx,bodyX(cx)-40,fracY(cx,U(.2,.7)),1,4,4)}
+  if(t===8){cx.shake=10;text(cx,'*SHRRRK*',46,top7(cx)-60,[255,200,200])}gore_pool(d,LX-40,t,8,70,3,160)}
+/* 496 Bone Burst: every bone bursts out through the skin at once; what is left flops to the floor */
+function m_boneburst(cx,t,c,d){const k=clamp((t-12)/20,0,1);if(t<12)stand7(cx,c,t>4?3:0,t>4?redTint(cx,.15):cx.L);else rowsD(cx,c,redTint(cx,.3),fr=>[sin(fr*11)*k*12,ipow(k,1.3)*hgt7(cx)*(1-fr)*.9,1+k*.9*fr,1],2,0,0,GY);
+  if(t===12){bones_burst(cx,bodyX(cx),fracY(cx,.4),26);const s=prop('skull',{h:48});cx.P.add(bodyX(cx),fracY(cx,.08),-5,-14,0,null,{img:s,vr:15});gibOut(cx,bodyX(cx),fracY(cx,.4),14,12,14);bloodburst(cx.P,bodyX(cx),fracY(cx,.4),200,16,16);cx.shake=16;text(cx,'*KRRAKKK*',52,top7(cx)-60,[255,220,200])}
+  gutPile(c,LX,clamp((t-26)/14,0,1),160);gore_pool(d,LX,t,12,70,4,180)}
+/* 497 Skull Roll: a red flash strips them to a wet skeleton, it falls to bits and the skull rolls to the winner's feet */
+function m_skullroll(cx,t,c,d){const[,sx,sy]=skelR(cx),s=prop('skull',{h:48});if(t<8)stand7(cx,c,3,redTint(cx,t/16));else if(t<40)put(c,bloodSkel(cx),sx,sy);else collapse_bones(cx,t-40,c,d,LX);
+  if(t===8){chunks(cx.P,fleshOf(cx),sx0(cx),sy0(cx),6,7,12,12,null,bodyX(cx),fracY(cx,.5));gibOut(cx,bodyX(cx),fracY(cx,.5),20,12,12);bloodburst(cx.P,bodyX(cx),fracY(cx,.5),200,16,12);cx.shake=16;flashS(cx,[200,0,0],160);text(cx,'*SPLASSH*',50,top7(cx)-60,[255,200,200])}
+  if(t>=40){const u=t-40,p=1-Math.exp(-u/18),x=bodyX(cx)+(cx.wx+90-bodyX(cx))*p,a=-(x-bodyX(cx))/24;c.fn(g=>{g.save();g.translate(x,GY-s.height/2+2);g.rotate(a);g.drawImage(s,-s.width/2,-s.height/2);g.restore()})}gore_pool(d,LX,t,8,80,4,170)}
+/* 498 Acid Fog: a green fog eats their skin, then their flesh, then their bones, down to nothing */
+function m_acidfog(cx,t,c,d){const[,sx,sy]=skelR(cx),G=[120,190,60],k1=clamp(t/30,0,1),k2=clamp((t-26)/26,0,1),sk=memo7(cx,'afs',()=>lumMix(bloodSkel(cx),[200,215,150],.3,.7));
+  if(t<84)(t<56?put(c,sk,sx,sy):crumble(cx,c,sk,sx,sy,t-56,28,[170,190,120],'afc'));
+  const w=cx.L.width,h=cx.L.height,N=memo7(cx,'afn',()=>{const r=noise(w,h,8);for(let y=0;y<h;y++)for(let x=0;x<w;x++)r[y*w+x]=r[y*w+x]*.5+(.5+.5*sin(x*.13+y*.07))*.5;return r});
+  if(k2<1)put(c,memo7(cx,'aff'+fl(k2*10),()=>mapPix(fleshOf(cx),(i,x,y,D)=>{if(N[y*w+x]<k2*1.1)D[i+3]=0})),sx0(cx),sy0(cx));if(k1<1)put(c,memo7(cx,'afk'+fl(k1*10),()=>mapPix(lumMix(cx.L,G,k1*.5,.5),(i,x,y,D)=>{if(N[y*w+x]<k1*1.1)D[i+3]=0})),sx0(cx),sy0(cx));
+  if(t<70&&t%2===0)for(let q=0;q<3;q++)cx.P.add(bodyX(cx)+U(-60,60),fracY(cx,U(0,1)),U(-.6,.6),U(-1.2,-.2),U(1.2,2.4),[150,210,90],{life:RI(20,40),g:-.01,kind:'dust'});cx.over.push((c2,d2)=>d2.rectangle([0,0,W,H],[60,110,20,mn(50,t*2)*(t<80?1:mx(0,1-(t-80)/20))]));
+  if(t>8&&t<56&&t%3===0)bloodburst(cx.P,bodyX(cx)+U(-40,40),fracY(cx,U(0,1)),3,2,1,[110,140,40]);if(t===6)text(cx,'*HSSSSSSS*',40,top7(cx)-50,[170,230,110]);d.ellipse([LX-100,GY-6,LX+100,GY+12],[90,110,40,mn(220,t*5)])}
+
+/* 500 Skull Pull: the skull is ripped out through the face; the body drops */
+function m_skullpull(cx,t,c,d){const H=[[.5,.09,24,26,77],[.5,.24,12,22,78]],s=prop('skullspine',{h:fl(hgt7(cx)*.48),raw:1}),hy=fracY(cx,.09);
+  if(t<6)stand7(cx,c,3);else if(t<36)holed(cx,c,H,mn(1,(t-6)/4),cx.L,null,'sp');else topple(c,memo7(cx,'spc',()=>{const o=copy(cx.L),g=g2(o),p=holePts(cx,H[0],1),X=sx0(cx),Y=sy0(cx);g.save();g.beginPath();p.forEach((v,i)=>i?g.lineTo(v[0]-X,v[1]-Y):g.moveTo(v[0]-X,v[1]-Y));g.closePath();g.clip();g.globalCompositeOperation='source-atop';g.fillStyle='#4a0408';g.fillRect(0,0,o.width,o.height);g.restore();return o}),sx0(cx),sy0(cx),pivot(cx,1),tang(t-36),1);
+  if(t>=6){const u=t-6,x=bodyX(cx)+(cx.wx+80-bodyX(cx))*mn(1,u/14),y=hy-sin(mn(1,u/14)*PI)*90+(u>14?mn(GY-s.width*.42-hy+60,(u-14)*(u-14)*.9):0);const ra=-mn(PI/2,u*.1);c.fn(g=>{g.save();g.translate(x,mn(GY-s.width*.42,y));g.rotate(ra);g.drawImage(s,-s.width/2,-s.height*.2);g.restore()});if(u<14&&u%2===0)bloodburst(cx.P,x,y,6,3,2)}
+  if(t===6){bloodburst(cx.P,bodyX(cx),hy,120,12,10);cx.shake=12;text(cx,'*SHHLOOP*',46,top7(cx)-70,[255,200,200])}if(t>6&&t<40&&t%3===0)bloodburst(cx.P,bodyX(cx),hy,6,4,6);gore_pool(d,LX,t,8,60,3,150)}
+/* 501 Bone Dust: a flash blasts the flesh off as red mist, and the bare skeleton crumbles into bone dust */
+function m_bonedust(cx,t,c,d){const[,sx,sy]=skelR(cx),sk=ivorySkel(cx);if(t<10)stand7(cx,c,t>4?3:0,t>4?memo7(cx,'bdw',()=>lumMix(cx.L,[255,240,230],.6,.8)):cx.L);else if(t<34)put(c,sk,sx,sy);else crumble(cx,c,sk,sx,sy,t-34,40,[226,214,192],'bdc');
+  if(t===10){chunks(cx.P,fleshOf(cx),sx0(cx),sy0(cx),7,8,13,12,null,bodyX(cx),fracY(cx,.5));bloodburst(cx.P,bodyX(cx),fracY(cx,.5),260,18,14);cx.shake=14;flashS(cx,[255,230,220],190);text(cx,'*FSHHH*',48,top7(cx)-60,[255,220,220])}
+  if(t>34)d.ellipse([LX-80-mn(40,t-34),GY-5,LX+80+mn(40,t-34),GY+12],[220,210,190,mn(220,(t-34)*7)]);gore_pool(d,LX,t,10,80,4,170)}
+
+/* 503 Cinder Collapse: burnt through and glowing, they fold down into a smoking heap of embers with the skull on top */
+function m_cinder(cx,t,c,d){const k=mn(1,t/24),im=charOf(cx,k,1),s=memo7(cx,'cns',()=>lumMix(prop('skull',{h:48}),[60,48,40],.6,.5)),u=clamp((t-28)/20,0,1);
+  if(t<52)rowsD(cx,c,im,fr=>[sin(fr*9)*u*10,ipow(u,1.5)*hgt7(cx)*(1-fr)*.9,1+u*.8*fr,1],2,0,0,GY);ashHeap(c,cx,clamp((t-40)/14,0,1),[60,54,50]);if(t>=48)c.fn(g=>{g.drawImage(s,bodyX(cx)-s.width/2,GY-hgt7(cx)*.12*1-s.height+10);glowC(g,bodyX(cx),GY-10,140,[255,110,30],.25+.1*sin(t*.3))});
+  if(t%2===0)smoke(cx.P,bodyX(cx),GY-hgt7(cx)*(1-u*.9),1,[60,58,58],40);if(t%2===0)ember(cx,bodyX(cx)+U(-60,60),GY-U(0,hgt7(cx)*(1-u)));if(t===48){cx.shake=8;ashFlakes(cx,40,[50,46,44])}if(t===6)text(cx,'*CRACKLE*',38,top7(cx)-50,[255,170,80])}
+
+/* 505 Charcoal: burnt to charcoal, they crack and fall apart in smoking black lumps */
+function m_charcoal(cx,t,c,d){const k=mn(1,t/24),hot=t<24?1:mx(0,1-(t-24)/16),im=charOf(cx,k,hot);if(t<44){stand7(cx,c,t>36?2:0,im);if(t>30){const R=Rng(505),n=fl((t-30)/2);c.fn(g=>{g.strokeStyle='rgba(255,130,40,.9)';g.lineWidth=2;for(let i=0;i<n;i++){let x=bodyX(cx)+R.uniform(-40,40),y=fracY(cx,R.uniform(.05,.95));g.beginPath();g.moveTo(x,y);for(let j=0;j<4;j++){x+=R.uniform(-20,20);y+=R.uniform(-20,20);g.lineTo(x,y)}g.stroke()}})}}
+  if(t===44){chunks(cx.P,im,sx0(cx),sy0(cx),7,10,7,8,null,bodyX(cx),fracY(cx,.5));ashFlakes(cx,60,[40,36,34]);ember(cx,bodyX(cx),fracY(cx,.5),30);cx.shake=10;text(cx,'*KRUNCH*',46,top7(cx)-50,[220,170,120])}if(t%2===0&&t<110)smoke(cx.P,LX+U(-80,80),t<44?fracY(cx,U(0,.6)):GY-14,1,[70,68,66],30);ashHeap(c,cx,clamp((t-46)/16,0,.5),[50,46,44])}
+
+const B11=[[457,'Skeleton Strike',m_skelstrike],[458,'Chain Lightning',m_chainash],[459,'Thunder Split',m_thundersplit],[460,'Overcharge',m_overcharge],[461,'Tesla Cage',m_tesla],[462,'Arc Burst',m_arcburst],[463,'Bolt Rain',m_boltrain],[464,'Ball Lightning',m_ballthrough],
+ [465,'Immolation',m_immolate],[466,'Inferno Pillar',m_pillar],[467,'Combust',m_combust],[469,'Melt to Bone',m_meltbone],[471,'Blue Flame',m_blueflame],
+ [474,'Frozen Guts',m_frozenguts],[475,'Frost Fall',m_frostfall],[476,'Ice Spikes',m_icespikes],[478,'Cryo Crack',m_cryocrack],[479,'Frostbite',m_frostbit2],
+ [482,'Torn in Half',m_torn],[483,'Disembowel',m_disembowel],[484,'Ribcage Rip',m_ribrip],[485,'Spine Rip',m_spinerip],[486,'Riddled',m_riddled],[487,'Quartered',m_quarter],[488,'Peeled',m_peel],[489,'Hollowed',m_hollow],[491,'Ripped Apart',m_ripapart],[492,'Split Open',m_splitopen],[493,'Inside Out',m_insideout],
+ [494,'Flesh Slide',m_fleshslide],[495,'Skeleton Escape',m_skelescape],[496,'Bone Burst',m_boneburst],[497,'Skull Roll',m_skullroll],[498,'Acid Fog',m_acidfog],[500,'Skull and Spine',m_skullpull],[501,'Bone Dust',m_bonedust],
+ [503,'Cinder Collapse',m_cinder],[505,'Charcoal',m_charcoal]];
+for(const[n,nm,fx]of B11)reg(n,nm,'special',fx,{stay:1,props:1});
+/* ---------- batch 12 (507-556): more realistic lightning, guts, bones, fire and ice ---------- */
+/* body picture with its wounds painted in (for pieces that fall or fly) */
+function holedIm(cx,holes,im=cx.L,key='hi'){return memo7(cx,key,()=>{const o=copy(im),g=g2(o),X=sx0(cx),Y=sy0(cx),T=gutSolid();
+  for(const h of holes){const p=holePts(cx,h,1).map(v=>[v[0]-X,v[1]-Y]),path=()=>{g.beginPath();p.forEach((v,i)=>i?g.lineTo(v[0],v[1]):g.moveTo(v[0],v[1]));g.closePath()};
+    g.save();path();g.clip();g.globalCompositeOperation='source-atop';g.fillStyle='#3a0306';g.fillRect(0,0,o.width,o.height);const mx_=(p[0][0]+p[7][0])/2,my_=(p[3][1]+p[10][1])/2;g.drawImage(T,mx_-h[2]*1.3,my_-h[3]*1.3,h[2]*2.6,h[3]*2.6);g.restore();
+    g.save();g.globalCompositeOperation='source-atop';g.strokeStyle='rgba(90,0,8,.95)';g.lineWidth=5;path();g.stroke();g.restore()}return o})}
+/* a piece of the body (same size as the sprite) thrown from where it stands; it stops where it hits the floor */
+function flyPiece(cx,c,im,key,pxI,pyI,vx,vy,vr,u,r=30,gr=1.1,ox=0,oy=0){const X=sx0(cx)+ox,Y=sy0(cx)+oy;let s=cx.st[key],x,y,a;if(s)[x,y,a]=s;else{u=mx(0,u);x=X+pxI+vx*u;y=Y+pyI+vy*u+.5*gr*u*u;a=vr*u;
+    if(u>2&&y>GY-r){y=GY-r;cx.st[key]=[x,y,a];bloodburst(cx.P,x,GY-10,30,7,5);cx.shake=mx(cx.shake,6)}}
+  c.fn(g=>{g.save();g.beginPath();g.rect(-3000,-3000,8000,GY+3006);g.clip();g.translate(x,y);g.rotate(a);g.drawImage(im,-pxI,-pyI);g.restore()});return[x,y,!!s]}
+const xraySk=cx=>memo7(cx,'xsk',()=>{const[sk]=skelR(cx);return lumMix(sk,[205,230,255],.55,.7)});
+function vcol(cx,k,col,key){const q=fl(clamp(k,0,1)*6);return memo7(cx,'vc'+key+q,()=>{const kk=q/6;return mapPix(cx.L,(i,x,y,D)=>{const v=vein(x,y);if(v<.2*kk){const e=1-v/(.2*kk);D[i]+=(col[0]-D[i])*e;D[i+1]+=(col[1]-D[i+1])*e;D[i+2]+=(col[2]-D[i+2])*e}})})}
+const iceIm=cx=>memo7(cx,'iceI',()=>iceOf(cx.L,[150,210,255]));
+const icyTex=()=>{if(!icyTex.v&&gutSolid().width>20)icyTex.v=lumMix(gutSolid(),[170,210,250],.45,.6);return icyTex.v||gutSolid()};
+function frostCreep(cx,c,t,dur=16,im=iceIm(cx)){stand7(cx,c);const line=GY-hgt7(cx)*mn(1.05,t/dur);c.fn(g=>{g.save();g.beginPath();g.rect(-3000,line,8000,3000);g.clip();g.drawImage(im,sx0(cx),sy0(cx));g.restore()});if(t%2===0)sparkleBody(cx,[230,245,255],2)}
+const shards=(cx,x,y,n=60)=>{for(let q=0;q<n;q++)cx.P.add(x+U(-50,50),y+U(-60,60),U(-8,8),U(-10,1),U(1.5,3),[235,248,255],{life:RI(30,50),kind:'spark'})};
+const iceFloor=(d,x,t,t0,w=130)=>{if(t>t0)d.ellipse([x-w,GY-5,x+w,GY+12],[190,225,255,mn(160,(t-t0)*10)])};
+
+/* 507 Lightning Fork: one bolt forks three ways and blows open the head, chest and legs */
+function m_fork(cx,t,c,d){const H=[[.5,.1,16,16,5],[.45,.42,26,24,6],[.55,.74,16,20,7]],T=[6,10,14],n=T.filter(x=>t>=x).length,im=charOf(cx,n*.15,1);
+  if(t<40)put(c,n?holedIm(cx,H.slice(0,n),im,'fk'+n):cx.L,sx0(cx)+(t<20&&t>4?U(-3,3):0),sy0(cx));else topple(c,holedIm(cx,H,charOf(cx,.45,1),'fk4'),sx0(cx),sy0(cx),pivot(cx,1),tang(t-40),1);
+  T.forEach((x,i)=>{const hx=sx0(cx)+bb7(cx)[0]+(bb7(cx)[2]-bb7(cx)[0])*H[i][0],hy=fracY(cx,H[i][1]);if(t>=x-2&&t<x+3){lightning(d,LX,-10,LX+20,GY-460,[215,230,255],8,x);lightning(d,LX+20,GY-460,hx,hy,[215,230,255],5,x+i)}if(t===x){bloodburst(cx.P,hx,hy,50,10,8);gibOut(cx,hx,hy,5,9,9);ember(cx,hx,hy,10);cx.shake=10;flashS(cx,[225,235,255],140)}});
+  if(t>14&&t<60&&t%3===0)smoke(cx.P,bodyX(cx),fracY(cx,U(0,.8)),1,[90,88,86],20);if(t===10)text(cx,'*KRAKA-KOOM*',48,top7(cx)-70,[220,235,255]);gore_pool(d,LX,t,8,60,3,150)}
+/* 508 Electric Dance: jerked around by the current, flickering to bone, until they drop as charred bones */
+function m_edance(cx,t,c,d){const R=Rng(t*13+5),k=mn(1,t/44),[,sx,sy]=skelR(cx);
+  if(t<44){const a=t>4?R.uniform(-.2,.2):0,dx=R.uniform(-10,10),xr=t>10&&t%4<2,im=xr?xraySk(cx):charOf(cx,k*.7,1),x0=xr?sx:sx0(cx),y0=xr?sy:sy0(cx),px=bodyX(cx);
+    c.fn(g=>{g.save();g.translate(px+dx,GY);g.rotate(a);g.drawImage(im,x0-px,y0-GY);g.restore()});if(xr)c.fn(g=>glowC(g,bodyX(cx),fracY(cx,.45),200,[150,200,255],.4));if(t%3!==2)lightning(d,cx.wx+60,GY-190,bodyX(cx)+dx,fracY(cx,.35),[195,220,255],5,t);arcs(cx,d,t)}
+  else collapse_bones(cx,t-44,c,d,LX);if(t===44){ashFlakes(cx,60,[40,36,34]);bloodburst(cx.P,bodyX(cx),fracY(cx,.5),40,8,6,[60,10,10]);cx.shake=8}if(t===10)text(cx,'*BZZZZZZT*',44,top7(cx)-60,[210,230,255]);if(t>44)d.ellipse([LX-90,GY-6,LX+90,GY+12],[22,18,16,200])}
+/* 509 Head Blowout: a bolt hits them on the crown and the head bursts; the body stands spurting, then falls */
+function m_headblow(cx,t,c,d){const[head,body,yc]=tearTB(cx,.2,'hbo',charOf(cx,.25,1)),Y=sy0(cx)+yc;
+  if(t<8){stand7(cx,c,t>4?3:0);if(t>3)lightning(d,bodyX(cx)+10,-10,bodyX(cx),top7(cx)+10,[220,235,255],8,t)}else if(t<44){put(c,body,sx0(cx),sy0(cx));if(t%2===0)bloodburst(cx.P,bodyX(cx),Y,10,4,14);if(t%3===0)smoke(cx.P,bodyX(cx),Y-10,1,[90,88,86],10)}else topple(c,body,sx0(cx),sy0(cx),pivot(cx,1),tang(t-44),1);
+  if(t===8){chunks(cx.P,head,sx0(cx),sy0(cx),6,4,14,18,null,bodyX(cx),Y-30);gibOut(cx,bodyX(cx),Y-30,10,12,16);bloodburst(cx.P,bodyX(cx),Y-20,160,16,18);ember(cx,bodyX(cx),Y-30,20);cx.shake=16;flashS(cx,[225,235,255],180);text(cx,'*KA-POW*',52,top7(cx)-70,[220,235,255])}gore_pool(d,LX,t,10,60,3,150)}
+/* 510 Lightning Lift: the current lifts them off the floor, cooks them, then drops them so hard they burst */
+function m_elift(cx,t,c,d){const lift=t<10?0:t<40?mn(160,(t-10)*8):mx(0,160-.5*1.6*ipow(t-40,2)),k=mn(1,t/40);
+  if(!cx.st.elS){stand7(cx,c,t>8?4:0,charOf(cx,k*.7,1),0,-lift);if(t<40){if(t%3!==2)lightning(d,cx.wx+60,GY-190,bodyX(cx),fracY(cx,.35)-lift,[195,220,255],5,t);arcs(cx,d,t);lightning(d,bodyX(cx),GY-lift+4,bodyX(cx)+sin(t)*40,GY,[195,220,255],3,t+7,0)}
+    if(t>41&&lift<=0){cx.st.elS=1;withL(cx,charOf(cx,.7,1),()=>chunks(cx.P,cx.L,sx0(cx),sy0(cx),9,11,15,16,null,bodyX(cx),GY-40));gibOut(cx,bodyX(cx),GY-40,26,15,14);bloodburst(cx.P,bodyX(cx),GY-30,220,18,10);cx.shake=18;text(cx,'*SPLATT*',54,GY-250,[255,200,200])}}
+  if(cx.st.elS)gutPile(c,LX,1,200);if(t===12)text(cx,'*BZZZRRT*',42,top7(cx)-80,[210,230,255]);if(cx.st.elS)d.ellipse([LX-170,GY-5,LX+170,GY+12],[...BLOODC,230])}
+/* 511 Thunderclap: charred black by the bolts, then a thunderclap blows them into burnt meat */
+function m_thunderclap(cx,t,c,d){const k=mn(1,t/28);if(t<30){stand7(cx,c,t>20?3:0,charOf(cx,k,1));if(t%6<3)lightning(d,bodyX(cx)+(t%12<6?-20:20),-10,bodyX(cx),fracY(cx,.2),[215,230,255],6,t)}
+  if(t===30){chunks(cx.P,charOf(cx,1,1),sx0(cx),sy0(cx),12,15,15,14,null,bodyX(cx),fracY(cx,.5));chunks(cx.P,fleshOf(cx),sx0(cx),sy0(cx),6,7,13,12,null,bodyX(cx),fracY(cx,.5));gibOut(cx,bodyX(cx),fracY(cx,.5),20,14,14);ember(cx,bodyX(cx),fracY(cx,.5),50);bloodburst(cx.P,bodyX(cx),fracY(cx,.5),160,16,12);cx.shake=22;flashS(cx,[240,245,255],240);text(cx,'*BOOOM*',60,top7(cx)-60,[230,240,255])}
+  if(t>30&&t<90&&t%3===0)smoke(cx.P,LX+U(-140,140),GY-10,1,[70,68,66],20);gore_pool(d,LX,t,30,70,4,170)}
+/* 512 Live Wire: a whip of lightning slices them diagonally; the burning top half slides off */
+function m_livewire(cx,t,c,d){const im=charOf(cx,.3,1),[top,bot,yc]=tearTB(cx,.42,'lw',im,null,-.55),X=sx0(cx),Y=sy0(cx);
+  if(t<8){stand7(cx,c);if(t>3)lightning(d,cx.wx+60,GY-190,bodyX(cx)+80,Y+yc-50,[200,225,255],5,t)}else{if(t<44)put(c,bot,X,Y);else topple(c,bot,X,Y,pivot(cx,1),tang(t-44),1);const u=t-8;
+    if(u<10)put(c,top,X+u*u*.5,Y+u*u*.3);else flyPiece(cx,c,top,'lwT',cx.lax,yc,5,2,.12,u-10,40,1.1,50,30);if(t<40)fireL(c,bodyX(cx),Y+yc+30,50,70,t,10,1)}
+  if(t===8){cx.shake=12;bloodburst(cx.P,bodyX(cx),Y+yc,80,10,10);gibOut(cx,bodyX(cx),Y+yc,8,8,8);text(cx,'*SSSHHK*',46,top7(cx)-60,[220,235,255])}if(t>8&&t<44&&t%2===0)bloodburst(cx.P,bodyX(cx)+10,Y+yc+6,6,4,8);gore_pool(d,LX,t,10,60,3,150)}
+/* 513 Overload Melt: the current cooks the flesh off the bones in a burning slide; the black skeleton falls */
+function m_overmelt(cx,t,c,d){const[,sx,sy]=skelR(cx),k=clamp((t-10)/30,0,1),F=charOf(cx,.55,1);if(t<70)put(c,charSkel(cx),sx,sy);else collapse_bones(cx,t-70,c,d,LX);
+  if(t<10)stand7(cx,c,3);else if(k<1)rowsD(cx,c,F,fr=>[sin(fr*14+t)*k*6,ipow(k,1.5)*hgt7(cx)*1.05,1+k*.3,1],2,0,0,GY);if(t<44){arcs(cx,d,t,[195,220,255],3);if(t%3!==2)lightning(d,cx.wx+60,GY-190,bodyX(cx),fracY(cx,.35),[195,220,255],4,t)}
+  gutPile(c,LX,k,180,GUTS().width>20?memo7(cx,'omp',()=>lumMix(GUTS(),[50,30,24],.55,.6)):null);if(t>10&&t<60&&t%2===0)ember(cx,bodyX(cx)+U(-40,40),fracY(cx,U(.2,1)));if(t%3===0&&t<80)smoke(cx.P,bodyX(cx),fracY(cx,.3),1,[90,88,86],30);if(t===12)text(cx,'*SSSSZZZT*',42,top7(cx)-50,[210,230,255])}
+/* 514 Storm Cell: the sky goes black, bolts walk toward them, the last one turns them to a burning statue that crumbles */
+function m_stormcell(cx,t,c,d){const S=[[4,-220],[10,-140],[16,-70],[24,0]],hit=t>=24;cx.over.push((c2,d2)=>d2.rectangle([0,0,W,H],[10,12,24,mn(120,t*8)*(t<80?1:mx(0,1-(t-80)/20))]));
+  for(const[s,dx]of S){if(t>=s&&t<s+4)lightning(d,LX+dx+30,-10,LX+dx,dx?GY:top7(cx)+10,[215,230,255],dx?6:9,s);if(t===s){cx.shake=dx?6:16;flashS(cx,[220,230,255],dx?80:200);if(dx){for(let q=0;q<20;q++)cx.P.add(LX+dx,GY-4,U(-4,4),U(-7,-1),U(1.5,3),[70,66,62],{life:30,kind:'dust',g:.25})}}if(t>s&&dx)d.ellipse([LX+dx-30,GY-4,LX+dx+30,GY+8],[20,16,14,180])}
+  if(!hit)stand7(cx,c,t>10?2:0);else if(t<48){stand7(cx,c,0,charOf(cx,1,mx(0,1-(t-24)/24)));if(t%3===0)smoke(cx.P,bodyX(cx),fracY(cx,U(0,.5)),1,[80,78,78],20)}else crumble(cx,c,charOf(cx,1,0),sx0(cx),sy0(cx),t-48,34,[60,56,52],'scc');
+  if(t===24)text(cx,'*KRA-KOOOM*',52,top7(cx)-70,[220,235,255]);if(hit)d.ellipse([LX-90,GY-6,LX+90,GY+12],[22,18,16,200])}
+/* 515 Static Strip: the current strips their skin off in burning strips, then blasts the raw flesh off the bones */
+function m_staticstrip(cx,t,c,d){const[,sx,sy]=skelR(cx),k=clamp((t-4)/30,0,1),F=fleshOf(cx);if(t<42){put(c,F,sx0(cx),sy0(cx));rowsD(cx,c,(t>>1)%2?memo7(cx,'ssb',()=>lumMix(cx.L,[190,220,255],.4,.8)):cx.L,(fr,y)=>{const u=k*1.25-fr;if(u<=0)return[0,0,1,1];return[((y>>3)%2?1:-1)*u*130,u*u*70,1+u*.5,mx(0,1-u*2.4)]},2);arcs(cx,d,t,[195,220,255],3)}
+  else if(t<70)put(c,bloodSkel(cx),sx,sy);else collapse_bones(cx,t-70,c,d,LX);if(t<40&&t%3!==2)lightning(d,cx.wx+60,GY-190,bodyX(cx),fracY(cx,k),[195,220,255],4,t);
+  if(t===42){chunks(cx.P,F,sx0(cx),sy0(cx),8,9,13,12,null,bodyX(cx),fracY(cx,.5));gibOut(cx,bodyX(cx),fracY(cx,.5),20,12,12);bloodburst(cx.P,bodyX(cx),fracY(cx,.5),200,16,12);cx.shake=16;text(cx,'*SHPLATT*',50,top7(cx)-60,[255,200,200])}if(t===6)text(cx,'*KZZZRRK*',42,top7(cx)-60,[210,230,255]);gore_pool(d,LX,t,10,60,4,170)}
+/* 516 Plasma Core: a white-hot core swells in their chest, blue veins spread, then it detonates */
+function m_plasmacore(cx,t,c,d){const k=mn(1,t/36),hy=fracY(cx,.38);if(t<38){stand7(cx,c,t>24?3:0,vcol(cx,k,[200,230,255],'pl'));c.fn(g=>{glowC(g,bodyX(cx),hy,40+k*160,[140,190,255],.25+k*.5);glowC(g,bodyX(cx),hy,10+k*30,[255,255,255],.9)});if(t>20)arcs(cx,d,t,[200,230,255],2)}
+  if(t===38){withL(cx,charOf(cx,.6,1),()=>chunks(cx.P,cx.L,sx0(cx),sy0(cx),10,12,20,16,null,bodyX(cx),hy));gibOut(cx,bodyX(cx),hy,30,18,16);bloodburst(cx.P,bodyX(cx),hy,220,20,14);cx.shake=22;flashS(cx,[220,235,255],255);text(cx,'*VWOOOM*',58,top7(cx)-60,[210,230,255])}
+  if(t>38&&t<48)c.fn(g=>glowC(g,bodyX(cx),hy,300*(1-(t-38)/10),[160,200,255],.6*(1-(t-38)/10)));gore_pool(d,LX,t,38,70,5,180)}
+/* 517 Lightning Impale: a standing bolt holds them in the air until only the skeleton is left, which drops */
+function m_eimpale(cx,t,c,d){const[,sx,sy]=skelR(cx),k=clamp((t-10)/34,0,1),lift=t<50?mn(50,t*3):0;
+  if(t<50){put(c,xraySk(cx),sx+U(-2,2),sy-lift);put(c,memo7(cx,'eif'+fl(k*8),()=>fade(charOf(cx,k,1),1-k)),sx0(cx)+U(-3,3),sy0(cx)-lift);lightning(d,bodyX(cx),-10,bodyX(cx),GY,[215,235,255],7+(t%3),t);arcs(cx,d,t);c.fn(g=>glowC(g,bodyX(cx),fracY(cx,.45)-lift,180,[150,200,255],.35))}
+  else collapse_bones(cx,t-50,c,d,LX);if(t===50){cx.shake=10;ashFlakes(cx,50,[50,46,44])}if(t===6)text(cx,'*ZZZZZRRRAAK*',42,top7(cx)-90,[220,235,255]);if(t<50&&t%2===0)ember(cx,bodyX(cx)+U(-40,40),fracY(cx,U(0,1))-lift);d.ellipse([LX-100,GY-6,LX+100,GY+12],[22,18,16,mn(200,t*8)])}
+/* 518 Arc Dismember: arcs slice them into pieces that fly off burning */
+function m_arcdis(cx,t,c,d){const im=charOf(cx,.3,1),[top,bot,yc]=tearTB(cx,.45,'ad',im),[tl,tr]=tearLR(cx,'adl',top),X=sx0(cx),Y=sy0(cx);
+  if(t<10){stand7(cx,c,4);arcs(cx,d,t,[195,220,255],4);return}const u=t-10;flyPiece(cx,c,tl,'adA',cx.lax,yc,-8,-15,-.12,u,40);flyPiece(cx,c,tr,'adB',cx.lax,yc,9,-13,.14,u,40);
+  if(t<40)put(c,bot,X,Y);else topple(c,bot,X,Y,pivot(cx,1),tang(t-40),1);if(u<8)for(let i=0;i<3;i++)lightning(d,bodyX(cx)-80,Y+yc+i*20-20,bodyX(cx)+80,Y+yc-i*20+20,[195,220,255],3,t*3+i,0);
+  if(t===10){gibOut(cx,bodyX(cx),Y+yc,16,12,14);bloodburst(cx.P,bodyX(cx),Y+yc,160,15,14);ember(cx,bodyX(cx),Y+yc,30);cx.shake=16;text(cx,'*KZZAKK*',50,top7(cx)-60,[220,235,255])}if(t>10&&t<40&&t%2===0)bloodburst(cx.P,bodyX(cx),Y+yc,6,4,10);gore_pool(d,LX,t,10,70,4,180)}
+/* 519 Torso Toss: the upper body is torn off and hurled at the winner's feet; the legs stand spurting */
+function m_torsotoss(cx,t,c,d){const[top,bot,yc]=tearTB(cx,.48,'tts'),X=sx0(cx),Y=sy0(cx);
+  if(t<10){rowsD(cx,c,redTint(cx,t/30),fr=>[sin(t*2)*3,fr<.48?-t*1.5:0,1,1],2)}else{if(t<46)put(c,bot,X,Y);else topple(c,bot,X,Y,pivot(cx,1),tang(t-46),1);flyPiece(cx,c,top,'tsT',cx.lax,yc,-11,-15,-.13,t-10,45)}
+  if(t===10){gibOut(cx,bodyX(cx),Y+yc,18,10,12);bloodburst(cx.P,bodyX(cx),Y+yc,160,14,14);cx.shake=16;text(cx,'*RRRIPP*',54,top7(cx)-60,[255,200,200])}if(t>10&&t<46&&t%2===0)bloodburst(cx.P,bodyX(cx),Y+yc,10,4,15);if(t===4)text(cx,'*nnggh*',34,top7(cx)-40,[255,220,220]);gutPile(c,LX,clamp((t-12)/20,0,1),150);gore_pool(d,LX,t,10,60,4,180)}
+/* 520 Belly Burst: the belly bursts and an avalanche of guts pours out; they sink to their knees in it */
+function m_bellyburst(cx,t,c,d){const H=[[.5,.52,40,34,61]],k=mn(1,mx(0,t-4)/5),hy=fracY(cx,.52),sink=clamp((t-20)/24,0,1)*hgt7(cx)*.22;
+  if(t<50){if(t<4)stand7(cx,c,3,redTint(cx,.2));else rowsD(cx,c,holedIm(cx,H,cx.L,'bbI'),fr=>[0,fr<.6?sink:fr<.75?sink*(.75-fr)/.15:0,1+(fr>.6&&fr<.75?sink/200:0),1],2,0,0,GY)}else topple(c,holedIm(cx,H,cx.L,'bbI'),sx0(cx),sy0(cx)+sink,pivot(cx,-1),tang(t-50),-1);
+  if(t>=6&&t<46)gibOut(cx,bodyX(cx)-6,hy+sink,3,4,-1);gutPile(c,LX-10,clamp((t-6)/30,0,1),270);
+  if(t===5){bloodburst(cx.P,bodyX(cx),hy,160,12,8);gibOut(cx,bodyX(cx),hy,16,10,8);cx.shake=14;text(cx,'*SPLOOSH*',50,top7(cx)-50,[255,200,200])}gore_pool(d,LX,t,6,80,4,190)}
+/* 521 Back Breaker: they bend backwards at the waist until the spine snaps and the top half hangs open */
+function m_backbreak(cx,t,c,d){const[top,bot,yc]=tearTB(cx,.5,'bk'),X=sx0(cx),Y=sy0(cx),b=bb7(cx),hx=bodyX(cx)+(b[2]-b[0])*.3,hy=Y+yc,a=t<4?0:mn(2.7,ipow((t-4)/24,1.4)*2.7);
+  if(t<54)put(c,bot,X,Y);if(t<54)c.fn(g=>{g.save();g.translate(hx,hy);g.rotate(a);g.drawImage(top,X-hx,Y-hy);g.restore()});else{topple(c,bot,X,Y,pivot(cx,1),tang(t-54),1);c.fn(g=>{g.save();g.beginPath();g.rect(-3000,-3000,8000,GY+3006);g.clip();g.translate(pivot(cx,1),GY);g.rotate(tang(t-54));g.translate(hx-pivot(cx,1),hy-GY);g.rotate(2.7);g.drawImage(top,X-hx,Y-hy);g.restore()})}
+  if(t===20){cx.shake=14;bloodburst(cx.P,hx-20,hy,140,12,10);gibOut(cx,hx-20,hy,12,8,10);text(cx,'*KRRAAACK*',52,top7(cx)-60,[255,220,200])}if(t>20&&t<54&&t%2===0)bloodburst(cx.P,hx-20,hy,6,4,4);gutPile(c,LX+10,clamp((t-24)/20,0,1),140);gore_pool(d,LX,t,20,60,4,170)}
+/* 522 Diagonal Slice: cut clean through on a slant; the top half slides down the cut and drops */
+function m_diag(cx,t,c,d){const[top,bot,yc]=tearTB(cx,.45,'dg',cx.L,null,.7),X=sx0(cx),Y=sy0(cx);
+  if(t<6){stand7(cx,c);if(t>2)c.fn(g=>{g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=2;g.beginPath();g.moveTo(bodyX(cx)-70,Y+yc-49);g.lineTo(bodyX(cx)+70,Y+yc+49);g.stroke()});return}
+  const u=t-6;if(t<46)put(c,bot,X,Y);else topple(c,bot,X,Y,pivot(cx,-1),tang(t-46),-1);if(u<14)put(c,top,X+u*u*.45,Y+u*u*.31);else flyPiece(cx,c,top,'dgT',cx.lax,yc,9,6,.13,u-14,40,1.1,88,61);
+  if(t===6){bloodburst(cx.P,bodyX(cx),Y+yc,60,8,8);cx.shake=8;text(cx,'*SHHNK*',46,top7(cx)-60,[255,230,220])}if(t>6&&t<46&&t%2===0)bloodburst(cx.P,bodyX(cx),Y+yc,8,5,10);gutPile(c,LX,clamp((t-20)/20,0,1),130);gore_pool(d,LX,t,8,60,4,170)}
+/* 523 Gut Geyser: the head is ripped off and guts and blood erupt out of the neck like a geyser */
+function m_gutgeyser(cx,t,c,d){const[head,body,yc]=tearTB(cx,.2,'gy'),X=sx0(cx),Y=sy0(cx),ny=Y+yc,sink=clamp((t-36)/12,0,1)*hgt7(cx)*.2;
+  if(t<4){stand7(cx,c,3);return}flyPiece(cx,c,head,'gyH',cx.lax,yc*.6,3,-22,.22,t-4,24);
+  if(t<50)rowsD(cx,c,body,fr=>[0,fr<.6?sink:fr<.75?sink*(.75-fr)/.15:0,1,1],2,0,0,GY);else topple(c,body,X,Y+sink,pivot(cx,1),tang(t-50),1);
+  if(t<40){gibOut(cx,bodyX(cx),ny,t%2?2:1,4,22);bloodburst(cx.P,bodyX(cx),ny,14,4,22)}if(t===4){cx.shake=14;text(cx,'*SHPLORRT*',50,top7(cx)-90,[255,200,200])}gutPile(c,LX,clamp((t-14)/30,0,1),200);gore_pool(d,LX,t,8,80,5,210)}
+/* 524 Pancake: slammed flat into the floor by an unseen weight; guts splash out of the sides */
+function m_pancake(cx,t,c,d){const k=t<4?0:mn(1,(t-4)/5),b=bb7(cx),w=(b[2]-b[0])*(1+k*1.6),h=(b[3]-b[1])*(1-k*.86);if(t<4){stand7(cx,c,0,cx.L,0,0);return}
+  const im=memo7(cx,'pcI',()=>{const o=copy(cx.L),g=g2(o);g.globalCompositeOperation='source-atop';g.globalAlpha=.45;g.drawImage(fleshOf(cx),0,0);return crop(o,b[0],b[1],b[2],b[3])});c.fn(g=>g.drawImage(im,bodyX(cx)-w/2,GY-h+4,w,h));
+  if(t===9){gibOut(cx,bodyX(cx),GY-20,30,18,8);bloodburst(cx.P,bodyX(cx),GY-20,260,20,6);bones_burst(cx,bodyX(cx),GY-20,10);cx.shake=22;text(cx,'*SPLUTCH*',56,GY-220,[255,200,200])}gutPile(c,LX,clamp((t-9)/8,0,1),260);gore_pool(d,LX,t,8,120,8,260)}
+/* 525 Crusher: their waist is squeezed to nothing, guts bursting out of the sides, until the top falls off */
+function m_crusher(cx,t,c,d){const k=clamp((t-4)/30,0,1),[top,bot,yc]=tearTB(cx,.5,'cr'),X=sx0(cx),Y=sy0(cx),wy=Y+yc;
+  if(t<36){rowsD(cx,c,t>10?memo7(cx,'crI',()=>holedIm(cx,[[.2,.5,14,16,71],[.8,.5,14,16,72]],cx.L,'crH')):cx.L,fr=>[0,0,mx(.08,1-k*.92*Math.exp(-ipow((fr-.5)/.07,2)))+k*.25*Math.exp(-ipow((fr-.38)/.08,2))+k*.25*Math.exp(-ipow((fr-.62)/.08,2)),1],2);if(t>8&&t%2===0){gibOut(cx,bodyX(cx)-40,wy,1,8,4);gibOut(cx,bodyX(cx)+40,wy,1,8,4);bloodburst(cx.P,bodyX(cx),wy,10,10,4)}}
+  else{put(c,bot,X,Y);flyPiece(cx,c,top,'crT',cx.lax,yc,-3,-2,-.1,t-36,40)}if(t===36){cx.shake=14;gibOut(cx,bodyX(cx),wy,14,10,10);bloodburst(cx.P,bodyX(cx),wy,140,12,10);text(cx,'*SKWELCH*',50,top7(cx)-60,[255,200,200])}gutPile(c,LX,clamp((t-14)/30,0,1),170);gore_pool(d,LX,t,10,60,4,180)}
+/* 526 Shred: unseen blades slice them into strips that slide apart and slump into a heap */
+function m_shred(cx,t,c,d){const N=7,b=bb7(cx),T=gutSolid(),S=memo7(cx,'shS',()=>{const o=[];for(let i=0;i<N;i++){const y0=fl(b[1]+(b[3]-b[1])*i/N),y1=fl(b[1]+(b[3]-b[1])*(i+1)/N),pc=crop(cx.L,0,y0,cx.L.width,y1),g=g2(pc);g.globalCompositeOperation='source-atop';if(i)g.drawImage(T,b[0],0,b[2]-b[0],6);if(i<N-1)g.drawImage(T,b[0],pc.height-6,b[2]-b[0],6);o.push([pc,y0])}return o});
+  if(t<6){stand7(cx,c);return}const u=t-6;for(let i=0;i<N;i++){const[pc,y0]=S[i],dir=i%2?1:-1,dx=dir*mn(50,u*u*.4)*(1-i/N*.4),Y0=sy0(cx)+y0,fall=u>14?mn(GY-(Y0+pc.height)-(N-1-i)*7,.5*1.1*ipow(u-14,2)):0;put(c,pc,sx0(cx)+dx,Y0+mx(0,fall))}
+  if(t===6){for(let i=1;i<N;i++)bloodburst(cx.P,bodyX(cx),fracY(cx,i/N),20,9,6);cx.shake=14;text(cx,'*SHK-SHK-SHK*',46,top7(cx)-60,[255,230,220])}if(u>0&&u<30&&u%3===0)bloodburst(cx.P,bodyX(cx),fracY(cx,U(.1,.9)),6,5,4);gutPile(c,LX,clamp((t-26)/16,0,1),170);gore_pool(d,LX,t,8,70,4,190)}
+/* 527 Vivisection: a long cut opens them from chest to groin; the organs slide out and they fall back */
+function m_vivisect(cx,t,c,d){const w=t<4?0:mn(1,(t-4)/14),H=[[.5,.5,4+w*28,70,91]],ht=prop('heart',{h:64});if(t<44)holed(cx,c,H,t<4?0:1,cx.L,null,'vv'+fl(w*8));else topple(c,holedIm(cx,[[.5,.5,32,70,91]],cx.L,'vvI'),sx0(cx),sy0(cx),pivot(cx,1),tang(t-44),1);
+  if(t>=12&&t<42&&t%2===0)gibOut(cx,bodyX(cx),fracY(cx,U(.45,.6)),2,3,-1);if(t===20)cx.P.add(bodyX(cx),fracY(cx,.4),-2,-1,0,null,{img:ht,vr:6});if(t>4&&t<44&&t%3===0)bloodburst(cx.P,bodyX(cx),fracY(cx,U(.3,.7)),6,3,1);
+  if(t===5){cx.shake=8;text(cx,'*SHHHLICK*',46,top7(cx)-60,[255,200,200])}gutPile(c,LX-10,clamp((t-14)/26,0,1),200);gore_pool(d,LX,t,8,60,4,170)}
+/* 528 Decompression: their whole body swells, veins straining, then blows apart leaving only the boots */
+function m_decomp(cx,t,c,d){const k=mn(1,t/32),boots=partBelow(cx,.9);if(t<34)rowsD(cx,c,vcol(cx,k,[150,10,20],'dc'),fr=>[sin(t*1.7)*k*3,0,1+k*.4*sin(fr*PI)+k*.06*sin(t*1.3+fr*9),1],2);else put(c,boots,sx0(cx),sy0(cx)+bb7(cx)[1]+(bb7(cx)[3]-bb7(cx)[1])*.9);
+  if(t===34){chunks(cx.P,cx.L,sx0(cx),sy0(cx),10,12,22,18,null,bodyX(cx),fracY(cx,.45));chunks(cx.P,fleshOf(cx),sx0(cx),sy0(cx),6,7,20,16,null,bodyX(cx),fracY(cx,.45));gibOut(cx,bodyX(cx),fracY(cx,.45),40,20,18);bloodburst(cx.P,bodyX(cx),fracY(cx,.45),300,22,16);cx.shake=22;flashS(cx,[255,200,200],140);text(cx,'*KA-SPLOOSH*',56,top7(cx)-60,[255,200,200])}
+  if(t>34&&t<70&&t%2===0)bloodburst(cx.P,bodyX(cx),GY-30,6,3,10);gutPile(c,LX,clamp((t-36)/14,0,1),230);gore_pool(d,LX,t,34,90,6,240)}
+/* 529 Meat Rain: blasted up out of sight; a moment later they come down as a rain of meat and blood */
+function m_meatrain(cx,t,c,d){const up=t<8?0:ipow(t-8,2)*3;if(t<8)stand7(cx,c,3);else if(sy0(cx)-up+cx.L.height>-50)stand7(cx,c,0,redTint(cx,.2),0,-up);
+  if(t===8){bloodburst(cx.P,bodyX(cx),GY-20,80,10,20);cx.shake=12;text(cx,'*FWOOMP*',48,top7(cx)-60,[255,220,220])}if(t>30&&t<74){const G=gibs();if(G.length&&t%2===0)for(let q=0;q<2;q++)cx.P.add(LX+U(-160,160),-20,U(-1,1),U(4,9),0,null,{img:G[RI(0,G.length-1)],vr:U(-20,20)});for(let q=0;q<4;q++)cx.P.add(LX+U(-180,180),-10,U(-.5,.5),U(6,12),U(2,4))}
+  if(t===52)text(cx,'*splat splat splat*',36,GY-300,[255,200,200]);gutPile(c,LX,clamp((t-40)/34,0,1),240);gore_pool(d,LX,t,36,90,3,230)}
+/* 530 Clean Through: a hole is blasted clean through their chest; light shows through it before they fall */
+function m_through(cx,t,c,d){const H=[[.5,.36,26,28,103]],X=sx0(cx),Y=sy0(cx),im=memo7(cx,'thI',()=>{const o=copy(cx.L),g=g2(o),p=holePts(cx,H[0],1).map(v=>[v[0]-X,v[1]-Y]),path=()=>{g.beginPath();p.forEach((v,i)=>i?g.lineTo(v[0],v[1]):g.moveTo(v[0],v[1]));g.closePath()};
+    g.save();g.globalCompositeOperation='source-atop';g.lineWidth=22;g.strokeStyle=g.createPattern(gutSolid(),'repeat');path();g.stroke();g.lineWidth=3;g.strokeStyle='rgba(70,0,6,.9)';g.beginPath();p.forEach((v,i)=>i?g.lineTo(v[0]*1.0,v[1]):g.moveTo(v[0],v[1]));g.stroke();g.restore();g.globalCompositeOperation='destination-out';path();g.fill();return o});
+  if(t<6)stand7(cx,c);else if(t<40)put(c,im,X,Y);else topple(c,im,X,Y,pivot(cx,-1),tang(t-40),-1);
+  if(t===6){bloodburst(cx.P,bodyX(cx)+20,fracY(cx,.36),180,16,6);for(const q of cx.P.p)if(q.vx<0&&!q.img)q.vx=-q.vx*1.3;gibOut(cx,bodyX(cx)+30,fracY(cx,.36),16,10,6);for(const q of cx.P.p)if(q.img&&q.vx<0)q.vx=-q.vx;cx.shake=16;flashS(cx,[255,240,220],120);text(cx,'*KA-THUNK*',50,top7(cx)-60,[255,220,200])}
+  if(t>6&&t<40&&t%3===0)bloodburst(cx.P,bodyX(cx),fracY(cx,.42),5,3,1);gore_pool(d,LX+40,t,8,60,4,170)}
+/* 531 Head Split: the skull splits in two, the halves falling to either side, and the body drops */
+function m_headsplit(cx,t,c,d){const[head,body,yc]=tearTB(cx,.21,'hs2'),[hl,hr]=tearLR(cx,'hsL',head),X=sx0(cx),Y=sy0(cx),sink=clamp((t-30)/12,0,1)*hgt7(cx)*.2;
+  if(t<6){stand7(cx,c,t>2?3:0);return}const u=t-6;flyPiece(cx,c,hl,'hsA',cx.lax,yc*.6,-5,-8,-.15,u,22);flyPiece(cx,c,hr,'hsB',cx.lax,yc*.6,6,-7,.16,u,22);
+  if(t<46)rowsD(cx,c,body,fr=>[0,fr<.6?sink:fr<.75?sink*(.75-fr)/.15:0,1,1],2,0,0,GY);else topple(c,body,X,Y+sink,pivot(cx,-1),tang(t-46),-1);
+  if(t===6){bloodburst(cx.P,bodyX(cx),Y+yc-20,140,12,14);gibOut(cx,bodyX(cx),Y+yc-10,8,8,10);cx.shake=14;text(cx,'*KRAK*',52,top7(cx)-80,[255,220,200])}if(t>6&&t<46&&t%2===0)bloodburst(cx.P,bodyX(cx),Y+yc,8,4,14);gore_pool(d,LX,t,8,70,4,180)}
+/* 532 Organ Burst: every organ bursts out of their chest at once; the empty body topples */
+function m_organburst(cx,t,c,d){const H=[[.5,.4,36,40,111]],hy=fracY(cx,.4),ht=prop('heart',{h:64}),sp=prop('gore_0',{h:150,raw:1});
+  if(t<10){stand7(cx,c,t>3?4:0,vcol(cx,t/10,[140,10,20],'ob'));return}if(t<44)put(c,holedIm(cx,H,cx.L,'obI'),sx0(cx),sy0(cx));else topple(c,holedIm(cx,H,cx.L,'obI'),sx0(cx),sy0(cx),pivot(cx,1),tang(t-44),1);
+  if(t===10){gibOut(cx,bodyX(cx),hy,30,16,16);cx.P.add(bodyX(cx),hy,-9,-14,0,null,{img:ht,vr:14});if(sp.width>4)cx.P.add(bodyX(cx),hy,8,-12,0,null,{img:resize(sp,sp.width*.6,sp.height*.6),vr:-10});bloodburst(cx.P,bodyX(cx),hy,220,18,14);cx.shake=18;text(cx,'*SPLORCH*',54,top7(cx)-60,[255,200,200])}
+  if(t>10&&t<44&&t%2===0)bloodburst(cx.P,bodyX(cx),hy+20,6,3,2);gutPile(c,LX,clamp((t-14)/16,0,1),170);gore_pool(d,LX,t,10,70,4,190)}
+/* 533 Skeleton Yank: the skeleton is ripped up and out through the top of the head; the skin collapses */
+function m_skelyank(cx,t,c,d){const[,sx,sy]=skelR(cx),bs=bloodSkel(cx),k=clamp((t-6)/16,0,1),up=k*hgt7(cx)*1.15+(t>22?ipow(t-22,2)*2:0),sag=clamp((t-12)/24,0,1),P=pale10(cx,.6);
+  rowsD(cx,c,t<8?cx.L:P,fr=>[sin(fr*8)*sag*10,ipow(sag,1.4)*hgt7(cx)*(1-fr)*.92,1+sag*.7*fr,1],2,0,0,GY);if(t>=6&&sy-up+bs.height>-20)c.fn(g=>{g.save();g.beginPath();g.rect(-3000,-3000,8000,top7(cx)+3000);g.clip();g.drawImage(bs,sx,sy-up);g.restore()});
+  if(t>6&&t<26&&t%2===0){bloodburst(cx.P,bodyX(cx),top7(cx),14,6,14);gibOut(cx,bodyX(cx),top7(cx),1,5,10)}if(t>=60){if(t===60){for(let q=0;q<22;q++)cx.P.add(LX+U(-60,60),-20-U(0,200),U(-2,2),U(4,8),0,null,{img:bonePiece(RI(18,40),8,[70,50,40]),vr:U(-25,25)});cx.P.add(LX,-30,0,6,0,null,{img:prop('skull',{h:48}),vr:8})}collapse_bones(cx,mx(0,t-74),c,d,LX)}
+  if(t===8){cx.shake=12;text(cx,'*SHHLOOOORP*',48,top7(cx)-60,[255,200,200])}gore_pool(d,LX,t,8,60,4,170)}
+/* 534 Burnt to Bone: fire climbs them and the burnt flesh drops off in chunks, bottom to top, baring the black skeleton */
+function m_burnbone(cx,t,c,d){const[,sx,sy]=skelR(cx),k=clamp((t-6)/32,0,1),line=GY-hgt7(cx)*k,im=charOf(cx,mn(1,t/16),1);
+  if(t<66)put(c,charSkel(cx),sx,sy);else collapse_bones(cx,t-66,c,d,LX);if(k<1)rowsD(cx,c,im,fr=>fr>1-k?null:[0,0,1,1],2);
+  if(t>6&&k<1){fireL(c,bodyX(cx),line+20,80,90,t,16,1);if(t%2===0){const b=bb7(cx),strip=memo7(cx,'bbs'+fl(k*20),()=>{const y0=fl(b[1]+(b[3]-b[1])*(1-k)-6);return crop(im,0,mx(0,y0),im.width,mn(im.height,y0+14))});chunks(cx.P,strip,sx0(cx),line-8,5,1,5,6,null,bodyX(cx),line)}}
+  if(t>30&&t<80&&t%3===0)smoke(cx.P,bodyX(cx),top7(cx)-10,1,[95,92,90],30);if(t>38&&t<66&&t%2===0)ember(cx,bodyX(cx)+U(-30,30),fracY(cx,U(0,1)));if(t===8)text(cx,'*FWOOSH*',42,top7(cx)-50,[255,180,90]);d.ellipse([LX-100,GY-6,LX+100,GY+12],[24,18,14,mn(200,t*6)])}
+/* 535 Flayed: a red flash takes the skin, the raw muscle stands a moment, then slides off the bones */
+function m_flayed(cx,t,c,d){const[,sx,sy]=skelR(cx),F=fleshOf(cx),k=clamp((t-30)/26,0,1);if(t<74)put(c,bloodSkel(cx),sx,sy);else collapse_bones(cx,t-74,c,d,LX);
+  if(t<6)stand7(cx,c,3,redTint(cx,t/12));else if(k<1)rowsD(cx,c,F,fr=>[sin(fr*14)*k*6+(t<30?U(-1,1):0),ipow(k,1.6)*hgt7(cx)*1.05,1+k*.3,1],2,0,0,GY);
+  if(t===6){chunks(cx.P,cx.L,sx0(cx),sy0(cx),7,9,10,10,null,bodyX(cx),fracY(cx,.5));bloodburst(cx.P,bodyX(cx),fracY(cx,.5),200,14,10);cx.shake=14;flashS(cx,[200,0,0],150);text(cx,'*SKRRRTCH*',48,top7(cx)-60,[255,200,200])}
+  if(t>6&&t<56&&t%3===0)bloodburst(cx.P,bodyX(cx)+U(-40,40),fracY(cx,U(0,1)),4,2,0);gutPile(c,LX,k,190);gore_pool(d,LX,t,6,70,4,180)}
+/* 536 Skeleton Shatter: the flesh flickers away to bare bone, then the skeleton explodes into pieces */
+function m_skelshatter(cx,t,c,d){const[,sx,sy]=skelR(cx);if(t<20){if(t>4&&(t>>1)%2)put(c,xraySk(cx),sx,sy);else stand7(cx,c,t>4?3:0,t>4?memo7(cx,'ssw',()=>lumMix(cx.L,[255,240,230],.5,.8)):cx.L)}else if(t<36)put(c,ivorySkel(cx),sx+(t>30?U(-3,3):0),sy);
+  if(t===20){chunks(cx.P,fleshOf(cx),sx0(cx),sy0(cx),7,8,13,12,null,bodyX(cx),fracY(cx,.5));bloodburst(cx.P,bodyX(cx),fracY(cx,.5),200,16,12);cx.shake=12;text(cx,'*SPLASH*',46,top7(cx)-60,[255,200,200])}
+  if(t===36){bones_burst(cx,bodyX(cx),fracY(cx,.4),34);cx.P.add(bodyX(cx),fracY(cx,.06),-6,-16,0,null,{img:prop('skull',{h:48}),vr:18});chunks(cx.P,ivorySkel(cx),sx,sy,6,10,16,14,null,bodyX(cx),fracY(cx,.45));cx.shake=16;text(cx,'*KRAKKK*',52,top7(cx)-60,[255,240,220])}
+  gore_pool(d,LX,t,20,70,4,180)}
+/* 537 Melt Pool: they melt into a pool of blood and flesh and the skeleton sinks down into it */
+function m_meltpool(cx,t,c,d){const[,sx,sy]=skelR(cx),k=clamp((t-6)/30,0,1),sink=clamp((t-34)/30,0,1)*hgt7(cx)*1.05,F=memo7(cx,'mpF',()=>{const o=copy(cx.L),g=g2(o);g.globalCompositeOperation='source-atop';g.globalAlpha=.5;g.drawImage(fleshOf(cx),0,0);return o});
+  if(sink<hgt7(cx))c.fn(g=>{g.save();g.beginPath();g.rect(-3000,-3000,8000,GY+3000);g.clip();g.drawImage(bloodSkel(cx),sx,sy+sink);g.restore()});if(k<1)rowsD(cx,c,t<6?cx.L:F,fr=>{const u=k*1.6-(1-fr)*.6;return u>0?[sin(fr*20+t*.3)*u*8,u*hgt7(cx)*(1-fr*.5),1+u*.7,1]:[0,0,1,1]},2,0,0,GY);
+  c.fn(g=>{if(k>0){g.fillStyle=`rgba(110,6,10,${mn(.95,k)})`;g.beginPath();g.ellipse(bodyX(cx),GY+2,60+k*110,6+k*12,0,0,2*PI);g.fill()}});gutPile(c,LX,k*.7,200);if(t>34&&t<64&&t%3===0)bloodburst(cx.P,bodyX(cx)+U(-40,40),GY-6,4,3,5);
+  if(t===8)text(cx,'*BLLRRRBBLE*',44,top7(cx)-50,[255,190,170]);if(t>6&&t<70&&t%4===0)cx.P.add(bodyX(cx)+U(-90,90),GY-4,0,-1.5,U(3,6),[160,20,20],{life:12,g:-.05})}
+/* 538 Bone Spear: the skeleton tears out through their front and flies at the winner; the empty body slumps */
+function m_bonespear(cx,t,c,d){const[,sx,sy]=skelR(cx),bs=bloodSkel(cx),u=t-8,sag=clamp((t-10)/24,0,1),P=pale10(cx,.5);
+  rowsD(cx,c,t<8?cx.L:P,fr=>[sin(fr*8)*sag*10,ipow(sag,1.4)*hgt7(cx)*(1-fr)*.9,1+sag*.6*fr,1],2,0,0,GY);
+  if(u>=0&&u<14){const x=sx-u*24,y=sy-sin(u/14*PI)*40;c.fn(g=>{g.save();g.translate(x+bs.width/2,y+bs.height/2);g.rotate(-u*.03);g.drawImage(bs,-bs.width/2,-bs.height/2);g.restore()})}else if(u>=14)collapse_bones(cx,u-14,c,d,LX-330);
+  if(u===14){cx.shake=12;bloodburst(cx.P,LX-330,GY-40,40,8,8)}if(t===8){bloodburst(cx.P,bodyX(cx)-20,fracY(cx,.4),200,16,8);for(const q of cx.P.p)if(q.vx>0&&!q.img)q.vx=-q.vx;gibOut(cx,bodyX(cx)-20,fracY(cx,.4),14,10,8);cx.shake=16;text(cx,'*SHHRRRAK*',50,top7(cx)-60,[255,200,200])}gore_pool(d,LX,t,8,70,4,180)}
+/* 539 Skull Crush: the head is crushed down into the shoulders until it bursts; the body drops */
+function m_skullcrush(cx,t,c,d){const k=clamp((t-2)/20,0,1),hf=.2,[,body,yc]=tearTB(cx,hf,'skc'),Y=sy0(cx);
+  if(t<22){rowsD(cx,c,t>8?redTint(cx,k*.4):cx.L,fr=>fr<hf?[sin(t*2)*k*3,(hf-fr)*hgt7(cx)*k*.85,1+k*.8*(1-fr/hf),1]:[0,0,1,1],2);if(t%4===0)bloodburst(cx.P,bodyX(cx),fracY(cx,hf*.6),12,6,6)}
+  else if(t<46){put(c,body,sx0(cx),Y);if(t%2===0)bloodburst(cx.P,bodyX(cx),Y+yc,8,4,12)}else topple(c,body,sx0(cx),Y,pivot(cx,-1),tang(t-46),-1);
+  if(t===22){bloodburst(cx.P,bodyX(cx),Y+yc-10,200,16,12);gibOut(cx,bodyX(cx),Y+yc-10,12,10,10);bones_burst(cx,bodyX(cx),Y+yc-10,6);cx.shake=16;text(cx,'*KRUNCH*',54,top7(cx)-60,[255,220,200])}gore_pool(d,LX,t,10,70,4,180)}
+/* 540 Ribs Out: the ribcage bursts out through the chest; the heart goes with it and they fall back */
+function m_ribsout(cx,t,c,d){const[sk,sx,sy]=skelR(cx),H=[[.5,.32,34,40,121]],hy=fracY(cx,.32),rib=prop('ribcage',{h:fl(hgt7(cx)*.34),raw:1});
+  if(t<10)stand7(cx,c,t>3?4:0,vcol(cx,t/10,[140,10,20],'ro'));else if(t<44)put(c,holedIm(cx,H,cx.L,'roI'),sx0(cx),sy0(cx));else topple(c,holedIm(cx,H,cx.L,'roI'),sx0(cx),sy0(cx),pivot(cx,1),tang(t-44),1);
+  if(t===10){cx.P.add(bodyX(cx),hy,-8,-12,0,null,{img:rib,vr:-9});cx.P.add(bodyX(cx),hy,-4,-16,0,null,{img:prop('heart',{h:64}),vr:12});bones_burst(cx,bodyX(cx),hy,14);for(const q of cx.P.p)if(q.vx>0)q.vx=-q.vx;gibOut(cx,bodyX(cx),hy,14,12,12);bloodburst(cx.P,bodyX(cx),hy,200,16,12);cx.shake=18;text(cx,'*KRRAAACK*',52,top7(cx)-60,[255,220,200])}
+  if(t>10&&t<44&&t%2===0)bloodburst(cx.P,bodyX(cx),hy+10,6,3,3);gore_pool(d,LX,t,10,70,4,180)}
+/* 541 Fossil: they turn to stone; the stone bursts off a red skeleton, which crumbles to dust */
+function m_fossil(cx,t,c,d){const[,sx,sy]=skelR(cx),k=mn(1,t/22),S=memo7(cx,'fsS',()=>{const w=cx.L.width,N=noise(w,cx.L.height,13);return mapPix(lumMix(cx.L,[150,140,128],1,.55),(i,x,y,D)=>{const v=N[y*w+x]*30-15;D[i]+=v;D[i+1]+=v;D[i+2]+=v})});
+  if(t<34)stand7(cx,c,0,memo7(cx,'fs'+fl(k*6),()=>{const o=copy(cx.L),g=g2(o);g.globalAlpha=k;g.drawImage(S,0,0);return o}));else if(t<62)put(c,bloodSkel(cx),sx,sy);else crumble(cx,c,bloodSkel(cx),sx,sy,t-62,34,[200,180,160],'fsc');
+  if(t===34){chunks(cx.P,S,sx0(cx),sy0(cx),9,12,12,12,null,bodyX(cx),fracY(cx,.5));for(let q=0;q<50;q++)cx.P.add(bodyX(cx)+U(-50,50),fracY(cx,U(0,1)),U(-4,4),U(-5,0),U(2,4),[150,140,128],{life:40,kind:'dust',g:.15});bloodburst(cx.P,bodyX(cx),fracY(cx,.5),80,10,8);cx.shake=14;text(cx,'*KRAKKK*',52,top7(cx)-60,[220,210,200])}
+  if(t===10)text(cx,'*grrnnk*',34,top7(cx)-50,[200,200,200]);gore_pool(d,LX,t,34,50,3,130)}
+/* 542 Bone Cage: the body blows apart and leaves the bloody skeleton standing a moment before it drops */
+function m_bonecage(cx,t,c,d){const[,sx,sy]=skelR(cx);if(t<10)stand7(cx,c,t>4?4:0,vcol(cx,t/10,[140,10,20],'bc'));else if(t<48)put(c,bloodSkel(cx),sx+(t>40?U(-2,2):0),sy);else collapse_bones(cx,t-48,c,d,LX);
+  if(t===10){chunks(cx.P,cx.L,sx0(cx),sy0(cx),9,11,17,16,null,bodyX(cx),fracY(cx,.45));chunks(cx.P,fleshOf(cx),sx0(cx),sy0(cx),6,7,15,14,null,bodyX(cx),fracY(cx,.45));gibOut(cx,bodyX(cx),fracY(cx,.45),30,16,16);bloodburst(cx.P,bodyX(cx),fracY(cx,.45),280,20,14);cx.shake=20;text(cx,'*SPLOOOSH*',56,top7(cx)-60,[255,200,200])}
+  if(t>10&&t<48&&t%3===0)bloodburst(cx.P,bodyX(cx)+U(-30,30),fracY(cx,U(.1,.7)),4,2,0);gutPile(c,LX,clamp((t-14)/14,0,1),220);gore_pool(d,LX,t,10,90,5,220)}
+/* 543 Napalm: burning fuel rains on them, the fire runs down their body, and they fall burning */
+function m_napalm2(cx,t,c,d){const k=clamp((t-6)/24,0,1),line=top7(cx)+hgt7(cx)*k,im=charOf(cx,mn(1,t/40),1);
+  if(t<40){stand7(cx,c,t>10?2:0,t<6?cx.L:im);fireL(c,bodyX(cx),line+10,mx(30,line-top7(cx)+40),80,t,mx(6,fl(26*k)),1)}else{topple(c,im,sx0(cx),sy0(cx),pivot(cx,1),tang(t-40),1);fireL(c,LX+hgt7(cx)*.45*mn(1,(t-40)/18),GY,90,hgt7(cx)*.9*mn(1,(t-40)/18)+60,t,28,mx(0,1-(t-80)/40))}
+  if(t<34)for(let q=0;q<3;q++)cx.P.add(bodyX(cx)+U(-70,70),-10-U(0,40),U(-.5,.5),U(8,12),U(2,3.5),[255,U(120,190),40],{life:60,kind:'spark',g:.2});if(t%3===0&&t<110)smoke(cx.P,bodyX(cx)+(t>40?60:0),top7(cx)-30+(t>40?hgt7(cx)*.6:0),1,[95,92,90],40);if(t===4)text(cx,'*SPLASH-FWOOM*',44,top7(cx)-80,[255,180,80])}
+/* 544 Flash Burn: a white flash bakes them into a smoking black statue that a gust breaks apart */
+function m_flashburn(cx,t,c,d){const hot=t<6?0:mx(0,1-(t-6)/30);if(t<6)stand7(cx,c,0,memo7(cx,'fbw',()=>lumMix(cx.L,[255,255,240],.9,.95)));else if(t<44){stand7(cx,c,0,charOf(cx,1,hot));if(t%2===0)smoke(cx.P,bodyX(cx)+U(-30,30),fracY(cx,U(0,.6)),1,[90,88,86],20)}
+  if(t===6){flashS(cx,[255,255,240],255);cx.shake=10}if(t===44){withL(cx,charOf(cx,1,0),()=>chunks(cx.P,cx.L,sx0(cx),sy0(cx),10,13,10,8,null,bodyX(cx)-80,fracY(cx,.5),9));ashFlakes(cx,80,[45,42,40]);for(const q of cx.P.p)q.vx+=6;text(cx,'*FWHOOSH*',46,top7(cx)-50,[200,200,200])}ashHeap(c,cx,clamp((t-48)/16,0,.4),[50,46,44])}
+/* 545 Fireball Through: a fireball burns straight through their chest and out the back; they fall burning */
+function m_fireball(cx,t,c,d){const H=[[.5,.36,26,26,131]],hy=fracY(cx,.36),bx=t<12?cx.wx+60+(bodyX(cx)-cx.wx-60)*t/12:bodyX(cx)+(t-12)*30,im=charOf(cx,clamp((t-12)/30,0,.8),1);
+  if(t<12)stand7(cx,c);else if(t<42)put(c,holedIm(cx,H,im,'fbI'+fl(clamp((t-12)/30,0,.8)*6)),sx0(cx),sy0(cx));else topple(c,holedIm(cx,H,charOf(cx,.8,1),'fbI4'),sx0(cx),sy0(cx),pivot(cx,1),tang(t-42),1);
+  if(t<40)c.fn(g=>{glowC(g,bx,hy,90,[255,140,40],.7);glowC(g,bx,hy,30,[255,240,200],1)});if(t>=12&&t<42)fireL(c,bodyX(cx),hy+30,90,50,t,12,1);if(t>=42&&t<100)fireL(c,LX+hgt7(cx)*.5,GY,60,hgt7(cx)*.7,t,18,mx(0,1-(t-70)/30));
+  if(t===12){bloodburst(cx.P,bodyX(cx)+20,hy,120,14,6);for(const q of cx.P.p)if(q.vx<0)q.vx=-q.vx;gibOut(cx,bodyX(cx)+30,hy,12,10,6);ember(cx,bodyX(cx)+20,hy,30);cx.shake=14;text(cx,'*FWHUMP*',48,top7(cx)-60,[255,180,80])}if(t%3===0&&t>12&&t<100)smoke(cx.P,bodyX(cx)+(t>42?80:0),hy-40,1,[95,92,90],20)}
+/* 546 Skull Burn: fire bursts out of their head and burns it down to a black skull; the body drops */
+function m_skullburn(cx,t,c,d){const hf=.21,[,body,yc]=tearTB(cx,hf,'sb'+fl(clamp((t-16)/30,0,.7)*6),charOf(cx,clamp((t-16)/30,0,.7),1)),Y=sy0(cx),hk=clamp((t-4)/18,0,1),s=memo7(cx,'sbs',()=>lumMix(prop('skull',{h:48}),[50,40,34],.6,.5)),hy=Y+yc;
+  if(t<22)stand7(cx,c,t>4?2:0,memo7(cx,'sbh'+fl(hk*6),()=>{const o=copy(cx.L),g=g2(o);g.save();g.beginPath();g.rect(0,0,o.width,yc);g.clip();g.globalCompositeOperation='source-atop';g.fillStyle=`rgba(30,20,16,${hk})`;g.fillRect(0,0,o.width,yc);g.restore();return o}));
+  else if(t<48){put(c,body,sx0(cx),Y);c.fn(g=>g.drawImage(s,bodyX(cx)-s.width*.6,hy-s.height*1.15,s.width*1.2,s.height*1.2))}else{const ang=tang(t-48);topple(c,body,sx0(cx),Y,pivot(cx,1),ang,1);if(!cx.st.sbS&&t===48){cx.st.sbS=1;cx.P.add(bodyX(cx),hy-s.height*.6,4,-4,0,null,{img:resize(s,s.width*1.2,s.height*1.2),vr:10})}}
+  if(t>4&&t<60)fireL(c,bodyX(cx),t<22?hy:hy+10,90,60,t,16,t<48?1:mx(0,(60-t)/12));if(t>4&&t%2===0&&t<70)smoke(cx.P,bodyX(cx),hy-90,1,[90,88,86],20);if(t===22){ember(cx,bodyX(cx),hy-20,30);bloodburst(cx.P,bodyX(cx),hy,40,6,6,[60,10,10])}if(t===6)text(cx,'*FWOOOSH*',44,top7(cx)-90,[255,180,80])}
+/* 547 Burning Split: fire eats through their waist; the burning top half falls off the burning legs */
+function m_burnsplit(cx,t,c,d){const im=charOf(cx,clamp(t/30,0,.7),1),[top,bot,yc]=tearTB(cx,.5,'bsp'+fl(clamp(t/30,0,.7)*6),im,memo7(cx,'bspT',()=>lumMix(gutSolid(),[60,30,20],.5,.6))),X=sx0(cx),Y=sy0(cx),wy=Y+yc;
+  if(t<28){stand7(cx,c,2,im);fireL(c,bodyX(cx),wy+20,60,90,t,14,1)}else{if(t<56)put(c,bot,X,Y);else topple(c,bot,X,Y,pivot(cx,-1),tang(t-56),-1);flyPiece(cx,c,cx.st.bspTop||(cx.st.bspTop=top),'bsT',cx.lax,yc,4,-3,.12,t-28,40);fireL(c,bodyX(cx),wy+10,70,70,t,14,mx(0,1-(t-70)/30))}
+  if(t===28){cx.shake=12;ember(cx,bodyX(cx),wy,40);bloodburst(cx.P,bodyX(cx),wy,60,8,8,[90,15,10]);gibOut(cx,bodyX(cx),wy,6,6,8);text(cx,'*KRSSHH*',46,top7(cx)-60,[255,180,80])}if(t%3===0&&t<100)smoke(cx.P,bodyX(cx),wy-60,1,[95,92,90],30)}
+/* 548 Hellfire Burst: fire roars up under them and blows them into burning pieces */
+function m_hellburst(cx,t,c,d){const k=mn(1,t/18);if(t<20){stand7(cx,c,3,charOf(cx,k*.6,1));fireL(c,bodyX(cx),GY,60+k*120,110,t,20,1)}
+  if(t===20){withL(cx,charOf(cx,.7,1),()=>chunks(cx.P,cx.L,sx0(cx),sy0(cx),9,11,14,22,null,bodyX(cx),GY-20));gibOut(cx,bodyX(cx),GY-60,24,12,22);ember(cx,bodyX(cx),GY-100,60);bloodburst(cx.P,bodyX(cx),GY-80,140,14,20);cx.shake=20;flashS(cx,[255,190,100],180);text(cx,'*KA-FWOOM*',56,GY-420,[255,180,80])}
+  if(t>=20&&t<60)fireL(c,bodyX(cx),GY,mx(60,480-(t-20)*10),140,t,40,mx(0,1-(t-30)/30));if(t>40&&t<100&&t%3===0)smoke(cx.P,LX+U(-120,120),GY-20,1,[95,92,90],30);gore_pool(d,LX,t,24,70,4,170)}
+/* 549 Spike Shatter: frozen solid, then one huge ice spike bursts up through them and they explode in ice and guts */
+function m_spikeshatter(cx,t,c,d){const ic=memo7(cx,'ssI',()=>flipTB(prop('icicle',{h:300,raw:1}))),u=mn(1,mx(0,t-22)/4),ice=iceIm(cx);if(t<22)frostCreep(cx,c,t);else if(t<23)stand7(cx,c,0,ice);
+  if(u>0){const h=ic.height*1.6*u,w=ic.width*.7;c.fn(g=>g.drawImage(ic,bodyX(cx)-w/2,GY-h+6,w,h))}if(t===23){chunks(cx.P,ice,sx0(cx),sy0(cx),11,14,15,18,null,bodyX(cx),fracY(cx,.5));gibOut(cx,bodyX(cx),fracY(cx,.45),20,14,16,true);bloodburst(cx.P,bodyX(cx),fracY(cx,.45),100,14,14,[140,30,50]);shards(cx,bodyX(cx),fracY(cx,.5));cx.shake=18;flashS(cx,[220,240,255],160);text(cx,'*KSSSHHHANG*',50,top7(cx)-80,[220,240,255])}
+  iceFloor(d,LX,t,22,170)}
+/* 550 Frozen Halves: frozen, sliced through the waist; the top half slides off and smashes, the frozen guts showing */
+function m_frozenhalves(cx,t,c,d){const ice=iceIm(cx),[top,bot,yc]=tearTB(cx,.5,'fh2',ice,icyTex()),X=sx0(cx),Y=sy0(cx);if(t<20){frostCreep(cx,c,t);return}
+  put(c,bot,X,Y);const u=t-22;if(u<0)put(c,top,X,Y);else if(!cx.st.fhB){const[x,y,landed]=flyPiece(cx,c,top,'fhT',cx.lax,yc,5,-2,.1,u,40);if(landed){cx.st.fhB=1;chunks(cx.P,layIm(top,1),x-60,GY-top.width*.6,10,6,9,12,null,x,GY-20);gibOut(cx,x,GY-20,8,8,10,true);shards(cx,x,GY-30,50);cx.shake=14;text(cx,'*SHATTER*',50,GY-220,[220,240,255])}}
+  if(t===22){shards(cx,bodyX(cx),Y+yc,30);text(cx,'*SHHNK*',44,top7(cx)-60,[220,240,255]);cx.shake=8}if(t%3===0&&t<80)sparkleBody(cx,[235,248,255],2);iceFloor(d,LX+60,t,20,190)}
+/* 551 Freeze and Bolt: frozen in place, then a bolt of lightning blows the ice body apart */
+function m_freezebolt(cx,t,c,d){const ice=iceIm(cx);if(t<20)frostCreep(cx,c,t);else if(t<30)stand7(cx,c,0,ice);if(t>=26&&t<31)lightning(d,bodyX(cx)+20,-10,bodyX(cx),top7(cx)+20,[220,235,255],9,t);
+  if(t===30){chunks(cx.P,ice,sx0(cx),sy0(cx),12,15,16,16,null,bodyX(cx),fracY(cx,.4));gibOut(cx,bodyX(cx),fracY(cx,.4),20,15,16,true);shards(cx,bodyX(cx),fracY(cx,.5),80);bloodburst(cx.P,bodyX(cx),fracY(cx,.4),80,14,14,[140,30,50]);cx.shake=20;flashS(cx,[230,240,255],230);text(cx,'*KRA-KSSHH*',54,top7(cx)-70,[220,235,255])}
+  if(t>30&&t<40)arcs(cx,d,t,[200,225,255],2);iceFloor(d,LX,t,18,170)}
+/* 552 Shed Ice: frozen; the frozen flesh shatters off a frosted skeleton, and then the skeleton shatters too */
+function m_shedice(cx,t,c,d){const[,sx,sy]=skelR(cx),ice=iceIm(cx),fs=memo7(cx,'shs',()=>lumMix(ivorySkel(cx),[200,225,250],.35,.7));if(t<22)frostCreep(cx,c,t);else if(t<26)stand7(cx,c,0,ice);else if(t<46)put(c,fs,sx,sy);
+  if(t===26){chunks(cx.P,ice,sx0(cx),sy0(cx),10,13,11,12,null,bodyX(cx),fracY(cx,.5));gibOut(cx,bodyX(cx),fracY(cx,.5),12,10,10,true);shards(cx,bodyX(cx),fracY(cx,.5));cx.shake=14;text(cx,'*KSSHH*',48,top7(cx)-60,[220,240,255])}
+  if(t===46){bones_burst(cx,bodyX(cx),fracY(cx,.4),30);cx.P.add(bodyX(cx),fracY(cx,.06),5,-14,0,null,{img:prop('skull',{h:48}),vr:-16});chunks(cx.P,fs,sx,sy,6,10,14,14,null,bodyX(cx),fracY(cx,.45));shards(cx,bodyX(cx),fracY(cx,.5),60);cx.shake=16;text(cx,'*KRAKK*',50,top7(cx)-60,[220,240,255])}iceFloor(d,LX,t,20,170)}
+/* 553 Ice Crush: frozen solid, then crushed down from the top, the ice body breaking away band by band */
+function m_icecrush(cx,t,c,d){const ice=iceIm(cx),k=clamp((t-20)/30,0,1);if(t<20){frostCreep(cx,c,t);return}if(k<1)rowsD(cx,c,ice,fr=>fr<k?null:[0,0,1,1],2);
+  if(t>20&&t<51&&t%3===0){const b=bb7(cx),y0=fl(b[1]+(b[3]-b[1])*k),strip=crop(ice,0,mx(0,y0-14),ice.width,mn(ice.height,y0+2));chunks(cx.P,strip,sx0(cx),sy0(cx)+y0-14,7,2,7,5,null,bodyX(cx),sy0(cx)+y0-30);if(t%6===0)gibOut(cx,bodyX(cx),sy0(cx)+y0,2,6,6,true);bloodburst(cx.P,bodyX(cx),sy0(cx)+y0,6,6,4,[140,30,50]);cx.shake=5}
+  if(t===22)text(cx,'*KRNCH KRNCH*',42,top7(cx)-60,[220,240,255]);iceFloor(d,LX,t,20,180)}
+/* 554 Cryo Burst: frost veins spread through them from inside, then they burst into ice and frozen guts */
+function m_cryoburst(cx,t,c,d){const k=mn(1,t/32);if(t<34){stand7(cx,c,t>22?3:0,vcol(cx,k,[200,235,255],'cb'));c.fn(g=>glowC(g,bodyX(cx),fracY(cx,.4),40+k*120,[170,220,255],.15+k*.35));if(t%3===0)sparkleBody(cx,[235,248,255],2)}
+  if(t===34){chunks(cx.P,iceIm(cx),sx0(cx),sy0(cx),11,14,17,16,null,bodyX(cx),fracY(cx,.45));chunks(cx.P,fleshOf(cx),sx0(cx),sy0(cx),5,6,14,14,null,bodyX(cx),fracY(cx,.45));gibOut(cx,bodyX(cx),fracY(cx,.45),24,16,16,true);bloodburst(cx.P,bodyX(cx),fracY(cx,.45),120,16,14,[140,30,50]);shards(cx,bodyX(cx),fracY(cx,.45),90);cx.shake=20;flashS(cx,[220,240,255],200);text(cx,'*KSSSHHH*',54,top7(cx)-60,[220,240,255])}
+  if(t===10)text(cx,'*krrrkkk*',34,top7(cx)-50,[220,240,255]);iceFloor(d,LX,t,34,180)}
+/* 555 Frost Peel: a shell of ice forms over them and shatters off, leaving raw flesh that slumps into a heap */
+function m_frostpeel(cx,t,c,d){const F=fleshOf(cx),ice=iceIm(cx),k=clamp((t-36)/18,0,1);if(t<20)frostCreep(cx,c,t);else if(t<28)stand7(cx,c,0,ice);else rowsD(cx,c,F,fr=>[sin(fr*10+t*.5)*k*8,hgt7(cx)*ipow(k,1.4)*(1-fr)*.85,1+k*.7*fr,1],2,0,0,GY);
+  if(t===28){chunks(cx.P,ice,sx0(cx),sy0(cx),10,13,10,10,null,bodyX(cx),fracY(cx,.5));shards(cx,bodyX(cx),fracY(cx,.5),70);bloodburst(cx.P,bodyX(cx),fracY(cx,.5),120,10,8);cx.shake=14;text(cx,'*KRSSSHH*',50,top7(cx)-60,[220,240,255])}
+  if(t>28&&t<56&&t%3===0)bloodburst(cx.P,bodyX(cx)+U(-40,40),fracY(cx,U(0,1)),4,2,0);gutPile(c,LX,k,200);iceFloor(d,LX,t,20,170);gore_pool(d,LX,t,30,50,3,130)}
+/* 556 Blood Spikes: their blood freezes and bursts out of them as red ice spikes, then they shatter */
+function m_bloodspikes(cx,t,c,d){const ic=memo7(cx,'bsI',()=>lumMix(prop('icicle',{h:300,raw:1}),[160,10,24],.7,.55)),S=[[.3,-2.4,1],[.45,2.3,1.1],[.55,-1.9,.8],[.25,1.7,.9],[.7,-2.8,.7],[.62,2.7,.8],[.4,3.1,.9]],k=mn(1,mx(0,t-8)/6),fr=memo7(cx,'bsF',()=>lumMix(cx.L,[170,200,240],.45,.6));
+  if(t<44){stand7(cx,c,t<8?3:0,t<8?vcol(cx,t/8,[150,10,20],'bsv'):fr);const L=S.map(([f,a,s])=>[bodyX(cx),fracY(cx,f),a,s]);c.fn(g=>{for(const[x,y,a,s]of L){const h=ic.height*.42*s*k,w=ic.width*.28*s;if(h<2)continue;g.save();g.translate(x,y);g.rotate(a);g.drawImage(ic,-w/2,-h*.15,w,h);g.restore()}})}
+  if(t===8){bloodburst(cx.P,bodyX(cx),fracY(cx,.45),140,14,10,[140,20,30]);cx.shake=14;text(cx,'*SHUNK-SHUNK*',46,top7(cx)-70,[255,200,210])}
+  if(t===44){chunks(cx.P,fr,sx0(cx),sy0(cx),10,13,13,14,null,bodyX(cx),fracY(cx,.5));chunks(cx.P,resize(ic,ic.width*.5,ic.height*.6),bodyX(cx)-ic.width*.25,fracY(cx,.3),4,6,14,12,null,bodyX(cx),fracY(cx,.45));gibOut(cx,bodyX(cx),fracY(cx,.45),16,12,12,true);shards(cx,bodyX(cx),fracY(cx,.5),60);cx.shake=18;text(cx,'*SHATTER*',54,top7(cx)-60,[255,210,220])}
+  if(t%3===0&&t<44&&t>8)sparkleBody(cx,[255,220,230],2);gore_pool(d,LX,t,8,50,3,140);iceFloor(d,LX,t,44,160)}
+const B12=[[507,'Lightning Fork',m_fork],[508,'Electric Dance',m_edance],[509,'Head Blowout',m_headblow],[510,'Lightning Lift',m_elift],[511,'Thunderclap',m_thunderclap],[512,'Live Wire',m_livewire],[513,'Overload Melt',m_overmelt],[514,'Storm Cell',m_stormcell],[515,'Static Strip',m_staticstrip],[516,'Plasma Core',m_plasmacore],[517,'Lightning Impale',m_eimpale],[518,'Arc Dismember',m_arcdis],
+ [519,'Torso Toss',m_torsotoss],[520,'Belly Burst',m_bellyburst],[521,'Back Breaker',m_backbreak],[522,'Diagonal Slice',m_diag],[523,'Gut Geyser',m_gutgeyser],[524,'Pancake',m_pancake],[525,'Crusher',m_crusher],[526,'Shred',m_shred],[527,'Vivisection',m_vivisect],[528,'Decompression',m_decomp],[529,'Meat Rain',m_meatrain],[530,'Clean Through',m_through],[531,'Head Split',m_headsplit],[532,'Organ Burst',m_organburst],
+ [533,'Skeleton Yank',m_skelyank],[534,'Burnt to Bone',m_burnbone],[535,'Flayed',m_flayed],[536,'Skeleton Shatter',m_skelshatter],[537,'Melt Pool',m_meltpool],[538,'Bone Spear',m_bonespear],[539,'Skull Crush',m_skullcrush],[540,'Ribs Out',m_ribsout],[541,'Fossil',m_fossil],[542,'Bone Cage',m_bonecage],
+ [543,'Napalm',m_napalm2],[544,'Flash Burn',m_flashburn],[545,'Fireball',m_fireball],[546,'Skull Burn',m_skullburn],[547,'Burning Split',m_burnsplit],[548,'Hellfire Burst',m_hellburst],
+ [549,'Spike Shatter',m_spikeshatter],[550,'Frozen Halves',m_frozenhalves],[551,'Freeze and Bolt',m_freezebolt],[552,'Shed Ice',m_shedice],[553,'Ice Crush',m_icecrush],[554,'Cryo Burst',m_cryoburst],[555,'Frost Peel',m_frostpeel],[556,'Blood Spikes',m_bloodspikes]];
+for(const[n,nm,fx]of B12)reg(n,nm,'special',fx,{stay:1,props:1});
 /* ---------- hooks the game calls ---------- */
 const TICKS=TOTAL*2;   /* the game runs at 60 frames a second, the moves at 30 */
 function uOf(){const st=STAGES[G.stage];return((st&&st.fsize)||1)/K}
