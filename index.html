@@ -7893,7 +7893,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='12-03 b70';
+const PADSEEN={};const BUILD='12-03 b71';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
@@ -9134,9 +9134,12 @@ class Rec{constructor(){this.ops=[];this.fills=[]}
   fn(f){this.ops.push(f)}}
 function put(c,im,x,y){c.put(im,x,y)}
 /* ---------- particles (same rules as the video renderer) ---------- */
-class Parts{constructor(){this.p=[];this.splats=[]}
-  add(x,y,vx,vy,r,col=BLOODC,o={}){this.p.push({x,y,vx,vy,r,col:col||BLOODC,life:o.life!=null?o.life:999,img:o.img||null,a:0,vr:o.vr||0,rest:false,g:o.g!=null?o.g:.55,kind:o.kind||'blood',age:0})}
-  step(){for(const q of this.p){q.age++;if(q.rest)continue;q.vy+=q.g;q.x+=q.vx;q.y+=q.vy;q.a+=q.vr;q.life--;
+class Parts{constructor(){this.p=[];this.splats=[];this.jets=[]}
+  add(x,y,vx,vy,r,col=BLOODC,o={}){if(!o.img&&(o.kind||'blood')==='blood'&&this.p.length>2400)return;this.p.push({x,y,vx,vy,r,col:col||BLOODC,life:o.life!=null?o.life:999,img:o.img||null,a:0,vr:o.vr||0,rest:false,g:o.g!=null?o.g:.55,kind:o.kind||'blood',age:0})}
+  step(){/* arterial jets: a wound keeps pumping in beats for a second or so after a big hit */
+    for(const j of this.jets){j.t++;if(j.t%6<2){const fade=1-j.t/j.dur*.55;for(let i=0;i<8;i++){const a=j.a+U(-.16,.16),v=j.pw*fade*U(.65,1.1);this.add(j.x+U(-4,4),j.y+U(-4,4),Math.cos(a)*v,Math.sin(a)*v,U(1.8,4.6),j.col)}}}
+    this.jets=this.jets.filter(j=>j.t<j.dur);
+    for(const q of this.p){q.age++;if(q.rest)continue;q.vy+=q.g;q.x+=q.vx;q.y+=q.vy;q.a+=q.vr;q.life--;
       if(q.kind==='smoke'){q.vx*=.98;q.r*=1.015;continue}
       const bot=q.img?q.img.height*.35:q.r;
       if(q.y+bot>=GY+6&&q.g>0){q.y=GY+6-bot;
@@ -9170,7 +9173,10 @@ const MHIT={chainsaw:'sawflesh',drill:'sawflesh',saw:'grind',pend:'grind',throw:
 const BLAST=new Set([6,152,153,154,157,159,189,245,250,295,296,300,305]);
 function machHit(n){const C=CUR;if(!C||!C._mach||n<25||(C._mh|0)>=2||FV.i-(C._mt|0)<25)return;C._mh=(C._mh|0)+1;C._mt=FV.i;FS(MHIT[C._mach]);if(C._mh===1&&C._mach!=='press')FS('scream',1)}
 function FS_text(s){const u=String(s).toUpperCase().replace(/[^A-Z-]/g,'');for(const[r,g]of FS_WORDS)if(r.test(u)){FS(g,1);return}}
-function bloodburst(P,x,y,n=40,sp=9,up=10,col=BLOODC){if(n>=8)FS(n>=150?'spray':'splat',n<30?.35:mn(1,.5+n/160));for(let i=0;i<n;i++)P.add(x,y,U(-sp,sp),U(-up,2),U(2,6),col)}
+const BLOOD_X=1.8;   /* every burst throws this many times the drops it asks for, plus a fine mist and, for big ones, a pumping jet */
+function bloodburst(P,x,y,n=40,sp=9,up=10,col=BLOODC){if(n>=8)FS(n>=150?'spray':'splat',n<30?.35:mn(1,.5+n/160));const m=fl(n*BLOOD_X);for(let i=0;i<m;i++)P.add(x,y,U(-sp,sp),U(-up,2),U(2,6),col);
+  if(n>=6){const k=mn(48,fl(n*.6));for(let i=0;i<k;i++)P.add(x+U(-6,6),y+U(-6,6),U(-sp,sp)*1.3,U(-up*1.25,1),U(.8,1.8),col)}
+  if(n>=40&&P.jets&&P.jets.length<4)P.jets.push({x,y,col,t:0,a:U(-2.5,-.65),pw:mn(17,7+n/22),dur:RI(18,32)})}
 function smoke(P,x,y,n=3,col=[70,65,62],spread=40){for(let i=0;i<n;i++)P.add(x+U(-spread,spread),y+U(-10,10),U(-.6,.6),U(-1.6,-.6),U(6,14),col,{life:RI(30,60),g:0,kind:'smoke'})}
 function chunks(P,im,x0,y0,cw,ch,speed=12,up=18,tintc=null,cx_=null,cy_=null,vxbias=0,vr=25){
   const tw=mx(1,fl(im.width/cw)),th=mx(1,fl(im.height/ch));if(cx_==null)cx_=x0+im.width/2;if(cy_==null)cy_=y0+im.height/2;
@@ -9197,7 +9203,7 @@ function lightning(d,x0,y0,x1,y1,col=[190,220,255],w=5,seed=0,branches=2){if(w>=
     for(const[ww,al]of[[wd*4,60],[wd*2,120],[wd,255]])d.line(pts,[...col,al],ww);d.line(pts,[255,255,255,255],mx(1,wd>>1));
     if(depth>0)for(let k=0;k<branches;k++){const i=r.randint(2,n-2),[bx,by]=pts[i];bolt(bx,by,bx+r.uniform(-120,120),by+r.uniform(40,160),mx(1,wd>>1),depth-1)}};
   bolt(x0,y0,x1,y1,w,1)}
-function text(cx,s,size,y,col=[255,60,40],a=255,top=false){if(s!=='FATALITY'&&s!=='NO SIGNAL')FS_text(s);cx.texts.push({s,size,y,col,a,top})}
+function text(cx,s,size,y,col=[255,60,40],a=255,top=false){if(s!=='GORETALITY'&&s!=='NO SIGNAL')FS_text(s);cx.texts.push({s,size,y,col,a,top})}
 const shadow=(d,x,w=150,a=110)=>d.ellipse([x-w/2,GY-14,x+w/2,GY+14],[0,0,0,a]);
 function gore_pool(d,x,t,t0=0,w0=60,grow=2,mxw=110){if(t>t0){const k=mn(mxw,(t-t0)*grow);d.ellipse([x-w0-k,GY-4,x+w0+k,GY+12],[...BLOODC,230])}}
 function pool(d,x,t,t0=0,w0=60,g=2,mxw=110){if(t>t0){const k=mn(mxw,(t-t0)*g);d.ellipse([x-w0-k,GY-4,x+w0+k,GY+12],[...BLOODC,230])}}
@@ -9232,7 +9238,7 @@ function prop(name,o={}){const[nm,ops]=ALIAS[name]||[name,''];const key=nm+'|'+o
   im=resize(src,src.width*s,src.height*s);if(o.flip)im=flipLR(im);PRC.set(key,im);if(PRC.size>80)PRC.delete(PRC.keys().next().value);return im}
 /* ---------- one running move ---------- */
 let CUR=null;
-const FV={key:null,cx:null,i:0,frame:null,shk:0,side:0,dir:1,fs:1,done:false};
+const FV={gt:0,key:null,cx:null,i:0,frame:null,shk:0,side:0,dir:1,fs:1,done:false};
 function newCx(att,def,fat){const cx={win:att.c,lose:def.c,P:new Parts(),st:{},over:[],texts:[],sops:[],shake:0,wanim:null,pre:null,clip:{move:fat.move,stay:!!fat.stay,n:fat.n,idle:!!fat.idle},wx:WX};
   const hurt=frames(def.c,'hurt').map(flipf);cx.hurt=hurt;[cx.L,cx.lax,cx.lay]=hurt[0];
   const idle=frames(def.c,'idle');cx.lh=idle.length?idle[0][2]:cx.lay;cx.sc=clamp(cx.lh/335,.7,1.6);return cx}
@@ -9251,7 +9257,7 @@ function step(i){const cx=FV.cx,fat=FV.fat,c=new Rec();CUR=cx;cx.over=[];cx.text
   else{const sh0=cx.shake;cx._snd=0;if(t===0){window._fatLose=cx.lose&&cx.lose.id;const m=MACH[cx.clip.n];if(m){cx._mach=m;if(MRUN[m])FS(MRUN[m])}if(/electr|tesla|live wire|shock mine|lightning|bolt|thunder/i.test(fat.name))FS('electro');if(!fat.quiet)FS('scream',.85)}fat.fx(cx,t,c,c);if(cx.shake>sh0&&cx.shake>=10&&!cx._snd)FS(cx.shake>=16?'boom':'stomp',mn(1,cx.shake/18))}
   cx.P.step();cx.P.draw(c);
   const ov=new Rec();ov.screen=true;for(const f of cx.over)f(ov,ov);
-  if(t>48&&!cx.st.blank)text(cx,'FATALITY',100,60,[235,30,30],255,true);
+  if(t>48&&!cx.st.blank)text(cx,'GORETALITY',100,60,[235,30,30],255,true);
   if(cx.shake>0){FV.shk=mx(FV.shk,cx.shake);cx.shake-=1}
   FV.frame={ops:c.ops,top:ov.ops,fills:ov.fills,pre:pre?pre.fills:null,texts:cx.texts,sops:cx.sops,pose};CUR=null}
 /* ---------- the list ---------- */
@@ -11366,10 +11372,10 @@ function drawScreen(){if(!active()||!FV.frame)return;const fr=FV.frame,S2=sides(
   for(const f of fr.fills){const y0=f.y0<=0?0:sy2(f.y0,def),y1=f.y1>=H?540:sy2(f.y1,def);ctx.fillStyle=rgba(f.fill);ctx.fillRect(0,y0,960,y1-y0)}
   for(const o of fr.sops)o(ctx);
   const fade=G.roundEnd&&G.roundEnd.fat?mx(0,1-G.roundEnd.t/20):1;
-  for(const T of fr.texts){if(T.s==='FATALITY'&&fade<=0)continue;const size=Math.round(T.size*mn(.9,z*1.05)),y=sy2(T.y,def);
-    const yy=T.top?118+(T.y-60)*.75:mx(140,y+size*.55);ctx.save();ctx.globalAlpha=T.a/255*(T.s==='FATALITY'?fade:1);ctx.font=`${size}px ${GOTH}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';
+  let gore=false;for(const T of fr.texts){if(T.s==='GORETALITY'){gore=true;if(fade<=0)continue;ctx.save();ctx.globalAlpha=fade;bloodText(ctx,T.s,480,150,FV.gt++,1.25);ctx.restore();continue}const size=Math.round(T.size*mn(.9,z*1.05)),y=sy2(T.y,def);
+    const yy=T.top?118+(T.y-60)*.75:mx(140,y+size*.55);ctx.save();ctx.globalAlpha=T.a/255*1;ctx.font=`${size}px ${GOTH}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';
     const xx=T.top?480:clamp(w2s(def.x,GROUND)[0],size*2.2,960-size*2.2);ctx.lineWidth=mx(3,size*.12);ctx.strokeStyle='#050506';ctx.strokeText(T.s,xx,yy);ctx.fillStyle=rgba(T.col,255);ctx.fillText(T.s,xx,yy);ctx.restore()}
-  NB=false}
+  if(!gore)FV.gt=0;NB=false}
 function shake(){const s=FV.shk;FV.shk*=.9;if(FV.shk<.3)FV.shk=0;return s*.75}
 function playing(){return !!FV.cx&&FV.i<TOTAL}
 const API={start,update,ensure,reset,active,playing,pose,drawWorld,drawScreen,shake,preload,force:null,stats:()=>({ms:FV.ms,i:FV.i,fat:FV.fat&&FV.fat.n}),list:()=>LIST.map(f=>({n:f.n,name:f.name,props:f.props})),TICKS};
@@ -11604,27 +11610,50 @@ function drawHUD(){
   if(G.finWin&&!G.demo)bloodText(ctx,'FINISH THEM OFF?',W/2,H/2-110,G.finWin.t)
 }
 /* ---------- FINISH THEM OFF? in dripping blood: the words slam in, then blood runs down from the letters and drops fall ---------- */
-const BLOOD_FONT='"Creepster","Bangers","Impact",sans-serif',BLOOD_SZ=68;let bloodLay=null;
-try{document.fonts&&document.fonts.load(BLOOD_SZ+'px Creepster')}catch(e){}
-function bloodLayout(s){const ok=!document.fonts||document.fonts.check(BLOOD_SZ+'px Creepster');if(bloodLay&&bloodLay.s===s&&(bloodLay.ok||!ok))return bloodLay;
-  const c=document.createElement('canvas'),g=c.getContext('2d');g.font=BLOOD_SZ+'px '+BLOOD_FONT;const w=Math.ceil(g.measureText(s).width)+24,h=Math.ceil(BLOOD_SZ*1.5);c.width=w;c.height=h;
-  g.font=BLOOD_SZ+'px '+BLOOD_FONT;g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';g.fillText(s,w/2,h/2);
-  const d=g.getImageData(0,0,w,h).data,bot=[];for(let x=0;x<w;x++){let b=-1;for(let y=h-1;y>=0;y--)if(d[(y*w+x)*4+3]>140){b=y;break}bot.push(b)}
-  let r=91;const rnd=()=>{r=(r*16807)%2147483647;return r/2147483647};const drips=[];let last=-99;
-  for(let x=3;x<w-3;x++){const b=bot[x];if(b<h*.56)continue;if(bot[x-2]>b+1||bot[x+2]>b+1)continue;if(x-last<15||rnd()<.5)continue;last=x;   /* the low points of each letter */
-    drips.push({x:x-w/2,y:b-h/2-2,len:8+rnd()*rnd()*95,wid:3.2+rnd()*rnd()*5.5,delay:6+rnd()*26,sp:.55+rnd()*.9,drop:rnd()*60})}
-  return bloodLay={s,w,h,drips,ok}}
-function bloodText(g,s,x,y,t){const L=bloodLayout(s),pop=t<10?1.45-t/10*.45:1,sc=pop*(1+Math.sin(t*.09)*.015);
+const BLOOD_FONT='"Creepster","Bangers","Impact",sans-serif',BLOOD_SZ=68;const BLOOD_LAY=new Map();
+try{document.fonts&&document.fonts.load(BLOOD_SZ+'px Creepster').then(()=>{for(const s of['FINISH THEM OFF?','GORETALITY'])bloodLayout(s)})}catch(e){}
+/* words made of guts: the letters are packed with glossy coiled intestine, veins and fat, wet with blood; built once per word, at twice size */
+function gutTube(g,pts,w,col,ring=true){const path=()=>{g.beginPath();g.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)g.lineTo(pts[i][0],pts[i][1])};g.lineCap='round';g.lineJoin='round';
+  path();g.lineWidth=w+5;g.strokeStyle='#2a0309';g.stroke();path();g.lineWidth=w;g.strokeStyle=col;g.stroke();
+  path();g.lineWidth=w*.62;g.strokeStyle='rgba(255,170,175,.28)';g.stroke();g.save();g.translate(w*.12,w*.14);path();g.lineWidth=w*.3;g.strokeStyle='rgba(90,0,12,.35)';g.stroke();g.restore();
+  if(ring){g.lineWidth=1.3;g.strokeStyle='rgba(70,4,14,.55)';for(let i=3;i<pts.length-1;i+=4){const[a,b]=pts[i],[c,d]=pts[i+1],dx=c-a,dy=d-b,l=Math.hypot(dx,dy)||1,nx=-dy/l*w*.48,ny=dx/l*w*.48;g.beginPath();g.moveTo(a+nx,b+ny);g.quadraticCurveTo(a+dx*.6,b+dy*.6,a-nx,b-ny);g.stroke()}}
+  g.save();g.translate(-w*.2,-w*.24);path();g.lineWidth=w*.2;g.strokeStyle='rgba(255,236,236,.85)';g.stroke();g.restore()}
+function bloodLayout(s){const ok=!document.fonts||document.fonts.check(BLOOD_SZ+'px Creepster');let L=BLOOD_LAY.get(s);if(L&&(L.ok||!ok))return L;
+  const c=document.createElement('canvas'),g=c.getContext('2d');g.font=BLOOD_SZ+'px '+BLOOD_FONT;const w=Math.ceil(g.measureText(s).width)+30,h=Math.ceil(BLOOD_SZ*1.5);c.width=w;c.height=h;
+  g.font=BLOOD_SZ+'px '+BLOOD_FONT;g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';g.lineJoin='round';g.lineWidth=3;g.strokeStyle='#fff';g.fillText(s,w/2,h/2);g.strokeText(s,w/2,h/2);
+  const d=g.getImageData(0,0,w,h).data,bot=[],inside=(x,y)=>x>=0&&y>=0&&x<w&&y<h&&d[((y|0)*w+(x|0))*4+3]>100;for(let x=0;x<w;x++){let b=-1;for(let y=h-1;y>=0;y--)if(d[(y*w+x)*4+3]>140){b=y;break}bot.push(b)}
+  let r=91;const rnd=()=>{r=(r*16807)%2147483647;return r/2147483647};
+  /* the gut picture, twice size */
+  const S=2,G=document.createElement('canvas');G.width=w*S;G.height=h*S;const q=G.getContext('2d');q.fillStyle='#4a0812';q.fillRect(0,0,G.width,G.height);
+  const pal=['#d8606e','#e07a84','#c94e5e','#e88f94','#cf5a66','#b8424f','#d96b74'];let n=0;
+  for(let tries=0;tries<4000&&n<Math.ceil(w*h/130);tries++){let x=rnd()*w,y=rnd()*h;if(!inside(x,y))continue;n++;let a=rnd()*6.28,v=(rnd()-.5)*.5;const pts=[],len=24+rnd()*44;
+    for(let i=0;i<len;i++){pts.push([x*S,y*S]);v+=(rnd()-.5)*.35;v=Math.max(-.42,Math.min(.42,v));a+=v;x+=Math.cos(a)*2.2;y+=Math.sin(a)*2.2;if(!inside(x,y)){a+=Math.PI*.8;v=-v}}
+    gutTube(q,pts,(6.5+rnd()*4)*S,pal[(rnd()*pal.length)|0])}
+  q.lineCap='round';for(let i=0;i<w/6;i++){let x=rnd()*w,y=rnd()*h,a=rnd()*6.28;if(!inside(x,y))continue;q.beginPath();q.moveTo(x*S,y*S);for(let k=0;k<12;k++){a+=(rnd()-.5)*1.2;x+=Math.cos(a)*3;y+=Math.sin(a)*3;q.lineTo(x*S,y*S)}q.lineWidth=1.3;q.strokeStyle='rgba(70,20,90,.55)';q.stroke()}   /* veins */
+  for(let i=0;i<w/14;i++){const x=rnd()*w,y=rnd()*h;if(!inside(x,y))continue;const rr=(1.5+rnd()*3)*S;q.fillStyle='rgba(236,204,128,.75)';q.beginPath();q.ellipse(x*S,y*S,rr*1.4,rr,rnd()*3,0,7);q.fill();q.fillStyle='rgba(255,245,210,.6)';q.beginPath();q.arc(x*S-rr*.4,y*S-rr*.3,rr*.35,0,7);q.fill()}   /* fat */
+  const bw=q.createLinearGradient(0,0,0,G.height);bw.addColorStop(0,'rgba(150,0,8,.0)');bw.addColorStop(.6,'rgba(150,0,8,.12)');bw.addColorStop(1,'rgba(110,0,4,.5)');q.fillStyle=bw;q.fillRect(0,0,G.width,G.height);   /* blood soaking down */
+  for(let i=0;i<w/3;i++){const x=rnd()*w,y=rnd()*h;if(!inside(x,y))continue;q.fillStyle='rgba(255,255,255,'+(.35+rnd()*.5)+')';q.beginPath();q.ellipse(x*S,y*S,(.6+rnd()*1.4)*S,(.4+rnd()*.7)*S,-.6,0,7);q.fill()}   /* wet shine */
+  q.globalCompositeOperation='destination-in';q.drawImage(c,0,0,G.width,G.height);
+  q.globalCompositeOperation='source-atop';q.font=BLOOD_SZ*S+'px '+BLOOD_FONT;q.textAlign='center';q.textBaseline='middle';q.lineJoin='round';q.lineWidth=5*S;q.strokeStyle='rgba(40,0,8,.38)';q.strokeText(s,G.width/2,G.height/2);
+  q.lineWidth=2*S;q.strokeStyle='rgba(40,0,6,.6)';q.strokeText(s,G.width/2,G.height/2);q.globalCompositeOperation='source-over';
+  /* where the blood runs off: the low points of each letter */
+  const drips=[];let last=-99;
+  for(let x=3;x<w-3;x++){const b=bot[x];if(b<h*.56)continue;if(bot[x-2]>b+1||bot[x+2]>b+1)continue;if(x-last<13||rnd()<.45)continue;last=x;
+    drips.push({x:x-w/2,y:b-h/2-2,len:10+rnd()*rnd()*100,wid:3.4+rnd()*rnd()*5,delay:6+rnd()*26,sp:.45+rnd()*.8,drop:rnd()*60})}
+  L={s,w,h,drips,ok,img:G};BLOOD_LAY.set(s,L);return L}
+function bloodText(g,s,x,y,t,big=1){const L=bloodLayout(s),pop=t<10?1.45-t/10*.45:1,sc=big*pop*(1+Math.sin(t*.09)*.015);
   g.save();g.translate(x,y);g.scale(sc,sc);g.textAlign='center';g.textBaseline='middle';g.font=BLOOD_SZ+'px '+BLOOD_FONT;
-  const gr=g.createLinearGradient(0,-BLOOD_SZ*.55,0,BLOOD_SZ*.9);gr.addColorStop(0,'#ff3b24');gr.addColorStop(.35,'#c40c0c');gr.addColorStop(.7,'#7a0303');gr.addColorStop(1,'#3d0000');
-  g.shadowColor='rgba(255,20,10,'+(.55+.25*Math.sin(t*.12))+')';g.shadowBlur=22;g.lineJoin='round';g.lineWidth=7;g.strokeStyle='#120000';g.strokeText(s,0,0);g.shadowBlur=0;
-  g.fillStyle=gr;
-  for(const D of L.drips){const k=Math.max(0,Math.min(1,(t-D.delay)*D.sp/D.len*1.2)),e=1-(1-k)*(1-k),len=D.len*e;if(len<=.5)continue;   /* the runs of blood */
-    const w=D.wid*(.75+.25*e);g.beginPath();g.moveTo(D.x-w*.9,D.y);g.quadraticCurveTo(D.x-w*.55,D.y+len*.5,D.x-w*.5,D.y+len);g.arc(D.x,D.y+len,w*.82,Math.PI,0,true);g.quadraticCurveTo(D.x+w*.55,D.y+len*.5,D.x+w*.9,D.y);g.closePath();g.fill();
-    g.fillStyle='rgba(255,170,150,.35)';g.beginPath();g.arc(D.x-w*.3,D.y+len-w*.25,w*.28,0,7);g.fill();g.fillStyle=gr;
-    if(k>=1){const cyc=(t-D.delay-D.len/D.sp+D.drop)%70;if(cyc>0&&cyc<40){const fy=D.y+len+w+cyc*cyc*.09,a=Math.max(0,1-cyc/40);   /* drops that let go and fall */
-      g.globalAlpha=a;g.beginPath();g.ellipse(D.x,fy,w*.62,w*.9,0,0,7);g.fill();g.globalAlpha=1}}}
-  g.fillText(s,0,0);
+  /* dark rim and a red glow behind the letters */
+  g.shadowColor='rgba(200,10,10,'+(.5+.2*Math.sin(t*.12))+')';g.shadowBlur=20;g.lineJoin='round';g.lineWidth=9;g.strokeStyle='#0c0002';g.strokeText(s,0,0);g.shadowBlur=0;
+  /* runs of blood: thick at the letter, necking thin, swelling into a heavy bead; they keep creeping slowly once out */
+  for(const D of L.drips){const k=Math.max(0,Math.min(1,(t-D.delay)*D.sp/D.len*1.2)),e=1-(1-k)*(1-k),creep=k>=1?Math.min(D.len*.35,(t-D.delay-D.len/D.sp/1.2)*.06):0,len=D.len*e+creep;if(len<=.5)continue;
+    const w=D.wid*(.8+.2*e),X=D.x,Y=D.y,bead=w*(.85+.15*Math.sin(t*.2+D.drop)),dg=g.createLinearGradient(X-w,0,X+w,0);dg.addColorStop(0,'#3a0003');dg.addColorStop(.3,'#a3101a');dg.addColorStop(.55,'#7c0710');dg.addColorStop(1,'#2a0002');
+    g.fillStyle=dg;g.beginPath();g.moveTo(X-w*1.1,Y-2);g.bezierCurveTo(X-w*.5,Y+len*.25,X-w*.38,Y+len*.6,X-bead*.7,Y+len-bead*.3);g.arc(X,Y+len,bead,Math.PI*1.05,-.05,true);g.bezierCurveTo(X+w*.38,Y+len*.6,X+w*.5,Y+len*.25,X+w*1.1,Y-2);g.closePath();g.fill();
+    g.strokeStyle='rgba(255,140,130,.45)';g.lineWidth=Math.max(.8,w*.18);g.lineCap='round';g.beginPath();g.moveTo(X-w*.45,Y+2);g.quadraticCurveTo(X-w*.3,Y+len*.5,X-bead*.45,Y+len-bead*.2);g.stroke();
+    g.fillStyle='rgba(255,215,205,.75)';g.beginPath();g.ellipse(X-bead*.38,Y+len-bead*.3,bead*.22,bead*.32,-.4,0,7);g.fill();
+    if(k>=1){const cyc=(t-D.delay-D.len/D.sp+D.drop)%70;if(cyc>0&&cyc<40){const v=cyc*.18,fy=Y+len+bead+cyc*cyc*.09,a=Math.max(0,1-cyc/40),r=bead*.7;   /* drops let go and fall, stretched by their speed */
+      g.globalAlpha=a;g.fillStyle='#8a0a12';g.beginPath();g.moveTo(X,fy-r-v*2.2);g.quadraticCurveTo(X+r*1.05,fy,X,fy+r);g.quadraticCurveTo(X-r*1.05,fy,X,fy-r-v*2.2);g.fill();g.fillStyle='rgba(255,200,190,.6)';g.beginPath();g.arc(X-r*.35,fy,r*.25,0,7);g.fill();g.globalAlpha=1}}}
+  g.drawImage(L.img,-L.w/2,-L.h/2,L.w,L.h);
   g.restore()}
 // big announcer words: a dark band sweeps across, the word slams in with a metal face and a hot glow
 function bannerWord(top,main,t,dur,o={}){
@@ -14117,12 +14146,12 @@ window.fatSnd=fatSnd;
   const wh=SFX.whoosh;SFX.whoosh=(...a)=>{if(REAL_RANDOM()<.5&&fatSnd('swipe',.8))return;return wh(...a)};
   const ko=SFX.ko;SFX.ko=(...a)=>{const r=ko(...a);setTimeout(()=>{if(G.mode==='fight')fatSnd('fall',1)},650);return r}}
 /* stage ambience: a quiet looping bed under each kind of place, on the rain & ambience volume */
-const AMB_GROUPS={night:'campground foresttrail lookout trailerclearing hexcabin deadpath swamp bayou moonshine bloodswamp barn deadacre tripshroom hhallow trip',
-  crickets:'campfire bonfire logcabin summercamp',crows:'cemetery gravegate tripgrave hstgrave bonealtar ritual deadwood bloodmoon crowroof belltower carnival ghostcarnival aftermath',
-  city:'pops delray nightstreet courtyard block bodega lowrider court cluballey tacolot quietstreet trainyard junkyard huntspoint trailerpark skatepark neonpark poolbowl motelpool drivein drivein2 smokevan nashville hnyroof',
-  lake:'lakedock nightpier hj4lake',wind:'deserthwy mars checkpoint',trees:'hxmas',fire:'hellpit inferno bloodvip hj4cook'};
+const AMB_GROUPS={city:'pops delray nightstreet courtyard block bodega lowrider court cluballey tacolot quietstreet trainyard junkyard huntspoint trailerpark skatepark neonpark poolbowl motelpool drivein drivein2 smokevan nashville hnyroof',
+wind:'deserthwy mars checkpoint',
+trees:'hxmas',
+fire:'hellpit inferno bloodvip hj4cook'};   /* no birds, crickets or insect beds */
 const AMB_OF={};for(const k in AMB_GROUPS)for(const id of AMB_GROUPS[k].split(' '))AMB_OF[id]=k;
-const AMB_V={night:.5,crickets:.45,crows:.55,city:.42,lake:.5,wind:.5,trees:.5,fire:.45};
+const AMB_V={city:.42,wind:.5,trees:.5,fire:.45};
 const ABUF={};let ambCur=null,ambNode=null,ambGain=null;
 setInterval(()=>{try{if(!AC||!rainBus)return;let want=null;if(G.mode==='fight'&&!G.demo){const st=STAGES[G.stage];want=st&&AMB_OF[st.id]||null}
   if(want===ambCur)return;
