@@ -399,6 +399,7 @@ kbd{font-family:var(--body);font-weight:700;font-size:13px;background:#1f1e24;co
 .fe-soonbox{width:100%;display:flex;align-items:center;gap:1cqw;padding:.5cqw .8cqw;background:linear-gradient(#1a120d,#0a0706);border:.15cqw dashed #8a6a3a}
 .fe-soonh{flex:none;font-family:var(--head);font-weight:700;font-size:1.8cqw;line-height:1;text-transform:uppercase;letter-spacing:.1em;color:#ffd21a}
 .fe-soongrid{display:flex;gap:.4cqw;flex-wrap:wrap;min-width:0}
+.fe-soonbox.many{flex-direction:column;align-items:flex-start;gap:.35cqw;padding:.4cqw .8cqw}.fe-soonbox.many .fe-soonh{font-size:1.3cqw}
 .fe-tile.soon{width:3.6cqw;cursor:not-allowed}.fe-tile.soon canvas,.fe-tile.locked canvas{filter:grayscale(.5) brightness(.75)}
 .fe-tile.soon:hover{transform:none}
 .fe-lock{position:absolute;top:.1cqw;right:.1cqw;font-size:1.1cqw;line-height:1;filter:drop-shadow(0 0 .3cqw #000);pointer-events:none}
@@ -1191,6 +1192,20 @@ const CHARS=[
  {id:'lazy',nu:true,cut:'lazy',sheet:'lazy',sprite:'lazy',name:"Lazy",title:"Green top hat, galaxy tee",aura:'#3ad45a',shoulder:-120,speed:1,power:1.02,proj:'bass',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
  {id:'tavian',nu:true,cut:'tavian',sheet:'tavian',sprite:'tavian',name:"Tavian",title:"Glasses, blue lightning",aura:'#5ac8ff',shoulder:-120,speed:1,power:1.02,proj:'bass',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
  {id:'beardedzeus',soonImg:'assets/soon_beardedzeus.webp',name:"Bearded Zeus",title:"Cowboy hat, dreads, iron fists",aura:'#ffc83a',shoulder:-120,speed:.96,power:1.12,proj:'hellfire',special:"Thunderclap",ultra:"WRATH OF ZEUS",finisher:"STRUCK DOWN",line:"Kneel before the beard."},
+ {id:'lilchit',soonImg:'assets/soon_lilchit.webp',name:"Lil Chit",title:"Varsity jacket, lightning fists",aura:'#4aa8ff',shoulder:-120,speed:1.1,power:0.94,proj:'wisp',special:"Static Shock",ultra:"FULL CHARGE",finisher:"SHORT CIRCUIT",line:"Small? I'm the last thing you'll underestimate."},
+ {id:'bloodex',soonImg:'assets/soon_bloodex.webp',name:"Bloodex the Mad Hatter",title:"War paint, bloody shirt, no off switch",aura:'#c8102e',shoulder:-120,speed:1.0,power:1.08,proj:'hellfire',special:"Tea Party",ultra:"OFF WITH YOUR HEAD",finisher:"MAD AS A HATTER",line:"We're all mad here. You just showed up late."},
+ {id:'raymacc',soonImg:'assets/soon_raymacc.webp',name:"Ray Macc",title:"White hoodie, blue fitted, heavy hands",aura:'#2f6bff',shoulder:-120,speed:0.94,power:1.14,proj:'bass',special:"Macc Truck",ultra:"FULL WEIGHT",finisher:"PAID IN FULL",line:"I don't chase. I just land."},
+ {id:'roggie',soonImg:'assets/soon_roggie.webp',name:"Roggie the Rabbit",title:"Camo hood, web-stitched pants",aura:'#7a8a3a',shoulder:-120,speed:1.08,power:1.0,proj:'wisp',special:"Rabbit Hole",ultra:"DOWN THE HOLE",finisher:"HARE TRIGGER",line:"Blink and I'm already behind you."},
+ {id:'lago',soonImg:'assets/soon_lago.webp',name:"Lago",title:"Backwards camo cap, all smiles",aura:'#c8a46a',shoulder:-120,speed:1.06,power:0.98,proj:'bass',special:"Smile Wide",ultra:"NO HARD FEELINGS",finisher:"GRINNED OUT",line:"I'm smiling because I already know how this ends."},
+ {id:'jokesta',soonImg:'assets/soon_jokesta.webp',name:"Jokesta",title:"Tattooed sleeves, black eagle on the chest",aura:'#e8e2d0',shoulder:-120,speed:1.0,power:1.06,proj:'hellfire',special:"Punchline",ultra:"THE LAST LAUGH",finisher:"NO JOKE",line:"Laugh now. I'll get the last one."},
+ {id:'jflow',soonImg:'assets/soon_jflow.webp',name:"J-Flow Antes",title:"JFA cap, chain swinging, steady flow",aura:'#9aa0aa',shoulder:-120,speed:0.98,power:1.08,proj:'bass',special:"Antes Up",ultra:"ALL IN",finisher:"CASHED OUT",line:"The pot's mine. You just didn't know it yet."},
+ {id:'bigbuck',soonImg:'assets/soon_bigbuck.webp',name:"Big Buck Beezy",title:"Orange hoodie, camo vest, face full of ink",aura:'#ff7a1a',shoulder:-120,speed:0.96,power:1.12,proj:'hellfire',special:"Buck Wild",ultra:"BIG BUCKS",finisher:"BEEZY DOES IT",line:"Big buck, bigger hands."},
+{id:'iantucker',soonImg:'assets/soon_iantucker.webp',name:"Ian Tucker",title:"Lazy and crazy, clowns head to toe",aura:'#ff2f7a',shoulder:-120,speed:0.98,power:1.06,proj:'hexbag',special:"Clown Around",ultra:"LAZY AND CRAZY",finisher:"BIG TOP",line:"I'm lazy, not slow. You'll see."},
+{id:'eeronalmond',soonImg:'assets/soon_eeronalmond.webp',name:"Eeron Almond",title:"Rolls in swinging, claws up",aura:'#c98a4b',shoulder:-120,speed:1.0,power:1.08,proj:'chain',special:"Wheelie Slam",ultra:"FULL ROLL",finisher:"RUN YOU DOWN",line:"I don't need legs to put you on your back."},
+{id:'wreckonize',soonImg:'assets/soon_wreckonize.webp',name:"Wreckonize",title:"Shades on, hood up, hands ready",aura:'#d9b48a',shoulder:-120,speed:1.04,power:1.0,proj:'bass',special:"Recognize",ultra:"WRECKONING",finisher:"WRECKED",line:"You better recognize."},
+{id:'strizzo',soonImg:'assets/soon_strizzo.webp',name:"Strizzo",title:"Washed up cap, all heat",aura:'#e0202e',shoulder:-120,speed:0.97,power:1.1,proj:'hellfire',special:"Heat Check",ultra:"WASHED UP",finisher:"FROM DOWNTOWN",line:"Washed up? I'm still too hot for you."},
+{id:'snugbrim',soonImg:'assets/soon_snugbrim.webp',name:"Snug Brim",title:"Wide brim, pressed shirt, old school hands",aura:'#ff8a1f',shoulder:-120,speed:0.95,power:1.1,proj:'block',special:"Tip The Brim",ultra:"SNUG FIT",finisher:"HATS OFF",line:"Respect the brim."},
+{id:'kcluigi',soonImg:'assets/soon_kcluigi.webp',name:"KC Luigi",title:"Green cap, overalls, VIP pass",aura:'#2fbf3a',shoulder:-120,speed:1.06,power:0.98,proj:'slime',special:"Pipe Down",ultra:"GREEN MACHINE",finisher:"GAME OVER",line:"Player two just took the lead."},
 ];
 /* fighters taken off the roster for now; move back into CHARS to restore */
 const auraOf=c=>c.aura||c.accent||'#ffffff';
@@ -1500,14 +1515,6 @@ const FUN={cx:1248,cy:760,
   dx(y,t){return 10*Math.sin(y*.0042+t*.05)*(.55+.45*Math.sin(t*.0131))},
   sx(t){return 1.016+.013*Math.sin(t*.021)},sy(t){return 1.012+.01*Math.sin(t*.017+1)},
   map(x,y,t){return[this.cx+(x-this.cx)*this.sx(t)+this.dx(y,t),this.cy+(y-this.cy)*this.sy(t)]}};
-function funWarpDraw(f,bx,by,bw,bh,alpha){
-  const t=performance.now()/16.7,N=30,sh=buf.height/N,ph=f.x*.011+t*.034,
-    sy=1+.075*Math.sin(ph),sx=1-.06*Math.sin(ph)+.035*Math.sin(t*.047+f.x*.02),foot=(f.y-by)/bh;
-  ctx.save();ctx.globalAlpha=alpha;
-  for(let i=0;i<N;i++){const v=i/N,hh=bh/N,yy=by+v*bh,Y=f.y+(yy-f.y)*sy,
-    wob=Math.max(0,foot-v)/foot,dx=7*Math.sin(v*7.5+t*.09+f.x*.01)*wob,w2=bw*(sx+.05*Math.sin(v*5+t*.06)*wob);
-    ctx.drawImage(buf,0,i*sh,buf.width,sh+.5,f.x+(bx-f.x)*w2/bw+dx,Y,w2,hh*sy+.6)}
-  ctx.restore()}
 function hslRgb(h){const f=n=>{const k2=(n+h/30)%12,a=.8;return Math.round(255*(.6-a*.4*Math.max(-1,Math.min(k2-3,9-k2,1))))};return `${f(0)},${f(8)},${f(4)}`}
 const reflBuf=document.createElement('canvas');
 function drawFighterLit(f,st,alpha=1){
@@ -1531,7 +1538,7 @@ function drawFighterLit(f,st,alpha=1){
     ctx.save();ctx.globalAlpha=(stg.reflA||.2)*alpha*(RM.gather?PUDG:1);ctx.drawImage(c,0,0,cw,ch,bx,y0,cw/s,ch/s);ctx.restore()}
   else if((stg.wet||stg.mirror)&&S.fxPuddles!==false){ctx.save();ctx.beginPath();ctx.rect(-200,GROUND-4,WW+400,H);ctx.clip();ctx.globalAlpha=(stg.reflA||.2)*alpha;ctx.translate(0,2*(GROUND-4));ctx.scale(1,-1);ctx.drawImage(buf,bx,by,bw,bh);ctx.restore()}
   if(stg.funMirrors){if(!f._mc)f._mc=document.createElement('canvas');const M=f._mc;if(M.width!==buf.width||M.height!==buf.height){M.width=buf.width;M.height=buf.height}const q=M.getContext('2d');q.clearRect(0,0,M.width,M.height);q.drawImage(buf,0,0);f._mcF=fs}
-  if(stg.fwarp&&S.fx!==false)funWarpDraw(f,bx,by,bw,bh,alpha);else{ctx.save();ctx.globalAlpha=alpha;ctx.drawImage(buf,bx,by,bw,bh);ctx.restore()}
+  ctx.save();ctx.globalAlpha=alpha;ctx.drawImage(buf,bx,by,bw,bh);ctx.restore()
 }
 
 /* ---------- camera ---------- */
@@ -2190,7 +2197,7 @@ const STAGES=[
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
- { id:'tripmirror',name:"Funhouse Mirrors",img:'tripmirror',funMirrors:true,fwarp:true,ww:1040,wall:[90,950],zoom:1.12,fsize:1.15,full:{scale:0.42,feet:1480/1664,p:1,rigid:true},indoor:true,dry:true,wet:false,mirror:true,reflA:.22,ambient:[210, 170, 190],grade:'#1a0a14',rim:'rgba(255,220,90,.38)',farTone:'none',shadowL:[{x:760,y:-200,a:.3},{x:1300,y:-200,a:.3}],crowd:{groups:[],front:0},
+ { id:'tripmirror',name:"Funhouse Mirrors",img:'tripmirror',funMirrors:true,ww:1040,wall:[90,950],zoom:1.12,fsize:1.15,full:{scale:0.42,feet:1480/1664,p:1,rigid:true},indoor:true,dry:true,wet:false,mirror:true,reflA:.22,ambient:[210, 170, 190],grade:'#1a0a14',rim:'rgba(255,220,90,.38)',farTone:'none',shadowL:[{x:760,y:-200,a:.3},{x:1300,y:-200,a:.3}],crowd:{groups:[],front:0},
    setup(){return{props:[],pend:[],puddles:[],throws:[]}},
    build(g){},fg(g){},lights(){},
  },
@@ -7901,7 +7908,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='12-05 b74';
+const PADSEEN={};const BUILD='12-07 b75';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
@@ -9079,7 +9086,8 @@ function afterRound(){
 /*FATAL-BEGIN*/
 const PROP_FILE="stages/fatal_props-a4674182.webp",PROP_META={"demonhand":[0,0,528,930],"press":[530,0,718,780],"hook":[1250,0,246,780],"pendulum":[1498,0,254,780],"demonhead":[1754,0,555,705],"skeleton":[2311,0,200,630],"hatchet":[2513,0,210,624],"volcanicvent":[2725,0,595,559],"sawblade":[3322,0,542,540],"bell":[0,932,471,540],"fridge":[473,932,319,513],"zombiehands":[794,932,540,495],"coffin":[1336,932,227,495],"bloodportal":[1565,932,476,477],"charnelpit":[2043,932,549,470],"diamondblade":[2594,932,459,462],"skelhand":[3055,932,236,450],"spikes":[3293,932,546,450],"ribcage":[0,1474,366,450],"skullspine":[368,1474,149,450],"gutpile2":[519,1474,630,442],"plaguebog":[1151,1474,598,440],"infernalrift":[1751,1474,518,435],"acidvat":[2271,1474,436,420],"fleshshambler":[2709,1474,574,396],"chipper":[3285,1474,535,390],"clownboot":[0,1926,595,382],"fleshmass":[597,1926,451,372],"abyssalvoid":[1050,1926,514,364],"rustedsaw":[1566,1926,369,360],"dumpster":[1937,1926,413,357],"carcassden":[2352,1926,593,330],"boulder":[2947,1926,339,324],"offeringmound":[3288,1926,592,321],"chandelier":[0,2310,222,315],"neonsign":[224,2310,340,315],"spider":[566,2310,241,300],"wreckball":[809,2310,151,292],"razorball":[962,2310,295,292],"tomb":[1259,2310,169,264],"spikelog":[1430,2310,600,255],"oildrum":[2032,2310,162,249],"safe":[2196,2310,236,231],"icicle":[2434,2310,63,225],"gore_0":[2499,2310,108,225],"shears":[2609,2310,450,216],"gore_4":[3061,2310,185,165],"anvil":[3248,2310,237,150],"chainsaw":[3487,2310,480,146],"organ_kidney":[3969,2310,93,135],"organ_gut1":[0,2627,117,135],"organ_gut2":[119,2627,116,135],"organ_gutbone":[237,2627,87,135],"nailblock":[326,2627,156,132],"organ_liver":[484,2627,166,120],"roundbomb":[652,2627,88,98],"molotov":[742,2627,84,98],"acidsoda":[828,2627,37,98],"heart":[867,2627,62,96],"cutoffwheel":[931,2627,96,96],"dynobundle":[1029,2627,120,90],"c4":[1151,2627,89,75],"skull":[1242,2627,66,72],"pipebomb":[1310,2627,100,72],"mine":[1412,2627,100,72],"shuriken":[1514,2627,67,63],"grenade":[1583,2627,37,60]};
 const GORE_FILE="stages/fatal_gore-a15dc6ae.webp",GORE_Q=1.5,GORE_META={"skeleton":[0,0,199,510],"charskel":[201,0,197,510],"skullspine":[400,0,104,450],"bonepile":[506,0,285,187],"ribcage":[793,0,140,144],"guts":[935,0,101,114],"lungs":[1038,0,107,99],"skull":[1147,0,83,93],"pelvis":[1232,0,117,91],"spine":[1351,0,180,87],"brain":[0,512,96,82],"heart":[98,512,53,81],"armmeat":[153,512,135,73],"meat1":[290,512,69,70],"eye1":[361,512,31,69],"eye2":[394,512,31,69],"jaw":[427,512,81,66],"meat2":[510,512,60,64],"liver":[572,512,87,60],"tongue":[661,512,63,58],"meat3":[726,512,60,53],"bone1":[788,512,150,42],"bone3":[940,512,144,39],"bone2":[1086,512,147,33],"armbone":[1235,512,138,33],"w_scythe":[0,596,406,200],"w_axe":[408,596,337,132],"w_hammer":[747,596,301,120],"w_chakram":[1050,596,106,117],"w_disc":[1158,596,153,114],"w_trident":[0,798,400,99],"w_fan":[402,798,154,98],"w_sickle":[558,798,174,90],"w_tomahawk":[734,798,250,83],"w_mace":[986,798,287,83],"w_club":[0,899,345,83],"w_cleaver":[347,899,188,79],"w_kunai":[671,899,244,76],"w_drill":[917,899,308,75],"w_icedagger":[1227,899,283,72],"w_harpoon":[21,984,336,68],"w_machete":[359,984,253,63],"w_sai":[614,984,184,57],"w_katana":[800,984,376,51],"w_staff":[1178,984,413,47],"w_javelin":[0,1054,489,41],"w_chain":[491,1054,252,37],"w_arrow":[745,1054,286,33]};
-const RP_FILE="stages/fatal_rprops-c6b6b307.webp",RP_META={"im_closed":[0,0,232,560],"im_shell":[234,0,230,560],"im_doorL":[466,0,172,560],"im_doorR":[640,0,172,560],"gu_frame":[814,0,227,560],"pr_frame":[1043,0,262,560],"pr_spikeram":[1307,0,205,560],"pr_plate":[1514,0,252,560],"sw_R":[1768,0,177,560],"sw_L":[0,562,177,560],"crucible":[179,562,269,560],"hook":[450,562,85,560],"echair":[537,562,223,560],"vise_R":[762,562,153,560],"vise_L":[917,562,160,560],"grate":[1079,562,250,536],"grinder":[1331,562,316,520],"pr_ram":[1649,562,227,517],"fan":[0,1124,433,439],"saw":[435,1124,394,388],"gu_blade":[831,1124,176,337],"spikepit":[1009,1124,560,218],"gu_basket":[1571,1124,219,213],"gu_lunette":[0,1565,306,183],"train_loco":[0,1750,1460,326],"train_car":[0,2078,1522,256],"track":[0,2336,1025,193],"pendulum":[0,2533,349,786],"auger":[351,2533,147,784]};
+const RP_FILE="stages/fatal_rprops-51d7c25f.webp",RP_META={"im_closed":[0,0,232,560],"im_shell":[234,0,230,560],"im_doorL":[466,0,172,560],"im_doorR":[640,0,172,560],"gu_frame":[814,0,227,560],"pr_frame":[1043,0,262,560],"pr_spikeram":[1307,0,205,560],"pr_plate":[1514,0,252,560],"sw_R":[1768,0,177,560],"sw_L":[0,562,177,560],"crucible":[179,562,269,560],"hook":[450,562,85,560],"echair":[537,562,223,560],"vise_R":[762,562,153,560],"vise_L":[917,562,160,560],"grate":[1079,562,250,536],"grinder":[1331,562,316,520],"pr_ram":[1649,562,227,517],"fan":[0,1124,433,439],"saw":[435,1124,394,388],"gu_blade":[831,1124,176,337],"spikepit":[1009,1124,560,218],"gu_basket":[1571,1124,219,213],"gu_lunette":[0,1565,306,183],"train_loco":[0,1750,1460,326],"train_car":[0,2078,1522,256],"track":[0,2336,1025,193],"pendulum":[0,2533,349,786],"auger":[351,2533,147,784],"at_back":[0,3321,483,720],"at_front":[487,3321,483,720]};
+const XP_FILE="stages/fatal_xprops-6b4e2d6f.webp",XP_META={"m_wheel":[0,0,646,646],"m_grill":[648,0,953,577],"m_table":[0,648,1138,402],"m_flute":[1140,648,96,307],"s_splat":[1238,648,273,259],"s_burst":[1513,648,233,257],"m_boxL":[0,1052,571,251],"m_boxR":[573,1052,567,251],"s_mist":[1142,1052,307,251],"s_drop":[1451,1052,331,242],"s_blobs":[0,1305,297,241],"s_spray":[299,1305,285,232],"s_drip":[586,1305,307,225],"g_guts":[895,1305,223,214],"g_vert":[1120,1305,347,212],"g_heart":[1469,1305,143,211],"s_pool":[1614,1305,342,207],"g_lungs":[0,1548,205,206],"s_streak":[207,1548,421,202],"g_jaw":[630,1548,214,189],"g_ribcage":[846,1548,205,189],"m_stand":[1053,1548,655,187],"g_brain":[1710,1548,231,181],"g_kidney":[0,1756,138,181],"g_skull":[140,1756,175,181],"g_meat":[317,1756,228,178],"g_liver":[547,1756,240,172],"m_saw":[789,1756,592,167],"g_tongue":[1383,1756,206,163],"m_barbell":[0,1939,537,160],"g_skullA":[539,1939,122,151],"g_skullB":[663,1939,135,138],"g_teethpile":[800,1939,125,133],"g_eye":[927,1939,233,117],"m_saber":[1162,1939,617,113],"m_forceps":[0,2101,361,112],"g_femur":[363,2101,282,96],"g_spine":[647,2101,283,96],"m_tongs":[932,2101,322,79],"m_knife":[1256,2101,469,73],"m_spatula":[0,2215,344,66],"g_teeth":[346,2215,53,61]};
 /* ==================== FATALITIES ====================
    97 finishing moves drawn in code over the loser's own sprite (plus a few prop pictures).
    Each move plays in its own picture space: 1280x720, floor at y=640, loser standing at x=800,
@@ -9175,8 +9183,10 @@ function isRed(c){return c&&c[0]>90&&c[1]<60&&c[2]<60}
 /* ---------- sound: the game's sample kit (fatSnd lives outside, in the game). Every effect below calls FS at its moment ---------- */
 /* in a tearing fatality the first bit of gore brings the long movie rip with it */
 const RIPN=/rip|tear|pull|flay|peel|skin|limb|spine|wishbone|split/i;
-function FS(g,v=1){try{if(typeof FV!=='undefined'&&FV.i>=TOTAL)return;if(CUR&&!CUR.st._rs&&FV.fat&&RIPN.test(FV.fat.name)&&(g==='rip'||FS_GORE.test(g))){CUR.st._rs=1;if(g==='rip')g='ripslow';else if(typeof fatSnd==='function')fatSnd('ripslow',1)}if(typeof fatSnd==='function'&&fatSnd(g,v)&&CUR){CUR._snd=1;CUR._ls=FV.i}if(CUR&&CUR._mach&&FS_GORE.test(g))machHit(99)}catch(e){}}
+function FS(g,v=1){try{if(typeof FV!=='undefined'&&FV.i>=TOTAL)return;if(CUR&&!CUR.st._rs&&FV.fat&&RIPN.test(FV.fat.name)&&(g==='rip'||FS_GORE.test(g))){CUR.st._rs=1;if(g==='rip')g='ripslow';else if(typeof fatSnd==='function')fatSnd('ripslow',1)}if(typeof fatSnd==='function'&&fatSnd(g,v)&&CUR){CUR._snd=1;CUR._ls=FV.i}if(CUR&&CUR._mach&&FS_GORE.test(g))machHit(99);if(CUR&&FV.fat&&FV.i>=INTRO+STRIKE+4&&ACIDN.test(FV.fat.name)&&ACIDS.test(g)&&!(FV.i-(CUR._bl??-99)<45)){CUR._bl=FV.i;fatSnd('boil',g==='scream'?.95:.8)}}catch(e){}}
 const FS_GORE=/^(splat|spray|gut|rip|gib|crush|bone|snap|explode|squelch|chop)$/;
+/* acid finishers: the acid boils under every scream and sizzle (a 2.5 s boil at most every 1.5 s, so it never stops while he is in it) */
+const ACIDN=/acid/i,ACIDS=/^(scream|sizzle|gurgle|burn)$/;
 const FS_WORDS=[[/R+I+P|SHR+I|TEAR/,'rip'],[/SNAP|TWANG/,'snap'],[/CRUNCH|KRUNCH|KR+A+C*K|CRACK|KRAK|CRUSH|CRNCH/,'bone'],[/SPL|SPLAT|SPLOSH/,'explode'],[/SHL|SQU|SKWE|BLORT|SLURP|SLORP|GLOOP|SHLOO/,'squelch'],
   [/SH+N+K|SHH+K|SHUNK|CHOP|SLICE|SHHLICK|SHK/,'chop'],[/BOOM|BLAMM|KA-?POW|KABLAM/,'blast'],[/POP|VWOOM|FWOOMP/,'explode'],[/THUMP|THUD|WHAM|BAM|POW|THOOM|THUNK/,'bash'],[/FW|WHOO|WHOOM/,'fireburst'],
   [/SHATTER|KS+H|KRS+H|KSS/,'ice'],[/BZ|ZZ/,'zap'],[/HS+|SS+|SIZZ|CRACKLE/,'sizzle'],[/NN+G|HH+H|GRR/,'breath']];
@@ -12730,6 +12740,461 @@ function m_drill2(cx,t,c,d){const S=cx.st,X=tX(cx),A=AN(cx),fh=FH(cx),H=fh*1.55;
   if(t>=40&&t<54&&S.lift>0){const v=mn(S.lift,(t-40)*.8);moveB(cx,0,v);S.lift-=v;if(t%4===0)FS('squelch',.6)}if(t===56){cx.st.fall=[57,-1,.012];FS('fall')}
   augerDraw(c,X,tipY,H,0,S.spin);drawB(cx,c,t,t>=10&&t<30?1.5:0);endPool(cx,d,t,14)}
 reg(283,'Pendulum Blade','ultra',m_pendulum2,{stay:1});reg(284,'Twin Pendulums','ultra',m_twinpend2,{stay:1});reg(303,'Saw Drop','ultra',m_sawdrop2,{stay:1});reg(323,'Drill from Below','ultra',m_drill2,{stay:1});
+/* ===== 839 Acid Tank: an uppercut launches him out of sight, a photoreal glass acid vat (back layer, body, front layer) rises under him, he drops in and dissolves to the bone ===== */
+/* inside of the tank art, as fractions of its width / height: glass walls, top of the glass, floor of the glass, acid surface */
+const ATF={x0:.163,x1:.836,y0:.082,y1:.767,s:.332};
+function m_acidtank(cx,t,c,d){const S=cx.st,A=AN(cx),bH=GY-A.top,Ht=mn(520,bH*1.44),bk=propH('at_back',Ht),fr=propH('at_front',Ht);if(!bk||!fr){drawB(cx,c,t);return}
+  if(t===0){moves(cx,[[0,10,'walk',100],[10,12,'ultra',110],[22,10,'walk',10],[50,14,'special',10]],'win',64,10);S.dx=0;S.dy=0;S.X0=tX(cx)}
+  const X0=S.X0,Wt=bk.width,TX=X0,top=GY+6-Ht,rise=t<18?Ht:t<32?(1-clamp((t-18)/12,0,1))**2*Ht:0,y0=top+rise,
+    surf=top+Ht*ATF.s,flo=top+Ht*ATF.y1,ix0=TX-Wt/2+Wt*ATF.x0,ix1=TX-Wt/2+Wt*ATF.x1,ACID=[120,230,50];
+  const clipFloor=()=>c.fn(g=>{g.save();g.beginPath();g.rect(-3000,-3000,8000,GY+3006);g.clip()}),unclip=()=>c.fn(g=>g.restore());
+  const to=(nx,ny)=>{moveB(cx,nx-S.dx,ny-S.dy);S.dx=nx;S.dy=ny};
+  /* the tank grinds up out of the floor */
+  if(t>=18&&t<32){if(t%3===0){FS('rumble',.6);cx.shake=6}for(let i=0;i<3;i++)cx.P.add(TX+U(-Wt*.55,Wt*.55),GY,U(-3,3),U(-6,-2),U(2,5),[90,80,70]);if(t===30){FS('slam');cx.shake=12;smoke(cx.P,TX,GY-6,6,[120,110,100],60)}}
+  if(t===4)FS('whoosh',.6);if(t===9)FS('swipe',.6);if(t===24)FS('gurgle',.8);
+  /* uppercut: he arcs over the rim and drops in feet first */
+  if(t===14){FS('punch');FS('bone');FS('whoosh');cx.shake=14;hit(cx,X0,A.y(.2),30,['splat'],10)}
+  if(t>=14&&t<=38){const u=(t-14)/24,e=surf-GY,p=top-bH*.75-GY,h=e/2-p;to(0,e*u-h*4*u*(1-u));const cym=(A.top+GY)/2+S.dy;rotB(cx,Math.sin(u*PI)*-.35,X0,cym)}
+  if(t===16)FS('scream',1);if(t===36)FS('whoosh',.7);
+  if(t===38){rotB(cx,0,TX,flo);FS('splatbig');FS('sizzle');FS('burn');cx.shake=16;for(let i=0;i<46;i++){const a=U(-PI*.92,-PI*.08);cx.P.add(TX+U(-Wt*.25,Wt*.25),surf-4,Math.cos(a)*U(2,9),Math.sin(a)*U(5,15),U(1.4,3.2),ACID)}smoke(cx.P,TX,surf-10,8,[130,210,90],60)}
+  /* sinking through the acid to the floor of the tank, thrashing */
+  if(t>38&&t<=50){const u=(t-38)/12;to(TX-X0,(surf-GY)+(flo-surf)*(1-(1-u)**2))}
+  if(t>38&&t<62){const cxm=TX,cym=flo-bH*.5;rotB(cx,Math.sin(t*.85)*.07,cxm,cym);if(t%5===0)for(let i=0;i<5;i++){const a=U(-PI*.85,-PI*.15);cx.P.add(TX+U(-bH*.2,bH*.2),surf-3,Math.cos(a)*U(1,4),Math.sin(a)*U(3,8),U(1.2,2.4),ACID)}}
+  if(t===46)FS('scream',.9);
+  /* the acid eats him: skin goes green, holes open below the surface, an arm comes away */
+  if(t===42||t===50||t===58)mapB(cx,im=>lumMix(im,[110,190,40],.22,.8));
+  if(t>=41&&t<68&&t%3===0){const y=U(mx(surf+14,flo-bH*.95),flo-14),x=TX+U(-bH*.13,bH*.13);holeB(cx,x,y,U(6,11),U(6,11),t,1.25)}
+  if(t===52){SEAMP=SEAM_ACID;S.arm=armOff(cx,-1,7);SEAMP=null;FS('ripslow',.8);FS('sizzle')}
+  if(S.arm&&t>52)for(const p of S.arm){const k=clamp((t-52)/16,0,1);p.oy=(p.oy0??(p.oy0=p.oy||0))+mn(flo-(p.y+p.im.height)-6,k*k*140);p.a=-k*1.15;p.px=p.cx;p.py=p.cy}
+  /* he slumps and folds into the acid */
+  if(t>=56&&t<76){const k=(t-56)/20,rest=BD(cx).filter(p=>!S.arm||!S.arm.includes(p));scaleB(rest,1+k*.12,1-k*.48,TX,flo)}
+  /* sounds never stop: sizzling, gurgling, bubbling */
+  if(t>38&&t<94&&t%6===0)FS(['sizzle','gurgle','burn'][(t/6)%3],.65);if(t>38&&t<90&&t%4===0)smoke(cx.P,TX+U(-Wt*.22,Wt*.22),surf-8,2,[120,200,80],30);
+  /* flesh melts off, the skeleton shows through, then falls apart into bones that sink */
+  const sk=skelArt(cx),fadeK=t<64?0:t<78?(t-64)/14:1,sy=t<56?1:t<76?1-(t-56)/20*.48:.52;
+  if(t===80){FS('bone');FS('crush',.7);const nm=['skull','ribcage','pelvis','spine','armbone','bone2','bone3','jaw','armbone','bone1'];S.bones=nm.map((n,i)=>{const im=gp(n,n==='ribcage'||n==='pelvis'?.62:.55,U(0,1)<.5);if(!im)return null;const fx=(i/(nm.length-1)-.5);return{im,x:TX+fx*(ix1-ix0)*.6+U(-8,8),y:flo-bH*.52*(1-i/nm.length*.5),vy:U(.4,1.2),a:U(-.6,.6),va:U(-.05,.05),fa:(n==='skull'||n==='jaw')?U(-.3,.3):(U(0,1)<.5?-1:1)*PI/2+U(-.25,.25)}}).filter(Boolean)}
+  if(S.bones)for(const b of S.bones){const r=b.im.height/2*mx(Math.abs(Math.cos(b.a)),.3),gy=flo-mn(b.im.height,b.im.width)*.42;if(b.y<gy){b.vy=mn(b.vy+.35,5);b.y=mn(gy,b.y+b.vy);b.a+=(b.fa-b.a)*.08}else{b.y=gy;b.a+=(b.fa-b.a)*.25}if(t===81||t===86)cx.P.add(b.x,surf-2,U(-1,1),U(-4,-1),U(1,2),ACID)}
+  if(t===88)FS('bone',.6);
+  /* ---- draw: shadow, back of the tank, him (fading), skeleton, bones, front glass and acid ---- */
+  floorShadow(c,TX,Wt*.85,.55);clipFloor();put(c,bk,TX-Wt/2,y0);unclip();
+  if(fadeK<1){if(fadeK>0)c.fn(g=>{g.save();g.globalAlpha=1-fadeK});drawB(cx,c,t,t>38&&t<64?1.4:0);if(fadeK>0)c.fn(g=>g.restore())}
+  if(sk&&fadeK>0&&t<80){const[im]=sk,w=im.width*(1+(1-sy)*.25),h=im.height*sy;c.fn(g=>{g.save();g.globalAlpha=fadeK;g.drawImage(im,TX-w/2,flo-h,w,h);g.restore()})}
+  if(S.bones)for(const b of S.bones)heldPiece(c,b.im,b.x,b.y,1,b.a);
+  if(t===80)cx.st.B=[];
+  clipFloor();put(c,fr,TX-Wt/2,y0);unclip()}
+reg(839,'Acid Tank','ultra',m_acidtank,{stay:1});
+/* ===== e35: kit for seamless finishers + the photoreal xprops sheet (new gore art and creative props) =====
+   No magic: the winner only uses her punch, kick, jump, walk and idle animations (special/ultra frames glow), plus real weapons.
+   Kit shared by e34+:
+   seam(cx,t)     first call of every move: the loser keeps the hurt frame and sway he had on the strike's last frame, then settles (no pop at t=0)
+   chor(cx,list)  winner choreography [t0,dur,anim,dx,hold] that glides from where the strike left her (no snapping, no moonwalking);
+                  returns S.ct = contact tick of each beat (the frame where her sprite reaches furthest forward). hold:'r' freezes on that frame
+   rxHit/drawR    whole-body reactions (knockback that stays, tilt that springs back) and a fall that keeps every piece's own bend/turn
+   fall/lying     goDown(cx,t,T,dir) topples him; lyingEnd(cx,dir,x,y) says where a standing point ends up once he is down
+   sink           knees going: lowers the body (or some pieces) smoothly                                                                     */
+const SB_X0=cx=>(['punch','kick','ultra','special'].includes(cx.clip.move)&&!cx.clip.stay)?128:0;
+function seam(cx,t){const S=cx.st;if(t===0&&!S._seam){S._seam=1;const i=INTRO+STRIKE-1,f=cx.hurt[fl(i/8)%cx.hurt.length];if(f)[cx.L,cx.lax,cx.lay]=f;S._sw=Math.sin(i*.25)*10;if(Math.abs(S._sw)>.5)moveB(cx,S._sw,0)}
+  else if(S._sw){const nv=Math.abs(S._sw)<1?0:S._sw*.7;moveB(cx,nv-S._sw,0);S._sw=nv}}
+const REACH=new Map();
+function reachK(cx,an){const key=cx.win.id+'|'+an;if(REACH.has(key))return REACH.get(key);const F=frames(cx.win,an);let bk=F.length-1,bx=-1e9;
+  for(let k=0;k<F.length;k++){const f=F[k];if(!f)continue;const b=bbox(f[0]);if(!b)continue;const x=b[2]-f[1];if(x>bx+2){bx=x;bk=k}}REACH.set(key,bk);return bk}
+function chor(cx,list,end='win',endT=70,base){const S=cx.st,x0=SB_X0(cx),segs=[];let px=x0;
+  for(const[t0,dur,an0,dx,hold]of list){const to=dx==null?px:dx,an=an0==='walk'&&to<px-4?'idle':an0;segs.push({t0,dur,an,from:px,to,hold});px=to}const bx=base==null?px:base;
+  S.ct=segs.map(s=>{if(['walk','idle','win','block'].includes(s.an))return s.t0;const n=nFrames(cx.win,s.an)||1,r=reachK(cx,s.an);return s.t0+(s.hold==='r'?mn(s.dur-1,Math.ceil(r*s.dur*.5/(n*1.15))):Math.ceil(r*s.dur/(n*1.15)))});
+  cx.wanim=t=>{let last=null;for(const s of segs){if(t>=s.t0&&t<s.t0+s.dur){const n=nFrames(cx.win,s.an)||1,u=(t-s.t0)/mx(1,s.dur),e=s.an==='walk'||s.an==='idle'?u:1-(1-mn(1,u*2.2))**2;
+      let k=mn(n-1,fl(u*n*1.15));if(s.hold==='r')k=mn(reachK(cx,s.an),fl(u*2*n*1.15));else if(typeof s.hold==='number')k=s.hold;return{an:s.an,k,x:WX+s.from+(s.to-s.from)*e}}if(t>=s.t0+s.dur)last=s}
+    const lx=last?last.to:x0;if(t>=endT){const g=lx+(bx-lx)*clamp((t-endT)/10,0,1);return{an:end,k:fl(t/7)%(nFrames(cx.win,end)||1),x:WX+g}}
+    return{an:'idle',k:fl(t/7)%(nFrames(cx.win,'idle')||1),x:WX+lx}};return S.ct}
+function rxHit(cx,ix=0,ia=0){const S=cx.st;S.rvx=(S.rvx||0)+ix;S.rva=(S.rva||0)+ia}
+const RX=cx=>cx.st.rx||0;
+function rxStep(cx){const S=cx.st;if(S._rxt===FV.i)return;S._rxt=FV.i;S.rx=(S.rx||0)+(S.rvx||0);S.rvx=(S.rvx||0)*.55;const tg=S.rhold||0;S.ra=(S.ra||0)+(S.rva||0);S.rva=((S.rva||0)-(S.ra-tg)*.22)*.68}
+function goDown(cx,t,T,dir=-1,sp=.007){const S=cx.st;if(t===T&&!S.fl){const b=bb7(cx);S.fl={t0:T,dir,sp,px:bodyX(cx)+dir*(b[2]-b[0])*.32+RX(cx)}}}
+function lyingEnd(cx,dir,x,y){const b=bb7(cx),px=bodyX(cx)+dir*(b[2]-b[0])*.32+RX(cx),a=dir*PI/2*.97,dx=x+RX(cx)-px,dy=y-GY;return[px+dx*Math.cos(a)-dy*Math.sin(a),GY+dx*Math.sin(a)+dy*Math.cos(a)]}
+function drawR(cx,c,t,j=0){rxStep(cx);const S=cx.st,a=S.ra||0,x=S.rx||0,px=tX(cx),F=S.fl,fa=F?F.dir*tang(t-F.t0,F.sp):0;
+  if(F&&Math.abs(fa)>=PI/2*.96&&!S._fs){S._fs=1;FS('fall');cx.shake=mx(cx.shake||0,6)}
+  const ps=BD(cx).map(p=>({im:p.im,x:p.x+(p.ox||0)+(j?U(-j,j):0),y:p.y+(p.oy||0),a:p.a||0,sx:p.sx||1,sy:p.sy||1,px:p.px!=null?p.px:p.cx,py:p.py!=null?p.py:p.cy})),ra=a*(1-mn(1,Math.abs(fa)*1.5));
+  /* every op is replayed inside its own save/restore, so the whole body goes in one op */
+  c.fn(g=>{if(F){g.beginPath();g.rect(-3000,-3000,8000,GY+6+3000);g.clip()}g.translate(px+x,GY);g.rotate(ra);g.translate(-px,-GY);if(F){g.translate(F.px-x,GY);g.rotate(fa);g.translate(-F.px+x,-GY)}
+    for(const p of ps){if(p.a||p.sx!==1||p.sy!==1){g.save();g.translate(p.px,p.py);if(p.a)g.rotate(p.a);g.scale(p.sx,p.sy);g.drawImage(p.im,p.x-p.px,p.y-p.py);g.restore()}else g.drawImage(p.im,Math.round(p.x),Math.round(p.y))}})}
+function sink(cx,t,t0,dur,amt,ps,key='sk'){const S=cx.st;if(t<t0||t>t0+dur)return;const u=(t-t0)/dur,nv=u*u*amt,ov=S[key]||0;moveB(cx,0,nv-ov,ps||BD(cx));S[key]=nv}
+function armCut(cx,seam=0){const A=AN(cx),x=tX(cx)-tW(cx)*.55,y0=A.ny+A.h*.05,y1=A.y(.64);return cutPoly(cx,[[x,y0],[x-600,y0],[x-600,y1],[x,y1]],seam,null,[0]).inn}
+const big=ps=>ps.reduce((a,p)=>!a||p.im.width*p.im.height>a.im.width*a.im.height?p:a,null);
+function bend(ps,px,py,a){for(const p of ps){p.px=px;p.py=py;p.a=a}}
+const TOOTH=[238,232,214];
+function teeth(cx,x,y,n=4,vx=4){for(let i=0;i<n;i++)cx.P.add(x+U(-3,3),y+U(-3,3),vx*U(.5,1.3),U(-7,-2),U(1.1,1.7),TOOTH)}
+function spit(cx,x,y,n=14,vx=-3,up=4){for(let i=0;i<n;i++)cx.P.add(x,y,vx*U(.4,1.4)+U(-1,1),U(-up,1),U(1.3,2.6),BLOODC)}
+function meatBits(cx,x,y,n=6,vx=0,sc=.42){for(let i=0;i<n;i++){const m=gp(['meat1','meat2','meat3'][i%3],sc,i%2);if(m)cx.P.add(x+U(-10,10),y+U(-6,6),vx+U(-5,5),U(-10,-3),0,null,{img:m,vr:U(-12,12),gp:1})}}
+function bits(cx,nm,x,y,vx,vy,vr=10,sc=.7,flip=false){const im=gp(nm,sc,flip);if(im)cx.P.add(x,y,vx,vy,0,null,{img:im,vr,gp:1})}
+function drop(cx,nm,x,y,a=0,sc=.7,f=false){const im=WPN(nm,sc,f);if(im)cx.P.add(x,y,U(-2,2),-2,0,null,{img:im,vr:U(-8,8),a})}
+/* a swing: weapon angle from a0 (raised) to a1 (follow-through) across the hit tick ct */
+const swing=(t,ct,a0,a1,wind=6,thru=4)=>t<ct-wind?a0:t<ct?a0+(a1-a0)*((t-ct+wind)/wind)**2*.85:t<ct+thru?a0+(a1-a0)*(.85+.15*(t-ct)/thru):a1;
+
+
+/* ---- xprops: second photoreal sheet (g_* realistic gore, m_* magic act, ...) ---- */
+const XPA={img:null,ok:false};function preloadXP(){if(XPA.img||typeof XP_FILE==='undefined')return;XPA.img=new Image();XPA.img.decoding='async';XPA.img.onload=()=>{const go=()=>{XPA.ok=true};XPA.img.decode?XPA.img.decode().then(go,go):go()};XPA.img.src=XP_FILE}
+{const _pg=preloadGore;preloadGore=function(){_pg();preloadXP()}}
+const XPC=new Map();
+/* xp(name, height) or xp(name, 0, width): the piece scaled to that size (cached) */
+function xp(nm,h,w){const M=typeof XP_META!=='undefined'&&XP_META[nm];if(!M||!XPA.ok)return null;if(!h)h=w*M[3]/M[2];const k=nm+'|'+fl(h);let im=XPC.get(k);if(im)return im;
+  const c=cv(mx(1,Math.round(M[2]*h/M[3])),mx(1,Math.round(h)));const g=g2(c);g.imageSmoothingQuality='high';g.drawImage(XPA.img,M[0],M[1],M[2],M[3],0,0,c.width,c.height);XPC.set(k,c);if(XPC.size>90)XPC.delete(XPC.keys().next().value);return c}
+/* realistic gore piece as a falling, bleeding particle (h = height in move pixels) */
+function rg(cx,nm,x,y,vx,vy,vr=8,h=40){const im=xp('g_'+nm,h);if(im)cx.P.add(x,y,vx,vy,0,null,{img:im,vr,gp:1})}
+/* a rectangle of the loser's own sprite (move coords) */
+function lcrop(cx,x0,y0,x1,y1){const ox=sx0(cx),oy=sy0(cx),im=cx.L;return crop(im,mx(0,fl(x0-ox)),mx(0,fl(y0-oy)),mn(im.width,Math.ceil(x1-ox)),mn(im.height,Math.ceil(y1-oy)))}
+/* draw an image centred at x,y: flipped, rotated, scaled */
+function drawFR(c,im,x,y,a=0,s=1,flip=false){if(!im)return;c.fn(g=>{g.translate(x,y);g.rotate(a);g.scale(flip?-s:s,s);g.drawImage(im,-im.width/2,-im.height/2)})}
+
+/* 865 Magic Trick: a puff of stage smoke and he's lying in a magician's box, head out one end, feet out the other.
+   She saws it in half the old-fashioned way, pulls the halves apart, and it turns out it wasn't a trick. Ta-da. */
+function m_magic(cx,t,c,d){seam(cx,t);const S=cx.st,A=AN(cx),X=tX(cx);
+  /* box geometry: art is 1138x648 (box rows 0-250, table 246-648, saw slot at x=571) */
+  const s=A.h*.32/1090*3.4,BW=1138*s,BH=648*s,bx=X+20-BW/2,by=GY+4-BH,slot=bx+571*s,midY=by+125*s,sl=S.slide||0;
+  if(t===0){rxHit(cx,5,.12);FS('punch');spit(cx,A.fx,A.ny-8,8,-3);const hx=slot-WX-118;chor(cx,[[4,8,'idle',60],[14,10,'walk',hx],[24,6,'punch',hx],[30,6,'punch',hx-14],[36,6,'punch',hx],[42,6,'punch',hx-14],[48,6,'punch',hx],[54,6,'punch',hx-14],[62,10,'idle',hx-70]],'win',76,hx-70);
+    const hw=A.hw*.62;S.head=lcrop(cx,A.hx-hw,A.top-4,A.hx+hw,A.ny+10);S.feet=lcrop(cx,X+A.h*.01,GY-A.h*.1,X+A.h*.24,GY+2)}
+  /* the reveal: stage smoke rolls in and hides the swap */
+  if(t===8){FS('whoosh');FS('wsoft',.8)}if(t>=8&&t<16)for(let i=0;i<6;i++)cx.P.add(X+U(-90,90),GY-U(10,A.h*.9),U(-2,2),U(-1.4,-.2),U(14,26),[205,200,210],{kind:'smoke',life:U(26,38)});
+  const show=t>=13,hide=t>=13;
+  /* sawing */
+  const sawing=t>=24&&t<60,depth=clamp((t-24)/34,0,1),stroke=sawing?Math.sin((t-24)/6*PI)*BH*.12:0;
+  if(sawing&&t%6===0)FS(depth>.45?'sawflesh':'saw',.8);if(t>=26&&t<60&&t%10===6)FS('scream',.8+depth*.2);
+  if(sawing&&t%2===0){cx.P.add(slot+U(-3,3),by+BH*.02,U(-2,2),U(-3,-1),U(1,2),[196,160,110]);if(depth>.25)for(let i=0;i<1+fl(depth*3);i++)cx.P.add(slot+U(-4,4),midY+U(-10,10),U(-1.5,1.5),U(0,2),U(1.4,2.6),BLOODC)}
+  if(t===40)FS('squelch',.8);if(t===50)FS('gut',.8);
+  /* pull the halves apart: the left half (head end) rolls away with her */
+  if(t>=62&&t<74){S.slide=-BH*.42*(1-(1-(t-62)/12)**2);if(t===62){FS('ripslow');FS('splatbig')}}
+  if(t>=62&&t<96&&t%3===0){for(let i=0;i<4;i++)cx.P.add(slot+sl/2+U(-8,8),midY+U(-6,10),U(-1,1),U(1,3),U(1.6,3.2),BLOODC)}if(t===70||t===82)FS('gurgle',.7);if(t===76)FS('splat',.6);if(t===88)FS('squelch',.5);
+  /* draw */
+  if(!hide)drawR(cx,c,t,t>2&&t<10?.6:0);
+  if(show){const L=xp('m_boxL',0,571*s),R=xp('m_boxR',0,(1138-571)*s),T=xp('m_table',0,BW),wig=k=>t<74?Math.sin(t*k)*.22:t<80?Math.sin(t*1.7)*.1:0;
+    floorShadow(c,bx+BW/2,BW*.9,.5);
+    if(T){c.fn(g=>{g.beginPath();g.rect(bx-200,0,571*s+200+sl,GY+20);g.clip();g.drawImage(T,bx+sl,by+246*s)});c.fn(g=>{g.beginPath();g.rect(slot,0,BW,GY+20);g.clip();g.drawImage(T,bx,by+246*s)})}
+    /* what's left in the gap: spine and guts strung between the halves */
+    if(sl<-2){const gw=-sl;const sp=xp('g_spine',BH*.12);if(sp)c.fn(g=>{g.drawImage(sp,slot+sl-4,midY-BH*.08,gw+8,sp.height)});const gu=xp('g_guts',BH*.2);if(gu)c.fn(g=>g.drawImage(gu,slot+sl+gw*.1,midY-BH*.02,gw*.8,gu.height*mn(1.3,.6+gw/80)))}
+    if(L)put(c,L,bx+sl,by);if(R)put(c,R,slot,by);
+    /* his head out of the left end (on his back, face up), his feet out of the right end */
+    const hd=S.head,ft=S.feet,hs=A.h*.0055*3.4/3.4;
+    if(hd)drawFR(c,hd,bx+sl-hd.height*.38,midY+(t<74?Math.sin(t*1.3)*1.5:0),-PI/2+(t<60?Math.sin(t*.9)*.06:t<74?.05:.25),1,true);
+    if(ft){const fx=bx+BW+ft.height*.18;drawFR(c,ft,fx,midY-ft.width*.12,-PI/2+wig(1.1),.8,true);drawFR(c,ft,fx+3,midY+ft.width*.18,-PI/2+wig(1.3)*.8,.8,true)}
+    if(t>=62&&t<100)drip(cx,bx+sl-hd.height*.5,midY+hd.width*.3,3,t)}
+  if(show&&t>=20&&t<60){const sw=xp('m_saw',0,BW*.62);if(sw){const[hx,hy]=hand(cx),ty=by+BH*.05+depth*BH*.33,a=Math.atan2(ty-hy,slot-hx),L=sw.width;
+      const cxs=hx+Math.cos(a)*(L*.46+stroke),cys=hy+Math.sin(a)*(L*.46+stroke);c.fn(g=>{g.beginPath();g.rect(-3000,-3000,8000,by+BH*.05+3000+(t<24?0:depth*BH*.33));g.clip();g.translate(cxs,cys);g.rotate(a);g.drawImage(sw,-L/2,-sw.height/2)})}}
+  if(t===60){const sw=xp('m_saw',0,BW*.62);if(sw)cx.P.add(slot-30,by-10,-2,-3,0,null,{img:sw,vr:0})}
+  if(t===2)FS('gurgle',.5);if(t===18)FS('wsoft',.5);if(t===20)FS('scream',.9);
+  if(show)endPool(cx,d,t,64,slot+sl/2)}
+reg(865,'Magic Trick','punch',m_magic);
+
+/* #866 Knife Thrower: the kick knocks him onto a circus wheel that rises behind him, two knives pin him (close calls),
+   she kicks the wheel spinning, then the next two don't miss. The wheel sprays blood in a spiral and stops upside down. */
+function m_knife(cx,t,c,d){seam(cx,t);const S=cx.st,A=AN(cx),X=tX(cx);
+  if(t===0){const k=A.h*1.1/642;S.k=k;S.wx=X+24;S.wy=GY+4-464*k;S.dx=S.wx-X;S.dy=S.wy-(A.top+A.h*.5);
+    const hb=X-WX-150,rim=S.wx-321*k*.82-WX-118;S.ks=[];S.ds=[];S.wd=[];
+    S.ctl=chor(cx,[[1,5,'punch',hb],[7,9,'idle',-70],[18,5,'punch',-70],[25,5,'punch',-70],[31,6,'walk',rim],[37,6,'kick',rim],[44,8,'idle',-90],[53,5,'punch',-90],[61,5,'punch',-90]],'win',72,-90);
+    /* knife targets on his body (world coords before he is lifted onto the wheel) */
+    S.tg=[[A.hx-A.hw*1.05,A.hy-A.hw*.1,0],[X+A.h*.012,GY-A.h*.17,0],[A.hx+A.hw*.05,A.hy-A.hw*.22,1],[X,A.y(.36),1]];
+    S.rel=[S.ctl[2]+1,S.ctl[3]+1,S.ctl[7]+1,S.ctl[8]+1]}
+  const k=S.k,R=321*k,WXc=S.wx,WYc=S.wy,FT=5;
+  /* the wheel rises out of the floor behind him */
+  const up=clamp((t-8)/9,0,1),rise=(1-(1-up)**3)*0+(1-up)**2*(R*2+200),wy=WYc+rise;
+  if(t===8)FS('grind',.6);if(t===17){FS('slam');cx.shake=mx(cx.shake||0,5)}if(t>=8&&t<18&&t%2===0)for(let i=0;i<3;i++)cx.P.add(WXc+U(-R,R),GY,U(-2,2),U(-2,-.4),U(10,18),[120,110,100],{kind:'smoke',life:U(18,28)});
+  /* spin: kicked at her kick contact, eases out to land upside down after two full turns */
+  const T0=S.ctl[5],T1=T0+44,TH=PI*5,u=clamp((t-T0)/(T1-T0),0,1),th=t<T0?0:TH*(1-(1-u)**2.4),om=t<T0||t>=T1?0:TH*2.4*(1-u)**1.4/(T1-T0);S.th=th;
+  if(t===T0){FS('bash');FS('whoosh')}if(t>T0&&t<T1&&(t-T0)%Math.max(3,fl(4+u*12))===0)FS(u<.6?'whoosh':'wsoft',.55);
+  /* lifted by the knock and pinned by the first knife */
+  const L0=S.ctl[0],lu=clamp((t-L0)/9,0,1),ly=t<L0?0:S.dy*(lu<1?Math.sin(lu*PI/2)*1.12-.12*lu*lu:1),lx=t<L0?0:S.dx*clamp((t-L0)/7,0,1);
+  if(t===L0){FS('punch');FS('bash',.7);spit(cx,A.fx,A.ny,8,4,5);teeth(cx,A.fx,A.ny,2,3)}if(t===L0+8){FS('slam',.7);cx.shake=mx(cx.shake||0,4)}
+  const loc=(x,y)=>{const a=th,ox=x+lx-WXc,oy=y+ly-WYc;return[WXc+ox*Math.cos(a)-oy*Math.sin(a),WYc+ox*Math.sin(a)+oy*Math.cos(a)]};
+  /* knives: fly from her hand, stick where the target is on landing */
+  for(let i=0;i<4;i++){const r=S.rel[i];if(t===r){const[hx,hy]=hand(cx);S.ks[i]={x0:hx,y0:hy,t:r};FS('whoosh',.8)}
+    const K=S.ks[i];if(K&&!K.st&&t>=K.t+FT){const tg=S.tg[i],[wx,wy]=loc(tg[0],tg[1]);K.st=1;K.a=Math.atan2(wy-K.y0,wx-K.x0)-th;K.th=th;
+      if(tg[2]){FS('squelch');FS(i===2?'bone':'stab',.9);FS('splat',.8);cx.shake=mx(cx.shake||0,6);for(let j=0;j<14;j++)cx.P.add(wx,wy,U(-6,2),U(-6,2),U(1.4,3),BLOODC);rg(cx,'meat',wx,wy,U(-4,-1),U(-6,-2),9,14);S.jit=t;S.wd.push([tg[0],tg[1],i===2?'s_burst':'s_splat',A.h*(i===2?.15:.17),U(0,6)]);for(let j=0;j<3;j++)S.ds.push([Math.hypot(tg[0]+S.dx-WXc,tg[1]+S.dy-WYc)*U(1.05,1.3),Math.atan2(tg[1]+S.dy-WYc,tg[0]+S.dx-WXc)+U(-.5,.5),U(0,6),['s_drop','s_mist','s_blobs'][j],A.h*U(.12,.2)])}
+      else{FS('chop');FS('stomp',.5);S.jit=t;if(i===1)FS('scream',.9)}}}
+  if(t===S.rel[0]+FT+6)FS('scream',.6);if(S.ks[2]&&S.ks[2].st&&t===S.rel[2]+FT+8)FS('gurgle',.8);
+  /* the spray: open wounds sling blood off the spinning wheel (tangential + a little outward) */
+  for(let i=2;i<4;i++){const K=S.ks[i];if(!K||!K.st)continue;const tg=S.tg[i],[wx,wy]=loc(tg[0],tg[1]),rx=wx-WXc,ry=wy-WYc,amt=om>.02?4+fl(om*22):t%2===0?1:0;
+    for(let j=0;j<amt;j++){const s=U(.8,1.25);cx.P.add(wx,wy,(-ry*om*s+rx*.012)*1.6+U(-.6,.6),(rx*om*s+ry*.012)*1.6+U(-.6,.6),U(1.8,3.6),BLOODC)}
+    if(om>.02&&t%7===i)FS('spray',.45);
+    if(om>.03&&t%3===i-2&&S.ds.length<30){const ox=tg[0]+S.dx-WXc,oy=tg[1]+S.dy-WYc,ph=Math.atan2(oy,ox)-U(.1,.9),rr=Math.hypot(ox,oy)*U(1.05,1.6);S.ds.push([mn(rr,R*.93),ph,ph+PI/2,Math.random()<.65?'s_streak':'s_drop',A.h*U(.1,.18)])}}
+  if(t>=T1-2){const[hx,hy]=loc(A.hx,A.hy);drip(cx,hx,hy+A.hw*.6,2,t);if(t===T1+2)FS('gurgle',.6);if(t===T1+16)FS('squelch',.45)}
+  /* draw: stand, disc, him, knives (all on the wheel turn together) */
+  const St=xp('m_stand',187*k),Wh=xp('m_wheel',646*k),Kn=xp('m_knife',0,A.h*.3);
+  c.fn(g=>{g.beginPath();g.rect(-3000,-3000,8000,GY+6+3000);g.clip();if(St)g.drawImage(St,WXc-327*k,wy+277*k);
+    if(Wh){g.translate(WXc,wy);g.rotate(th);g.drawImage(Wh,-Wh.width/2,-Wh.height/2);for(const[r,ph,a,nm,h]of S.ds){const im=xp(nm,h);if(!im)continue;g.save();g.translate(Math.cos(ph)*r,Math.sin(ph)*r);g.rotate(a);g.globalAlpha=.92;g.drawImage(im,-im.width/2,-im.height/2);g.restore()}}});
+  if(t<L0){drawR(cx,c,t)}else{const j=S.jit!=null&&t-S.jit<6?(6-(t-S.jit))*.8:0,ps=BD(cx);
+    c.fn(g=>{g.translate(WXc,WYc);g.rotate(th);g.translate(-WXc+lx+(j?U(-j,j):0),-WYc+ly);
+      for(const p of ps){const x=p.x+(p.ox||0),y=p.y+(p.oy||0);g.drawImage(p.im,x,y)}
+      for(const[x,y,nm,h,a]of S.wd){const im=xp(nm,h);if(!im)continue;g.save();g.translate(x,y);g.rotate(a);g.drawImage(im,-im.width/2,-im.height/2);g.restore()}
+      if(Kn)for(let i=0;i<4;i++){const K=S.ks[i];if(!K||!K.st)continue;const tg=S.tg[i],L=Kn.width,cut=L*.7;g.save();g.translate(tg[0],tg[1]);g.rotate(K.a);g.drawImage(Kn,0,0,cut,Kn.height,-cut,-Kn.height/2,cut,Kn.height);g.restore()}})}
+  /* knives in flight */
+  if(Kn)for(let i=0;i<4;i++){const K=S.ks[i];if(!K||K.st||t<K.t)continue;const tg=S.tg[i],[wx,wy]=loc(tg[0],tg[1]),f=(t-K.t)/FT,x=K.x0+(wx-K.x0)*f,y=K.y0+(wy-K.y0)*f-Math.sin(f*PI)*14,a=Math.atan2(wy-K.y0,wx-K.x0);
+    drawFR(c,Kn,x,y,a+(i<2?0:0),1)}
+  if(t>=T1)endPool(cx,d,t,T1,loc(A.hx,A.hy)[0])}
+reg(866,'Knife Thrower','kick',m_knife);
+
+/* #867 Jenga: she reaches into his throat and slides a vertebra out like a Jenga block, flicks it on top of his head;
+   his neck drops a notch. Again. The third pull takes the wrong block: the head topples off and the rest of him comes down in slabs. */
+function m_jenga(cx,t,c,d){seam(cx,t);const S=cx.st,A=AN(cx),X=tX(cx);
+  if(t===0){const b=X-WX-150;S.ctl=chor(cx,[[3,6,'walk',b],[9,6,'punch',b,'r'],[15,7,'idle',b-60],[25,5,'walk',b],[30,6,'punch',b,'r'],[36,7,'idle',b-60],[46,5,'walk',b],[51,7,'punch',b,'r'],[58,6,'punch',b-40,'r'],[64,8,'idle',b-110]],'win',78,b-110);
+    S.ny=A.ny;S.y1=A.y(.4);S.y2=A.y(.56);S.y3=A.y(.72);const r=cutH(cx,.165,0,0,0);S.up=r.top;S.vs=[];S.wd=[];S.sk=0;S.hd=[A.hx,A.top+4]}
+  const V=xp('g_vert',0,A.h*.17),vh=V?V.height:20,pulls=[[S.ctl[1],21,27,'gut'],[S.ctl[4],42,48,'rip']],NX=X-tW(cx)*.18,NY=S.ny+A.h*.015;
+  for(let i=0;i<2;i++){const[ct,fl0,land,snd]=pulls[i];
+    if(t===ct){S.wd.push([NX+U(-3,3),NY+A.h*.02*i,i?'s_splat':'s_drop',A.h*.11,U(0,6)]);FS('squelch');FS(snd);FS('bone',.6);cx.shake=mx(cx.shake||0,4);for(let j=0;j<10;j++)cx.P.add(NX,NY+S.sk,U(-5,-1),U(-4,1),U(1.3,2.8),BLOODC);rxHit(cx,2,.04)}
+    if(t===ct+5){FS('snap');FS('ripslow',.8);FS('scream',.9-i*.1);for(let j=0;j<14;j++)cx.P.add(NX,NY+S.sk,U(-6,-2),U(-3,2),U(1.4,3),BLOODC);meatBits(cx,NX,NY,2,-4,.3)}
+    if(t>=ct+5&&t<fl0&&V){const[hx,hy]=hand(cx);drawFR(c,V,hx+4,hy-2,-.3+Math.sin(t*.7)*.08,1);drip(cx,hx+4,hy+8,2,t)}
+    if(t>=fl0&&t<land&&V){const f2=(t-fl0)/(land-fl0),[x0,y0]=S['fx'+i]||(S['fx'+i]=hand(cx)),[x1,y1]=stackPt(cx,S,A,i,V);drawFR(c,V,x0+(x1-x0)*f2,y0+(y1-y0)*f2-Math.sin(f2*PI)*90,f2*PI*2*(i?-1:1),1);if(t===fl0)FS('whoosh',.7)}
+    if(t===land){S.vs.push(i);FS('bone',.8);FS('stomp',.4);rxHit(cx,0,i?-.05:.04);cx.shake=mx(cx.shake||0,2)}}
+  /* his neck drops a notch after each pull */
+  sink(cx,t,pulls[0][0]+5,5,vh*.75,S.up,'s1');sink(cx,t,pulls[1][0]+5,5,vh*.75,S.up,'s2');S.sk=(S.s1||0)+(S.s2||0);
+  if(t>30&&t<62&&!S.c)S.rhold=Math.sin(t*.35)*.03*(t>48?1.7:1);
+  if(t===34||t===54)FS('gurgle',.6);
+  const C3=S.ctl[7];
+  if(t===C3){S.wd.push([NX,NY+A.h*.03,'s_burst',A.h*.13,U(0,6)]);FS('squelch');FS('gut');for(let j=0;j<10;j++)cx.P.add(NX,NY+S.sk,U(-5,-1),U(-4,1),U(1.3,2.8),BLOODC)}
+  /* wrong block: the head and the stack come off the top */
+  if(t===C3+7){S.c=1;S.rhold=0;fly(cx,S.up,()=>U(3,5),()=>U(-6,-4),()=>U(8,12));FS('decap');FS('ripslow');FS('splatbig');cx.shake=mx(cx.shake||0,8);
+    for(const i of S.vs){const[x,y]=stackPt(cx,S,A,i,V);if(V)cx.P.add(x,y,U(-3,4),U(-8,-5),0,null,{img:V,vr:U(-14,14)})}S.vs=[];rg(cx,'spine',X,S.ny,U(-2,1),U(-7,-5),9,A.h*.08)}
+  if(t===C3+8)jet(cx,X,S.ny+4,14,-PI/2);
+  /* then the rest of the tower comes down: three slabs drop and slide off, alternating sides */
+  if(t===C3+12){cutLine(cx,X-300,S.y1-3,X+300,S.y1+3,9);cutLine(cx,X-300,S.y2+3,X+300,S.y2-3,9);cutLine(cx,X-300,S.y3-3,X+300,S.y3+3,9);
+    const B=BD(cx);S.sl=[B.filter(p=>p.cy<S.y1),B.filter(p=>p.cy>=S.y1&&p.cy<S.y2),B.filter(p=>p.cy>=S.y2&&p.cy<S.y3)];FS('crush');FS('squelch',.8);
+    for(let j=0;j<20;j++)cx.P.add(X,U(S.y1,S.y3),U(-6,6),U(-5,1),U(1.5,3.2),BLOODC)}
+  if(S.sl)for(let k=0;k<3;k++){const T=C3+14+k*4,ps=S.sl[k];if(t===T&&ps.length){const dir=k%2?-1:1;fly(cx,ps,()=>dir*U(3,6),()=>U(-3,-1),()=>dir*U(5,9));FS(k===1?'splat':'bone',.8);
+      if(k===1){rg(cx,'guts',X,S.y2,U(-3,3),U(-2,0),6,A.h*.18);meatBits(cx,X,S.y2,4,0,.42)}else rg(cx,k?'liver':'ribcage',X,S.y1+10,U(-3,3),U(-4,-2),8,A.h*.1);for(let j=0;j<10;j++)cx.P.add(X,ps[0]?ps[0].cy:S.y2,U(-5,5),U(-4,0),U(1.4,3),BLOODC)}}
+  goDown(cx,t,C3+28,1,.012);if(S.c&&t===C3+32)FS('fall');if(S.c&&t>C3+22&&t<C3+60)drip(cx,X+U(-8,8),S.y3,3,t);
+  drawR(cx,c,t);
+  if(!S.fl){const sx=S.rx||0,a=S.ra||0,px=tX(cx);for(const[x,y,nm,h,r]of S.wd){const im=xp(nm,h);if(!im)continue;const dx=x-px,dy=y-GY;drawFR(c,im,px+sx+dx*Math.cos(a)-dy*Math.sin(a),GY+dx*Math.sin(a)+dy*Math.cos(a),r+a,1)}}
+  if(V)for(const i of S.vs){const[x,y]=stackPt(cx,S,A,i,V);drawFR(c,V,x,y,(i?-.08:.06)+(S.ra||0),1)}
+  if(S.c)endPool(cx,d,t,C3+12,X)}
+function stackPt(cx,S,A,i,V){const h=V?V.height*.62:20,px=tX(cx),a=S.ra||0,x=S.hd[0]+(i?4:-3),y=S.hd[1]+(S.sk||0)-h*(i+.5)+4,dx=x-px,dy=y-GY;return[px+(S.rx||0)+dx*Math.cos(a)-dy*Math.sin(a),GY+dx*Math.sin(a)+dy*Math.cos(a)]}
+reg(867,'Jenga','punch',m_jenga);
+
+/* ---- batch 2 helpers ---- */
+/* an xprops tool in her hand: grip = fraction along the art (from the left) that sits in her fist */
+function hxp(c,cx,nm,L,a=0,grip=.12){const im=xp(nm,0,L);if(!im)return;const[hx,hy]=hand(cx);c.fn(g=>{g.translate(hx,hy);g.rotate(a);g.drawImage(im,-im.width*grip,-im.height/2)})}
+function tipOf(cx,nm,L,a=0,grip=.12){const[hx,hy]=hand(cx),d=L*(1-grip)*.96;return[hx+Math.cos(a)*d,hy+Math.sin(a)*d]}
+/* whole body drawn about a pivot with rotation / vertical flip and an optional char overlay (k 0..1) */
+function drawBody(cx,c,px,py,tx,ty,a,sy=1,ch=0){const S=cx.st,ps=BD(cx);if(ch>0&&!S._chr){S._chr=new Map()}
+  c.fn(g=>{g.translate(tx,ty);g.rotate(a);g.scale(1,sy);g.translate(-px,-py);for(const p of ps){const x=p.x+(p.ox||0),y=p.y+(p.oy||0);g.drawImage(p.im,x,y);
+    if(ch>0){let q=S._chr.get(p.im);if(!q){q=charIm(p.im);S._chr.set(p.im,q)}g.globalAlpha=mn(1,ch);g.drawImage(q,x,y);g.globalAlpha=1}}})}
+
+/* #868 Champagne: she sabers him like a bottle. The head pops off like the cork and she catches the spray in a flute, then toasts. */
+function m_champ(cx,t,c,d){seam(cx,t);const S=cx.st,A=AN(cx),X=tX(cx);
+  if(t===0){const b=X-WX-150;S.ctl=chor(cx,[[2,8,'idle',b-50],[10,6,'walk',b],[16,6,'punch',b,'r'],[22,6,'idle',b-30],[28,22,'punch',b-30,'r'],[50,8,'idle',b-60]],'idle',58,b-60);S.fill=0}
+  const CT=S.ctl[2],SL=A.h*.62,FL=A.h*.3;
+  if(t===4){FS('wsoft');FS('swipe',.7)}if(t===12)FS('gurgle',.5);
+  /* the saber runs up his neck and pops the head */
+  if(t>=4&&t<CT+4){const a=swing(t,CT,.55,-1.05,6,3);hxp(c,cx,'m_saber',SL,a,.07);if(t===CT-3)FS('swipe')}
+  if(t===CT){const{top}=cutH(cx,.165,-.08);fly(cx,top,1.5,-17,22);FS('decap');FS('snap');FS('bash',.7);cx.shake=mx(cx.shake||0,7);jet(cx,X,A.ny+4,17,-PI/2+.15);jet(cx,X,A.ny+4,13,-PI/2-.1);for(let i=0;i<20;i++)cx.P.add(X,A.ny,U(-3,3),U(-14,-6),U(1.6,3.4),BLOODC)}
+  if(t===CT+4){const sw=xp('m_saber',0,SL);if(sw){const[hx,hy]=hand(cx);cx.P.add(hx+SL*.3,hy,-1.5,2,0,null,{img:sw,vr:-5})}FS('chop',.5)}
+  if(t>CT&&t<CT+40&&(t-CT)%11===0){jet(cx,X,A.ny+4,12-(t-CT)*.15,-PI/2+U(-.1,.15));FS('spray',.6)}if(t===CT+18||t===CT+34)FS('gurgle',.7);
+  /* catch it in the glass: the flute fills while she holds it out under the spray */
+  if(t>=CT+6){const fu=xp('m_flute',FL);if(fu){S.fill=clamp((t-CT-12)/30,0,1);const lv=fl(S.fill*16),key='fl'+lv;let im=S[key];
+      if(!im){im=crop(fu,0,0,fu.width,fu.height);const g=g2(im),w=fu.width,h=fu.height,top=h*.05,bot=h*.53,y=bot-(bot-top)*lv/16,sp=xp('s_pool',h*.6);
+        if(lv>0&&sp){g.save();g.beginPath();g.moveTo(w*.14,top);g.lineTo(w*.86,top);g.lineTo(w*.62,bot);g.lineTo(w*.38,bot);g.closePath();g.clip();g.beginPath();g.rect(0,y,w,h);g.clip();g.globalAlpha=.95;g.drawImage(sp,-sp.width*.3,y-sp.height*.2);g.restore();g.globalAlpha=.45;g.drawImage(fu,0,0);g.globalAlpha=1}S[key]=im}
+      const[hx,hy]=hand(cx),win=t>=60,lift=win?-clamp((t-60)/8,0,1)*26:0;c.fn(g=>{g.translate(hx+2,hy+lift);g.rotate(win?-.12:0);g.drawImage(im,-im.width/2,-im.height*.74)})}
+    if(t===CT+12)FS('squelch',.5);if(t===60)FS('wsoft',.6);if(t===66)FS('gurgle',.45)}
+  goDown(cx,t,CT+26,1,.01);
+  drawR(cx,c,t);
+  endPool(cx,d,t,CT+8,X)}
+reg(868,'Champagne','punch',m_champ);
+
+/* #869 Dentist: forceps. Three teeth, one at a time, then she clamps the tongue and walks it out until it snaps. */
+function m_dentist(cx,t,c,d){seam(cx,t);const S=cx.st,A=AN(cx),X=tX(cx);
+  if(t===0){S.mx=A.fx+A.hw*.12;const b=S.mx-A.h*.3*.8-WX-112;S.ctl=chor(cx,[[2,6,'walk',b],[8,7,'punch',b,'r'],[15,5,'idle',b-26],[20,7,'punch',b,'r'],[27,5,'idle',b-26],[32,7,'punch',b,'r'],[39,5,'idle',b-30],[44,8,'punch',b,'r'],[52,16,'idle',b-110]],'win',72,b-110);
+    S.mx=A.fx+A.hw*.12;S.my=A.ny-(A.ny-A.ey)*.42}
+  const FL=A.h*.3,ang=0,mx0=S.mx+(S.rx||0),my0=S.my,pulls=[S.ctl[1],S.ctl[3],S.ctl[5]],TG=S.ctl[7],SNAP=66;
+  for(let i=0;i<3;i++){const ct=pulls[i];
+    if(t===ct){FS('bone',.7);FS('punch',.5);rxHit(cx,-2,-.05)}
+    if(t===ct+3){FS('snap');FS('scream',.7+i*.1);spit(cx,mx0,my0,18+i*6,-4,4);meatBits(cx,mx0,my0,1+i,-3,.3);rxHit(cx,-3,-.09);cx.shake=mx(cx.shake||0,3)}
+    if(t>=ct+3&&t<ct+8){const[x,y]=tipOf(cx,'m_forceps',FL,ang,.18),tm=xp('g_teeth',A.h*.03);if(tm)drawFR(c,tm,x,y,0,1)}
+    if(t===ct+8){const[x,y]=tipOf(cx,'m_forceps',FL,ang,.18);rg(cx,'teeth',x,y,U(-3,-1),U(-4,-2),10,A.h*.03);FS('wsoft',.4)}}
+  /* the tongue: clamped, pulled out as she backs away, then it tears */
+  if(t===TG){FS('squelch');FS('gurgle');rxHit(cx,-2,-.06)}if(t===TG+4)FS('scream');if(t===TG+12)FS('ripslow',.8);
+  if(t>=TG+2&&t<SNAP){const[x,y]=tipOf(cx,'m_forceps',FL,ang,.18),ox=mx0-(t>TG+6?mn(14,(t-TG-6)*1.2):0),dx=x-ox,dy=y-my0,L=Math.hypot(dx,dy),tg=xp('g_tongue',A.h*.065);
+    if(t>TG+6&&t%2===0)rxHit(cx,-.8,-.012);
+    if(tg)c.fn(g=>{g.translate(ox,my0);g.rotate(Math.atan2(dy,dx));g.drawImage(tg,0,-tg.height/2,mx(tg.width*.5,L+6),tg.height)});drip(cx,(ox+x)/2,(my0+y)/2+4,2,t)}
+  if(t===SNAP){const[x,y]=tipOf(cx,'m_forceps',FL,ang,.18);rg(cx,'tongue',x,y,-3,-3,-10,A.h*.07);FS('rip');FS('splatbig');FS('snap',.7);cx.shake=mx(cx.shake||0,6);jet(cx,mx0,my0,9,PI*1.1);for(let i=0;i<22;i++)cx.P.add(mx0,my0,U(-7,-1),U(-4,2),U(1.5,3.2),BLOODC);rg(cx,'jaw',mx0,my0+8,-2,-2,6,A.h*.06)}
+  goDown(cx,t,SNAP+4,-1,.012);if(t>pulls[0]+3&&t<SNAP+30)drip(cx,mx0,my0,t>SNAP?2:4,t);if(t===SNAP+14)FS('gurgle',.6);
+  drawR(cx,c,t);
+  if(t>=2&&t<SNAP)hxp(c,cx,'m_forceps',FL,ang,.18);
+  if(t===SNAP+1){const fo=xp('m_forceps',0,FL);if(fo){const[hx,hy]=hand(cx);cx.P.add(hx+FL*.3,hy,-2,-3,0,null,{img:fo,vr:7})}}
+  endPool(cx,d,t,SNAP,mx0-30)}
+reg(869,'Dentist','punch',m_dentist);
+
+/* #870 Spotter: kicked flat on his back, she "spots" him: a barbell dropped on his neck, then one more rep on his chest. */
+function m_spotter(cx,t,c,d){seam(cx,t);const S=cx.st,A=AN(cx),X=tX(cx);
+  if(t===0){goDown(cx,0,0,-1,.03);rxHit(cx,-4,0);const[nx]=lyingEnd(cx,-1,X,A.ny),[cx2]=lyingEnd(cx,-1,X,A.y(.33));S.nx=nx;S.cxh=cx2;
+    const dn=nx-WX-112,dc=cx2-WX-112;S.ctl=chor(cx,[[8,9,'walk',dn],[18,12,'jump',dn],[38,8,'walk',dc],[46,12,'jump',dc],[60,8,'idle',dc-50]],'win',68,dc-50);FS('slam',.7)}
+  const BL=A.h*.62,bb=xp('m_barbell',0,BL),pr=bb?bb.height/2:30;
+  const ny=GY-A.hw*.9,drop=(i,T0)=>{/* T0 = landing of her jump */const x=i?S.cxh:S.nx;return{x,T0}};
+  const reps=[drop(0,S.ctl[1]+11),drop(1,S.ctl[3]+11)];
+  /* the bar: in her hands overhead, let go at the top of the jump, falls on him, rests there */
+  let bx=null,by=null;const[hx,hy]=hand(cx);
+  if(t>=14&&t<reps[0].T0-6){bx=hx;by=hy-10}
+  for(let i=0;i<2;i++){const r=reps[i],L0=r.T0-6,L1=r.T0-1;
+    if(t>=L0&&t<L1){const f=(t-L0)/(L1-L0),x0=S['lx'+i]||(S['lx'+i]=hx),y0=S['ly'+i]||(S['ly'+i]=hy-10);bx=x0+(r.x-x0)*f;by=y0+(GY-pr-A.hw*.35-y0)*f*f}
+    if(t===L1){FS('crush');FS('bone');FS('splatbig');FS('slam',.8);cx.shake=mx(cx.shake||0,10);
+      if(i===0){const hp=BD(cx).filter(p=>p.cy<A.ny);if(!hp.length){const{top}=headOf(cx);S.hp=top}else S.hp=hp;for(const p of S.hp)p.oy=(p.oy||0)-A.h*.05;
+        jet(cx,r.x+8,GY-A.hw*.6,13,-PI/2+.5);jet(cx,r.x-6,GY-A.hw*.6,10,-PI/2-.6);for(let j=0;j<24;j++)cx.P.add(r.x,GY-A.hw,U(-7,7),U(-9,-2),U(1.5,3.4),BLOODC);teeth(cx,r.x+20,GY-30,4,4);FS('scream',.6)}
+      else{rg(cx,'ribcage',r.x,GY-A.hw*1.2,U(-3,-1),U(-7,-5),8,A.h*.12);rg(cx,'heart',r.x,GY-A.hw,U(1,3),U(-8,-6),10,A.h*.06);meatBits(cx,r.x,GY-A.hw,6,0,.42);jet(cx,r.x,GY-A.hw,14,-PI/2);for(let j=0;j<26;j++)cx.P.add(r.x,GY-A.hw,U(-8,8),U(-10,-2),U(1.5,3.4),BLOODC)}}
+    if(t>=L1&&(i===1||t<reps[1].T0-6-8)){bx=r.x;by=GY-pr-A.hw*.35+(t-L1<3?(3-(t-L1))*-4:0)}}
+  /* between reps she picks the bar back up */
+  const P0=reps[1].T0-6-8;if(t>=P0&&t<reps[1].T0-6){const f=(t-P0)/8;bx=reps[0].x+(hx-reps[0].x)*f;by=(GY-pr-A.hw*.35)+(hy-10-(GY-pr-A.hw*.35))*f;if(t===P0){FS('squelch',.7);FS('gurgle',.6)}}
+  if(t===16||t===44)FS('wsoft',.6);if(t===24||t===52)FS('whoosh',.6);if(t===34)FS('gurgle',.5);
+  drawR(cx,c,t);
+  if(bb&&bx!=null)drawFR(c,bb,bx,by,0,1);
+  if(t>reps[0].T0)endPool(cx,d,t,reps[0].T0,S.nx)}
+reg(870,'Spotter','kick',m_spotter);
+
+/* #871 BBQ: uppercut him onto a grill that comes up under him; he sizzles; she flips him with a spatula: well done on that side. */
+function m_bbq(cx,t,c,d){seam(cx,t);const S=cx.st,A=AN(cx),X=tX(cx);
+  if(t===0){const k=A.h*1.2/953,b=bb7(cx);S.k=k;S.gx=X+36;S.gy=GY+4-(577-162)*k;S.th=(b[2]-b[0])*.5;S.cyB=sy0(cx)+(b[1]+b[3])/2;S.cxB=sx0(cx)+(b[0]+b[2])/2;
+    const hb=X-WX-150,fx=S.gx-A.h*.5-WX-118;S.ctl=chor(cx,[[1,5,'punch',hb],[7,9,'idle',-60],[30,10,'walk',fx],[42,7,'punch',fx,'r'],[52,10,'idle',fx-60]],'win',66,fx-60)}
+  const k=S.k,L0=S.ctl[0],LAND=L0+14,FLIP=S.ctl[3],gy=S.gy;
+  /* grill comes up out of the floor while he is in the air */
+  const up=clamp((t-7)/8,0,1),rise=(1-up)**2*(577*k+60);if(t===7)FS('grind',.6);if(t===15){FS('slam',.8);cx.shake=mx(cx.shake||0,4)}
+  /* his path: launched, turns flat, lands on the grate (body center rests half a body-width above it) */
+  const restY=gy-S.th*.86,restX=S.gx;let bx=S.cxB,by=S.cyB,ba=0,sy=1;
+  if(t>=L0&&t<LAND){const f=(t-L0)/(LAND-L0);bx=S.cxB+(restX-S.cxB)*f;by=S.cyB+(restY-S.cyB)*f-Math.sin(f*PI)*A.h*.45;ba=-PI/2*mn(1,f*1.3)}
+  else if(t>=LAND){bx=restX;by=restY+(t-LAND<4?(4-(t-LAND))*-3:0);ba=-PI/2}
+  if(t===L0){FS('punch');FS('bash',.7);spit(cx,A.fx,A.ny,8,4,5)}
+  if(t===LAND){FS('sizzle');FS('burn');FS('scream');FS('slam',.6);cx.shake=mx(cx.shake||0,5)}
+  /* the flip: lifted on the spatula, turned over, dropped back down */
+  if(t>=FLIP&&t<FLIP+10){const f=(t-FLIP)/10;by-=Math.sin(f*PI)*A.h*.22;sy=Math.cos(f*PI);if(t===FLIP){FS('sizzle');FS('ripslow',.8);for(let i=0;i<4;i++)S.ds=(S.ds||[]).concat([[restX+U(-A.h*.4,A.h*.4),gy-2,'s_streak',A.h*U(.08,.12)]])}}
+  else if(t>=FLIP+10)sy=-1;
+  if(t===FLIP+10){FS('sizzle');FS('fireburst',.7);FS('splat',.7);cx.shake=mx(cx.shake||0,4)}
+  const on=t>=LAND,ch=!on?0:t<FLIP?clamp((t-LAND)/40,0,.35):t<FLIP+5?.35:clamp(.55+(t-FLIP-10)/80,0,.72);
+  if(on&&t%9===0)FS(t%18===0?'sizzle':'burn',.7);if(t===LAND+12||t===FLIP+22)FS('gurgle',.6);if(t===LAND+22)FS('scream',.6);
+  if(on&&t%3===0)cx.P.add(restX+U(-A.h*.45,A.h*.45),gy-U(10,30),U(-.6,.6),U(-1.8,-.8),U(8,14),[60,56,52],{kind:'smoke',life:U(16,26)});if(t===FLIP+4){meatBits(cx,restX,gy-6,5,0,.4);for(let i=0;i<16;i++)cx.P.add(restX+U(-60,60),gy,U(-2,2),U(-4,0),U(1.4,3),BLOODC)}
+  if(on&&t%5===0)cx.P.add(restX+U(-A.h*.4,A.h*.4),gy+4,U(-.3,.3),U(.5,1.5),U(1.4,2.6),BLOODC);
+  /* draw: grill, his body (charring), fire licking up the front, grease streaks left on the grate */
+  const Gr=xp('m_grill',577*k);
+  c.fn(g=>{g.beginPath();g.rect(-3000,-3000,8000,GY+6+3000);g.clip();if(Gr)g.drawImage(Gr,S.gx-Gr.width/2,gy-162*k+rise)});
+  if(t<L0)drawR(cx,c,t);else drawBody(cx,c,S.cxB,S.cyB,bx,by,ba,sy,ch);
+  if(on)flames(c,restX,gy+8,A.h*(t>=FLIP+10&&t<FLIP+24?.24:.1),A.h*1.0,t,22,1,null,3);
+  if(S.ds)for(const[x,y,nm,h]of S.ds){const im=xp(nm,h);if(im)drawFR(c,im,x,y,U(-.05,.05),1)}
+  if(t>=30&&t<FLIP+10)hxp(c,cx,'m_spatula',A.h*.4,t<FLIP?.15:-.35,.1);
+  if(t===FLIP+10){const sp=xp('m_spatula',0,A.h*.4);if(sp){const[hx,hy]=hand(cx);cx.P.add(hx+30,hy,-2,-3,0,null,{img:sp,vr:-8})}}}
+reg(871,'BBQ','punch',m_bbq);
+
+/* ===== batch 3: body horror. A mesh warp bends his own sprite (swelling, sliding skin, twisting, deflating, rippling) ===== */
+function triDraw(g,im,s,d){const[a0,b0,a1,b1,a2,b2]=s,[x0,y0,x1,y1,x2,y2]=d,den=a0*(b1-b2)+a1*(b2-b0)+a2*(b0-b1);if(!den)return;
+  const A=(x0*(b1-b2)+x1*(b2-b0)+x2*(b0-b1))/den,B=(y0*(b1-b2)+y1*(b2-b0)+y2*(b0-b1))/den,C=(x0*(a2-a1)+x1*(a0-a2)+x2*(a1-a0))/den,D=(y0*(a2-a1)+y1*(a0-a2)+y2*(a1-a0))/den,
+    E=(x0*(a1*b2-a2*b1)+x1*(a2*b0-a0*b2)+x2*(a0*b1-a1*b0))/den,F=(y0*(a1*b2-a2*b1)+y1*(a2*b0-a0*b2)+y2*(a0*b1-a1*b0))/den,mx=(x0+x1+x2)/3,my=(y0+y1+y2)/3,
+    e=(x,y)=>{const dx=x-mx,dy=y-my,l=Math.hypot(dx,dy)||1;return[x+dx/l*.9,y+dy/l*.9]};
+  g.save();g.beginPath();let p=e(x0,y0);g.moveTo(p[0],p[1]);p=e(x1,y1);g.lineTo(p[0],p[1]);p=e(x2,y2);g.lineTo(p[0],p[1]);g.closePath();g.clip();g.transform(A,B,C,D,E,F);g.drawImage(im,0,0);g.restore()}
+const OCC=new WeakMap();
+function occ(im,nx,ny){let o=OCC.get(im);if(o&&o.nx===nx)return o.m;const w=im.width,h=im.height,D=g2(im).getImageData(0,0,w,h).data,m=new Uint8Array(nx*ny);
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const xa=fl(i*w/nx),xb=fl((i+1)*w/nx),ya=fl(j*h/ny),yb=fl((j+1)*h/ny);let f=0;for(let y=ya;y<yb&&!f;y+=2)for(let x=xa;x<xb;x+=2)if(D[(y*w+x)*4+3]>8){f=1;break}m[j*nx+i]=f}
+  OCC.set(im,{nx,m});return m}
+/* draw image im (top-left at world ox,oy) through the map f(x,y)->[x,y] (world coords) */
+function warp(c,im,ox,oy,f,nx=9,ny=20,alpha=1){if(!im)return;const m=occ(im,nx,ny),w=im.width,h=im.height,P=[];
+  for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++)P.push(f(ox+i*w/nx,oy+j*h/ny));
+  c.fn(g=>{if(alpha<1)g.globalAlpha=alpha;for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){if(!m[j*nx+i])continue;const u0=i*w/nx,u1=(i+1)*w/nx,v0=j*h/ny,v1=(j+1)*h/ny,
+      p00=P[j*(nx+1)+i],p10=P[j*(nx+1)+i+1],p01=P[(j+1)*(nx+1)+i],p11=P[(j+1)*(nx+1)+i+1];
+      triDraw(g,im,[u0,v0,u1,v0,u0,v1],[p00[0],p00[1],p10[0],p10[1],p01[0],p01[1]]);triDraw(g,im,[u1,v0,u1,v1,u0,v1],[p10[0],p10[1],p11[0],p11[1],p01[0],p01[1]])}})}
+/* bake pieces into one image (world box) */
+function flatten(ps){if(!ps.length)return null;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const p of ps){const x=p.x+(p.ox||0),y=p.y+(p.oy||0);x0=mn(x0,x);y0=mn(y0,y);x1=mx(x1,x+p.im.width);y1=mx(y1,y+p.im.height)}
+  x0=fl(x0);y0=fl(y0);const cv2=cv(Math.ceil(x1-x0)+1,Math.ceil(y1-y0)+1),g=g2(cv2);for(const p of ps)g.drawImage(p.im,p.x+(p.ox||0)-x0,p.y+(p.oy||0)-y0);return{im:cv2,x:x0,y:y0}}
+const smooth=u=>{u=clamp(u,0,1);return u*u*(3-2*u)};
+
+/* #872 Balloon Head: every jab swells his face a little more. Then it keeps going on its own until it pops. */
+function m_balloon(cx,t,c,d){seam(cx,t);const S=cx.st,A=AN(cx),X=tX(cx);
+  if(t===0){const b=X-WX-150;S.ctl=chor(cx,[[2,5,'walk',b],[7,5,'punch',b],[12,5,'punch',b-12],[17,5,'punch',b],[22,5,'punch',b-12],[27,6,'punch',b],[34,12,'idle',b-110]],'win',72,b-110);
+    S.F=flatten(BD(cx));S.hc=[A.hx,A.hy];S.r0=A.hw*1.15;const R=lumMix(S.F.im,[205,55,70],.6,.5),g=g2(R),gx=A.hx-S.F.x,gy=A.hy-S.F.y,gr=g.createRadialGradient(gx,gy,0,gx,gy,S.r0*1.5);gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(.6,'rgba(0,0,0,.8)');gr.addColorStop(1,'rgba(0,0,0,0)');g.globalCompositeOperation='destination-in';g.fillStyle=gr;g.fillRect(0,0,R.width,R.height);S.R=R}
+  const POP=62,jabs=S.ctl.slice(1,6);let k=0;for(const j of jabs)k+=.13*smooth((t-j)/4);if(t>34)k+=1.25*((clamp((t-34)/(POP-34),0,1))**2.2);S.k=k;
+  for(const j of jabs)if(t===j){FS('punch');FS('bash',.6);FS('squelch',.45);rxHit(cx,1.5,.04);spit(cx,A.fx,A.ny-6,5,-3,3)}
+  if(t>30&&t<POP&&t%7===0)FS(t%14===0?'ripslow':'gurgle',.55+k*.2);if(t===48)FS('scream',.6);if(t>40&&t<POP&&t%3===0)rxHit(cx,U(-.6,.6),U(-.02,.02));
+  if(t<POP){const[hx,hy]=S.hc,r0=S.r0,up=k*r0*.55,F=S.F,wob=t>40?Math.sin(t*1.3)*k*1.5:0;
+    const map=(x,y)=>{const dx=x-hx,dy=y-hy,r=Math.hypot(dx,dy)/r0,w=Math.exp(-r*r*1.25),s=1+k*w*1.1;return[hx+dx*s+wob*w,hy+dy*s-up*w]};
+    if(t<2)drawR(cx,c,t);else{rxStep(cx);const ox=F.x+(S.rx||0),m2=(x,y)=>map(x-(S.rx||0),y).map((v,i)=>i?v:v+(S.rx||0));warp(c,F.im,ox,F.y,m2,10,22);if(k>.05)warp(c,S.R,ox,F.y,m2,10,22,mn(.92,k*.75))}}
+  if(t===POP){const{top}=cutH(cx,.165,0);take(cx,top);const[hx,hy]=S.hc,R=S.r0*(1+S.k*1.1),cy=hy-S.k*S.r0*.55;FS('explode',.7);FS('splatbig');FS('squelch');FS('bone');cx.shake=mx(cx.shake||0,12);
+    for(let i=0;i<60;i++){const a=U(0,PI*2),v=U(3,13);cx.P.add(hx+Math.cos(a)*R*.5,cy+Math.sin(a)*R*.5,Math.cos(a)*v,Math.sin(a)*v-3,U(1.6,4.2),BLOODC)}
+    rg(cx,'skullA',hx-10,cy,-5,-9,-12,R*.6);rg(cx,'skullB',hx+10,cy,5,-10,14,R*.55);rg(cx,'brain',hx,cy,U(-2,2),-8,9,R*.5);rg(cx,'eye',hx-8,cy,-7,-6,20,R*.22);rg(cx,'jaw',hx,cy+R*.3,2,-4,-8,R*.45);teeth(cx,hx,cy+R*.2,8,6);meatBits(cx,hx,cy,8,0,.45);
+    jet(cx,X,A.ny+4,15,-PI/2);jet(cx,X,A.ny+4,11,-PI/2+.4)}
+  if(t>=POP){goDown(cx,t,POP+18,-1,.01);if(t===POP+10)FS('gurgle',.7);if(t===POP+24)FS('spray',.5);drawR(cx,c,t);endPool(cx,d,t,POP,X)}}
+reg(872,'Balloon Head','punch',m_balloon);
+
+/* #873 Face Off: one slap and his face slides off his skull like a wet mask. He looks down at it. Then the rest goes too. */
+function m_faceoff(cx,t,c,d){seam(cx,t);const S=cx.st,A=AN(cx),X=tX(cx);
+  if(t===0){const b=X-WX-150;S.ctl=chor(cx,[[2,6,'walk',b],[8,6,'punch',b],[14,12,'idle',b-90]],'win',40,b-90);const{top}=headOf(cx);S.H=flatten(top);take(cx,top);
+    const hh=A.ny-A.top;S.sk=xp('g_skull',hh*1.12);S.hc=[A.hx,(A.top+A.ny)/2+hh*.06]}
+  const SL=S.ctl[1],DROP=SL+22,H=S.H;
+  if(t===SL){FS('punch');FS('bash');FS('squelch',.7);cx.shake=mx(cx.shake||0,5);rxHit(cx,2,.05);spit(cx,A.fx,A.ny-10,12,-4,4)}
+  if(t===SL+3)FS('ripslow');if(t===SL+10)FS('rip',.8);if(t===SL+14)FS('gurgle',.7);if(t===DROP){FS('splat');FS('squelch',.8)}
+  drawR(cx,c,t);
+  /* the skull under it, glistening */
+  const[hx,hy]=S.hc,look=t>DROP+4&&t<DROP+30?smooth((t-DROP-4)/8)*.35:t>=DROP+30?.35:0,sx=S.rx||0;
+  if(t>=SL&&S.sk&&!S.skf){c.fn(g=>{g.translate(hx+sx,hy);g.rotate(-look);g.scale(-1,1);g.drawImage(S.sk,-S.sk.width/2,-S.sk.height/2)});
+    if(t>SL+2&&t%2===0)cx.P.add(hx+sx+U(-A.hw*.6,A.hw*.6),hy+A.hw*.5,U(-.4,.4),U(0,1),U(1.4,2.8),BLOODC)}
+  /* the face: stretches down from the brow, then lets go */
+  if(H&&t<DROP){const sag=t<SL?0:smooth((t-SL)/(DROP-SL))*H.im.height*.42,top=H.y,hh=H.im.height;
+    const map=(x,y)=>{const v=clamp((y-top)/hh,0,1),wv=Math.sin((x-H.x)*.09+t*.4)*v*2.5;return[x+sx+wv-(t>SL?v*v*3:0),y+sag*Math.pow(v,.55)+(t>SL?Math.sin(v*PI)*sag*.12:0)]};
+    if(t<SL)put(c,H.im,H.x+sx,H.y);else warp(c,H.im,H.x,H.y,map,8,14)}
+  if(t===DROP&&H){const sag=H.im.height*.42,cvs=cv(H.im.width+20,fl(H.im.height+sag+20)),g=g2(cvs);
+    const sub={fn:f=>f(g)};warp(sub,H.im,10,10,(x,y)=>{const v=clamp((y-10)/H.im.height,0,1);return[x-v*v*3,y+sag*Math.pow(v,.55)]},8,14);
+    cx.P.add(H.x+sx+H.im.width/2,H.y+sag*.6+H.im.height/2,-1,1,0,null,{img:cvs,vr:-3});for(let i=0;i<18;i++)cx.P.add(hx+sx,hy,U(-3,3),U(-2,3),U(1.4,3),BLOODC);S.H=null}
+  if(t===DROP+30)FS('gurgle',.6);if(t===DROP+38){S.skf=1;if(S.sk)cx.P.add(hx+sx,hy,-2,-3,0,null,{img:S.sk,vr:-9});FS('bone');jet(cx,X,A.ny,12,-PI/2)}
+  goDown(cx,t,DROP+40,1,.012);if(t>=SL)endPool(cx,d,t,SL+6,hx-20)}
+reg(873,'Face Off','punch',m_faceoff);
+
+/* #874 Unscrew: she takes his head like a jar lid and twists. Click, click, click. It comes off with the spine still hanging from it. */
+function m_unscrew(cx,t,c,d){seam(cx,t);const S=cx.st,A=AN(cx),X=tX(cx);
+  if(t===0){const b=X-WX-150;S.ctl=chor(cx,[[2,6,'walk',b],[8,38,'punch',b,'r'],[46,12,'idle',b-160]],'idle',58,b-160);const{top}=headOf(cx);S.H=flatten(top);take(cx,top);S.hc=[A.hx,A.hy]}
+  const T0=12,T1=44,POP=46,DROP=80,H=S.H,[hx,hy]=S.hc,u=clamp((t-T0)/(T1-T0),0,1),th=PI*4*(u<1?smooth(u)*.9+u*.1:1),lift=smooth((t-24)/22)*A.h*.1,cs=Math.cos(th),sxv=(cs<0?-1:1)*(.62+.38*Math.abs(cs));
+  if(t>T0&&t<=T1+2){const q=fl(th/(PI/2)),pq=S.q||0;if(q>pq){S.q=q;FS(q%2?'snap':'bone',.8);if(q>3)FS('crush',.5);cx.shake=mx(cx.shake||0,2+q*.4);spit(cx,hx-6,A.ny,6+q,U(-3,3),3);if(q>4)cx.P.add(hx,A.ny-lift*.5,U(-4,4),U(-3,0),U(1.5,3),BLOODC)}}
+  if(t===T0+2)FS('scream');if(t===30)FS('gurgle',.8);if(t===36)FS('ripslow',.8);
+  drawR(cx,c,t);const sx=S.rx||0,sp=xp('g_spine',A.h*.05);
+  /* the gap: twisted neck meat and the spine stretching out of it */
+  if(lift>2&&t<POP&&sp)c.fn(g=>{g.translate(hx+sx,A.ny-lift*.55);g.rotate(PI/2);g.scale(lift/sp.width*1.4,Math.cos(th*.5)*.6+.7);g.drawImage(sp,-sp.width/2,-sp.height/2)});
+  if(H&&t<POP)c.fn(g=>{g.translate(hx+sx,hy-lift);g.rotate(Math.sin(th)*.05);g.scale(sxv,1);g.drawImage(H.im,H.x-hx,H.y-hy)});
+  if(t===POP){FS('decap');FS('ripslow');FS('splatbig');cx.shake=mx(cx.shake||0,8);jet(cx,X,A.ny,16,-PI/2+.2);jet(cx,X,A.ny,11,-PI/2-.3);for(let i=0;i<24;i++)cx.P.add(hx,A.ny,U(-6,6),U(-9,-2),U(1.5,3.4),BLOODC);meatBits(cx,hx,A.ny,4,0,.4)}
+  /* trophy: head in her fist, spine swinging under it */
+  if(t>=POP&&t<DROP&&H&&sp){const[px,py]=hand(cx),sw=Math.sin(t*.45)*.35*Math.exp(-(t-POP)/30),L=A.h*.32;
+    c.fn(g=>{g.translate(px+6,py-H.im.height*.6);g.rotate(sw);g.save();g.rotate(PI/2);g.drawImage(sp,0,-sp.height/2,L,sp.height);g.restore();g.rotate(-sw);g.drawImage(H.im,H.x-hx,H.y-hy-H.im.height*.25)});drip(cx,px+6+Math.sin(sw)*-L,py-H.im.height*.6+L,2,t)}
+  if(t===DROP&&H){const[px,py]=hand(cx);cx.P.add(px+6,py,1,-2,0,null,{img:H.im,vr:8});rg(cx,'spine',px+6,py+30,2,-1,-6,A.h*.07);S.H=null;FS('wsoft',.6)}
+  if(t===POP+20)FS('gurgle',.7);if(t===POP+30)FS('spray',.5);if(t===DROP+6)FS('bone',.6);
+  goDown(cx,t,POP+18,1,.012);if(t>=POP)endPool(cx,d,t,POP,X)}
+reg(874,'Unscrew','punch',m_unscrew);
+
+/* #875 Deboned: she reaches down his throat and pulls his skull and spine out. With nothing holding him up, he folds into a pile of skin. */
+function m_debone(cx,t,c,d){seam(cx,t);const S=cx.st,A=AN(cx),X=tX(cx);
+  if(t===0){const b=X-WX-150;S.ctl=chor(cx,[[2,6,'walk',b],[8,8,'punch',b,'r'],[16,14,'idle',b-140]],'idle',46,b-140);S.F=flatten(BD(cx));S.m=[A.fx+A.hw*.1,A.ny-(A.ny-A.ey)*.4]}
+  const CT=S.ctl[1],Y0=CT+4,Y1=CT+20,F=S.F,[mx0,my0]=S.m,q=smooth((t-Y0)/16),SK=xp('g_skull',(A.ny-A.top)*1.1),SP=xp('g_spine',A.h*.06),GU=xp('g_guts',A.h*.16);
+  if(t===CT){FS('squelch');FS('gurgle');spit(cx,mx0,my0,10,-4,3)}if(t===Y0){FS('ripslow');FS('snap');FS('scream',.7);jet(cx,mx0,my0,11,PI*1.05)}if(t===Y0+6)FS('gut');if(t===Y0+10)FS('rip');if(t===Y1){FS('splatbig');FS('snap',.8);jet(cx,mx0,my0,9,PI*.9);cx.shake=mx(cx.shake||0,6)}
+  if(t>Y1&&t<Y1+40&&t%9===0)FS(t%18===0?'squelch':'gurgle',.55);
+  /* the body: pulled toward her at the mouth, then sinking and spreading like an empty suit */
+  const[hx,hy]=t>=CT?hand(cx):[mx0,my0],pull=t<Y0?0:t<Y1?Math.sin((t-Y0)/(Y1-Y0)*PI)*.9:0,wob=t>Y1?Math.sin(t*.6)*5*Math.exp(-(t-Y1)/12):0,sx=S.rx||0;
+  const map=(x,y)=>{const hgt=(GY-y)/A.h,sq=1-.8*q,w=Math.exp(-(((x-mx0)**2+(y-my0)**2)/(A.hw*A.hw*3.2)));let X2=X+(x-X)*(1+q*1.1*(1-hgt)*(1-hgt)),Y2=GY-(GY-y)*sq+Math.sin(x*.11+y*.07)*q*5;
+    X2+=(hx-mx0)*w*pull*.35+wob*(1-hgt);Y2+=(hy-my0)*w*pull*.35;return[X2+sx,Y2]};
+  if(t<2)drawR(cx,c,t);else warp(c,F.im,F.x,F.y,map,10,22);
+  /* what comes out: guts first, then spine, skull in her fist */
+  const mo=map(mx0,my0);
+  if(t>=Y0&&t<Y1+2){const dx=hx-mo[0],dy=hy-mo[1],L=Math.hypot(dx,dy),a=Math.atan2(dy,dx);
+    if(GU&&t>Y0+4)c.fn(g=>{g.translate(mo[0],mo[1]);g.rotate(a);g.drawImage(GU,0,-GU.height/2,mx(10,L*.45),GU.height)});
+    if(SP)c.fn(g=>{g.translate(mo[0],mo[1]);g.rotate(a);g.drawImage(SP,0,-SP.height/2,mx(10,L),SP.height)});if(t%2===0)drip(cx,(mo[0]+hx)/2,(mo[1]+hy)/2,1,0)}
+  if(t>=Y0&&t<52&&SK){const sw=t>Y1?Math.sin(t*.5)*.3*Math.exp(-(t-Y1)/20):0;if(t>=Y1&&SP)c.fn(g=>{g.translate(hx,hy+SK.height*.3);g.rotate(PI/2+sw);g.drawImage(SP,0,-SP.height/2,A.h*.42,SP.height)});
+    c.fn(g=>{g.translate(hx,hy);g.scale(-1,1);g.drawImage(SK,-SK.width/2,-SK.height/2)});if(t>Y1)drip(cx,hx,hy+A.h*.4,3,t)}
+  if(t===Y1+2&&GU)cx.P.add(mo[0]-20,mo[1],-2,-1,0,null,{img:GU,vr:-4});
+  if(t===52){if(SK)cx.P.add(hx,hy,2,-5,0,null,{img:SK,vr:12});rg(cx,'spine',hx,hy+40,1,-4,-9,A.h*.12);FS('wsoft',.6);FS('bone',.6)}
+  if(t>Y0)endPool(cx,d,t,Y0,X-10)}
+reg(875,'Deboned','punch',m_debone);
+
+/* #876 Shockwave: one punch to the sternum and the hit ripples through him like water. The third ripple tears him open. */
+function m_shock(cx,t,c,d){seam(cx,t);const S=cx.st,A=AN(cx),X=tX(cx);
+  if(t===0){const b=X-WX-150;S.ctl=chor(cx,[[2,6,'walk',b],[8,10,'punch',b,'r'],[18,12,'idle',b-110]],'win',60,b-110);S.F=flatten(BD(cx));S.wd=[]}
+  const CT=S.ctl[1],v=A.h/15,F=S.F,P=S.P||[X-A.hw,A.y(.34)],END=CT+34,sx=S.rx||0;
+  if(t===CT){const[hx,hy]=hand(cx);S.P=[hx+8,hy];FS('punch');FS('blast',.7);FS('bash');cx.shake=mx(cx.shake||0,9)}
+  const fronts=[[CT,14],[CT+8,20],[CT+16,28]],hh=A.ny-A.top;
+  if(t>=CT&&t<END){const k=(t-CT)%8;if(k===0){FS('slam',.6);FS('squelch',.7)}if(k===4)FS('gurgle',.5)}
+  const map=(x,y)=>{const dx=x-P[0],dy=y-P[1],r=Math.hypot(dx,dy)||1;let dsp=0;for(const[t0,am]of fronts){if(t<t0)continue;const rho=(t-t0)*v,z=(r-rho)/17;dsp+=am*Math.exp(-z*z)*Math.sin((r-rho)*.4)*mx(0,1-rho/(A.h*1.6))}return[x+dx/r*dsp+sx,y+dy/r*dsp]};
+  /* wounds open where the second front passes, the third bursts the head and chest */
+  if(t>=CT+8&&t<CT+22&&t%2===0){const rho=(t-CT-8)*v;for(let i=0;i<2;i++){const a=U(0,PI*2),x=P[0]+Math.cos(a)*rho,y=P[1]+Math.sin(a)*rho;if(x>F.x+10&&x<F.x+F.im.width-10&&y>A.top+A.hw&&y<GY-10&&Math.abs(x-X)<A.hw*1.1){S.wd.push([x,y,['s_splat','s_drop','s_burst'][i+(t%3?0:1)],A.h*U(.06,.1),U(0,6)]);for(let j=0;j<6;j++)cx.P.add(x,y,U(-4,4),U(-4,1),U(1.3,2.8),BLOODC)}}}
+  const HB=CT+16+fl(Math.hypot(A.hx-P[0],A.hy-P[1])/v);
+  if(t===HB){const{top}=cutH(cx,.165,0);take(cx,top);S.F=flatten(BD(cx));FS('explode',.6);FS('splatbig');FS('bone');cx.shake=mx(cx.shake||0,10);
+    for(let i=0;i<50;i++){const a=U(0,PI*2),vv=U(3,12);cx.P.add(A.hx,A.hy,Math.cos(a)*vv,Math.sin(a)*vv-2,U(1.6,4),BLOODC)}rg(cx,'skullA',A.hx,A.hy,-4,-9,-12,hh*.75);rg(cx,'skullB',A.hx,A.hy,5,-8,13,hh*.7);rg(cx,'brain',A.hx,A.hy,0,-7,8,hh*.6);rg(cx,'eye',A.hx,A.hy,-6,-5,18,hh*.3);rg(cx,'jaw',A.hx,A.hy+hh*.3,3,-4,-9,hh*.5);teeth(cx,A.hx,A.hy+hh*.3,6,5);jet(cx,X,A.ny,14,-PI/2)}
+  if(t===HB+3){const[px,py]=P;rg(cx,'ribcage',px,py,-4,-6,-8,A.h*.11);rg(cx,'heart',px,py,-6,-4,10,A.h*.05);rg(cx,'lungs',px,py,-3,-5,6,A.h*.09);meatBits(cx,px,py,8,-3,.45);for(let i=0;i<30;i++)cx.P.add(px,py,U(-9,2),U(-6,3),U(1.6,3.6),BLOODC);FS('gut');FS('splat');S.wd.push([px+A.hw*.4,py,'s_burst',A.h*.22,0])}
+  if(t<END){if(t<2)drawR(cx,c,t);else warp(c,S.F.im,S.F.x,S.F.y,t>=CT?map:(x,y)=>[x+sx,y],10,22)}else drawR(cx,c,t);
+  for(const[x,y,nm,h,a]of S.wd){const im=xp(nm,h);if(!im)continue;const[wx,wy]=t<END&&t>=CT?map(x,y):[x+sx,y];if(!S.fl||t<END)drawFR(c,im,wx,wy,a,1)}
+  if(t===END)S.wd=[];goDown(cx,t,END,1,.012);if(t===END+6)FS('fall');if(t>=CT+8)endPool(cx,d,t,CT+10,X)}
+reg(876,'Shockwave','punch',m_shock);
 /* ---------- hooks the game calls ---------- */
 const TICKS=TOTAL*2;   /* the game runs at 60 frames a second, the moves at 30 */
 function uOf(){const st=STAGES[G.stage];return((st&&st.fsize)||1)/K}
@@ -15525,7 +15990,7 @@ function playSnd(key){const f=SND_FILES[key];if(!f||!AC||!SBUF2[f[0]])return fal
   const g=AC.createGain();g.gain.value=f[1];s.connect(g).connect(sfxBus);s.start();return true}
 for(const k of Object.keys(SND_FILES)){const base=SFX[k];if(!base)continue;SFX[k]=(...a)=>{if(!playSnd(k))return base(...a)}}
 /* ---------- sound kit: real gore, fire, ice, lightning and impact samples (sfx/f-*.mp3), and stage ambience beds (sfx/amb-*.mp3) ---------- */
-const FSND={splat:['g-splat1','g-splat2','g-splat3'],splatbig:['g-splatbig','g-squirt'],spray:['g-spray1','g-spray2','g-squirt'],squelch:['g-squelch1','g-squelch2','g-squelch3'],gut:['g-gut1','g-gut2','g-gore1','g-gore2','g-gore3','g-gore4','g-gore5','g-gore6','g-gore7','g-rip3','g-rip4','g-rip5','g-tear5','g-tear6','g-tear7'],gurgle:['g-gurgle'],gib:['g-gib1','g-gib2','g-gib3'],rip:['r-movie1','r-movie2','r-movie3','r-movie4','r-movie5','r-movie6','r-movie7','r-movie8','r-movie9','r-movie10','r-movie11','r-movie12','r-movie13','r-movie14','r-movie15','r-skin1','r-skin2','r-skin3','r-skin4','r-skin5','r-skin6','r-skin7','r-skin8','r-skin9','r-skin10','g-rip1','g-rip2','g-tear1','g-tear2','g-tear3','g-tear4'],ripslow:['r-slow1','r-slow2','r-slow3','r-slow4','r-slow5','r-slow6'],fall:['g-fall1','g-fall2','g-fall3','b-fall1','b-fall2','b-fall3','b-fall4','b-fall5','b-fall6','b-fall7','b-fall8','b-fall9','b-fall10','b-fall11','b-fall12','b-fall13','b-fall14','b-fall15','b-fall16'],chop:['g-chop','g-stab'],bash:['g-bash1','g-bash2'],explode:['g-explode1','g-explode2','g-explode3'],decap:['g-decap1','g-decap2','g-decapx1','g-decapx2','g-decapx3'],crush:['g-crush','b-crush12','b-crush13','b-crush1','b-crush3'],bone:['g-bone1','g-bone2','b-crush1','b-crush2','b-crush3','b-crush4','b-crush5','b-crush6','b-crush7','b-crush8','b-crush9','b-crush10','b-crush11','b-crush12','b-crush13'],snap:['g-snap1','g-snap2','g-neck','b-snap1','b-snap2','b-snap3','b-snap4','b-snap5','b-snap6','b-snap7','b-snap8','b-snap9'],fire:['e-fire1','e-fire2'],burn:['e-burn','e-flame'],fireburst:['e-fireburst'],ice:['i-break1','i-break2','i-break3','i-break4','i-break5','i-break6','i-break7','i-break8'],frost:['i-frost1','i-frost2','i-frost3','i-frost4'],zap:['e-zap1','e-zap2','e-crackle2','z-shock1','z-shock2','z-shock3','z-shock4','z-shock5','z-shock6','z-shock7','z-shock8','z-shock9'],electro:['z-electro1','z-electro2','z-electro3','z-electro4','z-electro5'],crackle:['e-crackle'],plasma:['e-plasma','e-emp'],thunder:['e-thunder1','e-thunder2'],boom:['e-boom','e-impact1'],blast:['x-blast1','x-blast2','x-blast3','x-blast4','x-blast5','x-blast6','x-blast7','x-blast8','x-blast9'],smash:['e-smash','e-glass'],stomp:['e-stomp','e-impact2'],punch:['e-punch'],rumble:['e-rumble'],breath:['e-breath'],whoosh:['e-whoosh1','e-whoosh2','e-whoosh3'],swipe:['e-swipe1','e-swipe2'],wdark:['e-wdark'],wsoft:['e-wsoft'],sizzle:['e-sizzle'],chainsaw:['m-chainsaw1','m-chainsaw2','m-chainsaw3'],sawrev:['m-sawrev1','m-sawrev2'],saw:['m-saw1','m-saw2'],grind:['m-grind1','m-grind2','m-bonesaw'],sawflesh:['m-sawflesh1','m-sawflesh2'],drill:['m-drill'],press:['m-press1','m-press2'],compact:['m-compact1','m-compact2','m-compact3'],slam:['m-slam1','m-slam2','m-slam3'],mcrash:['m-crash1','m-crash2'],creak:['m-creak1','m-creak2'],fan:['m-fan1','m-fan2'],fanup:['m-fanup'],scream_m:['v-scream-m1','v-scream-m2','v-scream-m3','v-scream-m4','v-scream-m5','v-scream-m6','v-scream-m7','v-scream-m8','v-scream-m9','v-scream-m10','v-scream-m11','v-scream-m12','v-scream-m13','v-scream-m14','v-scream-m15'],scream_f:['v-scream-f1','v-scream-f2','v-scream-f3','v-scream-f4','v-scream-f5','v-scream-f6','v-scream-f7','v-scream-f8','v-scream-f9'],punchv:['p-punch1','p-punch2','p-punch3','p-punch4','p-punch5','p-punch6','p-punch7','p-punch8','p-punch9','p-punch10','p-punch11','p-punch12','p-punch13'],kickv:['p-kick1','p-kick2','p-kick3','p-kick4','p-kick5','p-kick6']};
+const FSND={splat:['g-splat1','g-splat2','g-splat3'],splatbig:['g-splatbig','g-squirt'],spray:['g-spray1','g-spray2','g-squirt'],squelch:['g-squelch1','g-squelch2','g-squelch3'],gut:['g-gut1','g-gut2','g-gore1','g-gore2','g-gore3','g-gore4','g-gore5','g-gore6','g-gore7','g-rip3','g-rip4','g-rip5','g-tear5','g-tear6','g-tear7'],gurgle:['g-gurgle'],gib:['g-gib1','g-gib2','g-gib3'],rip:['r-movie1','r-movie2','r-movie3','r-movie4','r-movie5','r-movie6','r-movie7','r-movie8','r-movie9','r-movie10','r-movie11','r-movie12','r-movie13','r-movie14','r-movie15','r-skin1','r-skin2','r-skin3','r-skin4','r-skin5','r-skin6','r-skin7','r-skin8','r-skin9','r-skin10','g-rip1','g-rip2','g-tear1','g-tear2','g-tear3','g-tear4'],ripslow:['r-slow1','r-slow2','r-slow3','r-slow4','r-slow5','r-slow6'],fall:['g-fall1','g-fall2','g-fall3','b-fall1','b-fall2','b-fall3','b-fall4','b-fall5','b-fall6','b-fall7','b-fall8','b-fall9','b-fall10','b-fall11','b-fall12','b-fall13','b-fall14','b-fall15','b-fall16'],chop:['g-chop','g-stab'],bash:['g-bash1','g-bash2'],explode:['g-explode1','g-explode2','g-explode3'],decap:['g-decap1','g-decap2','g-decapx1','g-decapx2','g-decapx3'],crush:['g-crush','b-crush12','b-crush13','b-crush1','b-crush3'],bone:['g-bone1','g-bone2','b-crush1','b-crush2','b-crush3','b-crush4','b-crush5','b-crush6','b-crush7','b-crush8','b-crush9','b-crush10','b-crush11','b-crush12','b-crush13'],snap:['g-snap1','g-snap2','g-neck','b-snap1','b-snap2','b-snap3','b-snap4','b-snap5','b-snap6','b-snap7','b-snap8','b-snap9'],fire:['e-fire1','e-fire2'],burn:['e-burn','e-flame'],fireburst:['e-fireburst'],ice:['i-break1','i-break2','i-break3','i-break4','i-break5','i-break6','i-break7','i-break8'],frost:['i-frost1','i-frost2','i-frost3','i-frost4'],zap:['e-zap1','e-zap2','e-crackle2','z-shock1','z-shock2','z-shock3','z-shock4','z-shock5','z-shock6','z-shock7','z-shock8','z-shock9'],electro:['z-electro1','z-electro2','z-electro3','z-electro4','z-electro5'],crackle:['e-crackle'],plasma:['e-plasma','e-emp'],thunder:['e-thunder1','e-thunder2'],boom:['e-boom','e-impact1'],blast:['x-blast1','x-blast2','x-blast3','x-blast4','x-blast5','x-blast6','x-blast7','x-blast8','x-blast9'],smash:['e-smash','e-glass'],stomp:['e-stomp','e-impact2'],punch:['e-punch'],rumble:['e-rumble'],breath:['e-breath'],whoosh:['e-whoosh1','e-whoosh2','e-whoosh3'],swipe:['e-swipe1','e-swipe2'],wdark:['e-wdark'],wsoft:['e-wsoft'],sizzle:['e-sizzle'],boil:['e-boil1','e-boil2','e-boil3','e-boil4'],chainsaw:['m-chainsaw1','m-chainsaw2','m-chainsaw3'],sawrev:['m-sawrev1','m-sawrev2'],saw:['m-saw1','m-saw2'],grind:['m-grind1','m-grind2','m-bonesaw'],sawflesh:['m-sawflesh1','m-sawflesh2'],drill:['m-drill'],press:['m-press1','m-press2'],compact:['m-compact1','m-compact2','m-compact3'],slam:['m-slam1','m-slam2','m-slam3'],mcrash:['m-crash1','m-crash2'],creak:['m-creak1','m-creak2'],fan:['m-fan1','m-fan2'],fanup:['m-fanup'],scream_m:['v-scream-m1','v-scream-m2','v-scream-m3','v-scream-m4','v-scream-m5','v-scream-m6','v-scream-m7','v-scream-m8','v-scream-m9','v-scream-m10','v-scream-m11','v-scream-m12','v-scream-m13','v-scream-m14','v-scream-m15'],scream_f:['v-scream-f1','v-scream-f2','v-scream-f3','v-scream-f4','v-scream-f5','v-scream-f6','v-scream-f7','v-scream-f8','v-scream-f9'],punchv:['p-punch1','p-punch2','p-punch3','p-punch4','p-punch5','p-punch6','p-punch7','p-punch8','p-punch9','p-punch10','p-punch11','p-punch12','p-punch13'],kickv:['p-kick1','p-kick2','p-kick3','p-kick4','p-kick5','p-kick6']};
 const FVOL={splat:.5,splatbig:.7,spray:.6,squelch:.6,gut:.75,gurgle:.6,gib:.45,rip:.9,ripslow:.9,fall:.75,chop:.75,bash:.7,explode:.9,decap:.85,crush:.85,bone:.75,snap:.7,fire:.7,burn:.45,fireburst:.75,ice:.85,frost:.65,zap:.5,electro:.9,crackle:.5,plasma:.7,
   thunder:.95,boom:.8,blast:1,smash:.75,stomp:.75,punch:.75,rumble:.6,breath:.5,whoosh:.5,swipe:.55,wdark:.55,wsoft:.45,sizzle:.5,
   chainsaw:.8,sawrev:.75,saw:.75,grind:.9,sawflesh:.9,drill:.7,press:.75,compact:.95,slam:.85,mcrash:.85,creak:.6,fan:.7,fanup:.65,scream_m:.8,scream_f:.75,punchv:.85,kickv:.9};
@@ -15533,7 +15998,7 @@ const FGAP={splat:200,splatbig:400,gib:110,zap:230,electro:2500,crackle:600,burn
   chainsaw:1500,saw:1500,sawrev:600,grind:900,sawflesh:900,press:1500,compact:500,fan:1500,scream_m:1500,scream_f:1500,punchv:40,kickv:40};
 const FBUF={},fLoad={},fLast={},fPick={};let fRecent=[];
 /* the kit ships as 9 sound banks (sfx/fk-*.mp3): each bank is one file with a click at a known spot, so the clips are cut out exactly even when a decoder pads the start */
-const FBANK={"fight":{"f":"fk-fight-ecfeca77.mp3","m":8824,"i":{"p-kick1":[20286,28665],"p-kick2":[59976,28665],"p-kick3":[99666,25391],"p-kick4":[136082,23637],"p-kick5":[170744,20970],"p-kick6":[202739,17354],"p-punch1":[231118,24255],"p-punch10":[266398,24255],"p-punch11":[301678,22883],"p-punch12":[335586,10995],"p-punch13":[357606,24255],"p-punch2":[392886,24255],"p-punch3":[428166,24255],"p-punch4":[463446,24255],"p-punch5":[498726,24255],"p-punch6":[534006,24255],"p-punch7":[569286,20534],"p-punch8":[600845,24255],"p-punch9":[636125,24255]}},"bone":{"f":"fk-bone-91728629.mp3","m":8824,"i":{"b-crush1":[20286,59392],"b-crush10":[90703,23552],"b-crush11":[125280,79380],"b-crush12":[215685,43008],"b-crush13":[269718,24576],"b-crush2":[305319,79380],"b-crush3":[395724,56320],"b-crush4":[463069,77824],"b-crush5":[551918,77824],"b-crush6":[640767,62464],"b-crush7":[714256,79380],"b-crush8":[804661,34816],"b-crush9":[850502,26140],"b-fall1":[887667,39936],"b-fall10":[938628,16935],"b-fall11":[966588,14336],"b-fall12":[991949,66560],"b-fall13":[1069534,31744],"b-fall14":[1112303,34816],"b-fall15":[1158144,36864],"b-fall16":[1206033,79380],"b-fall2":[1296438,44032],"b-fall3":[1351495,28672],"b-fall4":[1391192,63488],"b-fall5":[1465705,32768],"b-fall6":[1509498,20480],"b-fall7":[1541003,24576],"b-fall8":[1576604,12927],"b-fall9":[1600556,11567],"b-snap1":[1623148,33792],"b-snap2":[1667965,25600],"b-snap3":[1704590,31744],"b-snap4":[1747359,31744],"b-snap5":[1790128,34816],"b-snap6":[1835969,11760],"b-snap7":[1858754,11264],"b-snap8":[1881043,13312],"b-snap9":[1905380,9216]}},"gore":{"f":"fk-gore-70b56015.mp3","m":8824,"i":{"g-bash1":[20286,23552],"g-bash2":[54863,50176],"g-bone1":[116064,61739],"g-bone2":[188828,61739],"g-chop":[261592,58368],"g-crush":[330985,78848],"g-decap1":[420858,71680],"g-decap2":[503563,88200],"g-decapx1":[602788,94208],"g-decapx2":[708021,89088],"g-decapx3":[808134,81920],"g-explode1":[901079,52224],"g-explode2":[964328,51200],"g-explode3":[1026553,61440],"g-fall1":[1099018,37888],"g-fall2":[1147931,33792],"g-fall3":[1192748,61440],"g-gib1":[1265213,66150],"g-gib2":[1342388,66150],"g-gib3":[1419563,66150],"g-gore1":[1496738,132300],"g-gore2":[1640063,132300],"g-gore3":[1783388,78848],"g-gore4":[1873261,66560],"g-gore5":[1950846,35840],"g-gore6":[1997711,69632],"g-gore7":[2078368,68608],"g-gurgle":[2158001,88200],"g-gut1":[2257226,107520],"g-gut2":[2375771,110250],"g-neck":[2497046,24576],"g-rip1":[2532647,88200],"g-rip2":[2631872,88200],"g-rip3":[2731097,86016],"g-rip4":[2828138,50176],"g-rip5":[2889339,54272],"g-snap1":[2954636,17408],"g-snap2":[2983069,24576],"g-splat1":[3018670,60416],"g-splat2":[3090111,70560],"g-splat3":[3171696,70560],"g-splatbig":[3253281,79872],"g-spray1":[3344178,87040],"g-spray2":[3442243,97020],"g-squelch1":[3550288,61739],"g-squelch2":[3623052,61739],"g-squelch3":[3695816,50176],"g-squirt":[3757017,110250],"g-stab":[3878292,61739],"g-tear1":[3951056,97020],"g-tear2":[4059101,97020],"g-tear3":[4167146,97020],"g-tear4":[4275191,74752],"g-tear5":[4360968,59392],"g-tear6":[4431385,31744],"g-tear7":[4474154,51200]}},"rip":{"f":"fk-rip-9eceec3f.mp3","m":8824,"i":{"r-movie1":[20286,85474],"r-movie10":[116785,96268],"r-movie11":[224078,103277],"r-movie12":[338380,94289],"r-movie13":[443694,67286],"r-movie14":[522005,87943],"r-movie15":[620973,70960],"r-movie2":[702958,96497],"r-movie3":[810480,96634],"r-movie4":[918139,95973],"r-movie5":[1025137,96004],"r-movie6":[1132166,96815],"r-movie7":[1240006,96704],"r-movie8":[1347735,96815],"r-movie9":[1455575,96815],"r-skin1":[1563415,81842],"r-skin10":[1656282,125962],"r-skin2":[1793269,128238],"r-skin3":[1932532,86336],"r-skin4":[2029893,90837],"r-skin5":[2131755,86113],"r-skin6":[2228893,98780],"r-skin7":[2338698,117324],"r-skin8":[2467047,81912],"r-skin9":[2559984,78383],"r-slow1":[2649392,144468],"r-slow2":[2804885,149807],"r-slow3":[2965717,145384],"r-slow4":[3122126,124254],"r-slow5":[3257405,110305],"r-slow6":[3378735,140874]}},"elem":{"f":"fk-elem-e7d33da8.mp3","m":8824,"i":{"e-boom":[20286,110250],"e-breath":[141561,88200],"e-burn":[240786,132300],"e-crackle":[384111,110250],"e-crackle2":[505386,53248],"e-emp":[569659,88200],"e-fire1":[668884,110250],"e-fire2":[790159,110250],"e-fireburst":[911434,88200],"e-flame":[1010659,110250],"e-glass":[1131934,88200],"e-impact1":[1231159,110250],"e-impact2":[1352434,110250],"e-plasma":[1473709,110250],"e-punch":[1594984,79380],"e-rumble":[1685389,132300],"e-sizzle":[1828714,110250],"e-smash":[1949989,88200],"e-stomp":[2049214,88200],"e-swipe1":[2148439,25600],"e-swipe2":[2185064,20480],"e-thunder1":[2216569,198450],"e-thunder2":[2426044,198450],"e-wdark":[2635519,66150],"e-whoosh1":[2712694,52920],"e-whoosh2":[2776639,52920],"e-whoosh3":[2840584,52920],"e-wsoft":[2904529,66150],"e-zap1":[2981704,88200],"e-zap2":[3080929,88200]}},"ice":{"f":"fk-ice-2a35700c.mp3","m":8824,"i":{"i-break1":[20286,110250],"i-break2":[141561,110250],"i-break3":[262836,86016],"i-break4":[359877,59392],"i-break5":[430294,68608],"i-break6":[509927,88200],"i-break7":[609152,123479],"i-break8":[743656,110250],"i-frost1":[864931,110250],"i-frost2":[986206,123479],"i-frost3":[1120710,97020],"i-frost4":[1228755,110250]}},"mach":{"f":"fk-mach-d9e6f0c8.mp3","m":8824,"i":{"m-bonesaw":[20286,117760],"m-chainsaw1":[149071,149940],"m-chainsaw2":[310036,149940],"m-chainsaw3":[471001,149940],"m-compact1":[631966,110250],"m-compact2":[753241,114660],"m-compact3":[878926,132300],"m-crash1":[1022251,132300],"m-crash2":[1165576,176400],"m-creak1":[1353001,36864],"m-creak2":[1400890,41984],"m-drill":[1453899,110250],"m-fan1":[1575174,114660],"m-fan2":[1700859,114660],"m-fanup":[1826544,132300],"m-grind1":[1969869,141120],"m-grind2":[2122014,141120],"m-press1":[2274159,123479],"m-press2":[2408663,123479],"m-saw1":[2543167,96735],"m-saw2":[2650927,88200],"m-sawflesh1":[2750152,141120],"m-sawflesh2":[2902297,141120],"m-sawrev1":[3054442,85995],"m-sawrev2":[3151462,43218],"m-slam1":[3205705,50176],"m-slam2":[3266906,132300],"m-slam3":[3410231,132300]}},"scream":{"f":"fk-scream-692ba7e8.mp3","m":8824,"i":{"v-scream-f1":[20286,114660],"v-scream-f2":[145971,43008],"v-scream-f3":[200004,46080],"v-scream-f4":[257109,43008],"v-scream-f5":[311142,65844],"v-scream-f6":[388011,71501],"v-scream-f7":[470537,31744],"v-scream-f8":[513306,57344],"v-scream-f9":[581675,57344],"v-scream-m1":[650044,53861],"v-scream-m10":[714930,72704],"v-scream-m11":[798659,99328],"v-scream-m12":[909012,114660],"v-scream-m13":[1034697,114660],"v-scream-m14":[1160382,114660],"v-scream-m15":[1286067,114660],"v-scream-m2":[1411752,114660],"v-scream-m3":[1537437,79872],"v-scream-m4":[1628334,82908],"v-scream-m5":[1722267,79535],"v-scream-m6":[1812827,107894],"v-scream-m7":[1931746,62093],"v-scream-m8":[2004864,64445],"v-scream-m9":[2080334,114660]}},"blast":{"f":"fk-blast-d65c200a.mp3","m":8824,"i":{"x-blast1":[20286,189630],"x-blast2":[220941,170926],"x-blast3":[402892,189630],"x-blast4":[603547,189630],"x-blast5":[804202,189630],"x-blast6":[1004857,169902],"x-blast7":[1185784,189630],"x-blast8":[1386439,74670],"x-blast9":[1472134,97197]}},"electric":{"f":"fk-electric-ed7078c0.mp3","m":8824,"i":{"z-electro1":[20286,144815],"z-electro2":[176126,145014],"z-electro3":[332165,144660],"z-electro4":[487850,144906],"z-electro5":[643781,144660],"z-shock1":[799466,19870],"z-shock2":[830361,28558],"z-shock3":[869944,21320],"z-shock4":[902289,17569],"z-shock5":[930883,95899],"z-shock6":[1037807,95464],"z-shock7":[1144296,108335],"z-shock8":[1263656,107937],"z-shock9":[1382618,16742]}}};
+const FBANK={"fight":{"f":"fk-fight-ecfeca77.mp3","m":8824,"i":{"p-kick1":[20286,28665],"p-kick2":[59976,28665],"p-kick3":[99666,25391],"p-kick4":[136082,23637],"p-kick5":[170744,20970],"p-kick6":[202739,17354],"p-punch1":[231118,24255],"p-punch10":[266398,24255],"p-punch11":[301678,22883],"p-punch12":[335586,10995],"p-punch13":[357606,24255],"p-punch2":[392886,24255],"p-punch3":[428166,24255],"p-punch4":[463446,24255],"p-punch5":[498726,24255],"p-punch6":[534006,24255],"p-punch7":[569286,20534],"p-punch8":[600845,24255],"p-punch9":[636125,24255]}},"bone":{"f":"fk-bone-91728629.mp3","m":8824,"i":{"b-crush1":[20286,59392],"b-crush10":[90703,23552],"b-crush11":[125280,79380],"b-crush12":[215685,43008],"b-crush13":[269718,24576],"b-crush2":[305319,79380],"b-crush3":[395724,56320],"b-crush4":[463069,77824],"b-crush5":[551918,77824],"b-crush6":[640767,62464],"b-crush7":[714256,79380],"b-crush8":[804661,34816],"b-crush9":[850502,26140],"b-fall1":[887667,39936],"b-fall10":[938628,16935],"b-fall11":[966588,14336],"b-fall12":[991949,66560],"b-fall13":[1069534,31744],"b-fall14":[1112303,34816],"b-fall15":[1158144,36864],"b-fall16":[1206033,79380],"b-fall2":[1296438,44032],"b-fall3":[1351495,28672],"b-fall4":[1391192,63488],"b-fall5":[1465705,32768],"b-fall6":[1509498,20480],"b-fall7":[1541003,24576],"b-fall8":[1576604,12927],"b-fall9":[1600556,11567],"b-snap1":[1623148,33792],"b-snap2":[1667965,25600],"b-snap3":[1704590,31744],"b-snap4":[1747359,31744],"b-snap5":[1790128,34816],"b-snap6":[1835969,11760],"b-snap7":[1858754,11264],"b-snap8":[1881043,13312],"b-snap9":[1905380,9216]}},"gore":{"f":"fk-gore-70b56015.mp3","m":8824,"i":{"g-bash1":[20286,23552],"g-bash2":[54863,50176],"g-bone1":[116064,61739],"g-bone2":[188828,61739],"g-chop":[261592,58368],"g-crush":[330985,78848],"g-decap1":[420858,71680],"g-decap2":[503563,88200],"g-decapx1":[602788,94208],"g-decapx2":[708021,89088],"g-decapx3":[808134,81920],"g-explode1":[901079,52224],"g-explode2":[964328,51200],"g-explode3":[1026553,61440],"g-fall1":[1099018,37888],"g-fall2":[1147931,33792],"g-fall3":[1192748,61440],"g-gib1":[1265213,66150],"g-gib2":[1342388,66150],"g-gib3":[1419563,66150],"g-gore1":[1496738,132300],"g-gore2":[1640063,132300],"g-gore3":[1783388,78848],"g-gore4":[1873261,66560],"g-gore5":[1950846,35840],"g-gore6":[1997711,69632],"g-gore7":[2078368,68608],"g-gurgle":[2158001,88200],"g-gut1":[2257226,107520],"g-gut2":[2375771,110250],"g-neck":[2497046,24576],"g-rip1":[2532647,88200],"g-rip2":[2631872,88200],"g-rip3":[2731097,86016],"g-rip4":[2828138,50176],"g-rip5":[2889339,54272],"g-snap1":[2954636,17408],"g-snap2":[2983069,24576],"g-splat1":[3018670,60416],"g-splat2":[3090111,70560],"g-splat3":[3171696,70560],"g-splatbig":[3253281,79872],"g-spray1":[3344178,87040],"g-spray2":[3442243,97020],"g-squelch1":[3550288,61739],"g-squelch2":[3623052,61739],"g-squelch3":[3695816,50176],"g-squirt":[3757017,110250],"g-stab":[3878292,61739],"g-tear1":[3951056,97020],"g-tear2":[4059101,97020],"g-tear3":[4167146,97020],"g-tear4":[4275191,74752],"g-tear5":[4360968,59392],"g-tear6":[4431385,31744],"g-tear7":[4474154,51200]}},"rip":{"f":"fk-rip-9eceec3f.mp3","m":8824,"i":{"r-movie1":[20286,85474],"r-movie10":[116785,96268],"r-movie11":[224078,103277],"r-movie12":[338380,94289],"r-movie13":[443694,67286],"r-movie14":[522005,87943],"r-movie15":[620973,70960],"r-movie2":[702958,96497],"r-movie3":[810480,96634],"r-movie4":[918139,95973],"r-movie5":[1025137,96004],"r-movie6":[1132166,96815],"r-movie7":[1240006,96704],"r-movie8":[1347735,96815],"r-movie9":[1455575,96815],"r-skin1":[1563415,81842],"r-skin10":[1656282,125962],"r-skin2":[1793269,128238],"r-skin3":[1932532,86336],"r-skin4":[2029893,90837],"r-skin5":[2131755,86113],"r-skin6":[2228893,98780],"r-skin7":[2338698,117324],"r-skin8":[2467047,81912],"r-skin9":[2559984,78383],"r-slow1":[2649392,144468],"r-slow2":[2804885,149807],"r-slow3":[2965717,145384],"r-slow4":[3122126,124254],"r-slow5":[3257405,110305],"r-slow6":[3378735,140874]}},"elem":{"f":"fk-elem-378bb4a8.mp3","m":8824,"i":{"e-boil1":[20286,114660],"e-boil2":[145971,114660],"e-boil3":[271656,105840],"e-boil4":[388521,114660],"e-boom":[514206,110250],"e-breath":[635481,88200],"e-burn":[734706,132300],"e-crackle":[878031,110250],"e-crackle2":[999306,53248],"e-emp":[1063579,88200],"e-fire1":[1162804,110250],"e-fire2":[1284079,110250],"e-fireburst":[1405354,88200],"e-flame":[1504579,110250],"e-glass":[1625854,88200],"e-impact1":[1725079,110250],"e-impact2":[1846354,110250],"e-plasma":[1967629,110250],"e-punch":[2088904,79380],"e-rumble":[2179309,132300],"e-sizzle":[2322634,110250],"e-smash":[2443909,88200],"e-stomp":[2543134,88200],"e-swipe1":[2642359,25600],"e-swipe2":[2678984,20480],"e-thunder1":[2710489,198450],"e-thunder2":[2919964,198450],"e-wdark":[3129439,66150],"e-whoosh1":[3206614,52920],"e-whoosh2":[3270559,52920],"e-whoosh3":[3334504,52920],"e-wsoft":[3398449,66150],"e-zap1":[3475624,88200],"e-zap2":[3574849,88200]}},"ice":{"f":"fk-ice-2a35700c.mp3","m":8824,"i":{"i-break1":[20286,110250],"i-break2":[141561,110250],"i-break3":[262836,86016],"i-break4":[359877,59392],"i-break5":[430294,68608],"i-break6":[509927,88200],"i-break7":[609152,123479],"i-break8":[743656,110250],"i-frost1":[864931,110250],"i-frost2":[986206,123479],"i-frost3":[1120710,97020],"i-frost4":[1228755,110250]}},"mach":{"f":"fk-mach-d9e6f0c8.mp3","m":8824,"i":{"m-bonesaw":[20286,117760],"m-chainsaw1":[149071,149940],"m-chainsaw2":[310036,149940],"m-chainsaw3":[471001,149940],"m-compact1":[631966,110250],"m-compact2":[753241,114660],"m-compact3":[878926,132300],"m-crash1":[1022251,132300],"m-crash2":[1165576,176400],"m-creak1":[1353001,36864],"m-creak2":[1400890,41984],"m-drill":[1453899,110250],"m-fan1":[1575174,114660],"m-fan2":[1700859,114660],"m-fanup":[1826544,132300],"m-grind1":[1969869,141120],"m-grind2":[2122014,141120],"m-press1":[2274159,123479],"m-press2":[2408663,123479],"m-saw1":[2543167,96735],"m-saw2":[2650927,88200],"m-sawflesh1":[2750152,141120],"m-sawflesh2":[2902297,141120],"m-sawrev1":[3054442,85995],"m-sawrev2":[3151462,43218],"m-slam1":[3205705,50176],"m-slam2":[3266906,132300],"m-slam3":[3410231,132300]}},"scream":{"f":"fk-scream-692ba7e8.mp3","m":8824,"i":{"v-scream-f1":[20286,114660],"v-scream-f2":[145971,43008],"v-scream-f3":[200004,46080],"v-scream-f4":[257109,43008],"v-scream-f5":[311142,65844],"v-scream-f6":[388011,71501],"v-scream-f7":[470537,31744],"v-scream-f8":[513306,57344],"v-scream-f9":[581675,57344],"v-scream-m1":[650044,53861],"v-scream-m10":[714930,72704],"v-scream-m11":[798659,99328],"v-scream-m12":[909012,114660],"v-scream-m13":[1034697,114660],"v-scream-m14":[1160382,114660],"v-scream-m15":[1286067,114660],"v-scream-m2":[1411752,114660],"v-scream-m3":[1537437,79872],"v-scream-m4":[1628334,82908],"v-scream-m5":[1722267,79535],"v-scream-m6":[1812827,107894],"v-scream-m7":[1931746,62093],"v-scream-m8":[2004864,64445],"v-scream-m9":[2080334,114660]}},"blast":{"f":"fk-blast-d65c200a.mp3","m":8824,"i":{"x-blast1":[20286,189630],"x-blast2":[220941,170926],"x-blast3":[402892,189630],"x-blast4":[603547,189630],"x-blast5":[804202,189630],"x-blast6":[1004857,169902],"x-blast7":[1185784,189630],"x-blast8":[1386439,74670],"x-blast9":[1472134,97197]}},"electric":{"f":"fk-electric-ed7078c0.mp3","m":8824,"i":{"z-electro1":[20286,144815],"z-electro2":[176126,145014],"z-electro3":[332165,144660],"z-electro4":[487850,144906],"z-electro5":[643781,144660],"z-shock1":[799466,19870],"z-shock2":[830361,28558],"z-shock3":[869944,21320],"z-shock4":[902289,17569],"z-shock5":[930883,95899],"z-shock6":[1037807,95464],"z-shock7":[1144296,108335],"z-shock8":[1263656,107937],"z-shock9":[1382618,16742]}}};
 const FBANK_OF={};for(const k in FBANK)for(const n in FBANK[k].i)FBANK_OF[n]=k;
 const FBANK_LOAD={};
 function fLoadBank(k,done){if(FBANK_LOAD[k]||!AC){done&&done();return}FBANK_LOAD[k]=1;const B=FBANK[k];
@@ -17078,7 +17543,7 @@ function showSelect(){
       <div class="fe-side l" id="side0"><div class="fe-art" id="art0"></div><div class="fe-plate"><span class="who">${label[0]}</span><b id="nm0">—</b><i id="tt0"></i><div class="fe-crew" id="cr0"></div></div></div>
       <div class="fe-gridwrap"><div class="fe-sh"><div class="fe-sellogo" aria-hidden="true">The Last Verse</div><span class="chip">${esc(title)}</span><h2>${t==='watch'?'Choose both fighters':G.coop?'Player One picks, then Player Two':isFeat(t)?'Choose two fighters':'Choose your fighter'}</h2></div>
         ${CASES?`<div class="fe-shelves ${two?'two':'one'}" id="feGrid"></div>`:`<div class="fe-grid" id="feGrid" style="--cols:${cols}"></div>`}<p class="fe-ginfo" id="gInfo"></p>
-        ${soonList.length?`<div class="fe-soonbox"><span class="fe-soonh">Coming soon</span><div class="fe-soongrid" id="feSoon"></div></div>`:''}</div>
+        ${soonList.length?`<div class="fe-soonbox${soonList.length>12?' many':''}"><span class="fe-soonh">Coming soon</span><div class="fe-soongrid" id="feSoon"></div></div>`:''}</div>
       <div class="fe-side r" id="side1"><div class="fe-art" id="art1"></div><div class="fe-plate"><span class="who">${label[1]}</span><b id="nm1">—</b><i id="tt1"></i><div class="fe-crew" id="cr1"></div></div></div>
       ${feBar(two?[['nav','Move'],['ok','Lock in'],['back','Undo'],['Arrows · , .','Player Two']]:[['nav','Move'],['ok','Lock in'],['back','Undo / Back']])}</div>`);selBgStart();
   const grid=document.getElementById('feGrid');if(CASES&&SHELVES.length>1)SHELVES.forEach((sh,i)=>sh.label=label[i]);
