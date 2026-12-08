@@ -2375,9 +2375,9 @@ const STAGES=[
      const m=.38+.62*L;this.ambient=bk?[70,22,26]:[Math.round(142*m),Math.round(137*m),Math.round(168*m)]},
  },
 ];
-// the stage list, shuffled into one fixed random order (the same for everyone, so online matches agree); new stages go at the end
-const STAGE_ORDER=['cemetery','platform','foresttrail','conservatory','oldmill','soundhouse','studio','alley','moonshine','midway','deadwood','poolbowl','cage','theater','bodega','lowrider','barn','deserthwy','cluballey','clownclub','huntspoint','ritual','dungeon','trailerclearing','velvet','drivein2','pops','swamp','killerbasement','cabin','quietstreet','warehouse','junkyard','backroom','skatepark','bjj','killroom','recordstore','bowling','bonfire','spiritboard','slayhouse','campground','aftermath','nu_studio','bloodmoon','motel','hallowicked','bayou','riverfront','dragonhouse','ghostcarnival','sewer','honkytonk','lookout','marsh','nu_ring','redroom','oldschool','monsterarena','juggalette','church','nightpier','jeckel','hellpit','drivein','carnival','neonpark','court','overpass','slaughter','asylum','lakedock','freakoff','chapel','courtyard','club','gravegate','nu_bigtop','attic','barnstage','gathering','logcabin','graveyard','summercamp','motelpool','seminartent','deadacre','afterparty','inferno','popsinside','block','morgue','nashville','dojo','playhouse','backwoods','riddlebox','delray','bonealtar','funhouse','mansion','trailerpark','trainyard','mirrors','laundromat','deadmall','nightstreet','campfire','neontunnel','rooftop','hauntedhouse','tacolot','belltower','crowroof','bloodvip','growhouse','growbase','karate','retrotv','vamprave','methlab','comicpage','smokevan','garageband','checkpoint','deadpath','hexcabin','bloodswamp','killfm','pizzeria','tripmelt','tripshroom','tripmirror','trip','harpos','standrews','russell','fillmore','masonic','football','tripeye','tripbugs','tripcarousel','tripkitchen','tripgrave','hnyball','hnyroof','hvcandy','hvchapel','mummytomb','rampage','hstgrave','heaster','hj4cook','hj4lake','hhallow','hxmas','mars'];
-STAGES.sort((a,b)=>{const x=STAGE_ORDER.indexOf(a.id),y=STAGE_ORDER.indexOf(b.id);return(x<0?1e4:x)-(y<0?1e4:y)});
+// the stage list in alphabetical order by name (a leading "The" is skipped, so The Alley sits under A); the same for everyone, so online matches agree
+const stageKey=st=>String(st.name||st.id).replace(/^the\s+/i,'').replace(/[^a-z0-9 ]/gi,'').toLowerCase();
+STAGES.sort((a,b)=>stageKey(a).localeCompare(stageKey(b),'en',{numeric:true})||(a.id<b.id?-1:a.id>b.id?1:0));
 
 function getCache(stg,key,make){if(!stg[key])stg[key]=make();return stg[key]}
 function midCanvas(stg){return getCache(stg,'_mid',()=>{const c=document.createElement('canvas');c.width=WW*R;c.height=H*R;const g=c.getContext('2d');g.scale(R,R);stg.build(g);return c})}
@@ -7915,7 +7915,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='12-08 b79';
+const PADSEEN={};const BUILD='12-08 b80';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
