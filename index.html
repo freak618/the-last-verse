@@ -893,6 +893,11 @@ body.console .knob:focus-visible{outline:3px solid #ffd21a;outline-offset:2px}
 
 <script>
 window.__lvBooted=1;
+/* iPhone / iPad mode: Safari closes a page that holds too much memory (it comes back blank), so on these devices the game keeps far
+   less art in memory at once: only the stage being shown, fewer fighter sheets, smaller Coming Soon pictures, sounds at 32 kHz,
+   the big cutout sheet in two halves (Safari limit), and drawing capped at 1.5x. Add ?ios=1 to test it on another device, ?ios=0 to turn it off. */
+const IOS=(()=>{try{const q=/[?&]ios=([01])/.exec(location.search);if(q)return q[1]==='1';const u=navigator.userAgent||'';
+  return /iPhone|iPad|iPod/i.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}catch(e){return false}})();
 /* older WebKit (PS5, Safari before 16): rounded-rectangle drawing */
 if(window.CanvasRenderingContext2D&&!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){
   r=Array.isArray(r)?(r[0]||0):(+r||0);r=Math.max(0,Math.min(r,Math.abs(w)/2,Math.abs(h)/2));
@@ -959,7 +964,7 @@ function autoResTick(now){const A=AUTO_RES,dt=now-A.lastNow;A.lastNow=now;
   if(A.ws>=2500&&avg<low&&A.lvl<RES_STEPS.length-1){const f=A.fails[A.lvl]=(A.fails[A.lvl]||0)+1;A.banned[A.lvl]=now+Math.min(240000,15000*2**(f-1));A.lvl++;autoResSave();applyRes();A.ws=0;A.wn=0;A.hold=now+2000;return}
   // running smoothly again: step back up after 6 seconds of steady frames, as long as that level isn't still in its cool-down
   if(A.ws>=6000){if(avg>=56&&A.lvl>base&&!((A.banned[A.lvl-1]||0)>now)){A.lvl--;autoResSave();applyRes();A.hold=now+2000}A.ws=0;A.wn=0}}
-function applyRes(){const L=S.lite?3:Math.max(S.sharp===false?2:0,AUTO_RES.lvl),wasLite=LITE;R=RES_STEPS[L]||2;LITE=L===3;
+function applyRes(){const L=S.lite?3:Math.max(S.sharp===false?2:IOS?1:0,AUTO_RES.lvl),wasLite=LITE;R=RES_STEPS[L]||2;LITE=L===3;
   if(wasLite!==LITE&&typeof ENV!=='undefined'&&G.env&&STAGES[G.stage])try{ENV.reset(STAGES[G.stage])}catch(e){}if(cv.width!==W*R){cv.width=W*R;cv.height=H*R}
   if(typeof buf!=='undefined'&&buf.width!==BW*R){buf.width=BW*R;buf.height=BH*R}
   if(typeof STAGES!=='undefined')for(const st of STAGES){delete st._mid;delete st._fg;if(st.layers)for(const L of st.layers)delete L._cv}}
@@ -1241,8 +1246,10 @@ const MOVES={
 const SPR={img:null,ok:true,meta:{frames:[],chars:{}}};  // the old shared sprite atlas is gone; every fighter draws from its own sheet
 const CUT={img:new Image(),img2:new Image(),nimg:new Image(),ok:false,n:0,meta:ASSET.cutsMeta};
 /* the cutouts live in two pictures: the original set and the fighters added after it (a:2) */
-const cutIm=M=>M&&M.a===2?CUT.img2:CUT.img;
-CUT.img.onload=CUT.img2.onload=()=>{if(++CUT.n<2)return;CUT.ok=true;if(G.mode==='select')showSelect()};CUT.img.src=ASSET.cuts;CUT.img2.src=ASSET.cuts2;CUT.nimg.src=ASSET.cutsN;
+const cutIm=M=>M&&M.a===2?CUT.img2:M&&M.a===3?CUT.img3:CUT.img;
+if(IOS){const SPLIT=3946,F=CUT.meta.frames;CUT.img3=new Image();for(const k in CUT.meta.chars){const M=CUT.meta.chars[k];if(M.a===2||F[M.full][1]<SPLIT)continue;M.a=3;for(const x of['full','upper','lower'])F[M[x]][1]-=SPLIT}
+  CUT.img3.onload=()=>{if(++CUT.n<3)return;CUT.ok=true;if(G.mode==='select')showSelect()}}
+CUT.img.onload=CUT.img2.onload=()=>{if(++CUT.n<(IOS?3:2))return;CUT.ok=true;if(G.mode==='select')showSelect()};CUT.img.src=IOS?ASSET.cuts.replace(/\.webp$/,'-a.webp'):ASSET.cuts;if(IOS)CUT.img3.src=ASSET.cuts.replace(/\.webp$/,'-b.webp');CUT.img2.src=ASSET.cuts2;CUT.nimg.src=ASSET.cutsN;
 /* ---------- your fighters: sprite sheets from Sprite Forge (or any PNG + JSON atlas) ---------- */
 const CUSTOM={},CUSTOM_KEY='lastverse.fighters';let customRecs=[];
 const SHEET_SYN={idle:['idle','stance','stand'],walk:['walk_fwd','walk','walk_forward','run','move'],jump:['jump'],block:['block','guard','defend'],
@@ -1264,7 +1271,7 @@ function sheetFallback(im,S){im.addEventListener('error',()=>{if(im._dead||!im.g
    into small canvases (CAGE.cache) by a background warmer that loads one sheet at a time and lets it go again. */
 const LOW_MEM=(()=>{try{const dm=navigator.deviceMemory,ua=/Android|iPhone|iPad|iPod|Mobile|Silk|Kindle/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   return !!(ua||(dm&&dm<=4)||(matchMedia('(pointer:coarse)').matches&&!(dm>=8)))}catch(e){return false}})();
-const SHEET_CAP=LOW_MEM?6:24,CROWD_WARM=LOW_MEM?16:70,SHEET_LOAD={},SHEET_IMG={},SHEET_USE={},WARM_SKIP=new Set();let sheetTick=0;
+const SHEET_CAP=IOS?4:LOW_MEM?6:24,CROWD_WARM=IOS?8:LOW_MEM?16:70,SHEET_LOAD={},SHEET_IMG={},SHEET_USE={},WARM_SKIP=new Set();let sheetTick=0;
 function sheetPinned(){const p=new Set(),add=c=>{if(c&&c.sheet)p.add(c.sheet)};
   try{add(G.f1&&G.f1.c);add(G.f2&&G.f2.c);add(G.c1);add(G.c2);add(G.coopMate);(G.pick||[]).forEach(add);(G.team||[]).forEach(t=>(t||[]).forEach(add));
     (G.teams||[]).forEach(t=>(t||[]).forEach(add))}catch(e){}return p}
@@ -2558,6 +2565,12 @@ function stageStart(im,hi){if(im._go)return;im._go=1;try{im.fetchPriority=hi?'hi
 function stagePump(){while(stqBusy<2&&STQ.length&&!(typeof fighterSheetsPending==='function'&&fighterSheetsPending())){const im=STQ.shift();if(!im._go)stageStart(im,false)}
   if(STQ.length&&stqBusy<2)setTimeout(stagePump,500)}
 function stageLoaded(k){const stg=STAGES[k];if(!stg)return true;const ok=im=>!im||im.ok||im._err;if(stg.full&&!ok(STIMG[stg.img]))return false;if(stg.extra)for(const e of stg.extra)if(!ok(STIMG[e]))return false;return true}
+function stageKeep(k){if(!IOS)return;const keep=new Set(),add=st=>{if(!st)return;keep.add(st.img);(st.extra||[]).forEach(e=>keep.add(e))},live=G.mode==='fight'&&STAGES[G.stage];add(STAGES[k]);add(live);
+  for(const st of STAGES){if(st===STAGES[k]||st===live)continue;
+    for(const key in st)if(key[0]==='_'&&st[key]&&st[key].tagName==='CANVAS'){st[key].width=st[key].height=0;delete st[key]}
+    for(const nm of[st.img,...(st.extra||[])]){if(!nm||keep.has(nm))continue;const im=STIMG[nm];if(!im||im.tagName!=='IMG'||!im._go||!im._src)continue;
+      const n=new Image();n.onload=()=>{n.ok=true};n.onerror=()=>{n._err=true};n._src=im._src;STIMG[nm]=n;im.onload=im.onerror=null;im.removeAttribute('src')}}
+  for(const key in STHUMB)if(/@1280$/.test(key))delete STHUMB[key]}
 function stageNeed(k){const stg=STAGES[k],im=stg&&STIMG[stg.img];if(im&&!im._go)stageStart(im,true);if(stg&&stg.extra)for(const e of stg.extra){const x=STIMG[e];if(x&&!x._go)stageStart(x,true)}}
 for(const k in ASSET.stages)stagePic(k,ASSET.stages[k]);
 /* newer stage paintings ship as files next to the page instead of inside it */
@@ -2699,7 +2712,7 @@ function weather(stg){
 /* ---------- sound ---------- */
 let AC=null,master=null,muted=false,sfxBus=null,rainBus=null;
 function initAudio(){
-  try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=muted?0:(S.vol??1);master.connect(AC.destination);sfxBus=AC.createGain();sfxBus.gain.value=S.sfxVol??1;{const L=AC.createDynamicsCompressor();L.threshold.value=-10;L.knee.value=6;L.ratio.value=12;L.attack.value=.002;L.release.value=.18;sfxBus.connect(L).connect(master)}rainBus=AC.createGain();rainBus.gain.value=S.rainVol??1;rainBus.connect(master);startRain();loadHitSounds();loadSounds();loadFatSounds()}
+  try{if(!AC){AC=(()=>{const A=window.AudioContext||window.webkitAudioContext;if(IOS)try{return new A({sampleRate:32000})}catch(e){}return new A()})();master=AC.createGain();master.gain.value=muted?0:(S.vol??1);master.connect(AC.destination);sfxBus=AC.createGain();sfxBus.gain.value=S.sfxVol??1;{const L=AC.createDynamicsCompressor();L.threshold.value=-10;L.knee.value=6;L.ratio.value=12;L.attack.value=.002;L.release.value=.18;sfxBus.connect(L).connect(master)}rainBus=AC.createGain();rainBus.gain.value=S.rainVol??1;rainBus.connect(master);startRain();loadHitSounds();loadSounds();loadFatSounds()}
     else if(AC.state==='suspended')AC.resume()}catch(e){}
 }
 function noiseBuf(dur,decay){const len=AC.sampleRate*dur|0,b=AC.createBuffer(1,len,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(decay?Math.pow(1-i/len,decay):1);return b}
@@ -7915,7 +7928,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='12-08 b80';
+const PADSEEN={};const BUILD='12-08 b81';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
@@ -9000,7 +9013,7 @@ function startMatch(c1,c2,{ai1=null,ai2=null,stage=0,demo=false,need=2}={}){
      startRound and die on STAGES[G.stage].setup(). Land on a real stage
      instead: the wrong backdrop beats a dead match. */
   stage=(Number.isInteger(stage)&&stage>=0&&stage<STAGES.length)?stage:0;
-  ensureChars(c1,c2);stageNeed(stage);
+  ensureChars(c1,c2);stageNeed(stage);stageKeep(stage);
   if(!demo&&typeof SCR!=='undefined'){SCR.rot=(SCR.rot||0)+1;SCR.ghPick=null}
   {const st=STAGES[stage];WW=(st&&(G.type==='online'?st.ww0:st.ww))||1600;WL=st&&st.wall?st.wall[0]:40;WR=st&&st.wall?st.wall[1]:WW-40}
   Object.assign(G,{c1,c2,ai1,ai2,stage,demo,need,round:1,wins:[0,0],mods:(!demo&&G.type==='pvp'&&FE.pendingMods)||{}});FE.pendingMods=null;
@@ -14343,8 +14356,10 @@ function portrait(c){
   drawFighter(g,{c,x:0,y:0,facing:1,anim:20,walkT:0,atk:null,flash:0,vy:0,photo:true},'idle');
   return out;
 }
-function showOv(html,clear=false){feClear();ov.classList.remove('fe-on');ov.innerHTML=html;ov.hidden=false;ov.classList.toggle('clear',clear);ov.classList.remove('sel','ssmode');pauseBtn.hidden=true;const b=ov.querySelector('.btn,.card,.key');if(b)b.focus({preventScroll:true})}
-function hideOv(){feClear();ov.classList.remove('fe-on');ov.hidden=true;ov.innerHTML='';ov.classList.remove('sel','ssmode');pauseBtn.hidden=false;if(document.activeElement)document.activeElement.blur()}
+/* iPhone: a menu screen's pictures are let go as soon as it closes (Safari frees canvas memory only once a canvas is shrunk) */
+function ovFree(){if(!IOS)return;for(const c of ov.querySelectorAll('canvas'))if(!c._keep){c.width=c.height=0}}
+function showOv(html,clear=false){ovFree();feClear();ov.classList.remove('fe-on');ov.innerHTML=html;ov.hidden=false;ov.classList.toggle('clear',clear);ov.classList.remove('sel','ssmode');pauseBtn.hidden=true;const b=ov.querySelector('.btn,.card,.key');if(b)b.focus({preventScroll:true})}
+function hideOv(){ovFree();feClear();ov.classList.remove('fe-on');ov.hidden=true;ov.innerHTML='';ov.classList.remove('sel','ssmode');pauseBtn.hidden=false;if(document.activeElement)document.activeElement.blur()}
 function rnd(a){return a[Math.random()*a.length|0]}
 function shuffle(a){return a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1])}
 function cap(s){return s.split(' ').map(w=>w.charAt(0)+w.slice(1).toLowerCase()).join(' ')}
@@ -14360,7 +14375,7 @@ function startDemo(){
 /* ---------- fighter select: big renders up top, a strip of bust cards below ---------- */
 const BUST={},BIG={};
 /* Coming Soon fighters with only one cutout picture so far (no sprites yet) */
-const SOON_IM={};function soonIm(c){if(!c||!c.soonImg)return null;let im=SOON_IM[c.id];if(!im){im=SOON_IM[c.id]=new Image();im.onload=()=>{im.ok=true;delete BUST[c.id]};im.src=c.soonImg}return im.ok?im:null}
+const SOON_IM={};function soonIm(c){if(!c||!c.soonImg)return null;let im=SOON_IM[c.id];if(!im){im=SOON_IM[c.id]=new Image();im.onload=()=>{im.ok=true;delete BUST[c.id]};if(IOS){im.onerror=()=>{if(!im._fb){im._fb=1;im.src=c.soonImg}};im.src=c.soonImg.replace(/\.webp$/,'-s.webp')}else im.src=c.soonImg}return im.ok?im:null}
 function bust(c){
   if(BUST[c.id])return BUST[c.id];
   const W2=120,H2=168,cv=document.createElement('canvas');cv.width=W2;cv.height=H2;const g=cv.getContext('2d');
@@ -14741,11 +14756,11 @@ function showStageSelect(){
      While moving, each stage shows its small picture; once the cursor rests, the sharp picture loads and fades in. */
   const TH={},HI={};
   const thumbOf=k=>TH[k]||(TH[k]=(()=>{const c=dmCv(240,135);if(!ssThumbDraw(STAGES[k].id,c))c.getContext('2d').drawImage(stageThumb(k,240),0,0,240,135);return c})());
-  const sharp=k=>{if(HI[k])return HI[k];const st=STAGES[k];if(st.full){const im=STIMG[st.img];if(im&&im.ok){delete STHUMB[k+'@1280'];return HI[k]={im:stageThumb(k,1280),at:performance.now()}}}return null};  // same framing as the small picture, so the fade lines up
+  const sharp=k=>{if(HI[k])return HI[k];const st=STAGES[k];if(st.full){const im=STIMG[st.img];if(im&&im.ok){delete STHUMB[k+'@1280'];if(IOS){const ks=Object.keys(HI).filter(x=>+x!==k).sort((a,b)=>HI[a].at-HI[b].at);while(ks.length>2){const o=ks.shift();if(HI[o].im)HI[o].im.width=0;delete HI[o]}}return HI[k]={im:stageThumb(k,1280),at:performance.now()}}}return null};  // same framing as the small picture, so the fade lines up
   const B={k:k0,pos:k0,lt:0,acc:accOf(k0),embers:[]};
   for(let i=0;i<26;i++)B.embers.push({x:Math.random(),y:Math.random(),v:.0006+Math.random()*.0016,r:1+Math.random()*2.6,ph:Math.random()*6.3});
   const settle=k=>{clearTimeout(B.ld);B.ld=setTimeout(()=>{if(B.k!==k||!cv.isConnected)return;const st=STAGES[k];
-    if(st.full)stageNeed(k);else if(!HI[k])HI[k]={im:stageThumb(k,1280),at:performance.now()}},220)};
+    if(st.full){stageNeed(k);stageKeep(k)}else if(!HI[k])HI[k]={im:stageThumb(k,1280),at:performance.now()}},220)};
   const show=k=>{if(k===B.k)return;B.k=k;settle(k);root.style.setProperty('--acc',accOf(k));
     nm.textContent=STAGES[k].name;num.textContent=`Stage ${k+1} of ${N}`;
     nm.classList.remove('pop');void nm.offsetWidth;nm.classList.add('pop');num.classList.remove('pop');void num.offsetWidth;num.classList.add('pop')};
