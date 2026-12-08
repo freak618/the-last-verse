@@ -1207,6 +1207,11 @@ const CHARS=[
 {id:'strizzo',soonImg:'assets/soon_strizzo.webp',name:"Strizzo",title:"Washed up cap, all heat",aura:'#e0202e',shoulder:-120,speed:0.97,power:1.1,proj:'hellfire',special:"Heat Check",ultra:"WASHED UP",finisher:"FROM DOWNTOWN",line:"Washed up? I'm still too hot for you."},
 {id:'snugbrim',soonImg:'assets/soon_snugbrim.webp',name:"Snug Brim",title:"Wide brim, pressed shirt, old school hands",aura:'#ff8a1f',shoulder:-120,speed:0.95,power:1.1,proj:'block',special:"Tip The Brim",ultra:"SNUG FIT",finisher:"HATS OFF",line:"Respect the brim."},
 {id:'kcluigi',soonImg:'assets/soon_kcluigi.webp',name:"KC Luigi",title:"Green cap, overalls, VIP pass",aura:'#2fbf3a',shoulder:-120,speed:1.06,power:0.98,proj:'slime',special:"Pipe Down",ultra:"GREEN MACHINE",finisher:"GAME OVER",line:"Player two just took the lead."},
+  {id:'billygrippin',soonImg:'assets/soon_billygrippin.webp',name:"Billy Grippin",title:"Red beanie, yellow hoodie, backpack",aura:'#ffc21a',shoulder:-120,speed:1.08,power:0.96,proj:'bass',special:"Grip It",ultra:"GRIP & RIP",finisher:"LIGHTS OUT",line:"Should've stayed home."},
+  {id:'southernpsycho',soonImg:'assets/soon_southernpsycho.webp',name:"The Southern Psychopath",title:"Black hood, glasses, hatchet patch",aura:'#d8232a',shoulder:-120,speed:1,power:1.04,proj:'chain',special:"Southern Hospitality",ultra:"DOWN SOUTH",finisher:"BLESS YOUR HEART",line:"Y'all ain't ready."},
+  {id:'cgrim',soonImg:'assets/soon_cgrim.webp',name:"C Grim",title:"Wild mane, wrapped fists, combat boots",aura:'#8a3b1e',shoulder:-120,speed:0.98,power:1.08,proj:'wisp',special:"Grim Reach",ultra:"REAPER'S DUE",finisher:"LAST BREATH",line:"Your time's up."},
+  {id:'randum45',soonImg:'assets/soon_randum45.webp',name:"RANDUM45",title:"Red eyes, skull hoodie, inked knuckles",aura:'#ff1a1a',shoulder:-120,speed:0.95,power:1.1,proj:'hellfire',special:"Red Eye",ultra:"FORTY-FIVE",finisher:"RANDOM ACT",line:"Nothing random about it."},
+  {id:'squatchjosh',soonImg:'assets/soon_squatchjosh.webp',name:"Squatch Josh",title:"Squatchomania jersey, backwards cap",aura:'#e8262a',shoulder:-120,speed:1,power:1.06,proj:'block',special:"Squatch Smash",ultra:"SQUATCHOMANIA",finisher:"BIGFOOT DOWN",line:"Believe in the Squatch."},
 ];
 /* fighters taken off the roster for now; move back into CHARS to restore */
 const auraOf=c=>c.aura||c.accent||'#ffffff';
@@ -7909,7 +7914,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='12-07 b76';
+const PADSEEN={};const BUILD='12-07 b77';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
