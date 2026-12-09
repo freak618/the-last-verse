@@ -1249,7 +1249,7 @@ const SECRET=[];for(let i=CHARS.length-1;i>=0;i--){const c=CHARS[i];if(c.secret&
 function grantUnlock(k){if(UNL[k])return false;UNL[k]=true;try{localStorage.setItem(UNLOCK_KEY,JSON.stringify(UNL))}catch(e){}
   SECRET.filter(c=>c.unlock===k).forEach(c=>{SECRET.splice(SECRET.indexOf(c),1);if(!CHARS.includes(c))CHARS.push(c)});return true}
 const playable=()=>CHARS.filter(c=>!c.villain&&isUnlocked(c));
-const isTowerT=t=>t==='tower';
+const isTowerT=t=>t==='tower'||t==='rawdog';
 const DOWN_T={fall:18,lie:30,up:16};
 const MOVES={
   punch:{startup:4,active:4,recover:9,dmg:6,reach:84,kb:4,stun:14},
@@ -7944,7 +7944,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='12-09 b84';
+const PADSEEN={};const BUILD='12-09 b85';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
@@ -8181,6 +8181,9 @@ function applyHit(att,tgt,dmg,kb,stun,srcX,heavy){
   }
   if(tgt.hp<=0){if(G.type==='training')tgt.hp=1;else{tgt.hp=0;KO(att,tgt,'K.O.',dir)}}
 }
+/* Sudden Death: what you take off them, you get back */
+{const _ah=applyHit;applyHit=function(att,tgt,dmg,kb,stun,srcX,heavy){const sd=G.sdeath&&!G.demo&&G.type!=='online'&&att&&tgt&&att!==tgt&&(att===G.f1||att===G.f2),h0=sd?tgt.hp:0;const r=_ah.apply(this,arguments);
+  if(sd){const took=Math.max(0,h0-Math.max(0,tgt.hp));if(took>0&&!att.ko)att.hp=Math.min(100,att.hp+took)}return r}}
 function KO(att,tgt,text,dir){
   if(G.finWin&&!KO.skip)return;
   if(!KO.skip&&!G.fin&&!G.demo&&G.type!=='training'&&S.finishers!==false&&(G.wins[att===G.f1?0:1]+1>=G.need||G.round>=5)){
@@ -9102,10 +9105,14 @@ function startRound(){
   Object.assign(G,{projs:[],parts:[],decals:[],assists:[],ripples:[],flashes:[],timer:(G.type!=='online'&&!G.demo&&S.roundTime?S.roundTime:60)*60,noTimer:G.type!=='online'&&!G.demo&&S.roundTime===0,roundEnd:null,fin:null,superFlash:null,hitstop:0,shake:0,lock:G.type==='training'&&!G.demo?40:100});
   if(G.type==='online'&&NETQ.timer)G.timer=NETQ.timer*60;
   G.env=STAGES[G.stage].setup();lifeInit(G.env,STAGES[G.stage]);cam.x=(WW-W)/2;cam.z=1;
+  if(!G.demo&&G.type==='rawdog'){G.f1.hp=G.f1.trail=G.rawHp??100;G.f1.meter=G.rawMeter||0}
+  if(!G.demo&&G.sdeath&&G.type!=='online'){G.f1.hp=G.f1.trail=50;G.f2.hp=G.f2.trail=50}
   {const M=G.mods||{};if(M.half1)G.f1.hp=50;if(M.half2)G.f2.hp=50;if(M.sudden)G.f1.hp=G.f2.hp=10;if(M.nocrew)G.f1.assistCD=G.f2.assistCD=1e9;if(M.throws&&!G.env.throws){G.env.throws=[];G.env.tt=150}}
   if(G.demo)G.banner=null;
   else if(G.type==='training')G.banner={text:G.edit?'Stage Editor':'Training',t:0};
   else if(G.type==='tower')G.banner={text:'Floor '+(G.tower.i+1),t:0};
+  else if(G.type==='rawdog')G.banner={text:'Fight '+(G.tower.i+1),t:0};
+  else if(G.sdeath&&G.round===1)G.banner={text:'Sudden Death',t:0};
   else G.banner={text:G.round>=3&&G.wins[0]===G.need-1&&G.wins[1]===G.need-1?'Final Round':'Round '+G.round,t:0};
   if(G.ai1)G.ai1.timer=0;if(G.ai2)G.ai2.timer=0;
   if(rainGain&&!realRain)rainGain.gain.value=STAGES[G.stage].indoor||STAGES[G.stage].dry?.0008:.005;
@@ -13505,6 +13512,7 @@ return API})();
 
 /*FATAL-END*/
 function startFinisher(att,def){
+  if(G.type==='rawdog'&&att===G.f1&&!G.rawFin){G.rawFin=true;G.rawPreMeter=att.meter}
   G.finWin=null;def.dazed=false;
   att.meter=0;att.atk=null;att.vx=0;def.vx=0;def.atk=null;
   if(!S.finishers){launchFinished(att,def);endFinisher(att);return}
@@ -14838,6 +14846,7 @@ function renderHow(){
 
 function towerSetup(){
   const me=G.pick[0];
+  if(G.type==='rawdog'){G.tower={order:shuffle(playable().filter(x=>x!==me)).slice(0,3),i:0};G.rawHp=100;G.rawMeter=0;G.rawFin=false;return}
   const order=shuffle(playable().filter(x=>x!==me)).slice(0,G.towerLen||10);
   G.tower={order,i:0};
 }
@@ -15060,7 +15069,8 @@ Object.assign(ACT,{
   stagepick(d){const k=+d.k;launchPicked(k<0&&!G.netStage&&!G.n4Stage?rndStage():k)},
   stageback(){if(G.n4Stage){G.n4Stage=false;net4ShowLobby();return}if(G.netStage){G.netStage=false;netToSelect();return}showSelect()},
   ladderfight(){
-    const tower=isTowerT(G.type),L=ladder(),opp=L.order[L.i],boss=L.i===L.order.length-1;
+    const tower=isTowerT(G.type),L=ladder(),opp=L.order[L.i],raw=G.type==='rawdog',boss=!raw&&L.i===L.order.length-1;
+    if(raw){startMatch(G.pick[0],{...opp,power:(opp.power||1)*Math.min(1.6,1+.03*L.i)},{ai2:new AI(Math.min(.97,.5+.035*L.i)),stage:ladderStage(),need:1});beginFight();return}
     const oc=boss?{...opp,power:opp.power*1.12}:opp;
     const lvl=tower?Math.min(.95,.45+.07*L.i):L.ranks?Math.min(.92,.35+.57*L.i/Math.max(1,L.order.length-1)):Math.min(.92,.35+.14*L.i);
     startMatch(G.pick[0],oc,{ai2:new AI(lvl),stage:ladderStage(),need:tower?1:2});beginFight();
@@ -16415,8 +16425,12 @@ function drawLive(o){
   try{drawFighter(g,{c:o.c,x:0,y:0,facing:o.mirror?-1:1,anim:o.t,walkT:o.t,atk:null,flash:o.flash>0?o.flash--:0,vy:0,photo:o.photo,menu:true},o.photo?'idle':o.pose)}catch(e){}
 }
 /* select-screen art: draw the fighter as usual off screen, then show the whole figure as big as the panel allows, feet on the floor */
+/* on the select screen everyone is sized by height so nobody looks giant or tiny; wide stances may spill a little past the panel sides */
+const SEL_H=.86,SEL_OV=1.45;
 function drawLiveFit(o){
-  const cv=o.cv,el=cv.parentElement,dpr=Math.min(2,window.devicePixelRatio||1),W2=Math.max(1,Math.round((el?el.clientWidth:240)*dpr)),H2=Math.max(1,Math.round((el?el.clientHeight:280)*dpr));
+  const cv=o.cv,el=cv.parentElement,dpr=Math.min(2,window.devicePixelRatio||1),W1=Math.max(1,Math.round((el?el.clientWidth:240)*dpr)),H2=Math.max(1,Math.round((el?el.clientHeight:280)*dpr));
+  if(o._sel===undefined&&cv.isConnected){o._sel=!!cv.closest('.fe-sel');if(o._sel){cv.style.width=SEL_OV*100+'%';cv.style.maxWidth='none';cv.style.flex='none'}}
+  const W2=o._sel?Math.round(W1*SEL_OV):W1;
   if(cv.width!==W2||cv.height!==H2){cv.width=W2;cv.height=H2}
   const g=cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W2,H2);if(!o.c)return;
   if(!o.src){o.src=document.createElement('canvas');o.src.width=480;o.src.height=560}
@@ -16426,8 +16440,7 @@ function drawLiveFit(o){
     for(let y=0;y<560;y+=2)for(let x=0;x<480;x+=2)if(d[(y*480+x)*4+3]>24){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
     if(x1<0)return;const p=8;bb=[Math.max(0,x0-p),Math.max(0,y0-p),Math.min(480,x1+p)-Math.max(0,x0-p),Math.min(560,y1+p)-Math.max(0,y0-p)];
     const M=o.c.cut?CUT.ok:o.c.custom?(CUSTOM[o.c.id]&&CUSTOM[o.c.id].ok):SPR.ok;if(M&&o.t>3)FIT_BB[key]=bb}
-  const sc=Math.min(W2/bb[2],H2/bb[3]),dw=bb[2]*sc,dh=bb[3]*sc;g.imageSmoothingQuality='high';
-  if(o._sel===undefined)o._sel=!!cv.closest('.fe-sel');
+  const sc=o._sel?Math.min(H2*SEL_H/bb[3],W2/bb[2]):Math.min(W2/bb[2],H2/bb[3]),dw=bb[2]*sc,dh=bb[3]*sc;g.imageSmoothingQuality='high';
   if(o._sel)fitGlow(o,g,W2,H2,bb,dw,dh,dpr);
   g.drawImage(o.src,bb[0],bb[1],bb[2],bb[3],(W2-dw)/2,H2-dh,dw,dh);
 }
@@ -17667,8 +17680,8 @@ function feAttract(){
   showCard();
 }
 function recTable(){
-  const tb=REC.tower||{},rows=[['Opener · 10 floors',tb[10]],['Headliner · 15 floors',tb[15]],['Legend · 20 floors',tb[20]],['Biggest event thrown',REC.btower],['Tours finished',REC.story],['Battle of the Bands wins',REC.tourneyWins],['Versus matches',REC.vs]];
-  return`<table class="fe-rt"><tbody>${rows.map(([a,b])=>`<tr><td>${a}</td><td>${b?(typeof b==='object'?`${esc(b.name)} · ${b.floors} floors`:b):'—'}</td></tr>`).join('')}</tbody></table>`;
+  const tb=REC.tower||{},rows=[['Opener · 10 floors',tb[10]],['Headliner · 15 floors',tb[15]],['Legend · 20 floors',tb[20]],['Biggest event thrown',REC.btower],['Longest Raw Dogging run',REC.raw?{name:REC.raw.name,floors:REC.raw.floors,raw:1}:null],['Tours finished',REC.story],['Battle of the Bands wins',REC.tourneyWins],['Versus matches',REC.vs]];
+  return`<table class="fe-rt"><tbody>${rows.map(([a,b])=>`<tr><td>${a}</td><td>${b?(typeof b==='object'?`${esc(b.name)} · ${b.floors} ${b.raw?'wins':'floors'}`:b):'—'}</td></tr>`).join('')}</tbody></table>`;
 }
 
 /* ---------- main menu: categories down the left, modes across ---------- */
@@ -17676,6 +17689,7 @@ const FE_CATS=()=>[
   {id:'campaign',name:'Campaign',modes:[
     {id:'story',name:'Tour',glyph:'☾',desc:'Start at the bottom of the open-mic list and fight your way up the bill to headline Pop\'s Main Stage.'},
     {id:'tower',name:'Book a Slot',glyph:'♜',desc:'Pick a tower of 10, 15 or 20 floors. One round a floor. Lose once and you start over.'},
+    {id:'rawdog',name:'Raw Dogging',glyph:'∞',desc:'Endurance. One long run with no breaks: your health carries from fight to fight. Every win gives back 25% health and power, and a finisher adds 15% more. Every opponent hits a little harder. How far can you go?'},
     {id:'btower',name:'Throw an Event',glyph:'♖',desc:'Pick your fighter, then stack up to 30 opponents in the order you want to face them. One round a floor.'},
     {id:'tourney',name:'Battle of the Bands',glyph:'♚',desc:'Pick 16 fighters and build your own bracket. Play your fighter’s matches, watch or skip the rest.'}]},
   {id:'versus',name:'Versus',modes:[
@@ -17683,6 +17697,7 @@ const FE_CATS=()=>[
     {id:'features',name:'Features',glyph:'✌',desc:'Tag team. Two fighters a side, swap whenever you like. Whoever is waiting gets their wind back — but if either one drops, the round is gone.'},
     {id:'featcpu',name:'Features vs CPU',glyph:'✦',desc:'Tag team against the CPU. Pick your two, then pick the two you fight. The CPU tags when it suits it.'},
     {id:'cpu',name:'Vs CPU',glyph:'☠',desc:'Pick your fighter, then pick who you fight.'},
+    {id:'sdeath',name:'Sudden Death',glyph:'⇄',desc:'Tug of war against the CPU. You both start at half health. Every hit you land drains them and heals you by the same amount.'},
     (window.claude?{id:'online',name:'Online Features',glyph:'◉',soon:'On itch.io',desc:'Online play at freak618.itch.io/the-last-verse'}:{id:'online',name:'Online Features',glyph:'◉',desc:'Host a 1v1 or a four-player 2v2 tag-team room, or join a friend with their code.'}),
     {id:'watch',name:'Spectate',glyph:'◎',desc:'Pick both fighters and the stage, then sit back. The CPU plays both sides.'}]},
   {id:'learn',name:'Learn',modes:[
@@ -17743,6 +17758,7 @@ function feCoopPick(id,go){
   draw();
 }
 function feLaunch(id){
+  G.sdeath=false;
   if(COOP_MODES[id]&&!FE.coopAsked){FE.coopAsked=true;feCoopPick(id,()=>{feLaunch(id);FE.coopAsked=false});return}
   if(!COOP_MODES[id]||!FE.coopAsked)G.coop=false;G.coopMate=null;
   G.btower=id==='btower';if(G.btower){ACT.mode({m:'tower'});return}
@@ -17756,6 +17772,7 @@ function feLaunch(id){
   if(id==='tourney'){feTourney();return}
   if(id==='dev'){feDevLock();return}
   if(id==='mirror'){G.type='cpu';G.mirror=true;G.pick=[];G.crew=[null,null];showSelect();return}
+  if(id==='sdeath'){G.type='cpu';G.mirror=false;G.sdeath=true;G.pick=[];G.crew=[null,null];showSelect();return}
   G.mirror=false;ACT.mode({m:id});
 }
 function feRecords(){
@@ -17791,7 +17808,7 @@ function showSelect(){
   const two=t==='pvp'||t==='features',ctl=[0,two?1:0];   /* featcpu: the CPU takes the other side */
   const label={features:['Player One','Player Two'],featcpu:['Player One','CPU team'],pvp:['Player One','Player Two'],cpu:['Player One','CPU'],story:['Player One','???'],tower:['Player One','???'],training:['Player One','Sparring partner'],online:['You','Opponent'],watch:['CPU One','CPU Two']}[t]||['Player One','Player Two'];
   if(G.coop&&!online)label[0]='Player One + Two';
-  const title={story:'Tour',features:'Features',featcpu:'Features vs CPU',tower:'Book a Slot',pvp:'Local Versus',cpu:G.mirror?'Mirror Match':'Vs CPU',training:'Training',online:'Online Features',watch:'Spectate'}[t]||'';
+  const title={story:'Tour',features:'Features',featcpu:'Features vs CPU',tower:'Book a Slot',rawdog:'Raw Dogging',pvp:'Local Versus',cpu:G.mirror?'Mirror Match':G.sdeath?'Sudden Death':'Vs CPU',training:'Training',online:'Online Features',watch:'Spectate'}[t]||'';
   feShow(`<div class="fe fe-sel"><canvas class="fe-bgvid" id="selBG" width="960" height="540" aria-hidden="true"></canvas><video class="fe-selfx" src="media/selectfx.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video><div class="fe-bgtint"></div>
       <div class="fe-side l" id="side0"><div class="fe-art" id="art0"></div><div class="fe-plate"><span class="who">${label[0]}</span><b id="nm0">—</b><i id="tt0"></i><div class="fe-crew" id="cr0"></div></div></div>
       <div class="fe-gridwrap"><div class="fe-sh"><div class="fe-sellogo" aria-hidden="true">The Last Verse</div><span class="chip">${esc(title)}</span><h2>${t==='watch'?'Choose both fighters':G.coop?'Player One picks, then Player Two':isFeat(t)?'Choose two fighters':'Choose your fighter'}</h2></div>
@@ -17971,14 +17988,15 @@ function feTowerPick(){
 /* ---------- the ladder: a column of opponents you climb ---------- */
 function showLadderCard(){feLadder({})}
 function feLadder({climb=false}){
-  const isTower=isTowerT(G.type),L=ladder(),opp=L.order[L.i],boss=L.i===L.order.length-1;
+  const isTower=isTowerT(G.type),L=ladder(),opp=L.order[L.i],boss=G.type!=='rawdog'&&L.i===L.order.length-1;
   G.mode='story';
-  chEl.textContent=isTower?`The Last Verse · Tower ${L.i+1}/${L.order.length}`:`The Last Verse · Tour ${L.i+1}/${L.order.length}`;
-  const label=isTower?(boss?'Top floor':'Floor '+(L.i+1)+' of '+L.order.length):(boss?'The headline show':'Fight '+(L.i+1)+' of '+L.order.length)+(L.ranks?' · '+L.ranks[L.i]:'');
+  chEl.textContent=G.type==='rawdog'?`The Last Verse · Raw Dogging · Fight ${L.i+1}`:isTower?`The Last Verse · Tower ${L.i+1}/${L.order.length}`:`The Last Verse · Tour ${L.i+1}/${L.order.length}`;
+  let label=isTower?(boss?'Top floor':'Floor '+(L.i+1)+' of '+L.order.length):(boss?'The headline show':'Fight '+(L.i+1)+' of '+L.order.length)+(L.ranks?' · '+L.ranks[L.i]:'');
   const quote=boss&&opp.bossLine&&G.type!=='tower'?opp.bossLine:opp.line;
-  const intro=!isTower&&L.beats?L.beats[L.i]:!isTower&&L.i===0?'Every name above yours on the bill is a fight.':isTower&&L.i===0?'One round per floor. Lose once and you start over.':'';
+  let intro=!isTower&&L.beats?L.beats[L.i]:!isTower&&L.i===0?'Every name above yours on the bill is a fight.':isTower&&L.i===0?'One round per floor. Lose once and you start over.':'';
+  if(G.type==='rawdog'){label=`Fight ${L.i+1} · Health ${Math.round(G.rawHp??100)}% · Power ${Math.round(G.rawMeter||0)}%`;intro=L.i===0?'No breaks between fights. Your health carries over. Every win gives you 25% health and power back, and a finisher adds another 15%. Every fighter after this one hits a little harder.':`${L.i} down. Keep going.`}
   feShow(`<div class="fe fe-lad">${feEmbers(14)}
-      <div class="fe-ltower"><div class="fe-lcol" id="lcol">${L.order.map((o,i)=>`<div class="fe-rung${i<L.i?' done':''}${i===L.i?' now':''}${i===L.order.length-1?' top':''}" data-r="${i}"><span class="fl">${i+1}</span><div class="pt" data-o="${i}"></div></div>`).reverse().join('')}</div></div>
+      <div class="fe-ltower"><div class="fe-lcol" id="lcol">${L.order.map((o,i)=>`<div class="fe-rung${i<L.i?' done':''}${i===L.i?' now':''}${i===L.order.length-1&&G.type!=='rawdog'?' top':''}" data-r="${i}"><span class="fl">${i+1}</span><div class="pt" data-o="${i}"></div></div>`).reverse().join('')}</div></div>
       <div class="fe-linfo"><span class="chip">${label} · ${esc(STAGES[ladderStage()].name)}</span><h2 class="fe-h">${esc(opp.name)}</h2><p class="fe-lt">${esc(opp.title||'')}</p>
         ${intro?`<p class="fe-lintro">${intro}</p>`:''}
         <div class="row"><button class="btn red" id="lFight" data-nav>Fight</button><button class="btn" id="lQuit" data-nav>Quit</button></div></div>
@@ -18038,6 +18056,18 @@ function endMatch(w){
   G.mode='result';pauseBtn.hidden=true;
   if(G.type==='tourney'){tnResult(w);return}
   const winner=w===0?G.c1:G.c2,loser=w===0?G.c2:G.c1;
+  if(G.type==='rawdog'){
+    const L=ladder();
+    if(w===0){
+      let hp=Math.max(1,G.f1.hp),m=G.rawFin?G.rawPreMeter:G.f1.meter;
+      {const g=25+(G.rawFin?15:0);hp=Math.min(100,hp+g);m=Math.min(100,m+g)}
+      G.rawHp=hp;G.rawMeter=m;G.rawFin=false;L.i++;
+      if(!REC.raw||L.i>REC.raw.floors){REC.raw={name:G.c1.name,floors:L.i};saveRec()}
+      if(L.order.length<L.i+3){const recent=L.order.slice(-6);let pool=playable().filter(x=>x!==G.pick[0]&&!recent.includes(x));if(!pool.length)pool=playable().filter(x=>x!==G.pick[0]);L.order.push(...shuffle(pool).slice(0,L.i+3-L.order.length))}
+      feLadder({climb:true});
+    }else feContinue();
+    return;
+  }
   if(G.type==='story'||isTowerT(G.type)){
     const L=ladder();
     if(w===0){L.i++;if(G.type==='story')tourSave();
@@ -18071,7 +18101,7 @@ function endMatch(w){
 function feContinue(){
   const tower=isTowerT(G.type),L=ladder();let n=10;
   feShow(`<div class="fe fe-cont"><div class="fe-doors"><b></b><b></b></div>
-      <div class="fe-ctx"><h2 class="fe-h">Continue?</h2><b class="fe-cn" id="cn">10</b><p class="fe-lt">${tower?`You fell on floor ${L.i+1}. Continuing starts the tower over.`:`${esc(G.c2.name)} won this one. Get up.`}</p>
+      <div class="fe-ctx"><h2 class="fe-h">Continue?</h2><b class="fe-cn" id="cn">10</b><p class="fe-lt">${G.type==='rawdog'?`You beat ${L.i} in a row. Going again starts you over at full health.`:tower?`You fell on floor ${L.i+1}. Continuing starts the tower over.`:`${esc(G.c2.name)} won this one. Get up.`}</p>
       <div class="row"><button class="btn red" id="cYes" data-nav>${tower?'Climb again':'Continue'}</button><button class="btn" id="cNo" data-nav>Give up</button></div></div>
       ${feBar([['ok','Continue'],['back','Give up']])}</div>`);
   SFX.gate();feShake();feLater(()=>annPlay('ann-continue'),350);
