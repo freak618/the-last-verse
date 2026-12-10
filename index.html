@@ -7947,7 +7947,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='12-10 b87';
+const PADSEEN={};const BUILD='12-10 b88';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
@@ -14226,7 +14226,12 @@ function cageBuild(){
   fans.sort((a,b)=>a.y-b.y);return fans}
 function cageReact(level){for(const f of CAGE.fans){if(REAL_RANDOM()>.35+level*.6)continue;f.delay=REAL_RANDOM()*20*(1.4-level);f.next=REAL_RANDOM()<.5+level*.3?'cheer':'jump';f.hold=90+level*150+REAL_RANDOM()*80}CAGE.hype=Math.min(1,CAGE.hype+level*.6)}
 /* each crowd character's idle and win frames, drawn once into small canvases so the crowd never touches the big sheets again */
-function cageCacheOne(c){const SH=sheetOf(c);if(!SH||!SH.ok){if(c.sheet&&!c.custom&&!c._cw){if(crowdHold()){if(!CAGE.queue.includes(c))CAGE.queue.push(c);return}c._cw=1;CROWD_LOADS++;ensureSheet(c.sheet,true).then(x=>{c._cw=0;CROWD_LOADS--;if(x&&!CAGE.cache.has(c.id)){cageCacheOne(c);if(!sheetPinned().has(c.sheet)&&!(SHEET_USE[c.sheet]>0))sheetDrop(c.sheet)}})}return}const CH=SH.meta.chars[c.sprite],sc=CH.scale*charSize(c)*.55*R,out={};
+/* fans stand within 10% of the same height, whatever size the fighter is set to in fights;
+   P.O.W (wheelchair) and King Nubs are short on purpose */
+const CROWD_REF_H=223,CROWD_KEEP=new Set(['pow','kingnubs']);
+function crowdNorm(c,SH,CH){if(CROWD_KEEP.has(c.id))return 1;let h=0;for(const k of(CH.anims.idle||[])){const fr=SH.meta.frames[k];if(fr)h=Math.max(h,fr[5])}
+  h*=CH.scale*charSize(c);if(!(h>0))return 1;const r=h/CROWD_REF_H;return clamp(r,.9,1.1)/r}
+function cageCacheOne(c){const SH=sheetOf(c);if(!SH||!SH.ok){if(c.sheet&&!c.custom&&!c._cw){if(crowdHold()){if(!CAGE.queue.includes(c))CAGE.queue.push(c);return}c._cw=1;CROWD_LOADS++;ensureSheet(c.sheet,true).then(x=>{c._cw=0;CROWD_LOADS--;if(x&&!CAGE.cache.has(c.id)){cageCacheOne(c);if(!sheetPinned().has(c.sheet)&&!(SHEET_USE[c.sheet]>0))sheetDrop(c.sheet)}})}return}const CH=SH.meta.chars[c.sprite],sc=CH.scale*charSize(c)*.55*R*crowdNorm(c,SH,CH),out={};
   for(const an of['idle','win']){const L=(CH.anims[an]&&CH.anims[an].length?CH.anims[an]:CH.anims.idle);out[an]=L.map(k=>{const fr=SH.meta.frames[k],w=Math.max(1,Math.ceil(fr[2]*sc)),h=Math.max(1,Math.ceil(fr[3]*sc)),cv=document.createElement('canvas');cv.width=w;cv.height=h;
     cv.getContext('2d').drawImage(SH.img,fr[0],fr[1],fr[2],fr[3],0,0,w,h);return{cv,ax:fr[4]*sc,ay:fr[5]*sc}})}
   CAGE.cache.set(c.id,out)}
