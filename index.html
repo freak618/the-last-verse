@@ -1244,6 +1244,7 @@ const CHARS=[
  {id:'raggedyann',soonImg:'assets/soon_raggedyann.webp',name:"Raggedy Ann",title:"Red dreads, stitched smile, plaid skirt",aura:'#e0202a',shoulder:-120,speed:1.04,power:1.04,proj:'bass',special:"Pulled Stitches",ultra:"SEW YOU SHUT",finisher:"RAGDOLLED",line:"Play with me. I don't break. You do."},
  {id:'onyx',soonImg:'assets/soon_onyx.webp',name:"Onyx",title:"Purple hair, clown paint, fishnets and chains",aura:'#c03cff',shoulder:-120,speed:1.08,power:1.0,proj:'bass',special:"Black Stone",ultra:"CRACKED",finisher:"SET IN STONE",line:"Hard as stone. Twice as cold."},
  {id:'tinylette',soonImg:'assets/soon_tinylette.webp',name:"Tinylette",title:"Neon harness, rainbow braids, big boots",aura:'#c8ff3a',shoulder:-120,speed:1.1,power:0.98,proj:'bass',special:"Small Fry",ultra:"GLOW UP",finisher:"LITTLE BIG HIT",line:"Tiny? Come closer and say that."},
+ {id:'wrexalot',soonImg:'assets/soon_wrexalot.webp',name:"Wrexalot Wrex",title:"White fitted, grey beard, DVS kicks",aura:'#d8dce6',shoulder:-120,speed:.98,power:1.1,proj:'bass',special:"Kickflip",ultra:"WRECKED A LOT",finisher:"BAILED",line:"I wreck a lot. Today it's you."},
 ];
 /* fighters taken off the roster for now; move back into CHARS to restore */
 const OFF_ROSTER=[
@@ -7957,7 +7958,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='12-10 b89';
+const PADSEEN={};const BUILD='12-10 b90';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
