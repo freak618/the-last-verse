@@ -7947,7 +7947,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='12-10 b86';
+const PADSEEN={};const BUILD='12-10 b87';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
@@ -16481,7 +16481,7 @@ function fePress(){
       <div class="fe-tlogo"><span class="the">The</span><span>Last</span><span>Verse</span></div>
       <p class="fe-quote">“Every block gets its last verse.”</p>
       <p class="fe-press">Press any button</p>
-      <p class="fe-copy">Black Vinyl Records</p></div>`,{clear:true});
+      <p class="fe-copy">Deadlight Ritual Studios</p></div>`,{clear:true});
   feLater(()=>annPlay('m-lastverse'),500);
   FE.codeBuf='';
   FE.cur={id:'press',noRepeat:true,
