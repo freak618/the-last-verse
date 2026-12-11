@@ -1088,7 +1088,7 @@ const CHARS=[
  {id:'trussup',cut:'trussup',sheet:'trussup',sprite:'trussup',name:'Truss',title:'Dreads, tinted lenses, camo button-up',aura:'#ff8a2a',shoulder:-120,speed:1.06,power:1.04,proj:'bass',special:'Tied Up',ultra:'TRUSS ISSUES',finisher:'ALL WRAPPED UP',line:"Hold still. I'm about to tie this up."},
  {id:'mystic',cut:'mystic',sheet:'mystic',sprite:'mystic',name:'Lucidity Love',title:'Reads your future. It hurts.',aura:'#7a6aff',shoulder:-126,speed:1,power:1.05,proj:'hexbag',special:'Hex Orb',ultra:'SPELLBOUND',finisher:'CHAOS',line:"I already saw how this ends. You won't like it."},
  {id:'bash',cut:'bash',sheet:'bash',sprite:'bash',name:'Bash the Deadguy',title:'Zombie face, bloody beard',aura:'#8aff5a',shoulder:-120,speed:.92,power:1.14,proj:'wisp',special:'Brain Drain',ultra:'NIGHT OF THE LIVING',finisher:'FUK UR FEELINGS',line:"I already died once. You don't scare me."},
- {id:'bunghole',cut:'bunghole',sheet:'bunghole',sprite:'bunghole',name:'Bunghole Offun',title:'Blue hair, horror tee',aura:'#3aff6a',shoulder:-118,speed:.8,power:.72,frail:1.25,proj:'hexbag',special:'Possessed',ultra:'PLAYTIME',finisher:'BEDTIME STORY',line:"Wanna play? You already lost."},
+ {id:'bunghole',cut:'bunghole',sheet:'bunghole',sprite:'bunghole',name:'Bunghole Ofcum',title:'Blue hair, horror tee',aura:'#3aff6a',shoulder:-118,speed:.8,power:.72,frail:1.25,proj:'hexbag',special:'Possessed',ultra:'PLAYTIME',finisher:'BEDTIME STORY',line:"Wanna play? You already lost."},
  {id:'darling',cut:'darling',sheet:'darling',sprite:'darling',name:'Darling',title:'Inked up, laced boots',aura:'#ff3ab4',shoulder:-114,speed:1.14,power:.94,proj:'wisp',special:'Heartbreaker',ultra:'BUTTERFLY EFFECT',finisher:'BYE DARLING',line:"Don't call me sweetheart. Call a medic."},
  {id:'midnightinyami',cut:'midnightinyami',sheet:'midnightinyami',sprite:'midnightinyami',name:'Midnightin Yami',title:'Red letterman, durag tight',aura:'#ff2a3a',shoulder:-120,speed:1.02,power:1.1,proj:'hellfire',special:'Red Letter',ultra:'WITCHING HOUR',finisher:'TWELVE O\'CLOCK',line:"Clock strikes twelve, and you're already done."},
  {id:'grimee',cut:'grimee',sheet:'grimee',sprite:'grimee',name:'Grime E Pissgang',title:'Gloves up, ringmaster jersey',aura:'#d4ff1a',shoulder:-124,speed:.9,power:1.18,proj:'hellfire',special:'Ringmaster Rush',ultra:'BIG TOP BEATDOWN',finisher:'SHOW\'S OVER',line:"Step right up. Nobody leaves this tent standing."},
@@ -7983,7 +7983,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='12-11 b94';
+const PADSEEN={};const BUILD='12-11 b95';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
