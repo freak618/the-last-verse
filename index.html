@@ -1235,7 +1235,7 @@ const CHARS=[
   {id:'biocide',soonImg:'assets/soon_biocide.webp',name:"BioCide",title:"White mask, patched jacket, bone necklace",aura:'#e8e8e8',shoulder:-120,speed:1,power:1.04,proj:'hellfire',special:"Outbreak",ultra:"BIOHAZARD",finisher:"FULL CONTAINMENT",line:"No cure for what I carry."},
   {id:'b8zzlordastro',soonImg:'assets/soon_b8zzlordastro.webp',name:"B8ZzLordAstro",title:"Camo bucket hat, all-black hoodie",aura:'#7a3cff',shoulder:-120,speed:1,power:1.04,proj:'bass',special:"Lift Off",ultra:"ORBIT",finisher:"LOST IN SPACE",line:"Lord of the bass, ruler of the stars."},
  {id:'kaptainkush',soonImg:'assets/soon_kaptainkush.webp',name:"Kaptain Kush",title:"Beanie, Mossy Oak, steel-toe boots",aura:'#c8742a',shoulder:-120,speed:0.98,power:1.1,proj:'bass',special:"Rolled Up",ultra:"HIGH TIDE",finisher:"CAPTAIN'S LOG",line:"Pass it left. Then get left."},
- {id:'jessicaswag',soonImg:'assets/soon_jessicaswag.webp',name:"Jessica Swag",title:"Blue silk, gold sash, fast hands",aura:'#3a5cff',shoulder:-120,speed:1.08,power:1.0,proj:'bass',special:"Silk Strike",ultra:"GOLDEN DRAGON",finisher:"ALL SWAG",line:"Smile for me. It's the last thing you'll see."},
+ {id:'jessicaswag',soonImg:'assets/soon_jessicaswag.webp',name:"JStorm",title:"Blue silk, gold sash, fast hands",aura:'#3a5cff',shoulder:-120,speed:1.08,power:1.0,proj:'bass',special:"Silk Strike",ultra:"GOLDEN DRAGON",finisher:"ALL SWAG",line:"Smile for me. It's the last thing you'll see."},
  {id:'phoenixkitty',soonImg:'assets/soon_phoenixkitty.webp',name:"Phoenix Kitty",title:"Purple hair, black specs, claws out",aura:'#9a3cff',shoulder:-120,speed:1.06,power:1.0,proj:'bass',special:"Nine Lives",ultra:"RISE FROM THE ASHES",finisher:"CAT SCRATCH",line:"I always land on my feet. You won't."},
  {id:'lucian',soonImg:'assets/soon_lucian.webp',name:"Lucian",title:"Long hair, chain wallet, iron fists",aura:'#c8a070',shoulder:-120,speed:1.0,power:1.08,proj:'bass',special:"Hammer Down",ultra:"THUNDER GOD",finisher:"LAID TO REST",line:"I don't start fights. I finish them."},
  {id:'cheezehouse',soonImg:'assets/soon_cheezehouse.webp',name:"Cheeze House",title:"Gold mask, shades, tattooed knees",aura:'#ffd23a',shoulder:-120,speed:0.94,power:1.12,proj:'bass',special:"Big Cheese",ultra:"MELTDOWN",finisher:"SAY CHEESE",line:"Grate to meet you."},
@@ -1245,7 +1245,8 @@ const CHARS=[
  {id:'onyx',soonImg:'assets/soon_onyx.webp',name:"Onyx",title:"Purple hair, clown paint, fishnets and chains",aura:'#c03cff',shoulder:-120,speed:1.08,power:1.0,proj:'bass',special:"Black Stone",ultra:"CRACKED",finisher:"SET IN STONE",line:"Hard as stone. Twice as cold."},
  {id:'tinylette',soonImg:'assets/soon_tinylette.webp',name:"Tinylette",title:"Neon harness, rainbow braids, big boots",aura:'#c8ff3a',shoulder:-120,speed:1.1,power:0.98,proj:'bass',special:"Small Fry",ultra:"GLOW UP",finisher:"LITTLE BIG HIT",line:"Tiny? Come closer and say that."},
  {id:'wrexalot',soonImg:'assets/soon_wrexalot.webp',name:"Wrexalot Wrex",title:"White fitted, grey beard, DVS kicks",aura:'#d8dce6',shoulder:-120,speed:.98,power:1.1,proj:'bass',special:"Kickflip",ultra:"WRECKED A LOT",finisher:"BAILED",line:"I wreck a lot. Today it's you."},
- {id:'minibikemike',soonImg:'assets/soon_minibikemike.webp',name:"Mini Bike Mike",title:"Braids, wraparound shades, pink camo shirt",aura:'#ff3a9a',shoulder:-120,speed:.96,power:1.12,proj:'bass',special:"Pop A Wheelie",ultra:"FULL THROTTLE",finisher:"ROAD RASH",line:"Small bike. Big problems."},
+ {id:'minibikemike',soonImg:'assets/soon_minibikemike.webp',name:"Mini Bike Mike",title:"Braids, wraparound shades, pink camo shirt",aura:'#ff3a9a',shoulder:-120,speed:.96,power:1.12,proj:'bass',special:"Pop A Wheelie",ultra:"FULL THROTTLE",finisher:"ROAD RASH",line:"Don't be good... be great."},
+ {id:'bygbyrd',soonImg:'assets/soon_bygbyrd.webp',name:"BygByrd",title:"Man bun, biker vest, winged skull patch",aura:'#d8b43a',shoulder:-120,speed:.96,power:1.12,proj:'bass',special:"Wingspan",ultra:"FREE BYRD",finisher:"CLIPPED WINGS",line:"Fly high. Fall hard."},
 ];
 /* fighters taken off the roster for now; move back into CHARS to restore */
 const OFF_ROSTER=[
@@ -7959,7 +7960,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='12-10 b91';
+const PADSEEN={};const BUILD='12-10 b92';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
