@@ -1225,7 +1225,7 @@ const CHARS=[
   {id:'southernpsycho',soonImg:'assets/soon_southernpsycho.webp',name:"The Southern Psychopath",title:"Black hood, glasses, hatchet patch",aura:'#d8232a',shoulder:-120,speed:1,power:1.04,proj:'chain',special:"Southern Hospitality",ultra:"DOWN SOUTH",finisher:"BLESS YOUR HEART",line:"Y'all ain't ready."},
   {id:'cgrim',soonImg:'assets/soon_cgrim.webp',name:"C Grim",title:"Wild mane, wrapped fists, combat boots",aura:'#8a3b1e',shoulder:-120,speed:0.98,power:1.08,proj:'wisp',special:"Grim Reach",ultra:"REAPER'S DUE",finisher:"LAST BREATH",line:"Your time's up."},
   {id:'randum45',soonImg:'assets/soon_randum45.webp',name:"RANDUM45",title:"Red eyes, skull hoodie, inked knuckles",aura:'#ff1a1a',shoulder:-120,speed:0.95,power:1.1,proj:'hellfire',special:"Red Eye",ultra:"FORTY-FIVE",finisher:"RANDOM ACT",line:"Nothing random about it."},
-  {id:'squatchjosh',soonImg:'assets/soon_squatchjosh.webp',name:"Squatch Josh",title:"Squatchomania jersey, backwards cap",aura:'#e8262a',shoulder:-120,speed:1,power:1.06,proj:'block',special:"Squatch Smash",ultra:"SQUATCHOMANIA",finisher:"BIGFOOT DOWN",line:"Believe in the Squatch."},
+  {id:'squatchjosh',soonImg:'assets/soon_squatchjosh.webp',name:"Sasquatch Josh",title:"Squatchomania jersey, backwards cap",aura:'#e8262a',shoulder:-120,speed:1,power:1.06,proj:'block',special:"Squatch Smash",ultra:"SQUATCHOMANIA",finisher:"BIGFOOT DOWN",line:"Believe in the Squatch."},
   {id:'trixter',soonImg:'assets/soon_trixter.webp',name:"TriXter",title:"Antenna, flower bandana, C4 belt",aura:'#2f6fd6',shoulder:-120,speed:1,power:1.04,proj:'hellfire',special:"Short Fuse",ultra:"BOOBY TRAP",finisher:"BOOM GOES THE DYNAMITE",line:"Every trick ends with a bang."},
   {id:'symbioticj',soonImg:'assets/soon_symbioticj.webp',name:"Symbiotic J",title:"Spiked leather, chains, steel-toe boots",aura:'#9a9aa6',shoulder:-120,speed:1,power:1.04,proj:'chain',special:"Bonded",ultra:"HOST BODY",finisher:"FULL TAKEOVER",line:"Once I'm in, I don't leave."},
   {id:'sicvicious',soonImg:'assets/soon_sicvicious.webp',name:"SIC Vicious",title:"Leather jacket, green flannel, man bun",aura:'#1fa34a',shoulder:-120,speed:1,power:1.04,proj:'bass',special:"Sic 'Em",ultra:"VICIOUS CYCLE",finisher:"PUT DOWN",line:"I'm not sick. I'm vicious."},
@@ -1247,6 +1247,8 @@ const CHARS=[
  {id:'wrexalot',soonImg:'assets/soon_wrexalot.webp',name:"Wrexalot Wrex",title:"White fitted, grey beard, DVS kicks",aura:'#d8dce6',shoulder:-120,speed:.98,power:1.1,proj:'bass',special:"Kickflip",ultra:"WRECKED A LOT",finisher:"BAILED",line:"I wreck a lot. Today it's you."},
  {id:'minibikemike',soonImg:'assets/soon_minibikemike.webp',name:"Mini Bike Mike",title:"Braids, wraparound shades, pink camo shirt",aura:'#ff3a9a',shoulder:-120,speed:.96,power:1.12,proj:'bass',special:"Pop A Wheelie",ultra:"FULL THROTTLE",finisher:"ROAD RASH",line:"Don't be good... be great."},
  {id:'bygbyrd',soonImg:'assets/soon_bygbyrd.webp',name:"BygByrd",title:"Man bun, biker vest, winged skull patch",aura:'#d8b43a',shoulder:-120,speed:.96,power:1.12,proj:'bass',special:"Wingspan",ultra:"FREE BYRD",finisher:"CLIPPED WINGS",line:"Fly high. Fall hard."},
+ {id:'rapdevyl',soonImg:'assets/soon_rapdevyl.webp',name:"Rap Devyl",title:"Red dreads, iced-out chains, red Jordans",aura:'#e3222c',shoulder:-120,speed:1.04,power:1.06,proj:'bass',special:"Hellbound Hook",ultra:"DEVYL'S ICE",finisher:"PAID IN BLOOD",line:"Sold my soul. Bought the chain."},
+ {id:'choirboydank',soonImg:'assets/soon_choirboydank.webp',name:"Choirboy Dank",title:"Orange flight suit, long dreads, steel-toe boots",aura:'#ff7a1a',shoulder:-120,speed:.98,power:1.1,proj:'bass',special:"Liftoff",ultra:"HOUSTON, WE GOT A PROBLEM",finisher:"SPLASHDOWN",line:"Sing along or get laid down."},
 ];
 /* fighters taken off the roster for now; move back into CHARS to restore */
 const OFF_ROSTER=[
@@ -8050,7 +8052,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='12-11 b96';
+const PADSEEN={};const BUILD='12-11 b97';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
