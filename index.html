@@ -1086,7 +1086,6 @@ const CHARS=[
  {id:'cartoon',cut:'cartoon',sheet:'cartoon',sprite:'cartoon',name:'Cartoon Bondurant',title:'Inked face, braids, big grin',aura:'#3ad8ff',shoulder:-120,speed:1.1,power:1,proj:'wisp',special:'Toon Punch',ultra:'SUNDAY FUNNIES',finisher:'THAT\'S ALL FOLKS',line:"Smile! You're about to be a punchline."},
  {id:'enokh',cut:'enokh',sheet:'enokh',sprite:'enokh',name:'Enokh',title:'Snapback low, cargo pants',aura:'#c8e82a',shoulder:-120,speed:1.04,power:1.06,proj:'block',special:'Prophet Punch',ultra:'BOOK OF ENOKH',finisher:'IT IS WRITTEN',line:"Your ending's already written. I just deliver it."},
  {id:'trussup',cut:'trussup',sheet:'trussup',sprite:'trussup',name:'Truss',title:'Dreads, tinted lenses, camo button-up',aura:'#ff8a2a',shoulder:-120,speed:1.06,power:1.04,proj:'bass',special:'Tied Up',ultra:'TRUSS ISSUES',finisher:'ALL WRAPPED UP',line:"Hold still. I'm about to tie this up."},
- {id:'mystic',cut:'mystic',sheet:'mystic',sprite:'mystic',name:'Lucidity Love',title:'Reads your future. It hurts.',aura:'#7a6aff',shoulder:-126,speed:1,power:1.05,proj:'hexbag',special:'Hex Orb',ultra:'SPELLBOUND',finisher:'CHAOS',line:"I already saw how this ends. You won't like it."},
  {id:'bash',cut:'bash',sheet:'bash',sprite:'bash',name:'Bash the Deadguy',title:'Zombie face, bloody beard',aura:'#8aff5a',shoulder:-120,speed:.92,power:1.14,proj:'wisp',special:'Brain Drain',ultra:'NIGHT OF THE LIVING',finisher:'FUK UR FEELINGS',line:"I already died once. You don't scare me."},
  {id:'bunghole',cut:'bunghole',sheet:'bunghole',sprite:'bunghole',name:'Bunghole Ofcum',title:'Blue hair, horror tee',aura:'#3aff6a',shoulder:-118,speed:.8,power:.72,frail:1.25,proj:'hexbag',special:'Possessed',ultra:'PLAYTIME',finisher:'BEDTIME STORY',line:"Wanna play? You already lost."},
  {id:'darling',cut:'darling',sheet:'darling',sprite:'darling',name:'Darling',title:'Inked up, laced boots',aura:'#ff3ab4',shoulder:-114,speed:1.14,power:.94,proj:'wisp',special:'Heartbreaker',ultra:'BUTTERFLY EFFECT',finisher:'BYE DARLING',line:"Don't call me sweetheart. Call a medic."},
@@ -1252,6 +1251,7 @@ const CHARS=[
 ];
 /* fighters taken off the roster for now; move back into CHARS to restore */
 const OFF_ROSTER=[
+  {id:'mystic',cut:'mystic',sheet:'mystic',sprite:'mystic',name:'Lucidity Love',title:'Reads your future. It hurts.',aura:'#7a6aff',shoulder:-126,speed:1,power:1.05,proj:'hexbag',special:'Hex Orb',ultra:'SPELLBOUND',finisher:'CHAOS',line:"I already saw how this ends. You won't like it."},
   {id:'preach',cut:'preach',sheet:'preach',sprite:'preach',name:'P.R.E.A.C.H.',title:'Backwards cap, gospel of the block',aura:'#f2c230',shoulder:-120,speed:1.02,power:1.06,proj:'wisp',special:'Romanian Riot',ultra:'DARK RELIGION',finisher:'LAST SERMON',line:"Sit down. Church is in session."},
 ];
 const auraOf=c=>c.aura||c.accent||'#ffffff';
@@ -8052,7 +8052,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='12-11 b97';
+const PADSEEN={};const BUILD='12-12 b98';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
@@ -17701,7 +17701,6 @@ const TRACKS=[
   {title:'The Life',artist:'Madcounty & Nubbs',src:'music/the-life.mp3',lufs:-9.7},
   {title:'Marathon',artist:'Midwest Pimpen & Fr3ak618',src:'music/marathon.mp3',lufs:-13.8},
   {title:'Riot',artist:'BrotherhoodX',src:'music/riot.mp3',lufs:-9.0},
-  {title:'Make It Slow',artist:'Lucidity Love',src:'music/make-it-slow.mp3',lufs:-11.4},
   {title:'I Woke Up Mad',artist:'FKDG',src:'music/i-woke-up-mad.mp3',lufs:-6.6},
   {title:'Lewis and Clark',artist:'Zay',src:'music/lewis-and-clark.mp3',lufs:-9.4},
   {title:'Crying',artist:'Siintay x DG Bre',src:'music/crying.mp3',lufs:-17.2},
@@ -17743,8 +17742,9 @@ const TRACKS=[
   {title:'Bitchwalk',artist:'NKP Nate Frog ft. Countretto',src:'music/bitchwalk.m4a',lufs:-11.0},
   {title:'Unashamed',artist:'Xanity',src:'music/unashamed.mp3',lufs:-8.4},
 ];
-/* P.R.E.A.C.H.'s songs are off the playlist for now; move back into TRACKS to restore */
+/* P.R.E.A.C.H.'s and Lucidity Love's songs are off the playlist for now; move back into TRACKS to restore */
 const HIDDEN_TRACKS=[
+  {title:'Make It Slow',artist:'Lucidity Love',src:'music/make-it-slow.mp3',lufs:-11.4},
   {title:'Do the Damn Thang',artist:'P.R.E.A.C.H.',src:'music/do-the-damn-thang.mp3',lufs:-8.8},
   {title:'Fire',artist:'P.R.E.A.C.H.',src:'music/fire.mp3',lufs:-10.8},
 ];
