@@ -8052,7 +8052,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='12-12 b98';
+const PADSEEN={};const BUILD='12-12 b99';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
@@ -10197,7 +10197,7 @@ function m_rewind(cx,t,c,d){const st=cx.st,im=cx.L;
   if(t>=40)pool(d,LX-60,t,40,70,3,100);doflash(cx)}
 /* 218 SPLAT! */
 function m_splat(cx,t,c,d){f_kaboom(cx,t,c,d,{word:'SPLAT!',outer:[255,40,40],inner:[150,0,0],blood:320,ink:[120,0,8,255]});
-  if(t>=12){const st=cx.st;if(!st.sp){const r=Rng(31);st.sp=[];for(let k=0;k<14;k++)st.sp.push([r.uniform(80,W-80),r.uniform(80,H-160),r.uniform(18,60)])}const tt=t-12;cx.over.push((c2,d2)=>{for(const[x,y,r]of st.sp)d2.ellipse([x-r,y-r*.8,x+r,y+r*.8+tt*.8],[150,0,10,200])})}}
+  if(t>=12){const st=cx.st;if(!st.sp){const r=Rng(31);st.sp=[];for(let k=0;k<14;k++)st.sp.push([r.uniform(80,W-80),r.uniform(80,H-160),r.uniform(18,60)])}const tt=t-12;cx.over.push(c2=>lensSplats(c2,st.sp,null,tt))}}
 /* 219 POW! uppercut into the sky, comic pieces rain down */
 /* 220 Thermal */
 function m_thermal(cx,t,c,d){const st=cx.st,im=cx.L;const heat=k=>mapPix(im,(i,x,y,D)=>{let v=clamp((D[i]+D[i+1]+D[i+2])/3/255*.6+.25+k*.5,0,1);const p=[[20,0,90],[140,0,160],[255,40,20],[255,200,0],[255,255,230]],f=v*4,a=mn(3,fl(f)),u=f-a,A=p[a],B=p[a+1];D[i]=A[0]+(B[0]-A[0])*u;D[i+1]=A[1]+(B[1]-A[1])*u;D[i+2]=A[2]+(B[2]-A[2])*u});
@@ -13737,6 +13737,38 @@ function drawScreen(){if(!active()||!FV.frame)return;const fr=FV.frame,S2=sides(
   if(!gore)FV.gt=0;NB=false}
 function shake(){const s=FV.shk;FV.shk*=.9;if(FV.shk<.3)FV.shk=0;return s*.75}
 function playing(){return !!FV.cx&&FV.i<TOTAL}
+/* ===== e42: review follow-up (Dec 12) — fixes found by playing every finisher after b83 =====
+   1) sounds that played nothing: 'crumble' (ash and rust remains) and 'stab' are not in the sound bank, so those beats were silent
+   2) dragged under and gone: the floor (or portal, lava, trapdoor) spits a skull and an arm bone back up, like the other pit kills
+   3) torn apart into mist: organs and bones fall out where he was torn, so something lands
+   4) burnt or dissolved to dust: a bone pile is left where he stood; the freeze-dry kill shatters into shaded ice chunks
+   5) tentacles: the painted tentacle no longer flips upside down and fills the screen once it has sunk below the floor
+   6) SPLAT!: flat red ovals on the lens replaced with the painted blood splats the other lens kills use (patched in m_splat itself)
+   7) The Sunken Place: was silent for its first second and a half, and again at the end
+   8) quiet endings: if nothing has made a sound for half a second near the end, a soft gory drip plays, so no finisher goes silent before GORETALITY */
+{const _FS=FS,FS_ALIAS={crumble:'crush',stab:'squelch'};FS=function(g,v){return _FS(FS_ALIAS[g]||g,v)}}
+function e42pit(cx,t,T,char){if(t!==T)return;const tn=im=>char&&im?memo7(cx,'e42c'+im.width,()=>lumMix(im,[40,28,22],.85,.3)):im;
+  const sk=tn(gp('skull',.85)),ab=tn(gp('armbone',.8)),rb=tn(gp('ribcage',.7));
+  if(sk)cx.P.add(LX+U(-20,20),GY-6,U(-3,3),-15,0,null,{img:sk,vr:U(-12,12)});if(ab)cx.P.add(LX+U(-20,20),GY-6,U(-4,4),-13,0,null,{img:ab,vr:U(-18,18)});
+  if(rb)cx.P.add(LX+U(-20,20),GY-6,U(-3,3),-11,0,null,{img:rb,vr:U(-10,10)});
+  bloodburst(cx.P,LX,GY-6,50,5,14);FS(char?'sizzle':'splat');FS('bone',.7);if(char)for(let i=0;i<10;i++)ember(cx,LX+U(-40,40),GY-U(5,60),1)}
+function e42gibs(cx,t,T,x,y){if(t!==T)return;const A=AN(cx),X=x!=null?x:A.tx,Y=y!=null?y:A.y(.45);
+  for(const nm of['guts','heart','lungs','liver','meat1','meat2','ribcage','spine','armbone','bone2','pelvis']){const im=gp(nm,.75);if(im)cx.P.add(X+U(-30,30),Y+U(-30,30),U(-7,7),U(-14,-4),0,null,{img:im,vr:U(-16,16)})}
+  rmSkull(cx,X,Y-30,U(-3,3));bloodburst(cx.P,X,Y,140,14,14);cx.shake=mx(cx.shake||0,10);FS('splatbig');FS('gut');FS('bone',.7)}
+function e42bones(cx,t,T,kind){if(t!==T)return;const A=AN(cx);rmPile(cx,kind);rmSkull(cx,A.tx+U(-20,20),A.bot-40,U(-2,2));
+  bloodburst(cx.P,A.tx,A.bot-20,30,8,6);FS('bone');FS('crush',.7);if(kind==='char')for(let i=0;i<12;i++)ember(cx,A.tx+U(-50,50),A.bot-U(5,90),1)}
+const E42_PIT={70:64,137:60,141:60,148:64,190:60,231:[60,1],254:62,379:60,426:56},E42_GIBS={82:31,260:20,263:25},
+  E42_BONES={296:[70,'char'],637:[66,'char'],498:[70,'bone']},E42_ICE={437:44};
+for(const f of LIST){const n=f.n,o=f.fx;let g=null;
+  if(E42_PIT[n]!=null){const v=E42_PIT[n],T=Array.isArray(v)?v[0]:v,ch=Array.isArray(v)&&v[1];g=(cx,t)=>e42pit(cx,t,T,ch)}
+  else if(E42_GIBS[n]!=null){const T=E42_GIBS[n];g=(cx,t)=>e42gibs(cx,t,T)}
+  else if(E42_BONES[n]){const[T,k]=E42_BONES[n];g=(cx,t)=>e42bones(cx,t,T,k)}
+  else if(E42_ICE[n]!=null){const T=E42_ICE[n];g=(cx,t,c)=>remains(cx,c,t,T,'ice')}
+  else if(n===557)g=(cx,t)=>{if(t===1)FS('wdark',.8);if(t===14)FS('rumble',.7);if(t===28)FS('wdark',.6);if(t===76)FS('gurgle',.6);if(t===88)FS('splat',.5)};
+  if(g)f.fx=(cx,t,c,d)=>{o(cx,t,c,d);g(cx,t,c,d)}}
+{const _dt=drawTentacle;drawTentacle=function(g,x0,y0,pts,w0,col,t){const e=pts[pts.length-1];if(e[1]>y0-8)return;return _dt(g,x0,y0,pts,w0,col,t)}}
+for(const f of LIST){const o=f.fx;f.fx=(cx,t,c,d)=>{o(cx,t,c,d);if(t>=66&&t<96&&cx._ls!=null&&FV.i-cx._ls>=14)FS(t%2?'gurgle':'splat',.35)}}
+
 const API={start,update,ensure,reset,active,playing,pose,drawWorld,drawScreen,shake,preload,force:null,dbg:()=>FV,stats:()=>({ms:FV.ms,i:FV.i,fat:FV.fat&&FV.fat.n}),list:()=>LIST.map(f=>({n:f.n,name:f.name,props:f.props})),TICKS};
 return API})();
 
