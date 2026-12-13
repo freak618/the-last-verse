@@ -1193,7 +1193,7 @@ const CHARS=[
  {id:'ladylola',nu:true,cut:'ladylola',sheet:'ladylola',sprite:'ladylola',name:"Lady Lola",title:"Pink jersey, clown paint",aura:'#ff3a9a',shoulder:-120,speed:1,power:1.02,proj:'bass',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
  {id:'roadrunnin',nu:true,cut:'roadrunnin',sheet:'roadrunnin',sprite:'roadrunnin',name:"Road Runnin Fooly",title:"Shades, sling bag, purple sparks",aura:'#a05aff',shoulder:-120,speed:1,power:1.02,proj:'bass',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
  {id:'minezdude',nu:true,cut:'minezdude',sheet:'minezdude',sprite:'minezdude',name:"Minezdude",title:"Pastel fur, rainbow axe",aura:'#c8a0ff',shoulder:-120,speed:1,power:1.02,proj:'bass',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
- {id:'aliengirl',nu:true,cut:'aliengirl',sheet:'aliengirl',sprite:'aliengirl',name:"Gremlynn",title:"Green hair, cargo pants",aura:'#b45aff',shoulder:-120,speed:1,power:1.02,proj:'bass',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
+ {id:'aliengirl',nu:true,cut:'aliengirl',sheet:'aliengirl',sprite:'aliengirl',name:"Gremlynn",title:"Green hair, cargo pants, not from around here",aura:'#b45aff',shoulder:-120,speed:1,power:1.02,proj:'bass',special:'Void Blast',ultra:'ABDUCTION',finisher:'LOST SIGNAL',line:"Take me to your leader. Then watch me take him out."},
  {id:'jpsalm',nu:true,cut:'jpsalm',sheet:'jpsalm',sprite:'jpsalm',name:"J Psalm",title:"Plaid flannel, paisley bandana",aura:'#3a8aff',shoulder:-120,speed:1.02,power:1.02,proj:'bass',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
  {id:'pixie',nu:true,cut:'pixie',cutFlip:1,sheet:'pixie',sprite:'pixie',name:"Pixie",title:"Clown paint, fishnets",aura:'#9ae02a',shoulder:-120,speed:1,power:1.02,proj:'bass',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
  {id:'ek',nu:true,cut:'ek',sheet:'ek',sprite:'ek',name:"EK",title:"Red dreads, bandana",aura:'#e0302a',shoulder:-120,speed:1,power:1.02,proj:'bass',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
@@ -8052,7 +8052,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='12-12 b99';
+const PADSEEN={};const BUILD='12-12 b100';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
