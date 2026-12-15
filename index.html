@@ -1250,7 +1250,7 @@ const CHARS=[
  {id:'bakedspud',nu:true,cut:'bakedspud',sheet:'bakedspud',sprite:'bakedspud',name:"Baked Spud",title:"Glasses, fishnets, foul mouth",aura:'#e8b040',shoulder:-120,speed:1.04,power:.98,proj:'wisp',special:"Hot Potato",ultra:"FULLY LOADED",finisher:"MASHED",line:"I'd say something nice, but it's on the shirt."},
  {id:'lazy',nu:true,cut:'lazy',sheet:'lazy',sprite:'lazy',name:"Lazy",title:"Green top hat, galaxy tee",aura:'#3ad45a',shoulder:-120,speed:1,power:1.02,proj:'bass',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
  {id:'tavian',nu:true,cut:'tavian',sheet:'tavian',sprite:'tavian',name:"Tavian",title:"Glasses, blue lightning",aura:'#5ac8ff',shoulder:-120,speed:1,power:1.02,proj:'bass',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
- {id:'sylvo',nu:true,cut:'sylvo',sheet:'sylvo',sprite:'sylvo',name:"Sylvo",title:"Headset on, barefoot, all smiles",aura:'#ffb347',shoulder:-120,speed:1.06,power:.98,proj:'hellfire',special:"Streamer Blast",ultra:"GOING LIVE",finisher:"END OF STREAM",line:"Say hi to chat on your way down."},
+ {id:'sylvo',nu:true,cut:'sylvo',sheet:'sylvo',sprite:'sylvo',name:"Slayin Sylbo",title:"Headset on, barefoot, all smiles",aura:'#ffb347',shoulder:-120,speed:1.06,power:.98,proj:'hellfire',special:"Streamer Blast",ultra:"GOING LIVE",finisher:"END OF STREAM",line:"Say hi to chat on your way down."},
  {id:'beardedzeus',soonImg:'assets/soon_beardedzeus.webp',name:"Bearded Zeus",title:"Cowboy hat, dreads, iron fists",aura:'#ffc83a',shoulder:-120,speed:.96,power:1.12,proj:'hellfire',special:"Thunderclap",ultra:"WRATH OF ZEUS",finisher:"STRUCK DOWN",line:"Kneel before the beard."},
  {id:'lilchit',soonImg:'assets/soon_lilchit.webp',name:"Lil Chit",title:"Varsity jacket, lightning fists",aura:'#4aa8ff',shoulder:-120,speed:1.1,power:0.94,proj:'wisp',special:"Static Shock",ultra:"FULL CHARGE",finisher:"SHORT CIRCUIT",line:"Small? I'm the last thing you'll underestimate."},
  {id:'raymacc',soonImg:'assets/soon_raymacc.webp',name:"Ray Macc",title:"White hoodie, blue fitted, heavy hands",aura:'#2f6bff',shoulder:-120,speed:0.94,power:1.14,proj:'bass',special:"Macc Truck",ultra:"FULL WEIGHT",finisher:"PAID IN FULL",line:"I don't chase. I just land."},
@@ -8102,7 +8102,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='12-15 b123';
+const PADSEEN={};const BUILD='12-15 b124';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
