@@ -8102,7 +8102,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='12-15 b122';
+const PADSEEN={};const BUILD='12-15 b123';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
@@ -17824,7 +17824,7 @@ const TRACKS=[
   {title:'FAM',artist:'Fam Over Fame ft. MidnightIn Yami',src:'music/fam.mp3',lufs:-9.0},
   {title:'Bitchwalk',artist:'NKP Nate Frog ft. Countretto',src:'music/bitchwalk.m4a',lufs:-11.0},
   {title:'Unashamed',artist:'Xanity',src:'music/unashamed.mp3',lufs:-8.4},
-  {title:'Trash Bag',artist:'Freak & JRaw ft. Ciph Lu',src:'music/trash-bag.mp3',lufs:-11.6},
+  {title:'Trash Bag',artist:'Fr3ak618 & JRaw ft. Ciph Lu',src:'music/trash-bag.mp3',lufs:-11.6},
 ];
 /* P.R.E.A.C.H.'s songs are off the playlist for now; move back into TRACKS to restore */
 const HIDDEN_TRACKS=[
