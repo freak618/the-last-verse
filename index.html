@@ -1257,6 +1257,12 @@ const CHARS=[
  {id:'faithmariegalle',soonImg:'assets/soon_faithmariegalle.webp',name:"Faith Marie Galle",title:"Pink hair, stitched clown grin, combat boots",aura:'#ff7aa8',shoulder:-120,speed:.96,power:1.1,proj:'bass',special:"Safety Pin",ultra:"STITCHED UP",finisher:"SEW IT SHUT",line:"Keep smiling. I'll fix it if you don't."},
  {id:'chillwill',soonImg:'assets/soon_chillwill.webp',name:"Chill Will",title:"Leaf bucket hat, black hoodie, iced chain",aura:'#3ccfc0',shoulder:-120,speed:.96,power:1.08,proj:'bass',special:"Contact High",ultra:"PUFF PUFF PASS OUT",finisher:"SMOKED",line:"Relax. This'll only hurt a lot."},
  {id:'youngzealous',soonImg:'assets/soon_youngzealous.webp',name:"Young Zealous",title:"Tactical vest, iced-out chains, all muscle",aura:'#6f7f9e',shoulder:-120,speed:.94,power:1.14,proj:'bass',special:"Iced Haymaker",ultra:"BULLETPROOF",finisher:"CHAIN REACTION",line:"Vest on. Gloves off."},
+ {id:'sugabear',soonImg:'assets/soon_sugabear.webp',name:"Suga Bear",title:"Pigtails, clown eyes, horror tee",aura:'#b0b0c8',shoulder:-120,speed:1.0,power:1.04,proj:'bass',special:"Bear Hug",ultra:"SWEET DREAMS",finisher:"LIGHTS OUT, SUGAR",line:"Sweet face. Bad attitude."},
+ {id:'samara',soonImg:'assets/soon_samara.webp',name:"Samara",title:"Ram horns, silver curls, star corset",aura:'#c9a24a',shoulder:-120,speed:0.98,power:1.06,proj:'bass',special:"Seven Days",ultra:"FROM THE WELL",finisher:"LAST CALL FROM THE WELL",line:"You watched. Now it's my turn."},
+ {id:'spookisuki',soonImg:'assets/soon_spookisuki.webp',name:"Spooki Suki",title:"Shredded hoodie, chains, black lipstick",aura:'#8a7aff',shoulder:-120,speed:1.1,power:0.96,proj:'bass',special:"Boo-tiful Disaster",ultra:"HAUNT YOU",finisher:"GHOSTED",line:"Don't look behind you. Too late."},
+ {id:'stephy',soonImg:'assets/soon_stephy.webp',name:"Stephy",title:"Goggles, braids, painted leather",aura:'#3fb8e0',shoulder:-120,speed:1.06,power:1.0,proj:'bass',special:"Spray Tag",ultra:"GRAFFITI GRAVE",finisher:"TAGGED OUT",line:"Hold still. I'm signing my work."},
+ {id:'missblueeyes',soonImg:'assets/soon_missblueeyes.webp',name:"Miss Blue Eyes",title:"Red hair, spiked collar, flame tee",aura:'#ff7a2a',shoulder:-120,speed:1.02,power:1.04,proj:'bass',special:"Fire Starter",ultra:"BLUE FLAME",finisher:"BURNT OUT",line:"Look me in the eyes. Last thing you'll see."},
+ {id:'loonielette',soonImg:'assets/soon_loonielette.webp',name:"Loonie Lette",title:"Wine-red hair, lace corset, combat boots",aura:'#a8203c',shoulder:-120,speed:0.98,power:1.08,proj:'bass',special:"Lunatic Lace",ultra:"FULL MOON MADNESS",finisher:"LOONEY TUNED",line:"Crazy's just my warm-up."},
 ];
 /* fighters taken off the roster for now; move back into CHARS to restore */
 const OFF_ROSTER=[
@@ -8060,7 +8066,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='12-14 b109';
+const PADSEEN={};const BUILD='12-14 b110';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
