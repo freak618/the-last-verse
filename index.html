@@ -1274,7 +1274,7 @@ const CHARS=[
 {id:'iantucker',nu:true,cut:'iantucker',sheet:'iantucker',sprite:'iantucker',name:"Ian Tucker",title:"Lazy and crazy, clowns head to toe",aura:'#ff2f7a',shoulder:-120,speed:0.98,power:1.06,proj:'hellfire',special:"Clown Around",ultra:"LAZY AND CRAZY",finisher:"BIG TOP",line:"I'm lazy, not slow. You'll see."},
 {id:'eeronalmond',nu:true,cut:'eeronalmond',sheet:'eeronalmond',sprite:'eeronalmond',name:"Eeron Almond",title:"Rolls in swinging, claws up",aura:'#c98a4b',shoulder:-120,speed:1.0,power:1.08,proj:'energy',special:"Wheelie Slam",ultra:"FULL ROLL",finisher:"RUN YOU DOWN",line:"I don't need legs to put you on your back."},
 {id:'kcluigi',nu:true,cut:'kcluigi',sheet:'kcluigi',sprite:'kcluigi',name:"KC Luigi",title:"Green cap, overalls, VIP pass",aura:'#2fbf3a',shoulder:-120,speed:1.06,power:0.98,proj:'energy',special:"Pipe Down",ultra:"GREEN MACHINE",finisher:"GAME OVER",line:"Player two just took the lead."},
-  {id:'billygrippin',nu:true,cut:'billygrippin',sheet:'billygrippin',sprite:'billygrippin',name:"Billy Grippin",title:"Orange beanie, purple kicks",aura:'#ff8a1a',shoulder:-120,speed:1.08,power:0.96,proj:'hellfire',special:"Grip It",ultra:"GRIP & RIP",finisher:"LIGHTS OUT",line:"Should've stayed home."},
+  {id:'billygrippin',nu:true,cut:'billygrippin',sheet:'billygrippin',sprite:'billygrippin',name:"Bill Grippin",title:"Orange beanie, purple kicks",aura:'#ff8a1a',shoulder:-120,speed:1.08,power:0.96,proj:'hellfire',special:"Grip It",ultra:"GRIP & RIP",finisher:"LIGHTS OUT",line:"Should've stayed home."},
 {id:'brklyn',nu:true,cut:'brklyn',sheet:'brklyn',sprite:'brklyn',name:"Brklyn",title:"Rainbow dreads, pink trapper hat",aura:'#ff4fb0',shoulder:-120,speed:1.06,power:1.0,proj:'bass',special:"Pink Slip",ultra:"BROOKLYN BLAZE",finisher:"BORO BOUND",line:"Wrong borough, sweetheart."},
   {id:'cgrim',nu:true,cut:'cgrim',sheet:'cgrim',sprite:'cgrim',name:"C Grim",title:"Wild mane, wrapped fists, combat boots",aura:'#8a3b1e',shoulder:-120,speed:0.98,power:1.08,proj:'hellfire',special:"Grim Reach",ultra:"REAPER'S DUE",finisher:"LAST BREATH",line:"Your time's up."},
   {id:'randum45',nu:true,cut:'randum45',sheet:'randum45',sprite:'randum45',name:"RANDUM45",title:"Red eyes, skull hoodie, inked knuckles",aura:'#ff1a1a',shoulder:-120,speed:0.95,power:1.1,proj:'hellfire',special:"Red Eye",ultra:"FORTY-FIVE",finisher:"RANDOM ACT",line:"Nothing random about it."},
@@ -8111,7 +8111,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='12-17 b138';
+const PADSEEN={};const BUILD='12-17 b139';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
