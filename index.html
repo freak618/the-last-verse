@@ -1264,7 +1264,7 @@ const CHARS=[
  {id:'juggalojoe',nu:true,cut:'juggalojoe',sheet:'juggalojoe',sprite:'juggalojoe',name:"Juggalo Joe",title:"Wicked clown tee, inked arms",aura:'#9a4dff',shoulder:-120,speed:.98,power:1.1,proj:'bass',special:"Hatchet Swing",ultra:"DARK CARNIVAL",finisher:"WHOOP WHOOP",line:"Family first. Whoop whoop."},
  {id:'plantman',nu:true,cut:'plantman',sheet:'plantman',sprite:'plantman',name:"Plantman",title:"Green bandana, lime shorts, wolf tee",aura:'#7cff3a',shoulder:-120,speed:1.04,power:1.04,proj:'hellfire',special:"Root Strike",ultra:"OVERGROWTH",finisher:"PLANTED",line:"I grow on you."},
  {id:'kingkold',nu:true,cut:'kingkold',sheet:'kingkold',sprite:'kingkold',name:"King Kold",title:"Black beanie, green jersey",aura:'#9fe8ff',shoulder:-120,speed:.98,power:1.08,proj:'energy',special:"Cold Front",ultra:"DEEP FREEZE",finisher:"ICE COLD",line:"Stay frosty."},
- {id:'evilinbloom',nu:true,cut:'evilinbloom',sheet:'evilinbloom',sprite:'evilinbloom',name:"Evil In Bloom",title:"Red plaid, clown paint, platform kicks",aura:'#e8262c',shoulder:-120,speed:1.04,power:1.0,proj:'hellfire',special:"Blood Bloom",ultra:"EVIL IN FULL BLOOM",finisher:"DEAD ROSES",line:"Pretty things have thorns."},
+ {id:'evilinbloom',nu:true,cut:'evilinbloom',sheet:'evilinbloom',sprite:'evilinbloom',name:"Evilin Bloom",title:"Red plaid, clown paint, platform kicks",aura:'#e8262c',shoulder:-120,speed:1.04,power:1.0,proj:'hellfire',special:"Blood Bloom",ultra:"EVIL IN FULL BLOOM",finisher:"DEAD ROSES",line:"Pretty things have thorns."},
  {id:'lazy',nu:true,cut:'lazy',sheet:'lazy',sprite:'lazy',name:"Lazy",title:"Green top hat, galaxy tee",aura:'#3ad45a',shoulder:-120,speed:1,power:1.02,proj:'bass',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
  {id:'tavian',nu:true,cut:'tavian',sheet:'tavian',sprite:'tavian',name:"Tavian",title:"Glasses, blue lightning",aura:'#5ac8ff',shoulder:-120,speed:1,power:1.02,proj:'bass',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
  {id:'sylvo',nu:true,cut:'sylvo',sheet:'sylvo',sprite:'sylvo',name:"Slayin Sylbo",title:"Headset on, barefoot, all smiles",aura:'#ffb347',shoulder:-120,speed:1.06,power:.98,proj:'hellfire',special:"Streamer Blast",ultra:"GOING LIVE",finisher:"END OF STREAM",line:"Say hi to chat on your way down."},
@@ -8111,7 +8111,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='12-17 b137';
+const PADSEEN={};const BUILD='12-17 b138';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
