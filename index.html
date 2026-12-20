@@ -8250,7 +8250,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='12-20 b158';
+const PADSEEN={};const BUILD='12-20 b159';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
@@ -13882,7 +13882,9 @@ const CROWFINS=[
 for(const[n,nm,fn]of CROWFINS)reg(n,nm,'ultra',fn,{stay:1,only:'jokesta'});
 
 /* older crow finishers Jokesta also gets (everyone else keeps them too) */
-const FIN_ALSO={jokesta:[334]};
+const FIN_ALSO={jokesta:[334],
+  /* Sushi Korey (b159): only knife and blade finishers (kunai, katana, sai, machete, cleaver, slashes, Knife Thrower) */
+  sushikorey:[572,592,593,594,595,596,597,598,599,606,609,610,748,752,754,762,763,771,784,785,786,866]};
 /* Crow Swarm (334) drew flat black shapes for its birds; it now draws the real crow art with the moonlight rim */
 {const _c7=crow7;let cwi=0;crow7=function(g,x,y,s,fl_,dir=1){const im=CROWS_OK()?crowImg():null;if(!(im&&im.complete&&im.naturalWidth))return _c7(g,x,y,s,fl_,dir);
   const RIM=crowRim()||im,RO=RIM===im?0:4,f=CROW_FR[fl_>.15?((Math.floor(x*.37+y*.11)%3+3)%3):3],sc=s*2.7/f[2],w=f[2]*sc,h=f[3]*sc;
