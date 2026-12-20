@@ -1329,7 +1329,7 @@ const CHARS=[
 {id:'thomasscottarmstrong',soonImg:'assets/soon_thomasscottarmstrong.webp',name:"Thomas Scott Armstrong",title:"Varsity jacket, speckled shirt, khakis, treble-clef tattoo",aura:'#c8c8d0',shoulder:-120,speed:1.04,power:1.0,proj:'bass',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
 {id:'bramblej',soonImg:'assets/soon_bramblej.webp',name:"Bramble J",title:"Green hair, clown makeup, fishnets, pleated skirt",aura:'#9be030',shoulder:-120,speed:1.04,power:1.0,proj:'bass',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
 {id:'drufus',soonImg:'assets/soon_drufus.webp',name:"Drufus",title:"Long ponytail, cartoon tee, cartoon joggers, blue high-tops",aura:'#f0d020',shoulder:-120,speed:1.04,power:1.0,proj:'bass',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
-{id:'marshallpeynetsa',soonImg:'assets/soon_marshallpeynetsa.webp',name:"Marshall Peynetsa",title:"Sugar-skull mask, cornrows, plaid flannel",aura:'#e8e8f0',shoulder:-120,speed:1.04,power:1.0,proj:'bass',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
+{id:'marshallpeynetsa',soonImg:'assets/soon_marshallpeynetsa.webp',name:"Sic Mizfit",title:"Sugar-skull mask, cornrows, plaid flannel",aura:'#e8e8f0',shoulder:-120,speed:1.04,power:1.0,proj:'bass',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
 {id:'skylerwilmoth',soonImg:'assets/soon_skylerwilmoth.webp',name:"Skyler Wilmoth",title:"Backwards cap, shades, black tee, steel watch",aura:'#8aa0c0',shoulder:-120,speed:1.04,power:1.0,proj:'bass',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
 {id:'ghostlotus216',soonImg:'assets/soon_ghostlotus216.webp',name:"GhostLotus216",title:"Naruto cap, Ghost Lotus tee, khakis",aura:'#a070ff',shoulder:-120,speed:1.04,power:1.0,proj:'bass',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
 {id:'davidgold',soonImg:'assets/soon_davidgold.webp',name:"David Gold",title:"Green-brim cap, face paint, mesh vest, yellow sleeves",aura:'#f0c020',shoulder:-120,speed:1.04,power:1.0,proj:'bass',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
@@ -1342,7 +1342,7 @@ const CHARS=[
 {id:'cuzzalo',soonImg:'assets/soon_cuzzalo.webp',name:"Cuzzalo",title:"Dripping skull mask, red armband",aura:'#e8e8e8',shoulder:-120,speed:1.04,power:1.0,proj:'bass',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
 {id:'deadchef',soonImg:'assets/soon_deadchef.webp',name:"Dead Chef",title:"Rotting mask, dreads, Trash Can Rekords tee",aura:'#b8402a',shoulder:-120,speed:1.04,power:1.0,proj:'bass',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
 {id:'demonlordvio',soonImg:'assets/soon_demonlordvio.webp',name:"Demon Lord Vio",title:"Black face paint, long goatee, all black",aura:'#8a3aff',shoulder:-120,speed:1.04,power:1.0,proj:'bass',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
-{id:'ericshepherd',soonImg:'assets/soon_ericshepherd.webp',name:"Eric Shepherd",title:"Grey tee, black shorts, ready to go",aura:'#8a8a92',shoulder:-120,speed:1.04,power:1.0,proj:'bass',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
+{id:'ericshepherd',soonImg:'assets/soon_ericshepherd.webp',name:"Shepherd MC",title:"Grey tee, black shorts, ready to go",aura:'#8a8a92',shoulder:-120,speed:1.04,power:1.0,proj:'bass',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
 {id:'freighttrainmcconnell',soonImg:'assets/soon_freighttrainmcconnell.webp',name:"Freight Train McConnell",title:"Purple plaid, long braids, gold train chain",aura:'#8a2aff',shoulder:-120,speed:1.04,power:1.0,proj:'bass',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
 {id:'gifted39',soonImg:'assets/soon_gifted39.webp',name:"Gifted 39",title:"Black puffer, braids, face paint",aura:'#3a3a48',shoulder:-120,speed:1.04,power:1.0,proj:'bass',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
 {id:'grewsum',soonImg:'assets/soon_grewsum.webp',name:"GrewSum",title:"Man bun, black button-up, red-sole kicks",aura:'#c8283a',shoulder:-120,speed:1.04,power:1.0,proj:'bass',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
@@ -8250,7 +8250,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='12-20 b159';
+const PADSEEN={};const BUILD='12-20 b160';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
