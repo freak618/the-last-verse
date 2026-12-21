@@ -391,6 +391,16 @@ kbd{font-family:var(--body);font-weight:700;font-size:13px;background:#1f1e24;co
 .fe-sel .fe-crew:empty{display:none}
 .fe-sel .fe-sh h2{font-size:3cqw;white-space:nowrap}
 .fe-sel .fe-sh{margin-bottom:1.3cqw}
+.fe-search{display:flex;align-items:center;gap:.5em;margin-top:.5cqw;padding:.25em .7em;border-radius:999px;background:rgba(10,8,10,.62);border:1px solid rgba(233,220,192,.28);color:#e9dcc0;font-size:max(12px,1.15cqw);pointer-events:auto}
+.fe-search:focus-within{border-color:rgba(255,206,90,.8);box-shadow:0 0 0 2px rgba(255,180,40,.25)}
+.fe-search span{opacity:.7;font-size:1.15em;line-height:1}
+.fe-search input:focus,.fe-search input:focus-visible{outline:none!important;box-shadow:none!important}
+.fe-search input{all:unset;width:16ch;font:inherit;color:inherit;caret-color:#ffcf5a}
+.fe-search input::placeholder{color:rgba(233,220,192,.5)}
+.fe-search input::-webkit-search-cancel-button{display:none}
+.fe-search.none,.fe-search:has(input.none){border-color:rgba(232,32,42,.7)}
+.fe-search i{font-style:normal;font-size:.85em;opacity:.75;min-width:3ch;text-align:right}
+@media (pointer:coarse){.fe-search input{font-size:16px}}
 
 .fe-sellogo{font-family:var(--gothic);font-size:3.6cqw;line-height:.9;color:#ffd21a;letter-spacing:.02em;transform:skewX(-8deg);text-shadow:.2cqw .2cqw 0 #e8401a,.4cqw .4cqw 0 #000,0 0 2cqw rgba(255,140,20,.45);margin-bottom:.5cqw;white-space:nowrap}
 .fe-sh h2{font-family:var(--head);font-weight:700;font-size:3.8cqw;margin:0;line-height:.9;text-transform:uppercase;letter-spacing:.06em;color:#f6e7c6;text-shadow:0 0 2cqw rgba(255,80,20,.4)}
@@ -8255,7 +8265,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='12-20 b163';
+const PADSEEN={};const BUILD='12-20 b164';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
@@ -18521,7 +18531,7 @@ function showSelect(){
   const title={story:'Tour',features:'Features',featcpu:'Features vs CPU',tower:'Book a Slot',rawdog:'Raw Dogging',pvp:'Local Versus',cpu:G.mirror?'Mirror Match':G.sdeath?'Sudden Death':'Vs CPU',training:'Training',online:'Online Features',watch:'Spectate'}[t]||'';
   feShow(`<div class="fe fe-sel"><canvas class="fe-bgvid" id="selBG" width="960" height="540" aria-hidden="true"></canvas><video class="fe-selfx" src="media/selectfx.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video><div class="fe-bgtint"></div>
       <div class="fe-side l" id="side0"><div class="fe-art" id="art0"></div><div class="fe-plate"><span class="who">${label[0]}</span><b id="nm0">—</b><i id="tt0"></i><div class="fe-crew" id="cr0"></div></div></div>
-      <div class="fe-gridwrap"><div class="fe-sh"><div class="fe-sellogo" aria-hidden="true">The Last Verse</div><span class="chip">${esc(title)}</span><h2>${t==='watch'?'Choose both fighters':G.coop?'Player One picks, then Player Two':isFeat(t)?'Choose two fighters':'Choose your fighter'}</h2></div>
+      <div class="fe-gridwrap"><div class="fe-sh"><div class="fe-sellogo" aria-hidden="true">The Last Verse</div><span class="chip">${esc(title)}</span><h2>${t==='watch'?'Choose both fighters':G.coop?'Player One picks, then Player Two':isFeat(t)?'Choose two fighters':'Choose your fighter'}</h2><label class="fe-search"><span aria-hidden="true">⌕</span><input id="feSearch" type="search" placeholder="Search fighters" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-label="Search fighters"><i id="feSearchN"></i></label></div>
         ${CASES?`<div class="fe-shelves ${two?'two':'one'}" id="feGrid"></div>`:`<div class="fe-grid" id="feGrid" style="--cols:${cols}"></div>`}<p class="fe-ginfo" id="gInfo"></p>
         ${soonList.length?`<div class="fe-soonbox${soonList.length>12?' many':''}${soonList.length>20?' lots':''}"><span class="fe-soonh">Coming soon</span><div class="fe-soongrid" id="feSoon"></div></div>`:''}</div>
       <div class="fe-side r" id="side1"><div class="fe-art" id="art1"></div><div class="fe-plate"><span class="who">${label[1]}</span><b id="nm1">—</b><i id="tt1"></i><div class="fe-crew" id="cr1"></div></div></div>
@@ -18677,6 +18687,21 @@ function showSelect(){
         if(!s.active||s.locked)return true;move(s,m.a);return true}
       return true}};
   paint();
+  /* search: type a name to jump the cover flow there; up/down step through matches, Enter picks, Esc leaves the box */
+  const sIn=document.getElementById('feSearch'),sN=document.getElementById('feSearchN');let sHits=[],sAt=0;
+  const sSide=()=>sides.find(x=>x.active&&!x.locked&&!x.done)||null;
+  const sGo=()=>{const s=sSide();if(!s||!sHits.length)return;s.cur=sHits[sAt];SFX.navtick();paint()};
+  const sFind=()=>{const q=soonKey(sIn.value),s=sSide();sHits=[];sAt=0;
+    if(q&&s){const own=CASES?SHELVES[POS[s.cur].sh]:null,idx=tiles.map((c,i)=>i).filter(i=>(!own||(i>=own.start&&i<own.start+own.items.length))&&tiles[i]&&tiles[i]!=='random'&&!tiles[i].mystery);
+      const nm=i=>soonKey(tiles[i].name),pre=idx.filter(i=>nm(i).startsWith(q)||soonKey(tiles[i].id).startsWith(q)),mid=idx.filter(i=>!pre.includes(i)&&nm(i).includes(q));sHits=[...pre,...mid]}
+    sN.textContent=!q?'':sHits.length?(sHits.length>1?(sAt+1)+'/'+sHits.length:''):'No match';sIn.classList.toggle('none',!!q&&!sHits.length);sGo()};
+  if(sIn){sIn.addEventListener('input',sFind);
+    sIn.addEventListener('keydown',e=>{e.stopPropagation();
+      if(e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='ArrowRight'&&!sIn.value||e.key==='ArrowLeft'&&!sIn.value){if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(sHits.length){sAt=(sAt+(e.key==='ArrowDown'?1:-1)+sHits.length)%sHits.length;sN.textContent=sHits.length>1?(sAt+1)+'/'+sHits.length:'';sGo()}}return}
+      if(e.key==='Enter'){e.preventDefault();const s=sSide();sIn.blur();if(s&&sHits.length){s.cur=sHits[sAt];act(s,'ok');if(s.locked||s.done){sIn.value='';sHits=[];sN.textContent='';sIn.classList.remove('none')}}return}
+      if(e.key==='Escape'){e.preventDefault();if(sIn.value){sIn.value='';sFind()}else sIn.blur()}});
+    sIn.addEventListener('keyup',e=>e.stopPropagation());
+    sIn.addEventListener('pointerdown',e=>e.stopPropagation());sIn.addEventListener('click',e=>e.stopPropagation())}
 }
 
 /* ---------- tower pick: three towers, pick your fate ---------- */
