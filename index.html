@@ -1279,7 +1279,6 @@ const CHARS=[
  {id:'youngzealous',nu:true,cut:'youngzealous',sheet:'youngzealous',sprite:'youngzealous',name:"Young Zealous",title:"Tactical vest, iced-out chains, all muscle",aura:'#6f7f9e',shoulder:-120,speed:.94,power:1.14,proj:'bass',special:"Iced Haymaker",ultra:"BULLETPROOF",finisher:"CHAIN REACTION",line:"Vest on. Gloves off."},
  {id:'tylertruth',nu:true,cut:'tylertruth',sheet:'tylertruth',sprite:'tylertruth',name:"Tyler Truth",title:"Twisted locs, tie-dye tee, work boots",aura:'#7fa83a',shoulder:-120,speed:.92,power:1.14,proj:'bass',special:"Hard Truth",ultra:"NOTHING BUT THE TRUTH",finisher:"TRUTH HURTS",line:"Truth hurts. So do I."},
  {id:'southernpsycho',nu:true,cut:'southernpsycho',sheet:'southernpsycho',sprite:'southernpsycho',name:"The Southern Psychopath",title:"Black hood, glasses, hatchet patch",aura:'#d8232a',shoulder:-120,speed:1,power:1.04,proj:'chain',special:"Southern Hospitality",ultra:"DOWN SOUTH",finisher:"BLESS YOUR HEART",line:"Y'all ain't ready."},
- {id:'symbioticj',nu:true,cut:'symbioticj',sheet:'symbioticj',sprite:'symbioticj',name:"Symbiotic J",title:"Spiked leather, chains, steel-toe boots",aura:'#3cd14a',shoulder:-120,speed:1,power:1.04,proj:'symfire',special:"Bonded",ultra:"HOST BODY",finisher:"FULL TAKEOVER",line:"Once I'm in, I don't leave."},
  {id:'taffy',nu:true,cut:'taffy',sheet:'taffy',sprite:'taffy',name:"Taffy",title:"Green dreads, clown face, rose tattoos",aura:'#7aff3a',shoulder:-120,speed:1.02,power:1.04,proj:'bass',special:"Sweet Tooth",ultra:"PULLED APART",finisher:"STICKY END",line:"Sweet as candy. Twice as sticky."},
  {id:'kingsabre',nu:true,cut:'kingsabre',sheet:'kingsabre',sprite:'kingsabre',name:"KingSabre",title:"Tiger mask, gold tights, cow-print boots",aura:'#e8b83a',shoulder:-120,speed:1.06,power:1.04,proj:'hellfire',special:"Sabre Strike",ultra:"KING OF THE RING",finisher:"LONG LIVE THE KING",line:"Bow to the crown or kiss the mat."},
  {id:'caponekicks',nu:true,cut:'caponekicks',sheet:'caponekicks',sprite:'caponekicks',name:"Capone Kicks",title:"Black cap, red beard, VIP pass",aura:'#7fd8ff',shoulder:-120,speed:1.02,power:1.08,proj:'energy',special:"Backstage Pass",ultra:"ALL ACCESS",finisher:"SHOW'S OVER",line:"No pass, no entry."},
@@ -1425,6 +1424,7 @@ const CHARS=[
 ];
 /* fighters taken off the roster for now; move back into CHARS to restore */
 const OFF_ROSTER=[
+ {id:'symbioticj',nu:true,cut:'symbioticj',sheet:'symbioticj',sprite:'symbioticj',name:"Symbiotic J",title:"Spiked leather, chains, steel-toe boots",aura:'#3cd14a',shoulder:-120,speed:1,power:1.04,proj:'symfire',special:"Bonded",ultra:"HOST BODY",finisher:"FULL TAKEOVER",line:"Once I'm in, I don't leave."},
   {id:'preach',cut:'preach',sheet:'preach',sprite:'preach',name:'P.R.E.A.C.H.',title:'Backwards cap, gospel of the block',aura:'#f2c230',shoulder:-120,speed:1.02,power:1.06,proj:'wisp',special:'Romanian Riot',ultra:'DARK RELIGION',finisher:'LAST SERMON',line:"Sit down. Church is in session."},
 ];
 const auraOf=c=>c.aura||c.accent||'#ffffff';
@@ -8810,7 +8810,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='12-23 b179';
+const PADSEEN={};const BUILD='12-23 b180';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
