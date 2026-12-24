@@ -8809,7 +8809,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='12-24 b182';
+const PADSEEN={};const BUILD='12-24 b183';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
@@ -9010,8 +9010,6 @@ class Fighter{
   update(inp,opp){
     this.anim++;if(this.flash>0)this.flash--;if(this.comboShow>0)this.comboShow--;if(this.assistCD>0)this.assistCD--;if(this.propCD>0)this.propCD--;if(this.burnCD>0)this.burnCD--;
     this.trail+=(this.hp-this.trail)*.06;
-    /* Mind Grip: drags them toward you; they can still walk away from it, just slower */
-    if(pwOn(this,'tk')&&!this.ko&&!opp.ko&&!opp.down&&!(opp.tagIn>0)&&!G.roundEnd&&!G.fin&&!G.finWin&&!(G.lock>0)){const dx=this.x-opp.x;if(Math.abs(dx)>90*FSZ())opp.x+=Math.sign(dx)*2.4;if(this.pw%40===0)pfx(this,'tk','burst',opp.x,opp.y-130,{T:20,w:200,s0:1.3,s1:.6})}
     if(this.pw>0){this.pw--;this.meter=100*this.pw/PW_T;if(this.anim%5===0)pwGlow(this,PWR[this.pwK][1],14);if(this.anim%7===0){const k=this.anim/7|0,K=this.pwK,em=K==='fire'||K==='strength';pfx(this,K,em?'@hit_embers':'hit',this.x+(((k*37)%100)-50)*1.5,this.y-40-((k*53)%160),{T:em?30:20,w:em?120:70+((k*13)%40),s0:.7,s1:1.15,vy:em?-2.2:-1.2,a:.8,r0:em?0:k*1.3,fx:k%2})}if(!this.pw)this.pwK=null}
     if(this.burn>0){this.burn--;if(!this.ko&&!G.roundEnd&&!G.fin&&!G.finWin)this.hp=Math.max(1,this.hp-.05);if(this.anim%3===0)pwGlow(this,[255,110,30])}
     if(this.pois>0){this.pois--;if(!this.ko&&!G.roundEnd&&!G.fin&&!G.finWin){this.hp=Math.max(1,this.hp-.035);if(!(this.pw>0))this.meter=Math.max(0,this.meter-.25)}if(this.anim%4===0)pwGlow(this,[90,240,90])}
@@ -9026,7 +9024,7 @@ class Fighter{
       if(dx>-40&&dx<170*FSZ()&&!opp.ko&&!opp.down){this.echoing=1;applyHit(this,opp,e.dmg,3,12,this.x,false);this.echoing=0;spark(opp.x,opp.y-100,[170,110,255],12)}}
     const pressed=k=>inp[k]&&!this.prev[k];
     if(this.ko){this.koT++;this.physics();this.prev=inp;return}
-    if(this.down){this.down.t++;this.atk=null;this.block=false;this.stun=0;this.bstun=0;this.buf=null;if(this.dfr&&this.ground)this.vx*=.86;
+    if(this.down){this.down.t++;this.atk=null;this.block=false;this.stun=0;this.bstun=0;this.buf=null;if(this.ground)this.vx*=.78;   /* a body on the floor stops, it doesn't glide */
       /* roll left or right while getting up */
       if(this.ground&&this.down.t>=DOWN_T.fall+DOWN_T.lie){const d=(inp.right?1:0)-(inp.left?1:0);if(d)this.vx=d*6}
       this.physics();
@@ -9074,7 +9072,7 @@ class Fighter{
         if(this.ground){if(this.dashT>0){this.dashT--;this.vx=this.dashD*13*this.c.speed}else this.vx=dir*4.2*this.c.speed*(this.slow>0?.5:1);if(pressed('up')){this.dashT=0;this.vy=-15.5;this.vx=dir*5*this.c.speed;sfx('jump')}}
         else if(pressed('up')&&!this.dj&&!this.launched){this.dj=1;this.vy=-13;this.vx=dir*5*this.c.speed;sfx('jump');burst(this.x,this.y,'#b8c4e0',6,3);pfx(this,null,'@blue_rings',this.x,this.y+6,{T:12,w:170,s0:.4,s1:1.2,a:.75,sy:.35})}   // double jump
         if(this.buf){const a=this.buf.a;this.bufFw=this.buf.fw;this.bufBk=this.buf.bk;this.buf=null;this.tryAct(a,opp);this.bufFw=this.bufBk=false}
-      }else if(this.ground)this.vx*=.8;
+      }else if(this.ground)this.vx*=this.stun>0?.8:.4;
     }
     if(this.ground&&!this.atk&&this.stun===0)this.facing=opp.x>=this.x?1:-1;
     this.meter=Math.min(100,this.meter+.03*(this.c.meterRate||1));
@@ -9165,6 +9163,7 @@ function applyHit(att,tgt,dmg,kb,stun,srcX,heavy){
   if(tgt&&tgt.tagIn>0)return;                      /* a moment's cover while a feature steps in */
   if(tgt&&tgt.wake>0)return;                       /* and while getting up off the floor, so knockdowns can't loop */
   if(att&&att!==tgt&&att.hp>0&&att.hp<25&&!G.roundEnd)dmg*=1.15;   /* rage: hit harder when nearly out */
+  if(pwOn(att,'tk'))kb*=-.35;   /* Mind Grip: your hits pull them in instead of knocking them away */
   if(pwOn(att,'strength'))dmg*=1.25;if(pwOn(tgt,'strength'))dmg*=.75;
   if(tagOn()&&att){const i=att===G.f1?0:att===G.f2?1:-1;if(i>=0&&G.boost[i]>0)dmg*=TAG_BOOST_MUL}
   if(G.roundEnd||G.fin||G.finWin||tgt.ko||tgt.down)return;
@@ -15366,11 +15365,17 @@ function FSZ(){const st=STAGES[G.stage];return(st&&st.fsize)||1}
 function separate(a,b){
   if(!a.ko&&!b.ko&&Math.abs(a.y-b.y)<100){
     const dx=b.x-a.x,min=58*FSZ();
-    if(Math.abs(dx)<min){const push=(min-Math.abs(dx))/2,s=Math.sign(dx)||a.facing;a.x-=s*push;b.x+=s*push;
-      a.x=Math.max(WL,Math.min(WR,a.x));b.x=Math.max(WL,Math.min(WR,b.x));
-      if(Math.abs(b.x-a.x)<min-1){if(a.x<=WL)b.x=a.x+min;else if(b.x<=WL)a.x=b.x+min;else if(a.x>=WR)b.x=a.x-min;else if(b.x>=WR)a.x=b.x-min}}
+    if(Math.abs(dx)<min){
+      /* who gives way: someone in the air slides off a fighter standing under them, a body on the floor gives way to someone standing still,
+         and two fighters on their feet share it. Never more than a few pixels a frame, so nobody is popped sideways. */
+      const s=Math.sign(dx)||a.facing,ag=a.ground,bg=b.ground,over=min-Math.abs(dx),push=Math.min(over,Math.max(10,Math.abs(a.vx)+Math.abs(b.vx)+2));
+      const wa=ag!==bg?(ag?0:1):!!a.down!==!!b.down?(a.down?(b.vx*s<-.6?0:1):(a.vx*s>.6?1:0)):.5;
+      a.x-=s*push*wa;b.x+=s*push*(1-wa);
+      const ca=Math.max(WL,Math.min(WR,a.x)),cb=Math.max(WL,Math.min(WR,b.x));
+      if(ca!==a.x){b.x=Math.min(WR,b.x+Math.abs(ca-a.x)*s);a.x=ca}else if(cb!==b.x){a.x=Math.max(WL,Math.min(WR,a.x-Math.abs(cb-b.x)*s));b.x=cb}}
   }
-  const maxD=W-120;if(!a.ko&&!b.ko){if(a.x<b.x-maxD)a.x=b.x-maxD;if(a.x>b.x+maxD)a.x=b.x+maxD;if(b.x<a.x-maxD)b.x=a.x-maxD;if(b.x>a.x+maxD)b.x=a.x+maxD}
+  /* the screen edge stops whoever is walking away; it never drags the other one along */
+  const maxD=W-120;if(!a.ko&&!b.ko){const d=b.x-a.x,s=Math.sign(d);if(Math.abs(d)>maxD){const ex=Math.abs(d)-maxD,am=a.vx*s<-.1,bm=b.vx*s>.1;if(am&&!bm)a.x+=s*ex;else if(bm&&!am)b.x-=s*ex;else{a.x+=s*ex/2;b.x-=s*ex/2}}}
 }
 function dummyInput(me,opp){
   switch(G.dummy){case'block':return{...NONE,down:true};case'jump':return{...NONE,up:(tick%50)<3};case'cpu':return G.dummyAI.get(me,opp);default:return DUMMY_TEST[G.dummy]?dummyTestInput(me,opp):{...NONE}}
@@ -16735,7 +16740,7 @@ function renderHow(){
     <dt>Live Wire</dt><dd>Longer stuns, and your dash teleports behind them</dd><dt>Shadow Self</dt><dd>A shadow repeats every hit</dd>
     <dt>Venom</dt><dd>Your hits drain their health and meter</dd><dt>Bloodthirst</dt><dd>Your hits heal you</dd>
     <dt>Juggernaut</dt><dd>Hit harder, and hits don't stop you</dd><dt>Time Warp</dt><dd>They move at half speed</dd>
-    <dt>Mind Grip</dt><dd>Drags them toward you</dd></dl></section>
+    <dt>Mind Grip</dt><dd>Your hits pull them in instead of knocking them away</dd></dl></section>
   <section><h2>Player Two</h2><dl>
     <dt>${r('p2','left')} ${r('p2','right')}</dt><dd>Walk</dd>
     <dt>${r('p2','up')} ${r('p2','down')}</dt><dd>Jump, Block</dd>
@@ -17213,7 +17218,7 @@ async function netApi(){
   return null;
 }
 /* online play only pairs games with the same fighting rules (bumped whenever moves change) */
-const NET_RV=8;
+const NET_RV=9;
 const encIn=o=>{let m=0;ACTS.forEach((a,i)=>{if(o&&o[a])m|=1<<i});return m};
 const decIn=m=>{const o={};ACTS.forEach((a,i)=>o[a]=!!(m>>i&1));return o};
 function netRandom(){let t=NET.rng=(NET.rng+0x6D2B79F5)>>>0;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}
