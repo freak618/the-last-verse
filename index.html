@@ -8825,7 +8825,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='12-24 b188';
+const PADSEEN={};const BUILD='12-24 b189';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
@@ -20111,6 +20111,14 @@ function showSelect(){
         if(s.locked&&s.crewList){if(m.a==='left'||m.a==='right')crewStep(s,m.a==='right'?1:-1);return true}
         if(!s.active||s.locked)return true;move(s,m.a);return true}
       return true}};
+  /* mouse wheel / trackpad: down = next fighter, up = previous; spinning fast skips ahead. With two pickers it moves the one under the pointer */
+  {let wacc=0,last=0,run=0;grid.closest('.fe-sel').addEventListener('wheel',e=>{if(e.ctrlKey)return;e.preventDefault();if(rolling)return;
+    const free=x=>x&&x.active&&!x.locked&&!x.done,sh=e.target.closest('.fe-shelf'),sd=e.target.closest('.fe-side'),over=two?sides[sh&&SHELVES.length>1?+sh.dataset.sh:sd?+sd.id.slice(4):-1]:null,s=free(over)?over:sides.find(free);if(!s)return;
+    const now=performance.now(),d=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*(e.deltaMode===1?33:e.deltaMode===2?100:1);
+    if(now-last>160||d*wacc<0){wacc=0;run=0}last=now;wacc+=d;if(Math.abs(wacc)<40)return;
+    const n=Math.sign(wacc)*Math.min(6,1+(++run>>2));wacc=0;
+    if(CASES){const q=POS[s.cur],S2=SHELVES[q.sh],len=S2.items.length;s.cur=S2.start+((q.k+n)%len+len)%len}else s.cur=((s.cur+n)%tiles.length+tiles.length)%tiles.length;
+    SFX.navtick();paint()},{passive:false})}
   paint();
   /* search: type a name to jump the cover flow there; up/down step through matches, Enter picks, Esc leaves the box */
   const sIn=document.getElementById('feSearch'),sN=document.getElementById('feSearchN');let sHits=[],sAt=0;
