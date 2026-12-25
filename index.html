@@ -1380,7 +1380,7 @@ const CHARS=[
  {id:'jenniferanderson',nu:true,cut:'jenniferanderson',sheet:'jenniferanderson',sprite:'jenniferanderson',name:"Jennifer Anderson",title:"Oversized tee, lanyard full of passes, hiking boots",aura:'#e0902a',shoulder:-120,speed:1.06,power:0.98,proj:'bass',special:"Golden Hour Encore",ultra:"ENCORE",finisher:"LAST CALL",line:"One more song."},
  {id:'jonnyraw',nu:true,cut:'jonnyraw',sheet:'jonnyraw',sprite:'jonnyraw',name:"Jonny Raw",title:"Black cap, logo tee, diamond chain, work boots",aura:'#ffb020',shoulder:-120,speed:1.0,power:1.06,proj:'hellfire',special:"Diamond Blaze",ultra:"RAW HEAT",finisher:"STRAIGHT RAW",line:"No filter. No mercy."},
  {id:'loopnukem',nu:true,cut:'loopnukem',sheet:'loopnukem',sprite:'loopnukem',name:"Loop Nukem",title:"Open army vest, Saki Bomber hat, hot garbage",aura:'#ff6a1a',shoulder:-120,speed:1.0,power:1.08,proj:'hellfire',special:"Nuke Flash",ultra:"MELTDOWN",finisher:"GROUND ZERO",line:"Hot garbage. Served nuclear."},
- {id:'dustindockter',nu:true,cut:'dustindockter',sheet:'dustindockter',sprite:'dustindockter',name:"Dustin Dockter",title:"Hot Garbage tee, camo cargo shorts, bone necklace",aura:'#ff5a1a',shoulder:-120,speed:1.02,power:1.04,proj:'hellfire',special:"Mandible Bone Blast",ultra:"BONEYARD",finisher:"TAKE OUT THE TRASH",line:"Hot Garbage, fresh out the can."},
+ {id:'dustindockter',nu:true,cut:'dustindockter',sheet:'dustindockter',sprite:'dustindockter',name:"Dr. Mandible Lecture",title:"Hot Garbage tee, camo cargo shorts, bone necklace",aura:'#ff5a1a',shoulder:-120,speed:1.02,power:1.04,proj:'hellfire',special:"Mandible Bone Blast",ultra:"BONEYARD",finisher:"TAKE OUT THE TRASH",line:"Hot Garbage, fresh out the can."},
  {id:'jarredbessellieu',nu:true,cut:'jarredbessellieu',sheet:'jarredbessellieu',sprite:'jarredbessellieu',name:"Jarred Bessellieu",title:"Bucket hat, clown paint, green hair, baggy shorts",aura:'#e8e8e8',shoulder:-120,speed:1.06,power:0.98,proj:'energy',special:"Warped Mirage",ultra:"WHITE NOISE",finisher:"PAINTED OVER",line:"Wipe it off? Never."},
  {id:'stickboytyler',nu:true,cut:'stickboytyler',sheet:'stickboytyler',sprite:'stickboytyler',name:"Stick boy Tyler",title:"Bucket hat, one knobbed staff, stitched scar",aura:'#ffa21a',shoulder:-120,speed:1.06,power:1.0,proj:'energy',special:"Stick Spin Cyclone",ultra:"STICK FLURRY",finisher:"BROKEN STICK",line:"Sticks and stones? Just the stick."},
  {id:'mindcell',nu:true,cut:'mindcell',sheet:'mindcell',sprite:'mindcell',name:"Mindcell",title:"Backwards cap, inked knuckles, chrome mind blast",aura:'#9cc8ff',shoulder:-120,speed:1.05,power:1.02,proj:'energy',special:"Mind Blast",ultra:"CELL BLOCK FLURRY",finisher:"BRAIN DEAD",line:"You're locked in here with me."},
@@ -8810,7 +8810,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='12-24 b185';
+const PADSEEN={};const BUILD='12-24 b186';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
