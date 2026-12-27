@@ -636,19 +636,27 @@ body.phone .frame .bar:has(#pauseBtn:not([hidden])){top:max(4px,env(safe-area-in
 .touch .tgrill.gg{right:calc(var(--ir) + 18px);bottom:max(10px,env(safe-area-inset-bottom,0px));width:44px;height:26px;background:repeating-radial-gradient(circle at 50% 50%,var(--kGrill,#0d0d0f) 0 2px,transparent 2.5px 5px);opacity:.9}
 .touch .tdpad{--D:calc(min(max(var(--side) * .78,84px),calc(var(--side) - 14px),150px,44dvh) * var(--ts));left:calc(var(--il) + (var(--side) - var(--il)) / 2 - var(--D) / 2);top:calc(55dvh - var(--D) / 2)}
 .touch .tdpad::before{background:radial-gradient(circle,var(--kWell,#2a2a2f) 0 62%,var(--kWell2,#18181b) 63% 70%,transparent 71%)}
-.touch .tf{--pr:calc(var(--ir) + (var(--side) - var(--ir)) / 2);--b:calc(min(max(var(--side) * .4,42px),62px,19dvh) * var(--ts));
+.touch .tf{--pr:calc(var(--ir) + (var(--side) - var(--ir)) / 2);--b:calc(min(max(var(--side) * .4,42px),58px,16dvh) * var(--ts));
   background:radial-gradient(circle at 38% 32%,var(--kB1,#5d5d68),var(--kB2,#2c2c33) 70%);box-shadow:0 3px 0 var(--kBsh,#0b0b0d),0 4px 8px rgba(0,0,0,.6);color:var(--kBtx,#c9c6be)}
 .touch .tf small{color:var(--kLbl,#a9a69e)}
-.touch .tf.y{right:calc(var(--pr) - var(--b) * 1.1);top:calc(55dvh - var(--b) * 1.7)}
-.touch .tf.b{right:calc(var(--pr) - var(--b) * 1.1);top:calc(55dvh - var(--b) * .05)}
-.touch .tf.x{right:calc(var(--pr) + var(--b) * .1);top:calc(55dvh - var(--b) * 1.45)}
-.touch .tf.a{right:calc(var(--pr) + var(--b) * .1);top:calc(55dvh + var(--b) * .2)}
+/* three rows of two: LT RT, then X Y, then A B */
+.touch .tf.hk{right:calc(var(--pr) + var(--b) * .1);top:calc(55dvh - var(--b) * 1.92)}
+.touch .tf.hp{right:calc(var(--pr) - var(--b) * 1.1);top:calc(55dvh - var(--b) * 2.07)}
+.touch .tf.x{right:calc(var(--pr) + var(--b) * .1);top:calc(55dvh - var(--b) * .5)}
+.touch .tf.y{right:calc(var(--pr) - var(--b) * 1.1);top:calc(55dvh - var(--b) * .65)}
+.touch .tf.a{right:calc(var(--pr) + var(--b) * .1);top:calc(55dvh + var(--b) * .92)}
+.touch .tf.b{right:calc(var(--pr) - var(--b) * 1.1);top:calc(55dvh + var(--b) * .77)}
+.touch .tf.hp,.touch .tf.hk{font-size:calc(var(--b) * .3)}
+.touch .tf small{font-size:calc(8px * var(--ts));letter-spacing:.02em}
+.touch button.finlit{background:linear-gradient(#ff5a3a,#b80f08)!important;scale:1.12;z-index:3;animation:finlit .5s ease-in-out infinite alternate}
+.touch button.finlit small{color:#ff4a2a;font-weight:900}
+@keyframes finlit{from{box-shadow:0 0 6px 1px rgba(255,70,30,.7)}to{box-shadow:0 0 20px 6px rgba(255,70,30,1)}}
 .touch .tsh,.touch .tsm{background:linear-gradient(var(--kS1,#55555d),var(--kS2,#36363c));box-shadow:0 2px 0 #0b0b0d}
 .touch .tsh small,.touch .tsm small{color:var(--kLbl,#bdbab2)}
 .touch .tsh.l{left:calc(var(--il) + (var(--side) - var(--il)) / 2 - 27px * var(--ts));top:max(44px,calc(env(safe-area-inset-top,0px) + 40px))}
 .touch .tsh.r{right:calc(var(--ir) + (var(--side) - var(--ir)) / 2 - 27px * var(--ts));top:max(44px,calc(env(safe-area-inset-top,0px) + 40px))}
-.touch .tsm[data-tb="9"]{width:calc(22px * var(--ts));height:calc(22px * var(--ts));border-radius:50%;right:calc(var(--ir) + (var(--side) - var(--ir)) / 2 - 11px * var(--ts));
-  top:calc(55dvh + min(max(var(--side) * .4,42px),62px,19dvh) * var(--ts) * 1.2 + 26px)}
+.touch .tsm[data-tb="9"]{width:calc(22px * var(--ts));height:calc(22px * var(--ts));border-radius:50%;left:calc(var(--il) + (var(--side) - var(--il)) / 2 - 11px * var(--ts));
+  top:calc(55dvh + min(max(var(--side) * .78,84px),calc(var(--side) - 14px),150px,44dvh) * var(--ts) / 2 + 18px)}
 .touch .tsm[data-tb="8"]{width:calc(22px * var(--ts));height:calc(22px * var(--ts));border-radius:50%;left:calc(var(--il) + (var(--side) - var(--il)) / 2 - 11px * var(--ts));
   top:calc(55dvh - min(max(var(--side) * .78,84px),calc(var(--side) - 14px),150px,44dvh) * var(--ts) / 2 - 44px)}
 /* --- upright: Game Boy --- */
@@ -667,15 +675,17 @@ body.phone .frame .bar:has(#pauseBtn:not([hidden])){top:max(4px,env(safe-area-in
   .touch .tlbl.gb{left:34px;top:calc(var(--st) + var(--sh) + 15px);font:700 6px/1 var(--body);letter-spacing:.1em;color:var(--kBrand,#b9b8c8)}
   .touch .tgrill.gb{right:22px;bottom:max(22px,calc(env(safe-area-inset-bottom,0px) + 12px));width:70px;height:56px;transform:rotate(-28deg);
     background:repeating-linear-gradient(90deg,transparent 0 6px,var(--kGrill,#8d8a82) 6px 11px);border-radius:6px;opacity:.8}
-  .touch .tdpad{--D:calc(min(38vw,165px) * var(--ts));left:7vw;top:calc(var(--ct) + var(--b0) * 2.15 - var(--D) / 2)}
+  .touch .tdpad{--D:calc(min(37vw,165px) * var(--ts));left:4vw;top:calc(var(--ct) + var(--b0) * 2.15 - var(--D) / 2)}
   .touch .tdpad::before{background:radial-gradient(circle,rgba(0,0,0,.08) 0 64%,transparent 66%)}
   .touch{--b0:calc(min(15vw,66px) * var(--ts))}
-  .touch .tf{--b:var(--b0);background:radial-gradient(circle at 36% 30%,var(--kB1,#c23a6c),var(--kB2,#8d1d47) 70%);box-shadow:0 3px 0 var(--kBsh,#5a0e2b),0 5px 8px rgba(0,0,0,.3);color:var(--kBtx,#f3d7e2)}
+  .touch .tf{--b:calc(var(--b0) * .95);background:radial-gradient(circle at 36% 30%,var(--kB1,#c23a6c),var(--kB2,#8d1d47) 70%);box-shadow:0 3px 0 var(--kBsh,#5a0e2b),0 5px 8px rgba(0,0,0,.3);color:var(--kBtx,#f3d7e2)}
   .touch .tf small{color:var(--kLbl,#2c2e6b)}
-  .touch .tf.x{right:calc(5vw + var(--b) * 1.4);top:calc(var(--ct) + var(--b) * 1.25)}
-  .touch .tf.a{right:5vw;top:calc(var(--ct) + var(--b) * .6)}
-  .touch .tf.b{right:calc(5vw + var(--b) * 1.4);top:calc(var(--ct) + var(--b) * 2.65)}
-  .touch .tf.y{right:5vw;top:calc(var(--ct) + var(--b) * 2)}
+  .touch .tf.hk{right:calc(5vw + var(--b) * 1.3);top:calc(var(--ct) + var(--b) * 0.95)}
+  .touch .tf.hp{right:calc(5vw + var(--b) * 0);top:calc(var(--ct) + var(--b) * 0.65)}
+  .touch .tf.x{right:calc(5vw + var(--b) * 1.3);top:calc(var(--ct) + var(--b) * 2.4)}
+  .touch .tf.y{right:calc(5vw + var(--b) * 0);top:calc(var(--ct) + var(--b) * 2.1)}
+  .touch .tf.a{right:calc(5vw + var(--b) * 1.3);top:calc(var(--ct) + var(--b) * 3.85)}
+  .touch .tf.b{right:calc(5vw + var(--b) * 0);top:calc(var(--ct) + var(--b) * 3.55)}
   .touch .tsh,.touch .tsm{background:linear-gradient(var(--kS1,#9a978f),var(--kS2,#7d7a73));box-shadow:inset 0 -1px 0 rgba(0,0,0,.25)}
   .touch .tsh small,.touch .tsm small{color:var(--kLbl,#2c2e6b)}
   .touch .tsh.l{left:7vw;top:calc(var(--ct) - 8px);transform:rotate(-25deg)}
@@ -912,6 +922,8 @@ body.console .knob:focus-visible{outline:3px solid #ffd21a;outline-offset:2px}
       <div class="tface tc">
         <button class="tsh l" data-tb="4"><span>LB</span><small></small></button>
         <button class="tsh r" data-tb="5"><span>RB</span><small></small></button>
+        <button class="tf hp" data-tb="7"><span>RT</span><small></small></button>
+        <button class="tf hk" data-tb="6"><span>LT</span><small></small></button>
         <button class="tf y" data-tb="3"><span>Y</span><small></small></button>
         <button class="tf x" data-tb="2"><span>X</span><small></small></button>
         <button class="tf b" data-tb="1"><span>B</span><small></small></button>
@@ -1034,18 +1046,27 @@ const ov=document.getElementById('ov'),chEl=document.getElementById('ch');
 const pauseBtn=document.getElementById('pauseBtn'),muteBtn=document.getElementById('muteBtn'),setBtn=document.getElementById('setBtn');
 
 /* ---------- settings (saved in this browser) ---------- */
-const ACTS=['left','right','up','down','punch','kick','special','ultra','finish','assist'];  /* assist == the tag button; last so the netplay bitmask keeps its order */
-const ACT_LABEL={left:'Left',right:'Right',up:'Jump',down:'Block',punch:'Punch',kick:'Kick',special:'Special',ultra:'Ultra',finish:'Finisher',assist:'Tag'};
+const ACTS=['left','right','up','down','punch','kick','special','ultra','finish','assist','hpunch','hkick'];  /* assist == the tag button. New ones only ever go on the end, so the netplay bitmask keeps its order */
+const ACT_LABEL={left:'Left',right:'Right',up:'Jump',down:'Block',punch:'Punch',kick:'Kick',special:'Special',ultra:'Ultra',finish:'Finisher',assist:'Tag',hpunch:'Heavy punch',hkick:'Heavy kick'},ACT_SHORT={hpunch:'H Punch',hkick:'H Kick'};
 const DEF_BINDS={
-  p1:{left:'KeyA',right:'KeyD',up:'KeyW',down:'KeyS',punch:'KeyJ',kick:'KeyK',special:'KeyL',ultra:'KeyO',assist:'KeyU',finish:'KeyI'},
-  p2:{left:'ArrowLeft',right:'ArrowRight',up:'ArrowUp',down:'ArrowDown',punch:'Comma',kick:'Period',special:'Slash',ultra:'Semicolon',assist:'Quote',finish:'BracketRight'}};
-const NUMPAD={punch:'Numpad1',kick:'Numpad2',special:'Numpad3',ultra:'Numpad4',assist:'Numpad5',finish:'Numpad0'};
-const PAD_ACTS=['punch','kick','special','ultra','finish','assist'],PAD_NC=PAD_ACTS;
-const DEF_PAD={punch:2,kick:0,special:1,ultra:3,assist:5,finish:4};
+  p1:{left:'KeyA',right:'KeyD',up:'KeyW',down:'KeyS',punch:'KeyJ',kick:'KeyK',special:'KeyL',ultra:'KeyO',assist:'KeyH',finish:'Space',hpunch:'KeyU',hkick:'KeyI'},
+  p2:{left:'ArrowLeft',right:'ArrowRight',up:'ArrowUp',down:'ArrowDown',punch:'Comma',kick:'Period',special:'Slash',ultra:'Semicolon',assist:'Quote',finish:'BracketRight',hpunch:'BracketLeft',hkick:'Backslash'}};
+const NUMPAD={punch:'Numpad1',kick:'Numpad2',special:'Numpad3',ultra:'Numpad6',assist:'Numpad7',finish:'Numpad0',hpunch:'Numpad4',hkick:'Numpad5'};
+const PAD_ACTS=['punch','kick','special','ultra','hpunch','hkick','finish','assist'],PAD_NC=PAD_ACTS;
+const DEF_PAD={punch:0,kick:1,hpunch:2,hkick:3,ultra:6,special:7,assist:5,finish:4},OLD_PAD={punch:2,kick:0,special:1,ultra:3,assist:5,finish:4};
+/* settings saved before there were six attack buttons: move the old Tag and Finisher keys off U and I if they were never changed, then give each new button a key nothing else is using */
+function sixBtns(s){const spare=['KeyU','KeyI','KeyH','KeyY','KeyN','KeyM','KeyG','KeyB','KeyV','KeyC','KeyX','KeyZ'],b=s.binds||{};
+  const p1=b.p1;if(p1&&!p1.hpunch){const used=()=>new Set([...Object.values(p1),...Object.values({...DEF_BINDS.p2,...(b.p2||{})})]);
+    if(p1.assist==='KeyU'&&!used().has('KeyH'))p1.assist='KeyH';if(p1.finish==='KeyI'&&!used().has('Space'))p1.finish='Space';
+    for(const a of['hpunch','hkick']){const u=used();p1[a]=!u.has(DEF_BINDS.p1[a])?DEF_BINDS.p1[a]:spare.find(k=>!u.has(k))}}
+  const p2=b.p2;if(p2&&!p2.hpunch){for(const a of['hpunch','hkick']){const u=new Set([...Object.values(p2),...Object.values(p1||DEF_BINDS.p1)]);p2[a]=!u.has(DEF_BINDS.p2[a])?DEF_BINDS.p2[a]:['Minus','Equal','Backquote','PageUp','PageDown'].find(k=>!u.has(k))}}
+  if(s.pad&&s.pad.hpunch==null&&Object.keys(OLD_PAD).every(a=>s.pad[a]===OLD_PAD[a]))s.pad={...DEF_PAD};   /* never changed: give them the new layout */
+  const q=s.pad;if(q&&q.hpunch==null){const u=()=>new Set(Object.values(q));for(const a of['hpunch','hkick'])q[a]=!u().has(DEF_PAD[a])?DEF_PAD[a]:[7,6,2,3,1,0,5,4,10,11].find(k=>!u().has(k))}
+  return s}
 const BTN_NAME=['A','B','X','Y','LB','RB','LT','RT','Back','Start','L-Stick','R-Stick','D-Up','D-Down','D-Left','D-Right','Home'];
 const btnLabel=i=>BTN_NAME[i]?`${BTN_NAME[i]} (${i})`:`Button ${i}`;
 let S={selCase:true,tOn:true,tMenus:true,tFloat:true,tAlpha:4,tSize:'medium',blood:true,finishers:true,fx:true,hq:false,sharp:true,crowd:true,shadows:true,binds:JSON.parse(JSON.stringify(DEF_BINDS)),pad:{...DEF_PAD}};
-try{const raw=localStorage.getItem('lastverse.settings');if(raw){const s=JSON.parse(raw);S={...S,...s,pad:{...DEF_PAD,...(s.pad||{})},binds:{p1:{...DEF_BINDS.p1,...((s.binds||{}).p1||{})},p2:{...DEF_BINDS.p2,...((s.binds||{}).p2||{})}}}}}catch(e){}
+try{const raw=localStorage.getItem('lastverse.settings');if(raw){const s=sixBtns(JSON.parse(raw));S={...S,...s,pad:{...DEF_PAD,...(s.pad||{})},binds:{p1:{...DEF_BINDS.p1,...((s.binds||{}).p1||{})},p2:{...DEF_BINDS.p2,...((s.binds||{}).p2||{})}}}}}catch(e){}
 S.hq=false;if(!S.envq)S.envq='medium';if(!S.filmFx)S.filmFx='medium';if(!S.crowdDen)S.crowdDen='medium';
 /* one graphics mode: Auto (the game watches the frame rate and steps the resolution up or down), Sharp (always full resolution) or Low-end */
 if(!['auto','sharp','medium','lowend'].includes(S.gfx))S.gfx='auto';
@@ -1405,7 +1426,7 @@ const CHARS=[
  {id:'chaos',soonLock:1,soonImg:'assets/soon_chaos.webp',cut:'chaos',sheet:'chaos',sprite:'chaos',name:"Chaos",title:"Moto jacket, skeleton hands, striped thigh-highs",aura:'#ff3a1a',shoulder:-120,speed:1.06,power:1.04,proj:'hellfire',special:"Chaos Blast",ultra:"CHAOS FLURRY",finisher:"TOTAL CHAOS",line:"Rules? Cute."},
  {id:'nefariousnikki',soonLock:1,soonImg:'assets/soon_nefariousnikki.webp',cut:'nefariousnikki',sheet:'nefariousnikki',sprite:'nefariousnikki',name:"Nefarious Nikki",title:"Blood-smeared clown paint, auburn curls",aura:'#ff5a2a',shoulder:-120,speed:.98,power:1.1,proj:'carnival',special:"Killer Grin Blast",ultra:"NIKKI FLURRY",finisher:"GRIN AND BEAR IT",line:"Smile. It's the last one you get."},
  {id:'fawx',soonLock:1,soonImg:'assets/soon_fawx.webp',cut:'fawx',sheet:'fawx',sprite:'fawx',name:"Fawx",title:"Platinum waves past her hips, fox-fire hands",aura:'#ffa02a',shoulder:-120,speed:1.1,power:.98,proj:'hellfire',special:"Fawxfire Blast",ultra:"FAWX FLURRY",finisher:"OUTFAWXED",line:"You were so busy looking, you forgot to block."},
- {id:'moonstar',soonLock:1,soonImg:'assets/soon_moonstar.webp',cut:'moonstar',sheet:'moonstar',sprite:'moonstar',name:"Moon Star",title:"Blond curls, spiral jersey, one crooked grin",aura:'#d8e6ff',shoulder:-120,speed:1.02,power:1.05,proj:'energy',special:"Crescent Moon Blast",ultra:"MOON STAR FLURRY",finisher:"FULL MOON",line:"Look up. It's the last pretty thing you'll see."},
+ {id:'moonstar',soonLock:1,soonImg:'assets/soon_moonstar.webp',cut:'moonstar',sheet:'moonstar',sprite:'moonstar',name:"Cemetery",title:"Blond curls, spiral jersey, one crooked grin",aura:'#d8e6ff',shoulder:-120,speed:1.02,power:1.05,proj:'energy',special:"Crescent Moon Blast",ultra:"CEMETERY FLURRY",finisher:"FULL MOON",line:"Look up. It's the last pretty thing you'll see."},
  {id:'xluckyghoulx',soonLock:1,soonImg:'assets/soon_xluckyghoulx.webp',cut:'xluckyghoulx',sheet:'xluckyghoulx',sprite:'xluckyghoulx',name:"xluckyghoulx",title:"Purple hair, fur boots, a voice that hurts",aura:'#c23cff',shoulder:-120,speed:1.05,power:1.03,proj:'energy',special:"Siren Song",ultra:"LUCKY GHOUL FLURRY",finisher:"LAST NOTE",line:"Sing along. You know how it ends."},
  {id:'lazy',nu:true,cut:'lazy',sheet:'lazy',sprite:'lazy',name:"Lazy",title:"Green top hat, galaxy tee",aura:'#3ad45a',shoulder:-120,speed:1,power:1.02,proj:'bass',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
  {id:'tavian',nu:true,cut:'tavian',sheet:'tavian',sprite:'tavian',name:"Tavian",title:"Glasses, blue lightning",aura:'#5ac8ff',shoulder:-120,speed:1,power:1.02,proj:'bass',special:'Signature',ultra:'ALL IN',finisher:'LAST WORD',line:"Coming soon."},
@@ -1551,6 +1572,7 @@ const CHAIN={punch:{punch:'jab2',kick:'kick'},dash:{punch:'jab2',kick:'kick'},ja
   gut:{punch:'upper',kick:'launch'},haym:{kick:'chase'},chp:{kick:'chase'},palm:{kick:'chase'},fknee:{punch:'hook',kick:'spin'},axe:{punch:'upper',kick:'launch'},sweep:{punch:'pound',kick:'drop'},slide:{punch:'pound',kick:'drop'},rollk:{punch:'pound',kick:'drop'},chk:{punch:'pound',kick:'drop'},pound:{kick:'launch'}};
 /* the same strings with Down or Back held on the last button (Toward is left alone, since most people hold it all the way through) */
 const CHAINX={dn:{punch:'gut',kick:'sweep'},bk:{punch:'shove',kick:'axe'}},CHAINX_V={punch:1,jab2:1,kick:1,kick2:1,dash:1,gut:2};
+const HVY={hpunch:1,hkick:1},HVY_FROM={punch:1,jab2:1,kick:1,kick2:1,dash:1,lowp:1,lowk:1,gut:1,rknee:1,rollp:1,risep:1,rise:1,smash:1};
 /* strings in the air: they only ever run forward down this list, and the juggle limit still ends them */
 const AIRCHAIN={apunch:{punch:'skyhook',kick:'flipk'},skyp:{punch:'hammer',kick:'skyk'},jkick:{punch:'hammer',kick:'flipk'},skyhook:{punch:'hammer',kick:'skyk'},
   akick:{punch:'skyhook',kick:'flipk'},dpunch:{punch:'hammer',kick:'skyk'},fkick:{punch:'hammer',kick:'flipk'},flipk:{punch:'hammer'},flipp:{punch:'hammer',kick:'skyk'},wallk:{punch:'hammer',kick:'flipk'},wallp:{punch:'hammer',kick:'skyk'},dragon:{punch:'hammer',kick:'skyk'}};
@@ -8985,9 +9007,10 @@ addEventListener('keydown',e=>{
 });
 /* a quick tap on an attack key still counts if it lands during the freeze-frame of a hit: attack keys stay down for at least 100ms */
 const KHELD={},KDOWN={};
-function atkKey(code){for(const p of['p1','p2']){const b=S.binds[p];for(const a of['punch','kick','special','ultra'])if(b[a]===code)return true}return false}
+function atkKey(code){for(const p of['p1','p2']){const b=S.binds[p];for(const a of['punch','kick','special','ultra','hpunch','hkick'])if(b[a]===code)return true}return false}
+function finKey(code){return S.binds.p1.finish===code||S.binds.p2.finish===code}
 addEventListener('keyup',e=>{KHELD[e.code]=false;const d=performance.now()-(KDOWN[e.code]||0),c=e.code;
-  if(d<100&&G.mode==='fight'&&atkKey(c))setTimeout(()=>{if(!KHELD[c])keys[c]=false},100-d);else keys[c]=false});
+  if(d<100&&G.mode==='fight'&&atkKey(c))setTimeout(()=>{if(!KHELD[c])keys[c]=false},100-d);else if(d<350&&G.finWin&&finKey(c))setTimeout(()=>{if(!KHELD[c])keys[c]=false},350-d);else keys[c]=false});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
 const touchIn={};ACTS.forEach(a=>touchIn[a]=false);
 const NONE={};ACTS.forEach(a=>NONE[a]=false);
@@ -8997,7 +9020,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='12-25 b192';
+const PADSEEN={};const BUILD='12-26 b193';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
@@ -9016,7 +9039,7 @@ function hat(p){
 function readPad(p){
   const s=PADSEEN[p.index],rest=s&&s.id===p.id?s.rest:[],live=i=>!(Math.abs(rest[i]||0)>.4),ax=(p.axes||[]).map((v,i)=>live(i)?v:0),b=k=>rawPressed(p,k),h=hat(p),m=S.pad;
   return{left:b(14)||ax[0]<-.5||!!h.left,right:b(15)||ax[0]>.5||!!h.right,up:b(12)||ax[1]<-.6||!!h.up,down:b(13)||ax[1]>.6||!!h.down,
-    punch:b(m.punch),kick:b(m.kick),special:b(m.special),ultra:b(m.ultra),assist:b(m.assist),finish:b(m.finish),start:b(9),select:b(8),confirm:b(0)||b(m.kick)};
+    punch:b(m.punch),kick:b(m.kick),special:b(m.special),ultra:b(m.ultra),assist:b(m.assist),finish:b(m.finish),hpunch:b(m.hpunch),hkick:b(m.hkick),start:b(9),select:b(8),confirm:b(0)};
 }
 function pad(slot){const l=padList();return l[slot]?readPad(l[slot]):null}
 function strip(p){if(!p)return null;const o={};for(const a of ACTS)o[a]=p[a];return o}
@@ -9099,10 +9122,13 @@ function applyTouch(){const t=document.getElementById('touch');if(!t)return;appl
   t.style.setProperty('--ta',(Math.min(10,Math.max(1,S.tAlpha==null?4:S.tAlpha))/10).toFixed(2));
   document.querySelector('.frame').style.setProperty('--ts',{small:.82,medium:1,large:1.2}[S.tSize||'medium']||1);
   const bd=document.body.classList;bd.toggle('tpoff',S.tOn===false);bd.toggle('tpnomenu',S.tMenus===false);bd.toggle('tpfloat',S.tFloat!==false);
-  t.querySelectorAll('[data-tb]').forEach(b=>{const k=+b.dataset.tb,sm=b.querySelector('small');if(!sm||k>=8)return;const a=PAD_ACTS.find(q=>S.pad[q]===k);sm.textContent=a?ACT_LABEL[a]:'';b.classList.toggle('unmapped',!a&&k<8)})}
+  t.querySelectorAll('[data-tb]').forEach(b=>{const k=+b.dataset.tb,sm=b.querySelector('small');if(!sm||k>=8)return;const a=PAD_ACTS.find(q=>S.pad[q]===k);sm.textContent=a?ACT_SHORT[a]||ACT_LABEL[a]:'';b.classList.toggle('unmapped',!a&&k<8)})}
 function tpBuzz(){try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}}
 function tpAct(k){return PAD_ACTS.find(q=>S.pad[q]===k)}
-setInterval(()=>{if(typeof G==='undefined')return;const m=touchInMenu();document.body.classList.toggle('inmenu',m);document.body.classList.toggle('infight',!m&&G.mode==='fight')},100);
+setInterval(()=>{if(typeof G==='undefined')return;const m=touchInMenu();document.body.classList.toggle('inmenu',m);document.body.classList.toggle('infight',!m&&G.mode==='fight');
+  /* time to finish: Special and Ultra on the controller light up */
+  const F=G.finWin&&G.finWin.att,show=!!F&&!m&&!G.demo&&G.mode==='fight'&&!F.finQ&&(G.type==='online'?isMe(F):F===G.f1?!G.ai1:!G.ai2&&G.type!=='training');
+  document.querySelectorAll('#touch [data-tb]').forEach(b=>b.classList.toggle('finlit',show&&(+b.dataset.tb===S.pad.special||+b.dataset.tb===S.pad.ultra)))},100);
 (()=>{const T=document.getElementById('touch');if(!T)return;
   /* face, shoulder and middle buttons */
   T.querySelectorAll('[data-tb]').forEach(b=>{const k=+b.dataset.tb;let held=null;
@@ -9199,6 +9225,20 @@ class Fighter{
     if(a==='finish'){if(canFinish(this,opp)){startFinisher(this,opp);return true}return false}
     return false;
   }
+  /* the two heavy buttons: one press each for the big moves, a different one for every direction */
+  heavy(){const q=this.buf,P=q.a==='hpunch',I=this.curIn||{},dn=q.dn||I.down,fw=q.fw,bk=q.bk&&!fw,t=P?'punch':'kick';let v;
+    if(this.parT>0&&this.ground){v=P?'cntp':'cntk';this.stun=this.bstun=0;this.parT=0;this.meter=Math.min(100,this.meter+5)}
+    else if(!this.ground)v=P?(this.wallT>0||fw?'wallp':bk?'skyhook':'hammer'):dn?'stomp':this.wallT>0||fw?'wallk':bk?'jkick':'flipk';
+    else if(dn)v=P?(fw?'hook':bk?'upper':'dragon'):fw?'rknee':bk?'gstomp':'slide';
+    else if((this.dashT>0&&this.dashD===this.facing)||this.hopT>0)v=P?'hopp':'hopk';
+    else v=P?(fw?'palm':bk?'pound':'haym'):fw?'fknee':bk?'axe':'spin';
+    this.buf=null;this.block=false;this.wallT=0;this.startAtk(t,v);return true}
+  /* out of any hit: heavy punch knocks them flying, heavy kick pops them up. Down or Back picks another ender */
+  heavyChain(){const q=this.buf,P=q.a==='hpunch',A=this.atk,v=A.v||A.type,k=P?'punch':'kick';if(A.type!=='punch'&&A.type!=='kick')return false;let n=null;
+    if(!this.ground)n=AIRCHAIN[v]&&AIRCHAIN[v][k];
+    else if(HVY_FROM[v])n=P?(q.bk?'upper':q.dn&&v!=='gut'?'gut':'hook'):q.dn?'sweep':q.bk?'axe':'launch';
+    else n=CHAIN[v]&&CHAIN[v][k];
+    if(!n)return false;this.startAtk(CHAIN_T[n]||k,n==='kick'?undefined:n);return true}
   /* the moves that need more than a direction and a button. True when one came out */
   extra(opp){const q=this.buf;if(!q)return false;const a=q.a,P=a==='punch',K=a==='kick',S=a==='special'&&this.meter>=50,go=(t,v)=>{this.buf=null;this.block=false;this.startAtk(t,v);if(t==='special')fxpLoad();return true};
     if(this.stun>0){
@@ -9230,6 +9270,13 @@ class Fighter{
     if(this.echo&&!this.ko&&--this.echo.t<=0){const e=this.echo,dx=(opp.x-this.x)*this.facing;this.echo=null;
       if(dx>-40&&dx<170*FSZ()&&!opp.ko&&!opp.down){this.echoing=1;applyHit(this,opp,e.dmg,3,12,this.x,false);this.echoing=0;spark(opp.x,opp.y-100,[170,110,255],12)}}
     const pressed=k=>inp[k]&&!this.prev[k];
+    /* one button ends it: once it says FINISH THEM OFF, a press of Finisher counts from any distance, mid-move or in the air. In the air it waits for the landing */
+    if(G.finWin&&G.finWin.att===this){if(inp.special)this.fS=this.anim;if(inp.ultra)this.fU=this.anim;
+      /* Finisher, or Special and Ultra together (a few frames apart still counts) */
+      if(G.finWin.t>=8&&(inp.finish||(this.fS!=null&&this.fU!=null&&Math.abs(this.fS-this.fU)<=15)))this.finQ=1;
+      inp={...inp,special:false,ultra:false};   /* on their own they wait, so neither one can go off and eat the other */
+      if(this.finQ&&this.ground&&!this.ko){this.finQ=0;this.atk=this.down=this.buf=null;this.stun=this.bstun=this.rollT=this.dashT=this.hopT=0;this.block=false;this.launched=0;this.facing=opp.x>=this.x?1:-1;startFinisher(this,opp);this.prev={...inp};return}}
+    else{this.finQ=0;this.fS=this.fU=null}
     if(this.ko){this.koT++;this.physics();this.prev=inp;return}
     if(this.down){this.hP=this.hK=0;this.down.t++;this.atk=null;this.block=false;this.stun=0;this.bstun=0;this.buf=null;if(this.ground)this.vx*=.78;   /* a body on the floor stops, it doesn't glide */
       /* roll left or right while getting up */
@@ -9238,6 +9285,7 @@ class Fighter{
       if(this.down.t>=DOWN_T.fall+DOWN_T.lie+DOWN_T.up&&this.ground){this.down=null;this.vx=0;this.wake=8;this.dfr=0;this.facing=opp.x>=this.x?1:-1;
         if(inp.ultra&&this.meter>=100&&!(this.pw>0)&&!G.roundEnd){this.wake=10;this.startAtk('ultra')}
         else if(inp.special&&this.meter>=50){this.wake=10;this.startAtk('special','sp_up');fxpLoad()}
+        else if(inp.hpunch||inp.hkick){this.wake=10;if(inp.hpunch)this.startAtk('punch','risep');else this.startAtk('kick','rise')}
         else if(inp.punch&&inp.kick){this.wake=10;this.startAtk('punch','grab')}
         else if(inp.punch||inp.kick){this.wake=10;if(inp.punch&&!inp.kick)this.startAtk('punch','risep');else this.startAtk('kick','rise')}}   // wake-up attack
       this.prev={...inp};return}
@@ -9250,7 +9298,7 @@ class Fighter{
     if(this.rollT>0){if(this.stun>0)this.rollT=0;else{this.rollT--;this.block=false;this.buf=null;this.dashT=0;this.vx=this.rollD*9*this.c.speed;if(this.rollT%6===3)burst(this.x,GROUND-4,'#9a9080',3,2);this.physics();if(!this.rollT){this.vx=0;this.facing=opp.x>=this.x?1:-1}
       /* punch, kick or special out of the end of a roll */
       if(this.rollT<=9&&pressed('special')&&this.meter>=50){this.rollT=0;this.facing=opp.x>=this.x?1:-1;this.startAtk('special','sp_slide');fxpLoad()}else
-      if(this.rollT<=9&&(pressed('punch')||pressed('kick'))){const p=pressed('punch');this.rollT=0;this.vx*=.4;this.facing=opp.x>=this.x?1:-1;this.startAtk(p?'punch':'kick',p?'rollp':'rollk')}
+      if(this.rollT<=9&&(pressed('punch')||pressed('kick')||pressed('hpunch')||pressed('hkick'))){const p=pressed('punch')||pressed('hpunch');this.rollT=0;this.vx*=.4;this.facing=opp.x>=this.x?1:-1;this.startAtk(p?'punch':'kick',p?'rollp':'rollk')}
       this.prev={...inp};return}}
     this.curIn=inp;if(this.wake>0)this.wake--;
     {const F=this.facing>0?'right':'left',B=this.facing>0?'left':'right';
@@ -9277,20 +9325,21 @@ if(this.ground&&!(this.stun>0))this.jug=0;
         if(pwOn(this,'lightning')&&this.dashD===this.facing&&!opp.ko){spark(this.x,this.y-90,[255,240,110],14);pfx(this,'lightning','burst',this.x,this.y-130,{T:12,w:200,s0:.6,s1:1.2});this.x=Math.max(WL,Math.min(WR,opp.x+this.facing*74*FSZ()));pfx(this,'lightning','burst',this.x,this.y-130,{T:14,w:220,s0:.6,s1:1.3});this.dashT=0;this.facing=-this.facing;spark(this.x,this.y-90,[255,240,110],14);sfx('special')}}
       else{this.tapK=k;this.tapT=this.anim}}
     /* punch and kick pressed together: a throw */
-    if(pressed('punch'))this.pAt=this.anim;if(pressed('kick'))this.kAt=this.anim;if(pressed('special'))this.sAt=this.anim;if(pressed('ultra'))this.uAt=this.anim;
+    if(pressed('punch'))this.pAt=this.anim;if(pressed('kick'))this.kAt=this.anim;if(pressed('hpunch'))this.hpAt=this.anim;if(pressed('hkick'))this.hkAt=this.anim;if(pressed('special'))this.sAt=this.anim;if(pressed('ultra'))this.uAt=this.anim;
     const A0=this.atk,near2=(x,y)=>x!=null&&y!=null&&Math.abs(x-y)<=4,early=!(this.stun>0)&&(!A0||(A0.f<=6&&!A0.hit&&A0.v!=='sup'&&!SIG_V[A0.v]&&A0.v!=='grab'&&A0.v!=='agrab'&&A0.v!=='rgrab'&&A0.v!=='cgrab')||(A0.hit&&(A0.type==='punch'||A0.type==='kick')&&!(A0.th>0)));
-    const back=()=>{if(A0&&A0.type==='special')this.meter+=50;if(A0&&A0.type==='ultra')this.meter+=100},pk2=Math.max(this.pAt==null?-99:this.pAt,this.kAt==null?-99:this.kAt);
-    if((pressed('punch')||pressed('kick')||pressed('ultra'))&&near2(this.uAt,pk2)&&early&&this.ground&&!(this.pw>0)&&!G.roundEnd&&this.meter+(A0&&A0.type==='ultra'?100:A0&&A0.type==='special'?50:0)>=100){
-      back();this.uAt=this.pAt=this.kAt=null;this.buf=null;this.block=false;this.startAtk('ultra','u_sig');G.superFlash.label=sigNames(this.c).u.toUpperCase()}
-    else if((pressed('punch')||pressed('kick')||pressed('special'))&&near2(this.sAt,pk2)&&early&&this.meter+(A0&&A0.type==='special'?50:0)>=50){
-      const kk=(this.kAt==null?-99:this.kAt)>=(this.pAt==null?-99:this.pAt);back();this.sAt=this.pAt=this.kAt=null;this.buf=null;this.block=false;this.startAtk('special',!this.ground?'sig_a':kk?'sig_k':'sig_p');fxpLoad();
+    const back=()=>{if(A0&&A0.type==='special')this.meter+=50;if(A0&&A0.type==='ultra')this.meter+=100},nn=x=>x==null?-99:x,pk2=Math.max(nn(this.pAt),nn(this.kAt),nn(this.hpAt),nn(this.hkAt)),anyPK=pressed('punch')||pressed('kick')||pressed('hpunch')||pressed('hkick');
+    if((anyPK||pressed('ultra'))&&near2(this.uAt,pk2)&&early&&this.ground&&!(this.pw>0)&&!G.roundEnd&&this.meter+(A0&&A0.type==='ultra'?100:A0&&A0.type==='special'?50:0)>=100){
+      back();this.uAt=this.pAt=this.kAt=this.hpAt=this.hkAt=null;this.buf=null;this.block=false;this.startAtk('ultra','u_sig');G.superFlash.label=sigNames(this.c).u.toUpperCase()}
+    else if((anyPK||pressed('special'))&&near2(this.sAt,pk2)&&early&&this.meter+(A0&&A0.type==='special'?50:0)>=50){
+      const kk=Math.max(nn(this.kAt),nn(this.hkAt))>=Math.max(nn(this.pAt),nn(this.hpAt));back();this.sAt=this.pAt=this.kAt=this.hpAt=this.hkAt=null;this.buf=null;this.block=false;this.startAtk('special',!this.ground?'sig_a':kk?'sig_k':'sig_p');fxpLoad();
       if(G.mode==='fight'){const N=sigNames(this.c);word(this.x,this.y-215*FSZ(),(!this.ground?N.a:kk?N.k:N.p).toUpperCase())}}
+    else if((pressed('hpunch')||pressed('hkick'))&&this.ground&&near2(this.hpAt,this.hkAt)&&!(this.stun>0)&&(!A0||(A0.f<=5&&!A0.hit&&(A0.type==='punch'||A0.type==='kick')))){this.hpAt=this.hkAt=null;this.buf=null;this.block=false;this.dashT=0;this.startAtk('punch','stance')}
     else if((pressed('punch')||pressed('kick'))&&inp.down&&this.ground&&near2(this.pAt,this.kAt)&&!(this.stun>0)&&(!A0||(A0.f<=5&&!A0.hit&&(A0.v==='lowp'||A0.v==='lowk'||A0.v==='taunt')))){this.pAt=this.kAt=null;this.buf=null;this.block=false;this.startAtk('punch','stance')}
     else if((pressed('punch')||pressed('kick'))&&A0&&A0.hit&&this.ground&&!inp.down&&this.pAt!=null&&this.kAt!=null&&Math.abs(this.pAt-this.kAt)<=1&&CHAINX_V[A0.v||A0.type]&&!(this.stun>0)){this.pAt=this.kAt=null;this.buf=null;this.startAtk('punch','cgrab')}
     else
     if((pressed('punch')||pressed('kick'))&&this.pAt!=null&&this.kAt!=null&&Math.abs(this.pAt-this.kAt)<=3&&(this.ground?!inp.down:Math.abs(opp.x-this.x)<150*FSZ()&&!opp.ground)&&!(this.stun>0)&&(!this.atk||((this.atk.type==='punch'||this.atk.type==='kick')&&this.atk.v!=='grab'&&this.atk.v!=='agrab'&&this.atk.v!=='rgrab'&&this.atk.v!=='cgrab'&&!SIG_V[this.atk.v]&&!this.atk.hit&&this.atk.f<=4))){
       this.pAt=this.kAt=null;this.buf=null;const rn=(this.dashT>0&&this.dashD===this.facing)||(this.atk&&(this.atk.v==='palm'||this.atk.v==='rknee'));if(!this.ground){this.startAtk('punch','agrab');this.atk.bk=!!(this.facing>0?inp.left:inp.right)}else if(rn)this.startAtk('punch','rgrab');else{this.startAtk('punch',opp.stun>0&&opp.bstun===0&&opp.ground&&this.combo>0?'cgrab':'grab');this.atk.bk=!!(this.facing>0?inp.left:inp.right);this.atk.fw=!!(this.facing>0?inp.right:inp.left);this.atk.up=!!inp.up}}
-    else for(const a of['punch','kick','special','ultra','finish'])if(pressed(a))this.buf={a,t:8,fw:!!(this.facing>0?inp.right:inp.left),bk:!!(this.facing>0?inp.left:inp.right),dn:!!inp.down,bf:this.bfT>0,dd:this.ddT>0};
+    else for(const a of['punch','kick','hpunch','hkick','special','ultra','finish'])if(pressed(a))this.buf={a,t:8,fw:!!(this.facing>0?inp.right:inp.left),bk:!!(this.facing>0?inp.left:inp.right),dn:!!inp.down,bf:this.bfT>0,dd:this.ddT>0};
     if(this.tagIn>0)this.tagIn--;
     if(pressed('assist')&&tagSwap(this))return;   /* this fighter has just left the stage */
     if(this.buf&&--this.buf.t<=0)this.buf=null;
@@ -9303,7 +9352,8 @@ if(this.ground&&!(this.stun>0))this.jug=0;
       {const A=this.atk;if(A.type==='special'&&(!A.v||A.v==='sp_fast')&&A.f<mv(A).startup&&A.f>0&&pressed('special')&&this.meter>=30){this.meter-=30;A.v='sp_ex';this.buf=null;sfx('special')}}
       this.stepAttack(opp);if(this.ground&&this.atk&&this.atk.type!=='ultra'&&this.atk.v!=='dash')this.vx*=.7;
       /* strings: punch, punch, kick (the kick launches); punch into kick; any punch or kick into special or ultra. Held direction is ignored mid-string */
-      if(this.atk&&this.atk.hit&&this.buf){const t=this.atk.type,v=this.atk.v,a=this.buf.a,nx=(t==='punch'||t==='kick')&&((CHAINX_V[v||t]===1&&(a==='punch'||a==='kick')&&(this.buf.dn?CHAINX.dn[a]:this.buf.bk?CHAINX.bk[a]:null))||(CHAIN[v||t]&&CHAIN[v||t][a]));let ok=false;
+      if(this.atk&&this.atk.hit&&this.buf&&HVY[this.buf.a]){if(this.heavyChain())this.buf=null}
+      else if(this.atk&&this.atk.hit&&this.buf){const t=this.atk.type,v=this.atk.v,a=this.buf.a,nx=(t==='punch'||t==='kick')&&((CHAINX_V[v||t]===1&&(a==='punch'||a==='kick')&&(this.buf.dn?CHAINX.dn[a]:this.buf.bk?CHAINX.bk[a]:null))||(CHAIN[v||t]&&CHAIN[v||t][a]));let ok=false;
         const nz=!this.ground&&AIRCHAIN[v]&&AIRCHAIN[v][a];if(nz){this.startAtk(CHAIN_T[nz],nz);ok=true}
         else if(nx&&this.ground){this.startAtk(CHAIN_T[nx],nx==='kick'?undefined:nx);ok=true}
         else if((t==='punch'||t==='kick')&&(a==='special'||a==='ultra')){this.bufFw=this.buf.fw;this.bufBk=this.buf.bk;ok=this.tryAct(a,opp);this.bufFw=this.bufBk=false}
@@ -9311,7 +9361,8 @@ if(this.ground&&!(this.stun>0))this.jug=0;
     }else{
       this.block=(inp.down&&this.ground)||this.stun>0;
       /* right after a parry: a counter */
-      if(!(this.parT>0)&&this.extra(opp)){}
+      if(this.buf&&HVY[this.buf.a]&&!(this.stun>0&&!(this.parT>0))&&this.heavy()){}
+      else if(!(this.parT>0)&&this.extra(opp)){}
       else if(this.parT>0&&this.ground&&this.buf&&(this.buf.a==='punch'||this.buf.a==='kick')){const p=this.buf.a==='punch';this.buf=null;this.block=false;this.stun=this.bstun=0;this.parT=0;this.startAtk(p?'punch':'kick',p?'cntp':'cntk');this.meter=Math.min(100,this.meter+5)}
       else{
       if(this.block&&this.stun===0&&this.buf&&this.buf.a==='ultra'&&this.meter>=100&&!(this.pw>0)&&!G.roundEnd){this.buf=null;this.block=false;
@@ -15812,7 +15863,7 @@ function update(){
   if(G.finWin){if(G.finWin.def===G.f1)i1=NONE;else if(G.finWin.def===G.f2)i2=NONE}
   {const M=G.mods||{},a=M.noblock?{...i1,down:false}:i1,b=M.noblock?{...i2,down:false}:i2;{const h1=pwOn(G.f2,'speed')&&(tick&1),h2=pwOn(G.f1,'speed')&&(tick&1);if(!h1)G.f1.update(a,G.f2);if(!h2)G.f2.update(b,G.f1)}
    if(M.nometer)G.f1.meter=G.f2.meter=0;if(M.bottomless){G.f1.meter=Math.min(100,G.f1.meter+1.2);G.f2.meter=Math.min(100,G.f2.meter+1.2)}}
-  separate(G.f1,G.f2);
+  separate(G.f1,G.f2);for(const f of[G.f1,G.f2])f.x=Math.max(WL,Math.min(WR,f.x));
   updateAssists();updateProjs();updateProps();lifeStep(G.env,stg);LIFE.step();updateParts();
   for(const[a,b]of[[G.f1,G.f2],[G.f2,G.f1]])if(a.combo>0&&b.stun===0){if(a.combo>=2&&a===G.f1)G.lastCombo={hits:a.combo,dmg:Math.round(a.comboDmg)};a.combo=0}
   if(G.type==='training'&&!G.demo){
@@ -15903,6 +15954,8 @@ function segBar(x,y,w,h,val,segs,cols,right){
   ctx.fillStyle='#07070a';for(let i=1;i<segs;i++){const sx=x+w*i/segs;ctx.fillRect(sx-1.5,y,3,h)}
   ctx.restore();
 }
+/* the button to press, for whatever they are playing on */
+function finLabel(f,hint){if(document.body.classList.contains('phone')&&!padList().length)return'SPECIAL + ULTRA';const l=padList(),two=G.type==='pvp'||G.coop;if(l[two&&f===G.f2?1:0])return(BTN_NAME[S.pad.special]||'SPECIAL')+' + '+(BTN_NAME[S.pad.ultra]||'ULTRA');return String(hint.finish||'FINISHER').toUpperCase()}
 function meterRow(f,right,hint,opp){
   const y=H-34,ex=f.meter/100,full=f.meter>=100,ready=G.finWin?G.finWin.att===f:(G.type==='training'&&full&&opp.hp<=25&&!opp.ko),lv=Math.floor(f.meter/33.34),W2=250,bx=right?W-36-W2:36;
   const pulse=.5+.5*Math.sin(tick*.2);
@@ -15913,7 +15966,7 @@ function meterRow(f,right,hint,opp){
   gtext(ctx,String(lv),bxx,y+9,26,{fill:full?['#fff6c0','#ffc21a','#e07a0a']:['#ffffff','#9ad8ff','#3a8aff'],lw:3});
   gtext(ctx,full?'SUPER':'POWER',right?W-36:36,y-12,18,{font:HB,italic:true,align:right?'right':'left',sp:2,fill:full?['#fff6c0','#ffc21a']:['#ffffff','#b8c8e0'],lw:3,glow:full?'rgba(255,190,40,.9)':null});
   segBar(right?bx+40:bx,y+19,W2-40,4,Math.max(0,1-f.assistCD/(G.type==='training'?120:480)),1,['#ffe8a8','#ff9a2a'],right);
-  if(ready){const lbl=`FINISHER READY  \u2193 \u2193 ${f.facing>0?'\u2192':'\u2190'} + ${hint&&hint.punch?hint.punch:'PUNCH'}`;gtext(ctx,lbl,right?W-36:36,y-36,20,{font:HB,italic:true,align:right?'right':'left',sp:2,fill:Math.floor(tick/8)%2?['#ffffff','#ff8a7a']:['#ffd0c0','#ff2a1a'],lw:3,glow:'rgba(255,40,20,.9)'})}
+  if(ready){const lbl=hint?`FINISHER READY: PRESS ${finLabel(f,hint)}`:'FINISHER READY';gtext(ctx,lbl,right?W-36:36,y-36,20,{font:HB,italic:true,align:right?'right':'left',sp:2,fill:Math.floor(tick/8)%2?['#ffffff','#ff8a7a']:['#ffd0c0','#ff2a1a'],lw:3,glow:'rgba(255,40,20,.9)'})}
 }
 function comboHUD(f,x,right){
   if(f.comboShow<=0||f.showHits<2)return;
@@ -17068,13 +17121,17 @@ function showMoves(ci){
   const b=S.binds.p1,k=a=>keyLabel(b[a]),crew=byId(c.crew),p=a=>BTN_NAME[S.pad[a]]||'Btn '+S.pad[a];
   const pk=PK_NAMES[c.id]||['Jab','Snap Kick'],ix=list.indexOf(c),prev=list[(ix-1+list.length)%list.length],next=list[(ix+1)%list.length];
   /* every move there is, for whichever fighter is up: [name, buttons, note]. The buttons are written once and shown for the keyboard and the pad */
-  const K={P:'punch',K:'kick',S:'special',U:'ultra',F:'finish',u:'up',d:'down'},W={fw:'Toward',bk:'Back',up:'Jump'};
+  const K={P:'punch',K:'kick',S:'special',U:'ultra',F:'finish',H:'hpunch',G:'hkick',u:'up',d:'down'},W={fw:'Toward',bk:'Back',up:'Jump'};
   const say=(t,f)=>t.replace(/\{(\w+)\}/g,(_,q)=>W[q]||f(K[q])),kb=t=>say(t,k),pd=t=>say(t,a=>a==='up'?'↑':a==='down'?'↓':p(a));
   const s0=SUPS[supOf(c,0)][1],s1=SUPS[supOf(c,1)][1],pwn=PWR[pwrOf(c)][0],tc=x=>String(x).toLowerCase().replace(/(^|[\s-])[a-z]/g,m=>m.toUpperCase());
   const sg=sigNames(c);
   const groups=[
-    [`Only ${c.name}`,[[sg.p,'{S} + {P}','Half meter. Five hits, in an order only '+c.name+' has'],[sg.k,'{S} + {K}','Half meter. Five kicks of their own'],[sg.a,'{up}, {S} + {P} or {K}','Half meter. Four hits in the air'],[sg.u,'{U} + {P} or {K}','Full meter. Ten hits with everything they have']]],
+    [`Only ${c.name}`,[[sg.p,'{S} + {P} or {H}','Half meter. Five hits, in an order only '+c.name+' has'],[sg.k,'{S} + {K} or {G}','Half meter. Five kicks of their own'],[sg.a,'{up}, {S} + {P} or {K}','Half meter. Four hits in the air'],[sg.u,'{U} + {P} or {K}','Full meter. Ten hits with everything they have']]],
     ['Basics',[[pk[0],'{P}','Fast jab'],[pk[1],'{K}','Longer reach'],['Low punch','{d} + {P}','From a crouch'],['Low kick','{d} + {K}','Up close, at the shins'],['Block','{d}','Takes most of the damage'],['Jump, double jump','{u}, {u}','']]],
+    ['Heavy buttons',[['Haymaker','{H}','One press. Steps in with a big one'],['Spin kick','{G}','One press. Knocks down'],['Running palm','{fw} + {H}','Sends them back'],['Leaping knee','{fw} + {G}',''],['Ground pound','{bk} + {H}','Also hits them lying down'],['High heel kick','{bk} + {G}','Slow and heavy, cracks a guard'],
+      ['Rising uppercut','{d} + {H}','Launches, and stops jumpers'],['Slide','{d} + {G}','Goes in low, knocks down'],['Hook','{d} + {fw} + {H}','Sends them flying'],['Uppercut','{d} + {bk} + {H}','Launches. Then {P} or {K} to follow'],['Running knee','{d} + {fw} + {G}',''],['Stomp down','{d} + {bk} + {G}','Also hits them lying down'],['Spring punch','Dash, then {H}',''],['Spring kick','Dash, then {G}',''],
+      ['Hammer fists','{up}, {H}','Straight down'],['Somersault kick','{up}, {G}',''],['Rising hook','{up}, {bk} + {H}','Hits above you'],['Jump side kick','{up}, {bk} + {G}',''],['Stomp','{up}, {d} + {G}','Bounces off them'],['Diving punch','{up}, {fw} + {H}',''],['Flying kick','{up}, {fw} + {G}','Knocks down'],
+      ['Easy knockback','{P} or {K}, then {H}','Sends them flying'],['Easy launcher','{P} or {K}, then {G}','Then {P} or {K} to follow them up'],['Easy uppercut','{P} or {K}, then {bk} + {H}','Launches']]],
     ['Command moves',[['Dash punch','{fw} + {P}','From a distance'],['Sweep','{fw} + {K}','Knocks down. Jump it or block'],['Smash','{bk} + {P}','Slow, cracks a guard'],['Push kick','{bk} + {K}','Boots them into the wall'],
       ['Rising uppercut','{d} + {fw} + {P}','Leaps up. Launches, and stops jumpers'],['Slide','{d} + {fw} + {K}','Slides in low. Knocks down'],['Double palm','{d} + {bk} + {P}','Shoves them right off you'],['High heel kick','{d} + {bk} + {K}','Slow and heavy, cracks a guard'],
       ['Haymaker','{bk}, {fw} + {P}','Steps in with a big one'],['Leaping knee','{bk}, {fw} + {K}',''],['Ground pound','{d}, {d} + {P}','Shakes the floor. Also hits them lying down'],['Stomp down','{d}, {d} + {K}','Also hits them lying down'],
@@ -17085,7 +17142,7 @@ function showMoves(ci){
     ['In the air',[['Air punch','{up}, {P}',''],['Dive kick','{up}, {K}',''],['Diving punch','{up}, {fw} + {P}',''],['Flying kick','{up}, {fw} + {K}',''],['Rising hook','{up}, {bk} + {P}','Hits above you'],['Jump side kick','{up}, {bk} + {K}',''],
       ['Hammer fists','{up}, {d} + {P}','Straight down. Spikes them out of the air'],['Stomp','{up}, {d} + {K}','Bounces off them'],['Somersault kick','Double jump, then {K}',''],['Somersault punch','Double jump, then {P}',''],['Wall jump','{up} again by a wall','Springs off it'],['Wall punch','Wall jump, then {P}','Dives back in'],['Wall kick','Wall jump, then {K}','Flies back in, knocks down']]],
     ['Throws',[['Throw','{P} + {K}','Up close. Blocking will not save them'],['Knee clinch','{fw} + {P} + {K}','Knees, then a shove'],['Throw behind','{bk} + {P} + {K}',''],['Toss up','{u} + {P} + {K}','Throws them up so you can hit them again'],['Running throw','Dash, then {P} + {K}','Runs them down'],['Combo throw','{P}, then {P} + {K}','Works after most first and second hits'],['Air throw','{P} + {K} in the air','When you are both off the ground'],['Air throw behind','{bk} + {P} + {K} in the air','']]],
-    ['Counters and getting up',[['Parry','{d} just before a hit','No damage, and they are left open'],['Counter punch','Parry, then {P}','Hits hard'],['Counter kick','Parry, then {K}','Launches'],['Counter stance','{d} + {P} + {K}','Wait for it. If they hit you, you hit back. Throws beat it'],['Push off','{fw} + {P} while blocking a hit','Costs a little meter'],['Kick off','{fw} + {K} while blocking a hit','Costs a little meter'],['Wake-up power uppercut','Hold {S} getting up','Half meter'],['Wake-up ultra','Hold {U} getting up','Full meter'],['Wake-up throw','Hold {P} + {K} getting up',''],['Wake-up punch','Hold {P} getting up',''],['Wake-up kick','Hold {K} getting up',''],['Roll away','Hold {fw} or {bk} getting up','']]],
+    ['Counters and getting up',[['Parry','{d} just before a hit','No damage, and they are left open'],['Counter punch','Parry, then {P}','Hits hard'],['Counter kick','Parry, then {K}','Launches'],['Counter stance','{H} + {G}','Wait for it. If they hit you, you hit back. Throws beat it'],['Push off','{fw} + {P} while blocking a hit','Costs a little meter'],['Kick off','{fw} + {K} while blocking a hit','Costs a little meter'],['Wake-up power uppercut','Hold {S} getting up','Half meter'],['Wake-up ultra','Hold {U} getting up','Full meter'],['Wake-up throw','Hold {P} + {K} getting up',''],['Wake-up punch','Hold {P} getting up',''],['Wake-up kick','Hold {K} getting up',''],['Roll away','Hold {fw} or {bk} getting up','']]],
     ['Combos',[['Launcher','{P}, {P}, {K}','Pops them up'],['Launch, sky punch, hammer','{P}, {P}, {K}, {P}, {P}','Up after them, then down'],['Launch, sky punch, sky kick','{P}, {P}, {K}, {P}, {K}',''],['Launch, sky kick','{P}, {P}, {K}, {K}','Boots them out of the air'],
       ['Hook','{P}, {P}, {P}','Sends them flying'],['Hook, chasing kick','{P}, {P}, {P}, {K}','Flies after them'],['Spin kick','{K}, {K}, {K}','Knocks down'],['Spin kick, heel drop','{K}, {K}, {K}, {K}','Lands on them on the floor'],['Kick into hook','{K}, {K}, {P}',''],['Uppercut','{K}, {P}','Launches. Then {P} or {K} to follow'],
       ['Low into uppercut','{d} + {P}, {P}','Launches'],['Low into sweep','{d} + {P}, {K}, {K}',''],['Knee into hook','Running knee, {P}',''],['Knee into spin','Running knee, {K}',''],['Smash into launcher','Smash, {K}',''],['Roll into launcher','Roll uppercut, {K}',''],
@@ -17095,7 +17152,7 @@ function showMoves(ci){
 ['Any hit into a special','{P} or {K}, then {S}','Also into an ultra']]],
     ['Specials (half meter)',[[c.special,'{S}',''],['Fast shot','{fw} + {S}',''],['Lobbed shot','{bk} + {S}','Catches jumpers'],['Triple shot','{S}, {S}','Costs extra'],['Air shot','{up}, {S}',''],['Eruption','{d} + {S}','Bursts out of the ground under them'],
       ['Power uppercut','{d} + {fw} + {S}','Leaps with your element. Launches'],['Power rush','{d} + {bk} + {S}','Flying kick with your element'],['Power palm','Dash, then {S}','Blasts them away'],['Power haymaker','{bk}, {fw} + {S}','Cracks a guard'],['Shockwave','{d}, {d} + {S}','Hits both sides and launches'],['Power slide','Roll, then {S}','Slides in with your element'],['Power dive','{up}, {fw} + {S}','Punches down out of the sky'],['Power spin','{up}, {bk} + {S}','Spins in the air'],['Crash','{up}, {d} + {S}','Dive down and blow up']]],
-    ['Supers (full meter)',[[cap(c.ultra),'{U}','Six-hit rush'],['Kick Storm','Dash, then {U}','Six kicks in a row'],['Sky Rush','{up}, {U}','Six hits in the air, then down'],[tc(s1),'{bk} + {U}','Super attack'],[tc(s0),'{fw} + {U} from range','Super attack'],['Power: '+tc(pwn),'{d} + {U}','Lasts about 7 seconds'],['Goretality: '+cap(c.finisher),'{F}','When it says FINISH THEM OFF. Or {d}, {d}, {fw} + {P}']]],
+    ['Supers (full meter)',[[cap(c.ultra),'{U}','Six-hit rush'],['Kick Storm','Dash, then {U}','Six kicks in a row'],['Sky Rush','{up}, {U}','Six hits in the air, then down'],[tc(s1),'{bk} + {U}','Super attack'],[tc(s0),'{fw} + {U} from range','Super attack'],['Power: '+tc(pwn),'{d} + {U}','Lasts about 7 seconds'],['Goretality: '+cap(c.finisher),'{F} or {S} + {U}','When it says FINISH THEM OFF, from anywhere']]],
   ];
   const total=groups.reduce((n,g)=>n+g[1].length,0);
   showOv(`<h2 class="ov-h">${c.name}</h2><p class="ov-small">${c.title} · ${total} moves</p>
@@ -17128,8 +17185,9 @@ function renderHow(){
     <dt>${r('p1','left')} ${r('p1','right')}</dt><dd>Walk (Player Two's keys also work in solo modes)</dd>
     <dt>${r('p1','up')} ${r('p1','down')}</dt><dd>Jump, Block</dd>
     <dt>${r('p1','punch')} ${r('p1','kick')}</dt><dd>Punch, Kick</dd>
+    <dt>${r('p1','hpunch')} ${r('p1','hkick')}</dt><dd>Heavy punch, Heavy kick. Hold a direction for a different one</dd>
     <dt>${r('p1','special')} ${r('p1','ultra')}</dt><dd>Special (half meter), Ultra (full meter)</dd>
-    <dt>${r('p1','finish')}</dt><dd>Finisher. Full meter, rival under 25%. Or Down, Down, Forward + Punch.</dd></dl></section>
+    <dt>${r('p1','finish')}</dt><dd>Finisher. One press when it says FINISH THEM OFF. Special + Ultra together works too</dd></dl></section>
   <section><h2>Moves</h2><dl>
     <dt>Toward + Punch</dt><dd>Dash punch (from a distance)</dd>
     <dt>Toward + Kick</dt><dd>Sweep. Knocks them down; jump it or block</dd>
@@ -17142,7 +17200,7 @@ function renderHow(){
     <dt>Hold Punch or Kick, then let go</dt><dd>A charged punch that cracks a guard, or a charged spin kick</dd>
     <dt>Back, Toward + Punch or Kick</dt><dd>Haymaker, or a leaping knee</dd>
     <dt>Down, Down + Punch or Kick</dt><dd>Ground pound, or a stomp. Both hit someone lying down</dd>
-    <dt>Down + Punch + Kick</dt><dd>Counter stance. If they hit you, you hit back. Throws beat it</dd>
+    <dt>Both heavies together</dt><dd>Counter stance. If they hit you, you hit back. Throws beat it</dd>
     <dt>Punch, Punch, then Down or Back</dt><dd>Down + Punch is a gut punch, Down + Kick a sweep, Back + Punch a double palm, Back + Kick a high heel kick. Works after kicks too</dd>
     <dt>Jump again by a wall</dt><dd>Wall jump. Punch or Kick to fly back in</dd>
     <dt>Keep holding Toward after a dash</dt><dd>Run. Punch and Kick together to run into a throw</dd>
@@ -17196,12 +17254,14 @@ function renderHow(){
     <dt>${r('p2','left')} ${r('p2','right')}</dt><dd>Walk</dd>
     <dt>${r('p2','up')} ${r('p2','down')}</dt><dd>Jump, Block</dd>
     <dt>${r('p2','punch')} ${r('p2','kick')}</dt><dd>Punch, Kick (or Numpad 1, 2)</dd>
-    <dt>${r('p2','special')} ${r('p2','ultra')}</dt><dd>Special, Ultra (or Numpad 3, 4)</dd>
-    <dt>${r('p2','finish')}</dt><dd>Finisher (or Numpad 0, or Down, Down, Forward + Punch)</dd></dl></section>
+    <dt>${r('p2','special')} ${r('p2','ultra')}</dt><dd>Special, Ultra (or Numpad 3, 6)</dd>
+    <dt>${r('p2','hpunch')} ${r('p2','hkick')}</dt><dd>Heavy punch, Heavy kick (or Numpad 4, 5)</dd>
+    <dt>${r('p2','finish')}</dt><dd>Finisher (or Numpad 0). One press when it says FINISH THEM OFF</dd></dl></section>
   <section><h2>Gamepad</h2><dl>
     <dt>${pb('punch')} ${pb('kick')}</dt><dd>Punch, Kick</dd>
     <dt>${pb('special')} ${pb('ultra')}</dt><dd>Special, Ultra</dd>
-    <dt>${pb('finish')}</dt><dd>Finisher</dd>
+    <dt>${pb('hpunch')} ${pb('hkick')}</dt><dd>Heavy punch, Heavy kick</dd>
+    <dt>${pb('special')} + ${pb('ultra')}</dt><dd>Finisher, when it says FINISH THEM OFF (or ${pb('finish')})</dd>
     <dt><kbd>Start</kbd></dt><dd>Pause. D-pad and A work in menus. Remap buttons in Settings.</dd></dl></section>
   <section><h2>The Stages</h2><p>Knock rivals into crates, cans, benches and dumpsters to smash them. Swing the warehouse heavy bags. The offramp fire barrel burns, the alley steam vent launches you, and the subway train shakes the whole platform.</p></section>`;
 }
@@ -17669,7 +17729,7 @@ async function netApi(){
   return null;
 }
 /* online play only pairs games with the same fighting rules (bumped whenever moves change) */
-const NET_RV=10;
+const NET_RV=11;
 const encIn=o=>{let m=0;ACTS.forEach((a,i)=>{if(o&&o[a])m|=1<<i});return m};
 const decIn=m=>{const o={};ACTS.forEach((a,i)=>o[a]=!!(m>>i&1));return o};
 function netRandom(){let t=NET.rng=(NET.rng+0x6D2B79F5)>>>0;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}
@@ -20811,11 +20871,11 @@ function showSettings(tab){
   FE.optTab=tab||FE.optTab||'controls';const T=FE.optTab;G.importOpen=false;
   let body='';
   if(T==='controls')body=`<div class="tbl"><table><thead><tr><th>Action</th><th>Player One</th><th>Player Two</th></tr></thead><tbody>
-      ${ACTS.map(a=>`<tr><td>${ACT_LABEL[a]}</td><td><button class="key" data-act="bind" data-p="p1" data-a="${a}">${keyLabel(S.binds.p1[a])}</button></td><td><button class="key" data-act="bind" data-p="p2" data-a="${a}">${keyLabel(S.binds.p2[a])}</button></td></tr>`).join('')}
+      ${['left','right','up','down','punch','kick','hpunch','hkick','special','ultra','finish','assist'].map(a=>`<tr><td>${ACT_LABEL[a]}</td><td><button class="key" data-act="bind" data-p="p1" data-a="${a}">${keyLabel(S.binds.p1[a])}</button></td><td><button class="key" data-act="bind" data-p="p2" data-a="${a}">${keyLabel(S.binds.p2[a])}</button></td></tr>`).join('')}
       </tbody></table></div><p class="ov-small">Pick a key, then press the new one. Esc cancels. In menus, Punch selects and Kick goes back.</p>
       <p class="ov-small" id="padStatus" style="color:var(--bone)">${padStatusText()}</p>
       <div class="tbl"><table><thead><tr><th>Action</th><th>Pad button</th><th>Action</th><th>Pad button</th></tr></thead><tbody>
-      ${[0,2,4].map(i=>`<tr>${[PAD_NC[i],PAD_NC[i+1]].filter(Boolean).map(a=>`<td>${ACT_LABEL[a]}</td><td><button class="key" data-act="padbind" data-a="${a}">${btnLabel(S.pad[a])}</button></td>`).join('')}</tr>`).join('')}
+      ${[0,2,4,6].map(i=>`<tr>${[PAD_NC[i],PAD_NC[i+1]].filter(Boolean).map(a=>`<td>${ACT_LABEL[a]}</td><td><button class="key" data-act="padbind" data-a="${a}">${btnLabel(S.pad[a])}</button></td>`).join('')}</tr>`).join('')}
       </tbody></table></div>`;
   else if(T==='skins')body=skinsHTML();
   else if(T==='fighters')body=`<p class="ov-small">Add your own fighters from a sprite sheet (PNG + JSON atlas)${customRecs.length?`, or manage the ${customRecs.length} you've added`:''}.</p><div class="row"><button class="btn" data-act="cfopen">Add or remove fighters</button></div>`;
