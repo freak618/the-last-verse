@@ -9100,7 +9100,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='12-27 b203';
+const PADSEEN={};const BUILD='12-27 b204';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
@@ -10893,7 +10893,7 @@ function chunks(P,im,x0,y0,cw,ch,speed=12,up=18,tintc=null,cx_=null,cy_=null,vxb
 function tornPiece(im,x,y,w,h,kind){const e=.22,W_=w*(1+e*2),H_=h*(1+e*2),c=cv(W_,H_),g=g2(c),n=9,P=[],o=U(0,6);for(let i=0;i<n;i++){const a=o+i/n*2*PI+U(-.2,.2),k=U(.68,1);P.push([W_/2+cos(a)*W_/2*k,H_/2+sin(a)*H_/2*k])}
   g.beginPath();P.forEach(([a,b],i)=>i?g.lineTo(a,b):g.moveTo(a,b));g.closePath();g.save();g.clip();g.drawImage(im,x-w*e,y-h*e,W_,H_,0,0,W_,H_);g.restore();
   g.globalCompositeOperation='source-atop';g.lineJoin='round';const m=mn(W_,H_),T=kind==='flesh'&&typeof texTile==='function'&&typeof blOK==='function'&&blOK()?texTile('muscle',60):null,C=kind==='ice'?['rgba(120,170,215,.9)','#f2fbff']:kind==='stone'?['rgba(30,28,26,.95)','rgba(190,184,172,.9)']:kind==='char'?['rgba(8,4,3,.95)','#ff7a22']:['rgba(28,0,3,.96)','#a5121c'];
-  g.strokeStyle=C[0];g.lineWidth=mx(3,m*.34);g.stroke();g.strokeStyle=T?g.createPattern(T,'repeat'):C[1];g.lineWidth=mx(1.5,m*(kind==='flesh'?.24:.09));g.stroke();return c}
+  g.strokeStyle=C[0];g.lineWidth=mx(2,m*(kind==='flesh'?.2:.3));g.stroke();g.strokeStyle=T?g.createPattern(T,'repeat'):C[1];g.lineWidth=mx(1.4,m*(kind==='flesh'?.13:.09));g.stroke();return c}
 const FLC=new Map();
 /* one 128px flame picture per heat level and colour, scaled when drawn */
 function FLAME(sz,heat,col){const key=fl(heat*8)+'|'+(col?col.join(','):'');let im=FLC.get(key);if(im)return im;
@@ -10964,7 +10964,7 @@ function prop(name,o={}){const[nm,ops]=ALIAS[name]||[name,''];const key=nm+'|'+o
   im=resize(src,src.width*s,src.height*s);if(o.flip)im=flipLR(im);if(!P2G[nm]||GA.ok)PRC.set(key,im);if(PRC.size>80)PRC.delete(PRC.keys().next().value);return im}
 /* ---------- one running move ---------- */
 let CUR=null;
-const FV={gt:0,key:null,cx:null,i:0,frame:null,shk:0,side:0,dir:1,fs:1,done:false};
+const FV={sub:0,gt:0,key:null,cx:null,i:0,frame:null,shk:0,side:0,dir:1,fs:1,done:false};
 function newCx(att,def,fat){const cx={win:att.c,lose:def.c,P:new Parts(),st:{},over:[],texts:[],sops:[],shake:0,wanim:null,pre:null,clip:{move:fat.move,stay:!!fat.stay,n:fat.n,idle:!!fat.idle},wx:WX};
   const hurt=frames(def.c,'hurt').map(flipf);cx.hurt=hurt;[cx.L,cx.lax,cx.lay]=hurt[0];
   const idle=frames(def.c,'idle');cx.lh=idle.length?idle[0][2]:cx.lay;cx.sc=clamp(cx.lh/335,.7,1.6);return cx}
@@ -11332,9 +11332,6 @@ function n_press(cx,t,c,d){const pi=prop('press',{h:520}),land=20;let y;
     if(tt>30)y-=mn(pi.height+40,ipow(tt-30,1.6)*2);d.ellipse([LX-150-mn(70,tt*3),GY-6,LX+150+mn(70,tt*3),GY+14],[...BLOODC,235]);
     if(tt>30){if(!cx.st.flat)cx.st.flat=tint(resize(cx.L,cx.L.width*1.9,16),[120,0,0],.55);put(c,cx.st.flat,LX-cx.st.flat.width/2,GY-14)}
     if(y>0)d.rectangle([LX-30,0,LX+30,mx(0,y+10)],[70,70,78,255]);put(c,pi,LX-pi.width/2,y)}}
-function n_sawthrow(cx,t,c,d){const sw=prop('sawblade',{h:90}),im=cx.L,bb=bbox(im)||[0,0,im.width,im.height],cy=GY-cx.lay+bb[1]+(bb[3]-bb[1])*.5,x=cx.wx+60+t*40,r=rot(sw,-t*45);
-  if(x<LX-40){put(c,im,LX-cx.lax,GY-cx.lay);put(c,r,x-r.width/2,cy-r.height/2)}
-  else{if(cx.st.cutT==null){cx.st.cutT=t;cx.st.top=null}const tt=t-cx.st.cutT;e_split(cx,tt,c,d,.02);put(c,r,x-r.width/2,cy-r.height/2);if(tt<6)for(let k=0;k<12;k++)cx.P.add(LX,cy,U(-2,18),U(-10,4),U(3,6))}}
 function skullImg(h){return prop('skull',{h})}
 function n_hellmouth(cx,t,c,d){const dh=prop('demonhead',{h:470}),im=cx.L,rise=mn(1,t/12);let y=GY+30-dh.height*rise;if(t>46)y+=mn(dh.height+40,ipow(t-46,1.5)*3);
   const vis=fl(mx(0,GY+14-y));if(vis>0)put(c,crop(dh,0,0,dh.width,mn(dh.height,vis)),LX-dh.width/2,y);const mxx=LX,my=y+dh.height*.58;
@@ -11397,7 +11394,7 @@ function n_boulderroll(cx,t,c,d){const b=prop('boulder',{h:300}),im=cx.L;let x=W
   if(cx.st.ht!=null){x=mx(stop,x);e_crush(cx,t-cx.st.ht,c,d)}else put(c,im,LX-cx.lax+(t>10?U(-2,2):0),GY-cx.lay);
   const r=rot(b,(W+60-x)*.25);put(c,r,x,GY-r.height+12+(cx.st.ht==null?abs(sin(t*.6))*6:0));if(cx.st.ht==null&&t%2===0)smoke(cx.P,x+r.width,GY-10,2,[120,110,100],20)}
 
-reg(106,'Buzzsaw Throw','special',n_sawthrow,{stay:1,props:1});
+
 reg(107,'Swallowed by Hell','win',n_hellmouth,{props:1});
 reg(108,"Devil's Grip",'win',n_devilgrab,{props:1});
 reg(109,'Zombie Feast','win',n_zombies,{props:1});
@@ -11977,14 +11974,7 @@ function m_tentacles(cx,t,c,d){const im=cx.L,h=im.height,rise=mn(1,t/14),coil=t<
     drawTentacle(g,base[0],base[1],pts,42-k*5,k===1?'#b0447a':'#c25288',t)})});
   if(t===24){bloodburst(cx.P,LX,GY-h*.5,100,12,12);cx.shake=10}if(t>24&&t<60&&t%3===0)bloodburst(cx.P,LX+U(-50,50),GY-U(20,200),8,5,6);gore_pool(d,LX,t,30,70,2,100)}
 /* 256 Butcher Line: three hooks drop on chains, hoist them up by the shoulders and back, and they hang there swinging */
-function m_butcher(cx,t,c,d){const im=cx.L,b=bbox(im)||[0,0,im.width,im.height],h=im.height,drop=mn(1,t/10),hoist=t<16?0:mn(170,ipow(t-16,1.4)*5),sw=t>16?sin((t-16)*.16)*8*Math.exp(-(t-16)*.02):0;
-  const grips=[[b[0]+18,b[1]+(b[3]-b[1])*.22],[b[2]-18,b[1]+(b[3]-b[1])*.22],[(b[0]+b[2])/2,b[1]+(b[3]-b[1])*.45]].map(([x,y])=>[sx0(cx)+x,sy0(cx)+y]);
-  if(t<10)put(c,im,sx0(cx),sy0(cx));else{if(t===10){for(const[x,y]of grips)bloodburst(cx.P,x,y,30,6,6);cx.shake=10}
-    c.fn(g=>{g.translate(LX,grips[0][1]-hoist);g.rotate(sw*DEG);g.translate(-LX,-grips[0][1]);g.drawImage(tint(im,[110,0,0],mn(.35,(t-10)/40)),sx0(cx),sy0(cx))});
-    if(t%2===0)cx.P.add(LX+U(-30,30),sy0(cx)+h-hoist,U(-.5,.5),1,U(3,6))}
-  c.fn(g=>{grips.forEach(([gx,gy],k)=>{const ty=-200+(gy+200)*drop-(t>=10?hoist:0),tx=gx+(t>=10?sin(sw*DEG)*(gy-grips[0][1]):0);drawChain(g,gx+(k-1)*14,-300,tx,ty-6,1.1);drawHook(g,tx,ty,0,1.1,t>=10?1:0)})});
-  gore_pool(d,LX,t,14,40,2,100);if(t>30&&t<44)text(cx,'FRESH MEAT',40,GY-420,[255,230,230])}
-for(const[n,nm,mv,fx,stay]of[[251,"Hell's Grasp",'win',m_grasp,0],[252,'Hook Swing','special',m_hookswing,1],[253,'Four Hooks','special',m_fourhooks,1],[254,'Shadow Grip','win',m_shadowgrip,0],[255,'Tentacles','win',m_tentacles,0],[256,'Butcher Line','win',m_butcher,0]])reg(n,nm,mv,fx,{stay});
+for(const[n,nm,mv,fx,stay]of[[251,"Hell's Grasp",'win',m_grasp,0],[252,'Hook Swing','special',m_hookswing,1],[253,'Four Hooks','special',m_fourhooks,1],[254,'Shadow Grip','win',m_shadowgrip,0],[255,'Tentacles','win',m_tentacles,0],])reg(n,nm,mv,fx,{stay});
 /* ---------- batch 7: fifty more ---------- */
 const FIRE_H={skin:'#2a0a04',dark:'#000',vein:'rgba(255,170,40,.95)',claw:'#ffcc66',line:'#000'},
   SHADOW_H={skin:'#0b080e',dark:'#000',vein:'rgba(170,90,255,.5)',claw:'#2a2030',line:'#000'};
@@ -13355,14 +13345,6 @@ function m_fanlift(cx,t,c,d){const S=cx.st,X=tX(cx);if(t===0)moves(cx,[[2,26,'sp
   const cutsAt=[[28,.3],[33,.62]];for(const[T,f]of cutsAt){wfly(c,'fan',WX+80,AN(cx).y(f)+ly,X+460,AN(cx).y(f)+ly,t,T-4,T+4,{spin:1.3});if(t===T){cutH(cx,f,.04,ly);hit(cx,X,AN(cx).y(f)+ly,70,['chop'],10)}}
   if(t===38){const ps=BD(cx).slice().sort((a,b)=>a.cy-b.cy);fly(cx,ps,p=>U(-6,6),p=>U(-4,2),p=>U(-15,15));goreBurst(cx.P,X,AN(cx).y(.45)+ly,7,9,8,false);FS('gut');cx._flash=1}
   if(t<38)drawB(cx,c,t,t>6&&t<26?1:0);endPool(cx,d,t,44)}
-function m_hatsplit(cx,t,c,d){const S=cx.st,X=tX(cx);if(t===0){moves(cx,[[2,10,'special']]);S.h=hand(cx)}const[hx,hy]=S.h;
-  wfly(c,'disc',hx,hy,X,GY-10,t,4,11,{spin:2,arc:60});if(t>=11&&t<22){const y=GY-10-(t-11)/10*(hgt7(cx)+40);wpn(c,'disc',X,y,-PI/2+t*.9);if(t%2===0){splash(cx.P,X,y,8,7,5);FS('sawflesh',.5)}}
-  if(t===21){const{left,right}=cutV(cx);for(const p of left)p.fall=[24,-1,.006];for(const p of right)p.fall=[24,1,.006];hit(cx,X,AN(cx).y(.4),110,['chop','gut'],14,1);wfly(c,'disc',X,AN(cx).top,X+300,AN(cx).top-200,t,21,30,{spin:2})}
-  if(t>=22)wfly(c,'disc',X,AN(cx).top-40,X+260,AN(cx).top-260,t,22,32,{spin:2});if(t>=22&&t<60)organs(c,X,AN(cx).y(.36),mn(1,(t-22)/6));drawB(cx,c,t);if(t>24&&t<50)drip(cx,X,AN(cx).y(.6),2,t);endPool(cx,d,t,26)}
-function m_hathalves(cx,t,c,d){const S=cx.st,X=tX(cx),wy=AN(cx).y(.5);if(t===0){moves(cx,[[2,10,'special']]);S.h=hand(cx)}const[hx,hy]=S.h;
-  wfly(c,'disc',hx,hy,X+520,wy,t,6,16,{spin:2});if(t===12){const{top}=cutH(cx,.5,-.03);S.top=top;hit(cx,X,wy,90,['chop'],12,1)}
-  if(S.top&&t<34)for(const p of S.top)p.ox=(t-12)*1.6;if(t===34){fly(cx,S.top,6,-3,9);goreBurst(cx.P,X,wy,6,7,6,false);FS('gut')}if(t>14&&t<60&&t%6===0)jetY(cx,wy,12);
-  drawB(cx,c,t);fallAt(cx,t,62,1);endPool(cx,d,t,16)}
 function m_discfloor(cx,t,c,d){const S=cx.st,X=tX(cx);if(t===0){moves(cx,[[2,10,'special'],[16,14,'special']]);S.h=hand(cx)}const[hx,hy]=S.h;
   wfly(c,'disc',hx,hy,X,GY-30,t,4,12,{spin:2,arc:50});if(t>=12){wpn(c,'disc',X+U(-1,1),GY-30,-PI/2+t*1.3);if(t%2===0)sparks7&&cx.P.add(X,GY-50,U(-6,6),U(-8,-2),2,[255,220,150])}
   if(t>=18&&t<30){moveB(cx,0,4);if(t%2===0){splash(cx.P,X,GY-60,12,9,8);FS('sawflesh',.6)}}
@@ -13407,55 +13389,16 @@ function m_scissor(cx,t,c,d){const S=cx.st,X=tX(cx),ny=nY(cx);if(t===0)moves(cx,
 function m_saifrenzy(cx,t,c,d){const S=cx.st,X=tX(cx);if(t===0){moves(cx,[[0,6,'walk',60],[6,4,'punch',120],[10,4,'punch',120],[14,4,'punch',120],[18,4,'punch',120],[22,4,'punch',120],[26,4,'punch',120],[30,4,'punch',120]],'win',60,120);S.n=0}
   if(t>=6&&t<34){const ph=(t-6)%4;wHeld(c,cx,'sai',ph<2?-.1:.15,.9)}if(t>=7&&t<35&&(t-7)%3===0){const x=X+U(-30,20),y=AN(cx).y(U(.25,.7));holeB(cx,x,y,9,11,S.n++);hit(cx,x,y,30,['chop','squelch'],6)}
   if(t===20)FS('scream',.7);if(t>=36&&t<44)moveB(cx,0,5);drawB(cx,c,t);fallAt(cx,t,44,1,.01);endPool(cx,d,t,10)}
-function m_saieyes(cx,t,c,d){const S=cx.st,X=tX(cx),ey=AN(cx).ey,fx=AN(cx).fx;if(t===0){moves(cx,[[2,10,'special']]);S.h=hand(cx)}const[hx,hy]=S.h;
-  const[s1x,s1y]=aim('sai',fx-4,ey,0,1,10),[s2x,s2y]=aim('sai',fx+10,ey,0,1,10);wfly(c,'sai',hx,hy-10,s1x,s1y,t,4,10,{keep:0});wfly(c,'sai',hx,hy+10,s2x,s2y,t,6,12,{keep:0});if(t===10||t===12){hit(cx,fx,ey,20,['chop'],6);FS('scream',.9)}
-  if(t===16){const{top}=headOf(cx);S.hd=top;const hx=hX(cx);const{left,right}=cutV(cx,hx-X,0,7,p=>top.includes(p));S.L=left;S.R=right;for(const p of[...left,...right]){p.px=hx;p.py=nY(cx)}}
-  const k=t<16?0:clamp((t-16)/12,0,1);if(S.L){for(const p of S.L)p.a=-k*.8;for(const p of S.R)p.a=k*.8;if(t>=18&&t<60)organs(c,hX(cx),AN(cx).hy,k,['brain']);if(t===20)hit(cx,hX(cx),ey,35,['rip','gut'],12,1);if(t>20&&t%6===0)jetY(cx,nY(cx),11)}
-  if(t>=12){const dx=Math.sin(k*.8)*40;wpn(c,'sai',s1x-dx,s1y-6*k,-.25*k);wpn(c,'sai',s2x+dx*.4,s2y-6*k,.25*k)}if(t>=10)drip(cx,fx,ey+8,2,t);
-  drawB(cx,c,t);fallAt(cx,t,54,1);endPool(cx,d,t,22)}
-function m_scythereap(cx,t,c,d){const S=cx.st,X=tX(cx);if(t===0)moves(cx,[[0,6,'walk',60],[6,8,'kick',130],[22,8,'ultra',130]],'win',56,130);
-  if(t>=6&&t<16)wHeld(c,cx,'scythe',1.4-(t-6)*.25);if(t===10){const{top}=cutH(cx,.84,0);S.up=top;hit(cx,X,AN(cx).y(.84),100,['chop','bone'],12,1);FS('scream',.9)}
-  if(S.up&&t>10&&t<16)moveB(cx,0,7,S.up);if(t===16){cx.shake=10;FS('fall',.6)}if(t>=22&&t<30)wHeld(c,cx,'scythe',-1.6+(t-22)*.3);
-  if(t===26)decap(cx,8,-16,20);drawB(cx,c,t);fallAt(cx,t,50,-1);endPool(cx,d,t,12)}
-function m_axehack(cx,t,c,d){const S=cx.st,X=tX(cx);if(t===0)moves(cx,[[0,6,'walk',60],[6,12,'ultra',110],[20,12,'ultra',110]],'win',56,110);
-  if(t>=6&&t<18)wHeld(c,cx,'axe',-2.3+(t-6)*.24);if(t===12){const ny=nY(cx);const r=cutLine(cx,X-120,cY(cx)+70,X+10,ny-10);const sh=r[0].filter(p=>p.cx<X-15);fly(cx,sh,-5,-6,-16);hit(cx,X-30,ny+30,100,['chop','bone'],14,1);FS('scream',1)}
-  if(t>12&&t<20&&t%3===0)jetY(cx,cY(cx)-20,10);if(t>=20&&t<32)wHeld(c,cx,'axe',-2.1+(t-20)*.26);if(t===26)decap(cx,9,-15,20);
-  drawB(cx,c,t);fallAt(cx,t,50,1);endPool(cx,d,t,14)}
-function m_lumberjack(cx,t,c,d){const S=cx.st,X=tX(cx);if(t===0)moves(cx,[[0,6,'walk',60],[6,8,'ultra',110],[14,8,'ultra',110],[22,8,'ultra',110],[30,8,'ultra',110]],'win',60,110);
-  const fr=[.2,.4,.6,.8];fr.forEach((f,i)=>{const T=10+i*8;if(t>=T-4&&t<T+2)wHeld(c,cx,'axe',-.9+(t-T+4)*.2);if(t===T){cutH(cx,f,(i%2?.06:-.06));hit(cx,X,AN(cx).y(f),60,['chop'],10);if(i===0)FS('scream',.8)}});
-  if(t>=44){const B=BD(cx).slice().sort((a,b)=>a.cy-b.cy);B.forEach((p,i)=>{if(i<B.length-1&&t===44+i*4){fly(cx,[p],i%2?7:-7,-5,i%2?12:-12);FS('gut',.6)}})}if(t>40&&t<70&&t%7===0)jetY(cx,AN(cx).y(.8),10);
-  drawB(cx,c,t);fallAt(cx,t,64,-1);endPool(cx,d,t,14)}
-function m_machete(cx,t,c,d){const S=cx.st,X=tX(cx);if(t===0)moves(cx,[[0,6,'walk',60],[6,22,'special',120]],'win',50,120);
-  if(t>=6&&t<28){wHeld(c,cx,'machete',Math.sin(t*1.7)*1.2);if(t%3===0){S.sl=[X+U(-90,30),AN(cx).y(U(.05,.5)),X+U(-30,90),AN(cx).y(U(.5,.95)),t];FS('swipe',.6);splash(cx.P,X,AN(cx).y(U(.2,.8)),8,8,6)}}
-  if(S.sl&&t-S.sl[4]<4)slashFx(c,S.sl[0],S.sl[1],S.sl[2],S.sl[3],t-S.sl[4]);
-  if(t===32){for(const dx of[-48,-16,16,48])cutV(cx,dx,U(-.03,.03),7);S.st=BD(cx).slice().sort((a,b)=>a.cx-b.cx);hit(cx,X,AN(cx).y(.4),120,['gut','rip'],14,1);FS('scream',.6)}
-  if(S.st)S.st.forEach((p,i)=>{if(t===34+i*3)fly(cx,[p],(p.cx-X)*.08,-U(2,6),(p.cx-X)*.2)});drawB(cx,c,t);endPool(cx,d,t,34)}
 function m_harpoon(cx,t,c,d){const S=cx.st,X=tX(cx),cy=cY(cx);if(t===0){moves(cx,[[2,8,'special'],[30,8,'punch',40]]);S.h=hand(cx)}const[hx,hy]=S.h;
   const[kx0,ky0]=aim('harpoon',X-12,cy);wfly(c,'harpoon',hx,hy,kx0,ky0,t,4,9,{keep:0});if(t===9){holeB(cx,X-4,cy,8,10,6);hit(cx,X,cy,50,['chop','squelch'],10);FS('scream',.8)}
   const px=t<12?0:-mn(18,t-12)*8;if(t>=12&&t<30)moveB(cx,-8,0);if(t>=9){const[ax,ay]=hand(cx);wpn(c,'harpoon',kx0+px,ky0,0);if(t<36)rope(c,ax,ay,kx0+px-wLen('harpoon')*.47,ky0,6)}
   if(t===33)decap(cx,10,-16,22);drawB(cx,c,t,t>9&&t<30?1:0);fallAt(cx,t,52,1);endPool(cx,d,t,34,X+px)}
-function m_trident(cx,t,c,d){const S=cx.st,X=tX(cx),cy=cY(cx);if(t===0){moves(cx,[[2,8,'special'],[12,26,'ultra',100]],'win',60,100);S.h=hand(cx)}const[hx,hy]=S.h;
-  const[kx0,ky0]=aim('trident',X-14,cy);wfly(c,'trident',hx,hy,kx0,ky0,t,4,9,{keep:0});if(t===9){holeB(cx,X-6,cy,14,14,7);hit(cx,X,cy,70,['chop','squelch'],12);FS('scream',.9)}
-  if(t>=12&&t<26)moveB(cx,-2,-9);if(t>=26&&t<30)moveB(cx,0,31);const lift=t<12?0:t<26?(t-12)*-9:t<30?-126+(t-26)*31:0;
-  if(t>=9&&t<30)wpn(c,'trident',kx0-(t>=12?mn(14,t-12)*2:0),ky0+lift,0);
-  if(t===30){cutH(cx,.45,.05);fly(cx,BD(cx).slice(),p=>U(-8,8),p=>U(-14,-6),p=>U(-20,20));goreBurst(cx.P,X-30,GY-40,9,10,14);hit(cx,X-30,GY-40,160,['slam','gut','splatbig'],18,1)}
-  if(t>=30)wpn(c,'trident',X-40,GY-70,1.2);if(t<30)drawB(cx,c,t,1);endPool(cx,d,t,30,X-30)}
-function m_bladegut(cx,t,c,d){const S=cx.st,X=tX(cx),by=AN(cx).y(.55);if(t===0)moves(cx,[[0,6,'walk',60],[6,24,'special',120]],'win',56,120);
-  const ky=t<10?by:t<26?by-(t-10)*7:by-112;if(t>=8&&t<30){wHeld(c,cx,'machete',-.1-(t>=10?mn(16,t-10)*.06:0),.8)}
-  if(t>=10&&t<26){holeB(cx,X-8,ky,10,13,t);if(t%2===0){hit(cx,X-8,ky,20,['rip'],6)}if(t===12)FS('scream',1)}
-  if(t===26){for(const nm of['guts','liver','meat1','meat2','lungs']){const im=gp(nm,.9);if(im)cx.P.add(X-8,by-30,U(-5,3),U(-3,1),0,null,{img:im,vr:U(-6,6),gp:1})}hit(cx,X,by,90,['gut','squelch'],12,1)}
-  if(t>26&&t<50)drip(cx,X-8,by,1,t);drawB(cx,c,t,t>10&&t<26?1:0);fallAt(cx,t,48,-1);endPool(cx,d,t,26)}
-function m_bladelift(cx,t,c,d){const S=cx.st,X=tX(cx),by=AN(cx).y(.5);if(t===0)moves(cx,[[0,6,'walk',60],[6,30,'ultra',110]],'win',56,110);
-  if(t===10){holeB(cx,X-10,by-14,10,12,8);holeB(cx,X-10,by+14,10,12,9);hit(cx,X,by,80,['chop','squelch'],12,1);FS('scream',1)}if(t>=12&&t<28)moveB(cx,0,-7);const lift=t<12?0:-mn(16,t-12)*7;
-  if(t>=8&&t<32){const sp=t<28?0:(t-28)*.15;wHeld(c,cx,'machete',-.5-sp,.85);wHeld(c,cx,'machete',-.25+sp,.85)}
-  if(t===30){const{left,right}=cutV(cx);fly(cx,left,-6,-8,-14);fly(cx,right,7,-8,14);goreBurst(cx.P,X,by+lift,8,9,12);hit(cx,X,by+lift,150,['rip','gut','splatbig'],16,1)}
-  if(t>12&&t<30)drip(cx,X-20,by+lift+20,2,t);drawB(cx,c,t,t>12?1:0);endPool(cx,d,t,32)}
-reg(586,'Fan Slice','special',m_fanslice,{stay:1});reg(587,'Fan Lift','special',m_fanlift,{stay:1});reg(588,'Razor Hat Split','special',m_hatsplit,{stay:1});reg(589,'Razor Hat Halves','special',m_hathalves,{stay:1});
+reg(586,'Fan Slice','special',m_fanslice,{stay:1});reg(587,'Fan Lift','special',m_fanlift,{stay:1});
 reg(590,'Spinning Disc','special',m_discfloor,{stay:1});reg(592,'Spear Yank','special',m_spearyank,{stay:1});reg(593,'Spear Decap','special',m_speardecap,{stay:1});
 reg(594,'Kunai Storm','special',m_kunaistorm,{stay:1});reg(595,'Katana X','ultra',m_katanax,{stay:1});reg(596,'Katana Lift','ultra',m_katanalift,{stay:1});reg(597,'Scissor Swords','special',m_scissor,{stay:1});
-reg(598,'Sai Frenzy','special',m_saifrenzy,{stay:1});reg(599,'Sai Eyes','special',m_saieyes,{stay:1});
-reg(602,'Scythe Reap','ultra',m_scythereap,{stay:1});reg(604,'Axe Hack','ultra',m_axehack,{stay:1});reg(605,'Lumberjack','ultra',m_lumberjack,{stay:1});
-reg(606,'Machete Frenzy','special',m_machete,{stay:1});reg(607,'Harpoon Reel','special',m_harpoon,{stay:1});reg(608,'Trident Slam','ultra',m_trident,{stay:1});reg(609,'Blade Gut','special',m_bladegut,{stay:1});reg(610,'Blade Lift','ultra',m_bladelift,{stay:1});
+reg(598,'Sai Frenzy','special',m_saifrenzy,{stay:1});
+
+reg(607,'Harpoon Reel','special',m_harpoon,{stay:1});
 /* ===== B: power and strength (611-635) ===== */
 /* cut standing pieces by a polygon (world coords): returns {inn,out} */
 function cutPoly(cx,poly,seam=8,only=null,edges=null){const B=BD(cx),out=[],I=[],O=[];for(const p of B){if(only&&!only(p)){out.push(p);continue}
@@ -13471,13 +13414,6 @@ function scaleB(ps,sx,sy,px,py){for(const p of ps){p.sx=sx;p.sy=sy;p.px=px;p.py=
 function held(c,p,x,y,a=0,s=1){if(p)c.fn(g=>{g.save();g.translate(x,y);g.rotate(a);g.scale(s,s);g.drawImage(p.im,-p.im.width/2,-p.im.height/2);g.restore()})}
 function bloodSpots(cx,n=3){for(let i=0;i<n;i++)cx.P.splats.push([tX(cx)+U(-90,90),GY+4+U(-6,10),U(6,16),BLOODC])}
 
-function m_skullhomer(cx,t,c,d){const S=cx.st,X=tX(cx);if(t===0)moves(cx,[[0,6,'walk',60],[6,12,'ultra',110]],'win',56,110);
-  if(t>=6&&t<18)wHeld(c,cx,'hammer',2.2-(t-6)*.36,1);if(t===12){const{top}=cutH(cx,.165,.08);S.hd=take(cx,top)[0];jet(cx,X,nY(cx)+6,17);hit(cx,X,nY(cx),90,['bash','decap'],16,1)}
-  if(S.hd&&t<26){const u=(t-12)/14,p=S.hd,s=1+u*u*7,x=p.cx+(W*.5-p.cx)*u,y=p.cy+(H*.45-p.cy)*u;held(c,p,x,y,u*5,s)}if(t===26){cx._flash=1;FS('splatbig');FS('smash');for(let i=0;i<140;i++)cx.P.add(W*.5+U(-320,320),H*.45+U(-220,220),U(-2,2),U(0,2),U(3,10))}
-  drawB(cx,c,t);if(t>12&&t<44&&t%7===0)jetY(cx,nY(cx),12);fallAt(cx,t,48,1);endPool(cx,d,t,14)}
-function m_hammerpound(cx,t,c,d){const S=cx.st,X=tX(cx);if(t===0)moves(cx,[[0,6,'walk',60],[6,40,'ultra',110]],'win',60,110);const hits=[12,22,32,42];let a=-1.9;
-  for(const T of hits){const e=t-T;if(e>-8&&e<=0)a=-1.9+1.95*(1+e/8);else if(e>0&&e<3)a=.05}if(t>=6&&t<46)wHeld(c,cx,'hammer',a,1.05);
-  hits.forEach((T,i)=>{if(t===T){const sy=[.8,.6,.4,.18][i];scaleB(BD(cx),1+(1-sy)*.5,sy,X,GY);hit(cx,X,GY-hgt7(cx)*sy*.7,50+i*25,['bash','bone','crush'],12+i*2,i===3);bloodSpots(cx,3);if(i===3){goreBurst(cx.P,X,GY-40,10,12,14);gibOut(cx,X,GY-30,10,12,10)}}});drawB(cx,c,t);endPool(cx,d,t,14)}
 function m_groundpound(cx,t,c,d){const S=cx.st,X=tX(cx);if(t===0)moves(cx,[[2,12,'special']]);
   if(t===10){FS('stomp');FS('rumble');cx.shake=18}if(t>=10&&t<20){const x=WX+120+(t-10)*(X-WX-120)/10;for(let i=0;i<4;i++)cx.P.add(x+U(-20,20),GY,U(-3,3),U(-9,-3),U(2,5),[95,85,75]);smoke(cx.P,x,GY-6,2,[110,100,90],40)}
   if(t>=20&&t<34){moveB(cx,0,-(34-t)*1.6);rotB(cx,(t-20)*.12,X,AN(cx).y(.5)-(t-20)*10)}if(t===20){hit(cx,X,GY-60,60,['bone','crush'],14);FS('scream',.9)}
@@ -13512,21 +13448,11 @@ function m_tripleupper(cx,t,c,d){const S=cx.st,X=tX(cx),A=AN(cx);if(t===0)moves(
   if(t===10){const im=gp('jaw',.85,true);if(im)cx.P.add(A.fx,A.ny-8,-2,-16,0,null,{img:im,vr:-18,gp:1});hit(cx,A.fx,A.ny-6,60,['punch','bone'],12)}
   if(t===20)decap(cx,1,-22,-16);if(t===30){const{top}=cutH(cx,.44,-.05);fly(cx,top,2,-20,18);jetY(cx,A.y(.44),15);goreBurst(cx.P,X,A.y(.44),7,9,16);hit(cx,X,A.y(.44),130,['punch','gut','rip'],16,1)}
   drawB(cx,c,t);fallAt(cx,t,54,1);endPool(cx,d,t,22)}
-function m_heartslap(cx,t,c,d){const S=cx.st,X=tX(cx),A=AN(cx),cy=cY(cx);if(t===0)moves(cx,[[0,6,'walk',60],[6,8,'punch',110],[28,8,'punch',110]],'win',56,110);
-  if(t===10){holeB(cx,X-8,cy,18,22,6);hit(cx,X,cy,100,['rip','gut'],14,1)}const ht=gp('heart',1);
-  if(t>=10&&t<44&&ht){const[hx,hy]=hand(cx);const sw=t>=26&&t<32?Math.sin((t-26)/6*PI)*1.6:0;heldPiece(c,ht,hx+10,hy-10,1,sw);drip(cx,hx+10,hy,2,t)}
-  if(t===31){const{top}=headOf(cx);for(const p of top){p.px=hX(cx);p.py=A.ny;p.a=.5}splash(cx.P,A.fx,A.hy,30,10,6);FS('squelch');FS('punch');cx.shake=10}
-  drawB(cx,c,t);fallAt(cx,t,44,1);endPool(cx,d,t,14)}
 function m_wishleg(cx,t,c,d){const S=cx.st,X=tX(cx),A=AN(cx),hy=A.y(.52);if(t===0)moves(cx,[[0,6,'walk',70],[6,30,'special',110]],'win',56,110);
   if(t===8){const{left,right}=cutV(cx,0,0,0);S.L=left;S.R=right;for(const p of left){p.px=X;p.py=top7(cx)}FS('scream',1)}const k=t<8?0:clamp((t-8)/22,0,1);
   if(S.L){for(const p of S.L)p.a=k*.5;if(t%4===0&&t>8&&t<30){FS('rip',.5);splash(cx.P,X,A.y(U(.4,.95)),6,5,4)}}if(t>12&&t<32){organs(c,X,A.y(.45),k,['spine','guts'])}
   if(t===30){fly(cx,S.L,-9,-12,-16);goreBurst(cx.P,X,A.y(.5),8,9,12,false);hit(cx,X,A.y(.5),150,['rip','gut','splatbig'],16,1);for(const p of S.R)p.fall=[32,1,.008]}
   drawB(cx,c,t);endPool(cx,d,t,30)}
-function m_headspine(cx,t,c,d){const S=cx.st,X=tX(cx),A=AN(cx);if(t===0)moves(cx,[[0,6,'walk',60],[6,40,'ultra',100]],'win',56,100);
-  if(t>=8&&t<18&&t%3===0){FS('rip',.6);splash(cx.P,hX(cx),A.ny,8,4,6)}if(t===18){const{top}=cutH(cx,.165,0);S.hd=take(cx,top)[0];jet(cx,X,A.ny+4,17);hit(cx,X,A.ny,100,['rip','decap','bone'],16,1)}
-  if(S.hd){const k=clamp((t-18)/8,0,1),[hx,hy]=hand(cx),x=S.hd.cx+(hx-S.hd.cx)*k,y=S.hd.cy+(hy-140-S.hd.cy)*k,sw=t>30&&t<40?Math.sin((t-30)/10*PI*2)*.8:0,sp=gp('spine',1.15),sk=gp('ribcage',.6);
-    c.fn(g=>{g.save();g.translate(x,y);g.rotate(sw);if(sp){g.save();g.translate(0,S.hd.im.height*.4);g.rotate(PI/2);g.drawImage(sp,0,-sp.height/2);g.restore()}g.drawImage(S.hd.im,-S.hd.im.width/2,-S.hd.im.height/2);g.restore()});if(t%2===0)drip(cx,x,y+90,1,0);if(t===34){hit(cx,X,A.y(.4),60,['bash'],10)}}
-  drawB(cx,c,t);fallAt(cx,t,36,1);endPool(cx,d,t,20)}
 function m_kneelkick(cx,t,c,d){const S=cx.st,X=tX(cx),A=AN(cx),ky=A.y(.76);if(t===0)moves(cx,[[0,6,'walk',60],[6,6,'kick',110],[14,6,'kick',110],[30,10,'kick',130]],'win',56,130);
   if(t===4){const{top,bot}=cutH(cx,.76,0,0,0);S.up=top;S.sh=bot;for(const p of bot){p.px=p.cx;p.py=ky}}if(t===10||t===18){hit(cx,X,ky,40,['snap','bone'],12);FS('scream',1)}
   if(S.sh){const k=t<10?0:clamp((t-10)/12,0,1);for(const p of S.sh)p.a=k*1.2;if(t>=10&&t<24)moveB(cx,0,3,S.up)}
@@ -13546,11 +13472,11 @@ function m_bearhug(cx,t,c,d){const S=cx.st,X=tX(cx),A=AN(cx),wy=A.y(.56);if(t===
 function m_twofists(cx,t,c,d){const S=cx.st,X=tX(cx),A=AN(cx),cy=cY(cx);if(t===0)moves(cx,[[0,6,'walk',60],[6,10,'ultra',110]],'win',56,110);
   if(t===12){holeB(cx,X-tW(cx)*.5,cy,16,20,2);holeB(cx,X+tW(cx)*.5,cy,16,20,5);for(const s of[-1,1])for(let i=0;i<3;i++){const im=gp(['bone1','bone2','bone3'][i],.7);if(im)cx.P.add(X+s*tW(cx)*.5,cy,s*U(4,9),U(-10,-3),0,null,{img:im,vr:U(-20,20),gp:1})}
     const rc=gp('ribcage',.8);if(rc)cx.P.add(X,cy,8,-10,0,null,{img:rc,vr:12,gp:1});hit(cx,X,cy,160,['punch','bone','crush','gut'],18,1)}drawB(cx,c,t,t>12&&t<26?1.5:0);fallAt(cx,t,40,1);endPool(cx,d,t,14)}
-reg(611,'Skull Homer','ultra',m_skullhomer,{stay:1});reg(612,'Hammer Pound','ultra',m_hammerpound,{stay:1});reg(613,'Ground Pound','special',m_groundpound,{stay:1});reg(614,'Double Arm Rip','special',m_armrip2,{stay:1});
+reg(613,'Ground Pound','special',m_groundpound,{stay:1});reg(614,'Double Arm Rip','special',m_armrip2,{stay:1});
 reg(615,'Arms and Kick','special',m_armskick,{stay:1});reg(617,'Fold Up','special',m_foldup,{stay:1});reg(618,'Fly Kick Decap','special',m_flykick,{stay:1});
 reg(620,'Contortion','special',m_contort,{stay:1});reg(622,'Skull Punch','special',m_skullpunch,{stay:1});
-reg(623,'Triple Uppercut','special',m_tripleupper,{stay:1});reg(625,'Heart Slap','special',m_heartslap,{stay:1});reg(626,'Leg Wishbone','special',m_wishleg,{stay:1});
-reg(628,'Head and Spine','ultra',m_headspine,{stay:1});reg(629,'Kneel and Kick','special',m_kneelkick,{stay:1});reg(630,'Stomp Flat','special',m_stompflat,{stay:1});
+reg(623,'Triple Uppercut','special',m_tripleupper,{stay:1});reg(626,'Leg Wishbone','special',m_wishleg,{stay:1});
+reg(629,'Kneel and Kick','special',m_kneelkick,{stay:1});reg(630,'Stomp Flat','special',m_stompflat,{stay:1});
 reg(631,'Knee Crush','special',m_kneecrush,{stay:1});reg(633,'Bear Hug Burst','ultra',m_bearhug,{stay:1});reg(634,'Two Fists','ultra',m_twofists,{stay:1});
 /* ===== C: fire (636-650)  D: ice (651-665) ===== */
 function setBody(cx,im){cx.st.B=[mkPiece(im,sx0(cx),sy0(cx))].filter(Boolean)}
@@ -13638,14 +13564,9 @@ function m_cryostomp(cx,t,c,d){const S=cx.st,X=tX(cx),A=AN(cx),ky=A.y(.55);if(t=
   if(t===4){const{top,bot}=cutH(cx,.55,0,0,0);S.up=top;S.lo=bot;FS('frost')}if(S.lo&&t===14)for(const p of S.lo)p.im=iceI(p.im);if(t>=4&&t<14)frostSpread(c,cx,X,GY,(t-4)*14);
   if(t===24){shatter(cx,S.lo.slice(),12);FS('scream',1);hit(cx,X,ky+40,30,['ice'],12)}if(S.up&&t>24&&t<36)moveB(cx,0,(t-24)*2.4,S.up);if(t===36){mapB(cx,iceI);cx.shake=10;FS('fall')}
   if(t===44){shatter(cx)}drawB(cx,c,t)}
-function m_frosthammer(cx,t,c,d){const S=cx.st,X=tX(cx),A=AN(cx);if(t===0)moves(cx,[[2,8,'special'],[20,6,'walk',60],[26,12,'ultra',110]],'win',56,110);if(t<18){if(t===2)FS('frost');frostCreep(cx,c,t-2,16,iceBody(cx))}SET(cx,t,18,iceBody(cx));
-  if(t>=26&&t<38)wHeld(c,cx,'hammer',-1.9+(t-26)*.19);if(t===34){shatter(cx,BD(cx).slice(),15);hit(cx,X,A.y(.4),30,['bash','ice'],18,1)}if(t>=18)drawB(cx,c,t)}
 function m_glacier(cx,t,c,d){const S=cx.st,X=tX(cx),A=AN(cx);if(t===0)moves(cx,[[2,20,'special']]);const L=(iceBlade(1.1)||{width:200}).width,k=t<8?0:clamp((t-8)/8,0,1),gap=150-k*105;
   if(t>=4&&t<40){for(const s of[-1,1])for(const f of[.12,.32,.52,.72,.92])iceSpike(c,X+s*(gap+L*.45),A.y(f),s<0?0:PI,1.1)}if(t===4)FS('frost');
   if(t>=14&&t<22){scaleB(BD(cx),1-(t-14)/8*.55,1,X,GY);if(t%2===0)FS('crush',.6)}if(t===22){mapB(cx,iceI);hit(cx,X,A.y(.5),120,['crush','bone','gut'],16,1)}if(t===30){shatter(cx);goreBurst(cx.P,X,A.y(.5),6,9,12,false)}drawB(cx,c,t)}
-function m_icespine(cx,t,c,d){const S=cx.st,X=tX(cx),A=AN(cx);if(t===0)moves(cx,[[2,8,'special'],[20,20,'ultra',100]],'win',56,100);if(t<16){if(t===2)FS('frost');frostCreep(cx,c,t-2,14,iceBody(cx))}SET(cx,t,16,iceBody(cx));
-  const sp=gp('spine',1.3);if(t>=24&&sp){const u=clamp((t-24)/12,0,1),[hx,hy]=hand(cx),x=X+(hx-X)*u,y=A.y(.4)+(hy-60-A.y(.4))*u;heldPiece(c,iceI(sp),x,y,1,PI/2+u*.6);if(t===24){FS('rip');FS('ice');FS('snap')}}
-  if(t===24){cutV(cx,0,.05,0);cutH(cx,.4,.05,0,0);cutH(cx,.7,-.04,0,0)}if(t>=24&&t<40)for(const p of BD(cx))p.ox=(p.cx-X)*.012*(t-24);if(t===40)shatter(cx);if(t>=16)drawB(cx,c,t)}
 function m_snowflake(cx,t,c,d){const S=cx.st,X=tX(cx),A=AN(cx);if(t===0){moves(cx,[[2,26,'special']]);S.h=hand(cx)}const[hx,hy]=S.h,dirs=[[.2,.05],[.45,-.04],[.68,.03],[.88,-.02]];
   dirs.forEach(([f,tl],i)=>{const T=6+i*5;wfly(c,'chakram',hx,hy,X+520,A.y(f),t,T,T+8,{spin:3,sc:.7});if(t===T+5){SEAMP=SEAM_ICE;cutH(cx,f,tl,0,7);SEAMP=null;hit(cx,X,A.y(f),40,['chop','frost'],8);shards(cx,X,A.y(f),20)}});
   if(t===8)FS('scream',1);if(t===30){mapB(cx,iceI);FS('frost')}if(t===40){const B=BD(cx).slice().sort((a,b)=>a.cy-b.cy);fly(cx,B.slice(0,-1),p=>U(-6,6),p=>U(-6,-2),p=>U(-12,12));FS('ice');shards(cx,X,A.y(.5),60)}drawB(cx,c,t);fallAt(cx,t,56,1)}
@@ -13661,7 +13582,7 @@ reg(644,'Volcano Under','ultra',m_volcano,{stay:1});reg(645,'Head Blaze','specia
 reg(648,'Fire Cross','special',m_firecross,{stay:1});reg(650,'Napalm Kiss','special',m_napalmkiss,{stay:1});
 reg(651,'Ice Spike Skull','special',m_icespike,{stay:1});reg(652,'Freeze Kick','special',m_freezekick,{stay:1});reg(653,'Ice Slicer','special',m_iceslicer,{stay:1});reg(654,'Frozen Head Pop','special',m_headshatter,{stay:1});
 reg(656,'Ice Uppercut','special',m_iceupper,{stay:1});reg(657,'Ice Burst Inside','special',m_iceburst,{stay:1});reg(658,'Cryo Stomp','special',m_cryostomp,{stay:1});
-reg(659,'Frost Hammer','ultra',m_frosthammer,{stay:1});reg(660,'Glacier Crush','special',m_glacier,{stay:1});reg(661,'Ice Spine','ultra',m_icespine,{stay:1});reg(662,'Snowflake Cuts','special',m_snowflake,{stay:1});
+reg(660,'Glacier Crush','special',m_glacier,{stay:1});reg(662,'Snowflake Cuts','special',m_snowflake,{stay:1});
 reg(664,'Freeze-Dry Kick','special',m_freezedrykick,{stay:1});reg(665,'Deep Freeze','special',m_deepfreeze,{stay:1});
 /* ===== E: lightning (666-680)  F: acid and blood (681-695) ===== */
 const ACIDC=[110,210,40],SEAM_ACID=['rgba(30,60,0,.95)','#4a8a10','#a8ff40','#e0ffa0'];
@@ -13830,19 +13751,6 @@ function m_boomsaw(cx,t,c,d){const S=cx.st,X=tX(cx),A=AN(cx);if(t===0){moves(cx,
   if(t>=4&&t<34&&saw){const u=(t-4)/30;const[x,y]=u<.5?[hx+(X+260-hx)*(u*2),A.y(.5)+(hy-A.y(.5))*(1-u*2)*.3]:[X+260-(X+260-hx)*((u-.5)*2),A.y(.5)+(A.ny-A.y(.5))*Math.min(1,(u-.5)*3)];c.fn(g=>{g.save();g.translate(x,y);g.rotate(t*1.4);g.drawImage(saw,-saw.width/2,-saw.height/2);g.restore()});if(t%3===0)FS('saw',.5)}
   if(t===11){const{top}=cutH(cx,.5,0);S.top=top;hit(cx,X,A.y(.5),90,['sawflesh','gut'],14,1);FS('scream',1)}if(t===26)decap(cx,-6,-14,-18);
   if(S.top&&t>11&&t<40)for(const p of S.top)p.ox=(t-11)*.8;if(t===40&&S.top)fly(cx,S.top,6,-2,10);drawB(cx,c,t);fallAt(cx,t,58,1);endPool(cx,d,t,12)}
-function m_chainsawtorso(cx,t,c,d){const S=cx.st,X=tX(cx),A=AN(cx),by=A.y(.52);if(t===0)moves(cx,[[0,6,'walk',60],[6,30,'special',100]],'win',56,100);const cs=prop('chainsaw',{w:fl(240*cx.sc)});
-  if(t>=6&&t<34&&cs){const[hx,hy]=hand(cx),dx=t>=10&&t<30?(t-10)*2:0;c.fn(g=>{g.save();g.translate(hx+cs.width*.4+dx*0,by+U(-2,2));g.drawImage(cs,-cs.width/2,-cs.height/2);g.restore()});if(t%2===0)FS('chainsaw',.6)}
-  if(t>=10&&t<30){if(t%2===0){holeB(cx,X-tW(cx)+(t-10)*(tW(cx)*2/20),by,10,9,t,1.15);splash(cx.P,X-tW(cx)+(t-10)*(tW(cx)*2/20),by,12,10,8)}if(t===12)FS('scream',1)}
-  if(t===30){const{top}=cutH(cx,.52,0);fly(cx,top,-3,-6,-14);for(const nm of['guts','liver','meat1','meat2']){const im=gp(nm,.9);if(im)cx.P.add(X,by,U(-5,5),U(-6,0),0,null,{img:im,vr:U(-8,8),gp:1})}hit(cx,X,by,140,['sawflesh','gut','splatbig'],16,1);jetY(cx,by,15)}drawB(cx,c,t,t>10&&t<30?2:0);fallAt(cx,t,56,1);endPool(cx,d,t,12)}
-function m_drillskull(cx,t,c,d){const S=cx.st,X=tX(cx),A=AN(cx);if(t===0)moves(cx,[[0,6,'walk',40],[6,30,'special',80]],'win',56,80);
-  if(t>=6&&t<34){const pr=t<10?0:mn(1,(t-10)/16),[hx,hy]=hand(cx),tipx=A.fx-10+pr*20,[cx_,cy_]=aim('drill',tipx,A.hy,0,1,6);wpn(c,'drill',cx_+U(-1.5,1.5),cy_,0);if(t%2===0)FS('drill',.6);if(t>=10){if(t%2===0)holeB(cx,tipx,A.hy,6+pr*8,6+pr*8,t,1.1);for(let i=0;i<3;i++){const a=U(-PI,PI);cx.P.add(tipx,A.hy,Math.cos(a)*7,Math.sin(a)*5-2,U(1.5,3))}}if(t===10)FS('scream',1)}
-  if(t===34){const{top}=headOf(cx);take(cx,top);for(const nm of['skull','brain','eye1','eye2','jaw']){const im=gp(nm,.85);if(im)cx.P.add(hX(cx),A.hy,U(-9,9),U(-16,-6),0,null,{img:im,vr:U(-20,20),gp:1})}hit(cx,hX(cx),A.hy,140,['explode','splatbig'],18,1);jet(cx,X,A.ny+4,16)}drawB(cx,c,t,t>10&&t<34?1.5:0);fallAt(cx,t,54,1);endPool(cx,d,t,20)}
-function m_butcher(cx,t,c,d){const S=cx.st,X=tX(cx),A=AN(cx);if(t===0)moves(cx,[[0,6,'walk',60],[6,40,'ultra',100]],'win',60,100);const chops=[[12,.165],[20,.33],[28,.5],[36,.68]];
-  for(const[T,f]of chops){if(t>=T-6&&t<T+1)wHeld(c,cx,'cleaver',-1.7+(t-T+6)*.28,1.1);if(t===T){const{top}=cutH(cx,f,U(-.04,.04));fly(cx,top,p=>U(-4,4),p=>U(-6,-2),p=>U(-14,14));hit(cx,X,A.y(f),70,['chop','bone'],12);if(T===12)FS('scream',.6)}}
-  if(t>36&&t<60&&t%7===0)jetY(cx,A.y(.68),12);drawB(cx,c,t);fallAt(cx,t,60,1);endPool(cx,d,t,14)}
-function m_clubpound(cx,t,c,d){const S=cx.st,X=tX(cx),A=AN(cx);if(t===0)moves(cx,[[0,6,'walk',60],[6,40,'ultra',100]],'win',56,100);const hits=[14,24,34];let a=-1.8;for(const T of hits){const e=t-T;if(e>-8&&e<=0)a=-1.8+1.75*(1+e/8);else if(e>0&&e<3)a=0}
-  if(t>=6&&t<40)wHeld(c,cx,'club',a,1.05);hits.forEach((T,i)=>{if(t===T){holeB(cx,hX(cx)+U(-8,8),A.hy+U(-8,8),10,10,T);hit(cx,hX(cx),A.hy,50+i*30,['bash','bone','squelch'],12+i*2,i===2);if(i===2){const{top}=headOf(cx);take(cx,top);for(const nm of['skull','brain','eye1','jaw']){const im=gp(nm,.8);if(im)cx.P.add(hX(cx),A.hy,U(-9,9),U(-15,-5),0,null,{img:im,vr:U(-20,20),gp:1})}jet(cx,X,A.ny+4,16)}}});
-  drawB(cx,c,t,t>14&&t<34?1:0);fallAt(cx,t,52,1);endPool(cx,d,t,16)}
 function m_javpin(cx,t,c,d){const S=cx.st,X=tX(cx),A=AN(cx),cy=cY(cx);if(t===0){moves(cx,[[2,10,'special']]);S.h=hand(cx)}const[hx,hy]=S.h,[ax,ay]=aim('javelin',X-10,cy,0,1,40);
   wfly(c,'javelin',hx,hy,ax,ay,t,4,9,{keep:0});if(t===9){holeB(cx,X,cy,10,10,2);hit(cx,X,cy,60,['chop','squelch'],14,1);FS('scream',1)}const push=t<9?0:mn(1,(t-9)/10)*(W-160-X);
   if(t>=9){for(const p of BD(cx))p.ox=push;wpn(c,'javelin',ax+push,ay,0);if(t>=9&&t<20){for(let i=0;i<3;i++)cx.P.add(X+push-40,cy+U(-20,20),-U(3,8),U(-2,2),U(2,4))}}if(t===19){FS('slam');cx.shake=14;bloodburst(cx.P,X+push+30,cy,80,6,8)}
@@ -13858,18 +13766,14 @@ reg(696,'Portal Drop','special',m_portaldrop,{stay:1});reg(697,'Portal Halves','
 reg(700,'Telekinetic Slam','special',m_tkslam,{stay:1});reg(701,'Mind Rip','special',m_mindrip,{stay:1});reg(702,'Mind Crush','special',m_mindcrush,{stay:1});
 reg(704,'Shadow Bind','special',m_strangle,{stay:1});reg(705,'Possessed Head','special',m_possessed,{stay:1});reg(707,'Ghost Hands','special',m_ghosthands,{stay:1});
 reg(708,'Rewind Split','special',m_rewind,{stay:1});reg(709,'Gravity Crush','special',m_gravcrush,{stay:1});reg(710,'Clone Punch','special',m_clonepunch,{stay:1});
-reg(712,'Boomerang Saw','special',m_boomsaw,{stay:1});reg(713,'Chainsaw Torso','ultra',m_chainsawtorso,{stay:1});
-reg(715,'Drill Skull','special',m_drillskull,{stay:1});reg(716,'Butcher Block','ultra',m_butcher,{stay:1});
-reg(719,'Club Pound','ultra',m_clubpound,{stay:1});reg(721,'Javelin Pin','special',m_javpin,{stay:1});
+reg(712,'Boomerang Saw','special',m_boomsaw,{stay:1});
+
+reg(721,'Javelin Pin','special',m_javpin,{stay:1});
 reg(724,'Chakram Pair','special',m_chakrams,{stay:1});reg(725,'Shuriken Head','special',m_shurikenhead,{stay:1});
 /* ===== I: brutal combos (726-750) ===== */
 function gutRopeD(c,x0,y0,x1,y1,t,sag=40){c.fn(g=>{g.save();g.lineCap='round';g.lineJoin='round';const n=14,pts=[];for(let i=0;i<=n;i++){const u=i/n;pts.push([x0+(x1-x0)*u+Math.sin(u*11+t*.4)*5,y0+(y1-y0)*u+Math.sin(u*PI)*sag])}
   for(const[w,col]of[[14,'#4a0810'],[10,'#9a2c36'],[5,'#c95a62'],[2,'#f0a0a0']]){g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(pts[0][0],pts[0][1]);for(const p of pts.slice(1))g.lineTo(p[0],p[1]);g.stroke()}
   g.fillStyle='rgba(90,10,18,.9)';for(let i=1;i<n;i+=2){const p=pts[i];g.beginPath();g.ellipse(p[0],p[1],6,4,0,0,7);g.fill()}g.restore()})}
-function m_headdunk(cx,t,c,d){const S=cx.st,X=tX(cx),A=AN(cx);if(t===0)moves(cx,[[0,6,'walk',60],[6,12,'special',100],[20,18,'jump',100]],'win',56,100);
-  if(t===12){const{top}=cutH(cx,.165,0);S.hd=take(cx,top)[0];jet(cx,X,A.ny+4,17);hit(cx,X,A.ny,90,['rip','decap'],14,1)}const[hx,hy]=hand(cx);
-  if(S.hd&&t<34){const u=clamp((t-20)/10,0,1),x=hx+(X-hx)*u,y=hy-80*(1-u)+(A.ny-hy+20)*u-120*Math.sin(u*PI);held(c,S.hd,x,y,0)}
-  if(t===32){S.hd=null;cutH(cx,.4,.05);cutV(cx,0,.05);fly(cx,BD(cx).slice(),p=>U(-12,12),p=>U(-14,-2),p=>U(-20,20));goreBurst(cx.P,X,A.y(.35),10,12,14);hit(cx,X,A.y(.35),190,['slam','explode','gut','splatbig'],20,1)}if(t<32)drawB(cx,c,t);endPool(cx,d,t,32)}
 function m_headpunt(cx,t,c,d){const S=cx.st,X=tX(cx),A=AN(cx);if(t===0)moves(cx,[[0,6,'walk',60],[6,12,'special',100],[22,10,'kick',100]],'win',56,100);
   if(t===12){const{top}=cutH(cx,.165,0);S.hd=take(cx,top)[0];jet(cx,X,A.ny+4,17);hit(cx,X,A.ny,90,['rip','decap'],14,1)}const[hx,hy]=hand(cx);
   if(S.hd){if(t<24){const u=clamp((t-14)/8,0,1);held(c,S.hd,hx+10,hy-20+u*100,0)}else{const u=clamp((t-24)/16,0,1);held(c,S.hd,hx+10+u*700,hy+80-u*500+u*u*200,u*20)}if(t===24){FS('punch');FS('bone');bloodburst(cx.P,hx+10,hy+80,60,10,8);cx.shake=10}}drawB(cx,c,t);fallAt(cx,t,40,1);endPool(cx,d,t,14)}
@@ -13922,19 +13826,15 @@ function m_fistburst(cx,t,c,d){const S=cx.st,X=tX(cx),A=AN(cx),my=A.y(.42);if(t=
 function m_headsqueeze(cx,t,c,d){const S=cx.st,X=tX(cx),A=AN(cx);if(t===0)moves(cx,[[0,6,'walk',80],[6,30,'block',120]],'win',56,120);
   if(t===8){const{top}=headOf(cx);S.hd=top;for(const p of top){p.px=hX(cx);p.py=A.hy}FS('scream',1)}const k=clamp((t-10)/18,0,1);if(S.hd){for(const p of S.hd){p.sy=1-k*.45;p.sx=1+k*.25}if(t%4===0&&k<1)FS(t%8?'crush':'bone',.6);if(k>.4)drip(cx,A.fx,A.ey,2,t)}
   if(t===28){take(cx,S.hd);for(const nm of['skull','brain','eye1','eye2','jaw']){const im=gp(nm,.8);if(im)cx.P.add(hX(cx),A.hy,U(-9,9),U(-15,-5),0,null,{img:im,vr:U(-20,20),gp:1})}hit(cx,hX(cx),A.hy,150,['explode','splatbig'],18,1);jet(cx,X,A.ny+4,16)}drawB(cx,c,t);fallAt(cx,t,48,1);endPool(cx,d,t,28)}
-function m_dice(cx,t,c,d){const S=cx.st,X=tX(cx),A=AN(cx);if(t===0)moves(cx,[[0,6,'walk',60],[6,24,'special',110]],'win',50,110);
-  if(t>=6&&t<30){wHeld(c,cx,'katana',Math.sin(t*1.9)*1.3);if(t%2===0){S.sl=[X+U(-120,0),A.y(U(0,1)),X+U(0,120),A.y(U(0,1)),t];FS('swipe',.5)}}if(S.sl&&t-S.sl[4]<3)slashFx(c,S.sl[0],S.sl[1],S.sl[2],S.sl[3],t-S.sl[4]);
-  if(t===34){for(const f of[.2,.4,.6,.8])cutH(cx,f,0,0,6);for(const dx of[-30,0,30])cutV(cx,dx,0,6);S.c=BD(cx).slice();hit(cx,X,A.y(.5),80,['gut','rip'],12,1);FS('scream',.6)}
-  if(S.c&&t>=36)for(const p of S.c){const drop=mx(0,t-36-(p.cy-A.top)/(GY-A.top)*0)*1;const ty=GY-((1-(p.cy-A.top)/(GY-A.top))*40)-p.im.height*.5;p.oy=mn(p.oy+(t-36)*.8,mx(0,ty-p.cy));p.ox=(p.cx-X)*mn(.6,(t-36)*.03)}drawB(cx,c,t);endPool(cx,d,t,36)}
 function m_ribskick(cx,t,c,d){const S=cx.st,X=tX(cx),A=AN(cx),cy=cY(cx);if(t===0)moves(cx,[[0,6,'walk',70],[6,12,'kick',130]],'win',50,130);
   if(t===12){holeB(cx,X,cy+10,24,28,5,1.3);const rc=gp('ribcage',.95);if(rc)cx.P.add(X+20,cy,14,-8,0,null,{img:rc,vr:16,gp:1});for(let i=0;i<5;i++){const im=gp(['bone1','bone2','bone3'][i%3],.7);if(im)cx.P.add(X+20,cy,U(8,16),U(-10,0),0,null,{img:im,vr:U(-20,20),gp:1})}hit(cx,X+30,cy,150,['punch','bone','crush','gut'],18,1);for(let i=0;i<60;i++)cx.P.add(X+20,cy,U(6,16),U(-5,3),U(2,5))}
   drawB(cx,c,t,t>12&&t<24?1.5:0);fallAt(cx,t,30,1,.012);endPool(cx,d,t,14)}
-reg(729,'Head Dunk','ultra',m_headdunk,{stay:1});
+
 reg(730,'Head Punt','special',m_headpunt,{stay:1});reg(731,'Face Rip','special',m_facerip,{stay:1});reg(732,'Skin Rip','ultra',m_skinrip,{stay:1});reg(733,'Jaw Split','special',m_jawsplit,{stay:1});
 reg(734,'Eye Gouge Burst','special',m_eyegouge,{stay:1});reg(735,'Throat Rip','special',m_throatrip,{stay:1});reg(736,'Lung Pull','ultra',m_lungpull,{stay:1});
 reg(738,'Organ Toss','special',m_organtoss,{stay:1});reg(739,'Bone Breaker','special',m_bonebreak,{stay:1});reg(741,'Kneecap Rip','special',m_kneecaprip,{stay:1});
 reg(742,'Arm Spear','special',m_armspear,{stay:1});reg(743,'Chest Burst','special',m_chestburst,{stay:1});reg(745,'Fist Burst','special',m_fistburst,{stay:1});
-reg(747,'Head Squeeze','special',m_headsqueeze,{stay:1});reg(748,'Slice and Dice','special',m_dice,{stay:1});reg(749,'Ribs Out Kick','special',m_ribskick,{stay:1});
+reg(747,'Head Squeeze','special',m_headsqueeze,{stay:1});reg(749,'Ribs Out Kick','special',m_ribskick,{stay:1});
 /* ===== J: blade finishers III (751-765)  K: big finishes (766-785) ===== */
 function shred(cx,lines){for(const[a,f,dx]of lines)cutA(cx,tX(cx)+(dx||0),AN(cx).y(f),a,7)}
 function burstAll(cx,y,n=10){cutH(cx,.165,0);cutH(cx,.42,.05);cutH(cx,.66,-.05);cutV(cx,0,.04);fly(cx,BD(cx).slice(),p=>U(-13,13),p=>U(-16,-3),p=>U(-25,25));goreBurst(cx.P,tX(cx),y,n,13,14);hit(cx,tX(cx),y,210,['explode','gut','splatbig'],20,1)}
@@ -13943,39 +13843,9 @@ function m_dashthrough(cx,t,c,d){const S=cx.st,X=tX(cx),A=AN(cx);if(t===0)moves(
   if(t===6){FS('swipe');FS('whoosh');for(const[a,y]of[[.5,A.y(.3)],[-.45,A.y(.6)]])slashFx(c,X-200,y-Math.tan(a)*200,X+200,y+Math.tan(a)*200,0)}if(t>6&&t<10)for(const[a,y]of[[.5,A.y(.3)],[-.45,A.y(.6)]])slashFx(c,X-200,y-Math.tan(a)*200,X+200,y+Math.tan(a)*200,t-6);
   if(t===24){cutA(cx,X,A.y(.3),.5);cutA(cx,X,A.y(.6),-.45);S.c=BD(cx).slice();hit(cx,X,A.y(.45),80,['chop','gut'],12,1);FS('scream',.6)}
   if(S.c){if(t>=24&&t<36)for(const p of S.c){p.ox=(p.cy<A.y(.3)?-1:p.cy>A.y(.6)?0:1)*(t-24)*1.5}if(t===36){const B=S.c.slice().sort((a,b)=>a.cy-b.cy);fly(cx,B.slice(0,-1),p=>U(-6,6),p=>U(-6,-2),p=>U(-14,14));goreBurst(cx.P,X,A.y(.45),7,9,10,false)}}drawB(cx,c,t);fallAt(cx,t,52,1);endPool(cx,d,t,24)}
-function m_bladetornado(cx,t,c,d){const S=cx.st,X=tX(cx),A=AN(cx);if(t===0)moves(cx,[[0,6,'walk',80],[6,26,'special',120]],'win',50,120);
-  if(t>=6&&t<32){const a=t*1.1;wHeld(c,cx,'katana',a);if(t%2===0){FS('swipe',.5);splash(cx.P,X+U(-40,40),A.y(U(.1,.9)),8,9,6)}if(t%3===0)slashFx(c,X-140,A.y(U(0,1)),X+140,A.y(U(0,1)),0)}if(t===8)FS('scream',1);
-  if(t===32){shred(cx,[[.3,.2],[-.4,.35],[.1,.5],[-.2,.65],[.35,.8],[PI/2,.5,-12]]);fly(cx,BD(cx).slice(),p=>U(-12,12),p=>U(-14,-2),p=>U(-25,25));goreBurst(cx.P,X,A.y(.45),10,12,12);hit(cx,X,A.y(.45),180,['gut','rip','splatbig'],18,1)}if(t<32)drawB(cx,c,t,t>6?1:0);endPool(cx,d,t,32)}
-function m_sawarms(cx,t,c,d){const S=cx.st,X=tX(cx),A=AN(cx);if(t===0)moves(cx,[[0,6,'walk',60],[6,30,'special',100]],'win',56,100);const cs=prop('chainsaw',{w:fl(220*cx.sc)});
-  const ys=[[8,18,.82],[22,32,.5]];for(const[a,b,f]of ys){if(t>=a&&t<b&&cs){const[hx]=hand(cx);c.fn(g=>{g.save();g.translate(hx+cs.width*.35,A.y(f)+U(-2,2));g.drawImage(cs,-cs.width/2,-cs.height/2);g.restore()});if(t%2===0){FS('chainsaw',.6);splash(cx.P,X-tW(cx),A.y(f),10,9,7)}}if(t===b-1){const{top,bot}=cutH(cx,f,0);if(f>.7){S.up=top;fly(cx,bot,6,-6,14)}else{fly(cx,top,4,-10,14)}hit(cx,X,A.y(f),110,['sawflesh','gut','bone'],14,1);if(f>.7)FS('scream',1)}}
-  if(S.up&&t>=18&&t<22)moveB(cx,0,8,S.up);drawB(cx,c,t);fallAt(cx,t,52,1);endPool(cx,d,t,18)}
-function m_swordplunge(cx,t,c,d){const S=cx.st,X=tX(cx),A=AN(cx);if(t===0)moves(cx,[[2,8,'jump',80],[10,10,'special',120]],'win',56,120);const L=wLen('katana',1.3);
-  const y=t<10?-L:t<16?-L+(t-10)/6*(A.top-40+L*.95):A.top-40+L*.95;if(t>=6&&t<36)wpn(c,'katana',hX(cx),y-L/2,PI/2,1.3);if(t===16){hit(cx,hX(cx),A.top,90,['chop','bone','squelch'],16,1);FS('scream',.6)}
-  if(t>=16&&t<30){const u=(t-16)/14;if(t%3===0)drip(cx,hX(cx),A.y(.5),1,0)}if(t===30){const{left,right}=cutV(cx,hX(cx)-X,0,9);for(const p of left)p.fall=[34,-1,.008];for(const p of right)p.fall=[34,1,.008];hit(cx,X,A.y(.4),120,['rip','gut'],14,1)}
-  if(t>30&&t<60)organs(c,X,A.y(.4),1,['spine','guts']);drawB(cx,c,t);if(t>=30&&t<36)wfly(c,'katana',hX(cx),A.top-40+L*.45,hX(cx)-80,-400,t,30,36,{a:PI/2,spin:.3,sc:1.3});endPool(cx,d,t,30)}
-function m_spearspin(cx,t,c,d){const S=cx.st,X=tX(cx),A=AN(cx),my=A.y(.45);if(t===0)moves(cx,[[0,6,'walk',60],[6,36,'special',100]],'win',56,100);
-  if(t===8){holeB(cx,X,my,10,10,3);hit(cx,X,my,70,['chop','squelch'],12,1);FS('scream',1)}if(t>=8&&t<36){const a=t<14?0:(t-14)**1.6*.06;rotB(cx,a,X,my);wpn(c,'staff',X,my,0,1);for(let i=0;i<4;i++){const q=a+i*1.57;cx.P.add(X+Math.cos(q)*80,my+Math.sin(q)*80,Math.cos(q+1.57)*10,Math.sin(q+1.57)*10,U(2,4))}if(t%4===0)FS('whoosh',.6)}
-  if(t===36){for(const p of BD(cx))p.a=0;fly(cx,BD(cx).slice(),11,-10,22);hit(cx,X,my,100,['splatbig'],12)}if(t<36)drawB(cx,c,t);endPool(cx,d,t,40,X+120)}
-function m_hammerhead(cx,t,c,d){const S=cx.st,X=tX(cx),A=AN(cx);if(t===0)moves(cx,[[0,6,'walk',60],[6,14,'ultra',100]],'win',56,100);if(t>=6&&t<20)wHeld(c,cx,'hammer',-2.2+(t-6)*.17,1.1);
-  if(t===4){const{top}=headOf(cx);S.hd=top}if(t===16&&S.hd){take(cx,S.hd);scaleB(BD(cx),1.12,.82,X,GY);for(const nm of['skull','brain','eye1','eye2','jaw']){const im=gp(nm,.8);if(im)cx.P.add(hX(cx),A.ny,U(-10,10),U(-12,-3),0,null,{img:im,vr:U(-20,20),gp:1})}hit(cx,X,A.ny+20,160,['bash','crush','bone','splatbig'],20,1);jet(cx,X,A.ny+40,14)}
-  drawB(cx,c,t);fallAt(cx,t,46,1);endPool(cx,d,t,16)}
-function m_scythehalves(cx,t,c,d){const S=cx.st,X=tX(cx),A=AN(cx),wy=A.y(.5);if(t===0)moves(cx,[[0,4,'walk',80],[4,16,'ultra',560]],'win',56,560);
-  if(t>=6&&t<18){const[hx,hy]=hand(cx);wpn(c,'scythe',hx-60,wy,PI+(t-6)*.3,1.1)}if(t===12){const{top}=cutH(cx,.5,-.04);S.top=top;hit(cx,X,wy,90,['chop','gut'],14,1);FS('scream',.6)}
-  if(S.top&&t>12&&t<30)for(const p of S.top){p.ox=-(t-12)*1.2;p.oy=(t-12)*.3}if(t===30)fly(cx,S.top,-5,-2,-10);if(t>14&&t<60&&t%6===0)jetY(cx,wy,13);drawB(cx,c,t);fallAt(cx,t,56,-1);endPool(cx,d,t,14)}
-function m_fanstorm(cx,t,c,d){const S=cx.st,X=tX(cx),A=AN(cx);if(t===0)moves(cx,[[2,30,'special']]);const[hx,hy]=hand(cx);
-  for(let i=0;i<8;i++){const T=4+i*3,y=A.y(.08+i*.11);wfly(c,'fan',hx,hy,X+500,y,t,T,T+7,{spin:1.6,sc:.8});if(t===T+5)splash(cx.P,X,y,10,9,5)}if(t===8)FS('scream',1);
-  if(t===34){for(let i=1;i<8;i++)cutH(cx,.08+i*.11,U(-.04,.04),0,6);S.c=BD(cx).slice().sort((a,b)=>a.cy-b.cy);hit(cx,X,A.y(.5),100,['gut','rip'],14,1)}
-  if(S.c)S.c.forEach((p,i)=>{if(i<S.c.length-1&&t===36+i*2)fly(cx,[p],U(-6,6),U(-4,0),U(-14,14))});drawB(cx,c,t);endPool(cx,d,t,34)}
-function m_limbchop(cx,t,c,d){const S=cx.st,X=tX(cx),A=AN(cx);if(t===0)moves(cx,[[0,6,'walk',60],[6,40,'special',100]],'win',56,100);const ch=[[10,'aL'],[16,'aR'],[22,'lL'],[28,'lR']];
-  for(const[T,k]of ch){if(t>=T-4&&t<T+1)wHeld(c,cx,'machete',-1.5+(t-T+4)*.4);if(t===T){const ps=k==='aL'?armOff(cx,-1):k==='aR'?armOff(cx,1):k==='lL'?legOff(cx,-1):legOff(cx,1);fly(cx,ps,k.endsWith('L')?-7:7,-8,k.endsWith('L')?-14:14);hit(cx,X,A.y(k[0]==='a'?.3:.6),80,['chop','bone'],12);if(T===10)FS('scream',1)}}
-  if(t>=29&&t<40)moveB(cx,0,mn(9,(t-29)*1.6));if(t===40){hit(cx,X,GY-40,80,['slam','gut'],12,1)}drawB(cx,c,t);if(t>10&&t<60&&t%6===0)jet(cx,X,A.y(.55),9,-PI*.6);endPool(cx,d,t,12)}
 function m_cleavertoss(cx,t,c,d){const S=cx.st,X=tX(cx),A=AN(cx);if(t===0){moves(cx,[[2,10,'special']]);S.h=hand(cx)}const[hx,hy]=S.h;
   wfly(c,'cleaver',hx,hy,hX(cx)-25,A.top+24,t,4,11,{spin:2.4,keep:0});if(t===11){const{top}=headOf(cx);const{a,b}=cutA(cx,hX(cx),A.hy,PI/2+.1,7,p=>top.includes(p));for(const p of[...a,...b]){p.px=hX(cx);p.py=A.ny}S.L=a;S.R=b;hit(cx,hX(cx),A.hy,90,['chop','bone'],14,1)}
   if(S.L){const k=clamp((t-11)/6,0,1);for(const p of S.L)p.a=k*.35;for(const p of S.R)p.a=-k*.35;wpn(c,'cleaver',hX(cx)-14,A.top+30,PI/2+.25);if(t%6===0&&t<50)jet(cx,hX(cx),A.top+30,8)}drawB(cx,c,t);fallAt(cx,t,40,-1);endPool(cx,d,t,12)}
-function m_tridenthead(cx,t,c,d){const S=cx.st,X=tX(cx),A=AN(cx);if(t===0)moves(cx,[[0,6,'walk',60],[6,40,'ultra',90]],'win',56,90);
-  if(t>=6&&t<40){const lift=t<14?0:mn(1,(t-14)/12),[tx,ty]=wHeld(c,cx,'trident',-lift*.9,1.1);if(t===12){hit(cx,A.fx,A.hy,80,['chop','squelch','bone'],14,1);FS('scream',1)}if(t>=12&&t<28){moveB(cx,0,-6);if(t%2===0)drip(cx,X,A.ny,1,0)}if(t===28){const{top}=headOf(cx);S.hd=take(cx,top)[0];jet(cx,X,A.ny-96,16);hit(cx,X,A.ny-96,100,['rip','decap'],14,1);cx.st.drop=1}if(S.hd)held(c,S.hd,tx-10,ty,0)}
-  if(cx.st.drop&&t>28&&t<40)moveB(cx,0,8);drawB(cx,c,t);fallAt(cx,t,42,1);endPool(cx,d,t,30)}
-
 function m_fountain(cx,t,c,d){const S=cx.st,X=tX(cx),A=AN(cx);if(t===0)moves(cx,[[2,26,'special']]);if(t===8){const{left,right}=cutV(cx,0,0,9);S.L=left;S.R=right;hit(cx,X,A.top,60,['rip'],10);FS('scream',.8)}
   const k=t<8?0:clamp((t-8)/10,0,1);if(S.L){for(const p of S.L)p.ox=-k*24;for(const p of S.R)p.ox=k*24;if(t>=10&&t<44){for(let i=0;i<14;i++)cx.P.add(X+U(-8,8),A.y(U(.1,.6)),U(-4,4),-U(14,26),U(2.5,5));if(t%3===0)FS('spray',.7)}if(t>=10&&t<60)organs(c,X,A.y(.4),k,['spine','guts'])}
   if(t===44){fly(cx,S.L,-6,-4,-12);fly(cx,S.R,6,-4,12);goreBurst(cx.P,X,A.y(.4),8,8,14)}drawB(cx,c,t);endPool(cx,d,t,12)}
@@ -13992,10 +13862,6 @@ function m_bloodeagle(cx,t,c,d){const S=cx.st,X=tX(cx),A=AN(cx),cy=cY(cx);if(t==
 function m_foldforward(cx,t,c,d){const S=cx.st,X=tX(cx),A=AN(cx),wy=A.y(.55);if(t===0)moves(cx,[[0,6,'walk',60],[6,36,'special',100]],'win',56,100);
   if(t===6){const{top}=cutH(cx,.55,0,0,0);S.up=top;for(const p of top){p.px=X-14;p.py=wy}FS('scream',1)}const k=t<8?0:clamp((t-8)/28,0,1);if(S.up)for(const p of S.up)p.a=-k*k*PI*.92;
   if(t>8&&t<38&&t%4===0)FS(t%8?'bone':'snap',.8);if(t===36){const im=gp('spine',1.1);if(im)cx.P.add(X+10,wy-30,6,-14,0,null,{img:im,vr:14,gp:1});hit(cx,X+10,wy-20,140,['snap','gut','bone'],16,1);jet(cx,X+20,wy-20,15,-PI*.3)}drawB(cx,c,t);fallAt(cx,t,56,-1,.01);endPool(cx,d,t,36)}
-function m_doubledecap(cx,t,c,d){const S=cx.st,X=tX(cx),A=AN(cx);if(t===0)moves(cx,[[0,6,'walk',60],[6,8,'ultra',110],[22,8,'ultra',110]],'win',56,110);
-  if(t>=6&&t<14)wHeld(c,cx,'katana',-1.4+(t-6)*.35);if(t===10){const{top}=cutH(cx,.165,.05);S.hd=take(cx,top)[0];jet(cx,X,A.ny+4,17);hit(cx,X,A.ny,100,['decap'],14,1)}
-  if(S.hd&&!S.hh){const u=clamp((t-10)/14,0,1),x=S.hd.cx-u*20,y=S.hd.cy-Math.sin(u*PI)*160;held(c,S.hd,x,y,u*3);if(t===24){S.hh=1;const H=S.hd,c1=cv(H.im.width,H.im.height),c2=cv(H.im.width,H.im.height);g2(c1).drawImage(H.im,0,0);g2(c2).drawImage(H.im,0,0);const w=H.im.width/2;g2(c1).clearRect(w,0,w+1,H.im.height);g2(c2).clearRect(0,0,w,H.im.height);seamOn(c1,w,0,w,10,6);seamOn(c2,w,0,w,10,6);cx.P.add(x-10,y,-6,-6,0,null,{img:c1,vr:-16});cx.P.add(x+10,y,6,-6,0,null,{img:c2,vr:16});hit(cx,x,y,90,['chop','squelch'],12,1)}}
-  if(t>=22&&t<30)wHeld(c,cx,'katana',-2+(t-22)*.4);drawB(cx,c,t);fallAt(cx,t,50,1);endPool(cx,d,t,12)}
 function m_cartwheel(cx,t,c,d){const S=cx.st,X=tX(cx),A=AN(cx);if(t===0)moves(cx,[[0,6,'jump',80],[6,10,'kick',160],[16,20,'idle',160]],'win',56,160);
   if(t>=8&&t<14){const a=(t-8)/6;slashFx(c,X-20,A.top-20,X+20,GY,mx(0,t-10))}if(t===10){FS('swipe');FS('whoosh')}if(t===26){const{left,right}=cutV(cx,0,.03);for(const p of left)p.fall=[30,-1,.007];for(const p of right)p.fall=[30,1,.007];hit(cx,X,A.y(.4),100,['rip','gut'],14,1);FS('scream',.5)}
   if(t>26&&t<60)organs(c,X,A.y(.4),1,['spine','guts']);drawB(cx,c,t);endPool(cx,d,t,26)}
@@ -14034,12 +13900,12 @@ function m_diagslide(cx,t,c,d){const S=cx.st,X=tX(cx),A=AN(cx),my=A.y(.4),a=-.55
 function m_annihilate(cx,t,c,d){const S=cx.st,X=tX(cx),A=AN(cx);if(t===0)moves(cx,[[0,6,'walk',60],[6,6,'ultra',110],[14,6,'special',110],[22,6,'kick',110],[30,10,'ultra',110]],'win',60,110);
   if(t===10)decap(cx,4,-18,16);if(t===16){fly(cx,armOff(cx,-1),-8,-10,-16);fly(cx,armOff(cx,1),8,-10,16);hit(cx,X,A.y(.3),80,['rip','bone'],12)}if(t===24){const{top}=cutH(cx,.5,.05);fly(cx,top,6,-12,18);jetY(cx,A.y(.5),15);hit(cx,X,A.y(.5),120,['rip','gut'],14,1)}
   if(t===34){burstAll(cx,A.y(.7),12);cx._flash=1}if(t<34)drawB(cx,c,t);endPool(cx,d,t,12)}
-reg(751,'Dash Through','ultra',m_dashthrough,{stay:1});reg(752,'Blade Tornado','special',m_bladetornado,{stay:1});reg(753,'Saw Arms','special',m_sawarms,{stay:1});reg(754,'Sword Plunge','special',m_swordplunge,{stay:1});
-reg(755,'Spear Spin','special',m_spearspin,{stay:1});reg(756,'Hammer Head','ultra',m_hammerhead,{stay:1});
-reg(759,'Scythe Halves','ultra',m_scythehalves,{stay:1});reg(761,'Fan Storm','special',m_fanstorm,{stay:1});reg(762,'Limb Chop','special',m_limbchop,{stay:1});
-reg(763,'Cleaver Toss','special',m_cleavertoss,{stay:1});reg(765,'Trident Head','ultra',m_tridenthead,{stay:1});
+reg(751,'Dash Through','ultra',m_dashthrough,{stay:1});
+
+
+reg(763,'Cleaver Toss','special',m_cleavertoss,{stay:1});
 reg(766,'Gore Fountain','special',m_fountain,{stay:1});reg(768,'Pressure Pop','special',m_pressurepop,{stay:1});reg(769,'Blood Eagle','ultra',m_bloodeagle,{stay:1});
-reg(770,'Fold Forward','special',m_foldforward,{stay:1});reg(771,'Double Decap','ultra',m_doubledecap,{stay:1});reg(772,'Cartwheel Split','special',m_cartwheel,{stay:1});
+reg(770,'Fold Forward','special',m_foldforward,{stay:1});reg(772,'Cartwheel Split','special',m_cartwheel,{stay:1});
 reg(774,'Cube Fold','special',m_cubefold,{stay:1});reg(775,'Spin Cycle','special',m_spincycle,{stay:1});reg(776,'Wall Smear','special',m_wallsmear,{stay:1});reg(777,'Grinder Hands','special',m_grinderhands,{stay:1});
 reg(778,'Quarter Spin','special',m_quarterspin,{stay:1});reg(779,'Bone Storm','special',m_bonestorm,{stay:1});reg(781,'Final Burst','special',m_finalburst,{stay:1});
 reg(782,'Head Launch','ultra',m_headlaunch,{stay:1});reg(784,'Triple Slash','special',m_triplex,{stay:1});reg(785,'Diagonal Slide','ultra',m_diagslide,{stay:1});reg(786,'Total Annihilation','ultra',m_annihilate,{stay:1});
@@ -14498,42 +14364,6 @@ function drawFR(c,im,x,y,a=0,s=1,flip=false){if(!im)return;c.fn(g=>{g.translate(
 
 /* 865 Magic Trick: a puff of stage smoke and he's lying in a magician's box, head out one end, feet out the other.
    She saws it in half the old-fashioned way, pulls the halves apart, and it turns out it wasn't a trick. Ta-da. */
-function m_magic(cx,t,c,d){seam(cx,t);const S=cx.st,A=AN(cx),X=tX(cx);
-  /* box geometry: art is 1138x648 (box rows 0-250, table 246-648, saw slot at x=571) */
-  const s=A.h*.32/1090*3.4,BW=1138*s,BH=648*s,bx=X+20-BW/2,by=GY+4-BH,slot=bx+571*s,midY=by+125*s,sl=S.slide||0;
-  if(t===0){rxHit(cx,5,.12);FS('punch');spit(cx,A.fx,A.ny-8,8,-3);const hx=slot-WX-118;chor(cx,[[4,8,'idle',60],[14,10,'walk',hx],[24,6,'punch',hx],[30,6,'punch',hx-14],[36,6,'punch',hx],[42,6,'punch',hx-14],[48,6,'punch',hx],[54,6,'punch',hx-14],[62,10,'idle',hx-70]],'win',76,hx-70);
-    const hw=A.hw*.62;S.head=lcrop(cx,A.hx-hw,A.top-4,A.hx+hw,A.ny+10);S.feet=lcrop(cx,X+A.h*.01,GY-A.h*.1,X+A.h*.24,GY+2)}
-  /* the reveal: stage smoke rolls in and hides the swap */
-  if(t===8){FS('whoosh');FS('wsoft',.8)}if(t>=8&&t<16)for(let i=0;i<6;i++)cx.P.add(X+U(-90,90),GY-U(10,A.h*.9),U(-2,2),U(-1.4,-.2),U(14,26),[205,200,210],{kind:'smoke',life:U(26,38)});
-  const show=t>=13,hide=t>=13;
-  /* sawing */
-  const sawing=t>=24&&t<60,depth=clamp((t-24)/34,0,1),stroke=sawing?Math.sin((t-24)/6*PI)*BH*.12:0;
-  if(sawing&&t%6===0)FS(depth>.45?'sawflesh':'saw',.8);if(t>=26&&t<60&&t%10===6)FS('scream',.8+depth*.2);
-  if(sawing&&t%2===0){cx.P.add(slot+U(-3,3),by+BH*.02,U(-2,2),U(-3,-1),U(1,2),[196,160,110]);if(depth>.25)for(let i=0;i<1+fl(depth*3);i++)cx.P.add(slot+U(-4,4),midY+U(-10,10),U(-1.5,1.5),U(0,2),U(1.4,2.6),BLOODC)}
-  if(t===40)FS('squelch',.8);if(t===50)FS('gut',.8);
-  /* pull the halves apart: the left half (head end) rolls away with her */
-  if(t>=62&&t<74){S.slide=-BH*.42*(1-(1-(t-62)/12)**2);if(t===62){FS('ripslow');FS('splatbig')}}
-  if(t>=62&&t<96&&t%3===0){for(let i=0;i<4;i++)cx.P.add(slot+sl/2+U(-8,8),midY+U(-6,10),U(-1,1),U(1,3),U(1.6,3.2),BLOODC)}if(t===70||t===82)FS('gurgle',.7);if(t===76)FS('splat',.6);if(t===88)FS('squelch',.5);
-  /* draw */
-  if(!hide)drawR(cx,c,t,t>2&&t<10?.6:0);
-  if(show){const L=xp('m_boxL',0,571*s),R=xp('m_boxR',0,(1138-571)*s),T=xp('m_table',0,BW),wig=k=>t<74?Math.sin(t*k)*.22:t<80?Math.sin(t*1.7)*.1:0;
-    floorShadow(c,bx+BW/2,BW*.9,.5);
-    if(T){c.fn(g=>{g.beginPath();g.rect(bx-200,0,571*s+200+sl,GY+20);g.clip();g.drawImage(T,bx+sl,by+246*s)});c.fn(g=>{g.beginPath();g.rect(slot,0,BW,GY+20);g.clip();g.drawImage(T,bx,by+246*s)})}
-    /* what's left in the gap: spine and guts strung between the halves */
-    if(sl<-2){const gw=-sl;const sp=xp('g_spine',BH*.12);if(sp)c.fn(g=>{g.drawImage(sp,slot+sl-4,midY-BH*.08,gw+8,sp.height)});const gu=xp('g_guts',BH*.2);if(gu)c.fn(g=>g.drawImage(gu,slot+sl+gw*.1,midY-BH*.02,gw*.8,gu.height*mn(1.3,.6+gw/80)))}
-    if(L)put(c,L,bx+sl,by);if(R)put(c,R,slot,by);
-    /* his head out of the left end (on his back, face up), his feet out of the right end */
-    const hd=S.head,ft=S.feet,hs=A.h*.0055*3.4/3.4;
-    if(hd)drawFR(c,hd,bx+sl-hd.height*.38,midY+(t<74?Math.sin(t*1.3)*1.5:0),-PI/2+(t<60?Math.sin(t*.9)*.06:t<74?.05:.25),1,true);
-    if(ft){const fx=bx+BW+ft.height*.18;drawFR(c,ft,fx,midY-ft.width*.12,-PI/2+wig(1.1),.8,true);drawFR(c,ft,fx+3,midY+ft.width*.18,-PI/2+wig(1.3)*.8,.8,true)}
-    if(t>=62&&t<100)drip(cx,bx+sl-hd.height*.5,midY+hd.width*.3,3,t)}
-  if(show&&t>=20&&t<60){const sw=xp('m_saw',0,BW*.62);if(sw){const[hx,hy]=hand(cx),ty=by+BH*.05+depth*BH*.33,a=Math.atan2(ty-hy,slot-hx),L=sw.width;
-      const cxs=hx+Math.cos(a)*(L*.46+stroke),cys=hy+Math.sin(a)*(L*.46+stroke);c.fn(g=>{g.beginPath();g.rect(-3000,-3000,8000,by+BH*.05+3000+(t<24?0:depth*BH*.33));g.clip();g.translate(cxs,cys);g.rotate(a);g.drawImage(sw,-L/2,-sw.height/2)})}}
-  if(t===60){const sw=xp('m_saw',0,BW*.62);if(sw)cx.P.add(slot-30,by-10,-2,-3,0,null,{img:sw,vr:0})}
-  if(t===2)FS('gurgle',.5);if(t===18)FS('wsoft',.5);if(t===20)FS('scream',.9);
-  if(show)endPool(cx,d,t,64,slot+sl/2)}
-reg(865,'Magic Trick','punch',m_magic);
-
 /* #866 Knife Thrower: the kick knocks him onto a circus wheel that rises behind him, two knives pin him (close calls),
    she kicks the wheel spinning, then the next two don't miss. The wheel sprays blood in a spiral and stops upside down. */
 function m_knife(cx,t,c,d){seam(cx,t);const S=cx.st,A=AN(cx),X=tX(cx);
@@ -14627,74 +14457,8 @@ function drawBody(cx,c,px,py,tx,ty,a,sy=1,ch=0){const S=cx.st,ps=BD(cx);if(ch>0&
     if(ch>0){let q=S._chr.get(p.im);if(!q){q=charIm(p.im);S._chr.set(p.im,q)}g.globalAlpha=mn(1,ch);g.drawImage(q,x,y);g.globalAlpha=1}}})}
 
 /* #868 Champagne: she sabers him like a bottle. The head pops off like the cork and she catches the spray in a flute, then toasts. */
-function m_champ(cx,t,c,d){seam(cx,t);const S=cx.st,A=AN(cx),X=tX(cx);
-  if(t===0){const b=X-WX-150;S.ctl=chor(cx,[[2,8,'idle',b-50],[10,6,'walk',b],[16,6,'punch',b,'r'],[22,6,'idle',b-30],[28,22,'punch',b-30,'r'],[50,8,'idle',b-60]],'idle',58,b-60);S.fill=0}
-  const CT=S.ctl[2],SL=A.h*.62,FL=A.h*.3;
-  if(t===4){FS('wsoft');FS('swipe',.7)}if(t===12)FS('gurgle',.5);
-  /* the saber runs up his neck and pops the head */
-  if(t>=4&&t<CT+4){const a=swing(t,CT,.55,-1.05,6,3);hxp(c,cx,'m_saber',SL,a,.07);if(t===CT-3)FS('swipe')}
-  if(t===CT){const{top}=cutH(cx,.165,-.08);fly(cx,top,1.5,-17,22);FS('decap');FS('snap');FS('bash',.7);cx.shake=mx(cx.shake||0,7);jet(cx,X,A.ny+4,17,-PI/2+.15);jet(cx,X,A.ny+4,13,-PI/2-.1);for(let i=0;i<20;i++)cx.P.add(X,A.ny,U(-3,3),U(-14,-6),U(1.6,3.4),BLOODC)}
-  if(t===CT+4){const sw=xp('m_saber',0,SL);if(sw){const[hx,hy]=hand(cx);cx.P.add(hx+SL*.3,hy,-1.5,2,0,null,{img:sw,vr:-5})}FS('chop',.5)}
-  if(t>CT&&t<CT+40&&(t-CT)%11===0){jet(cx,X,A.ny+4,12-(t-CT)*.15,-PI/2+U(-.1,.15));FS('spray',.6)}if(t===CT+18||t===CT+34)FS('gurgle',.7);
-  /* catch it in the glass: the flute fills while she holds it out under the spray */
-  if(t>=CT+6){const fu=xp('m_flute',FL);if(fu){S.fill=clamp((t-CT-12)/30,0,1);const lv=fl(S.fill*16),key='fl'+lv;let im=S[key];
-      if(!im){im=crop(fu,0,0,fu.width,fu.height);const g=g2(im),w=fu.width,h=fu.height,top=h*.05,bot=h*.53,y=bot-(bot-top)*lv/16,sp=xp('s_pool',h*.6);
-        if(lv>0&&sp){g.save();g.beginPath();g.moveTo(w*.14,top);g.lineTo(w*.86,top);g.lineTo(w*.62,bot);g.lineTo(w*.38,bot);g.closePath();g.clip();g.beginPath();g.rect(0,y,w,h);g.clip();g.globalAlpha=.95;g.drawImage(sp,-sp.width*.3,y-sp.height*.2);g.restore();g.globalAlpha=.45;g.drawImage(fu,0,0);g.globalAlpha=1}S[key]=im}
-      const[hx,hy]=hand(cx),win=t>=60,lift=win?-clamp((t-60)/8,0,1)*26:0;c.fn(g=>{g.translate(hx+2,hy+lift);g.rotate(win?-.12:0);g.drawImage(im,-im.width/2,-im.height*.74)})}
-    if(t===CT+12)FS('squelch',.5);if(t===60)FS('wsoft',.6);if(t===66)FS('gurgle',.45)}
-  goDown(cx,t,CT+26,1,.01);
-  drawR(cx,c,t);
-  endPool(cx,d,t,CT+8,X)}
-reg(868,'Champagne','punch',m_champ);
-
 /* #869 Dentist: forceps. Three teeth, one at a time, then she clamps the tongue and walks it out until it snaps. */
-function m_dentist(cx,t,c,d){seam(cx,t);const S=cx.st,A=AN(cx),X=tX(cx);
-  if(t===0){S.mx=A.fx+A.hw*.12;const b=S.mx-A.h*.3*.8-WX-112;S.ctl=chor(cx,[[2,6,'walk',b],[8,7,'punch',b,'r'],[15,5,'idle',b-26],[20,7,'punch',b,'r'],[27,5,'idle',b-26],[32,7,'punch',b,'r'],[39,5,'idle',b-30],[44,8,'punch',b,'r'],[52,16,'idle',b-110]],'win',72,b-110);
-    S.mx=A.fx+A.hw*.12;S.my=A.ny-(A.ny-A.ey)*.42}
-  const FL=A.h*.3,ang=0,mx0=S.mx+(S.rx||0),my0=S.my,pulls=[S.ctl[1],S.ctl[3],S.ctl[5]],TG=S.ctl[7],SNAP=66;
-  for(let i=0;i<3;i++){const ct=pulls[i];
-    if(t===ct){FS('bone',.7);FS('punch',.5);rxHit(cx,-2,-.05)}
-    if(t===ct+3){FS('snap');FS('scream',.7+i*.1);spit(cx,mx0,my0,18+i*6,-4,4);meatBits(cx,mx0,my0,1+i,-3,.3);rxHit(cx,-3,-.09);cx.shake=mx(cx.shake||0,3)}
-    if(t>=ct+3&&t<ct+8){const[x,y]=tipOf(cx,'m_forceps',FL,ang,.18),tm=xp('g_teeth',A.h*.03);if(tm)drawFR(c,tm,x,y,0,1)}
-    if(t===ct+8){const[x,y]=tipOf(cx,'m_forceps',FL,ang,.18);rg(cx,'teeth',x,y,U(-3,-1),U(-4,-2),10,A.h*.03);FS('wsoft',.4)}}
-  /* the tongue: clamped, pulled out as she backs away, then it tears */
-  if(t===TG){FS('squelch');FS('gurgle');rxHit(cx,-2,-.06)}if(t===TG+4)FS('scream');if(t===TG+12)FS('ripslow',.8);
-  if(t>=TG+2&&t<SNAP){const[x,y]=tipOf(cx,'m_forceps',FL,ang,.18),ox=mx0-(t>TG+6?mn(14,(t-TG-6)*1.2):0),dx=x-ox,dy=y-my0,L=Math.hypot(dx,dy),tg=xp('g_tongue',A.h*.065);
-    if(t>TG+6&&t%2===0)rxHit(cx,-.8,-.012);
-    if(tg)c.fn(g=>{g.translate(ox,my0);g.rotate(Math.atan2(dy,dx));g.drawImage(tg,0,-tg.height/2,mx(tg.width*.5,L+6),tg.height)});drip(cx,(ox+x)/2,(my0+y)/2+4,2,t)}
-  if(t===SNAP){const[x,y]=tipOf(cx,'m_forceps',FL,ang,.18);rg(cx,'tongue',x,y,-3,-3,-10,A.h*.07);FS('rip');FS('splatbig');FS('snap',.7);cx.shake=mx(cx.shake||0,6);jet(cx,mx0,my0,9,PI*1.1);for(let i=0;i<22;i++)cx.P.add(mx0,my0,U(-7,-1),U(-4,2),U(1.5,3.2),BLOODC);rg(cx,'jaw',mx0,my0+8,-2,-2,6,A.h*.06)}
-  goDown(cx,t,SNAP+4,-1,.012);if(t>pulls[0]+3&&t<SNAP+30)drip(cx,mx0,my0,t>SNAP?2:4,t);if(t===SNAP+14)FS('gurgle',.6);
-  drawR(cx,c,t);
-  if(t>=2&&t<SNAP)hxp(c,cx,'m_forceps',FL,ang,.18);
-  if(t===SNAP+1){const fo=xp('m_forceps',0,FL);if(fo){const[hx,hy]=hand(cx);cx.P.add(hx+FL*.3,hy,-2,-3,0,null,{img:fo,vr:7})}}
-  endPool(cx,d,t,SNAP,mx0-30)}
-reg(869,'Dentist','punch',m_dentist);
-
 /* #870 Spotter: kicked flat on his back, she "spots" him: a barbell dropped on his neck, then one more rep on his chest. */
-function m_spotter(cx,t,c,d){seam(cx,t);const S=cx.st,A=AN(cx),X=tX(cx);
-  if(t===0){goDown(cx,0,0,-1,.03);rxHit(cx,-4,0);const[nx]=lyingEnd(cx,-1,X,A.ny),[cx2]=lyingEnd(cx,-1,X,A.y(.33));S.nx=nx;S.cxh=cx2;
-    const dn=nx-WX-112,dc=cx2-WX-112;S.ctl=chor(cx,[[8,9,'walk',dn],[18,12,'jump',dn],[38,8,'walk',dc],[46,12,'jump',dc],[60,8,'idle',dc-50]],'win',68,dc-50);FS('slam',.7)}
-  const BL=A.h*.62,bb=xp('m_barbell',0,BL),pr=bb?bb.height/2:30;
-  const ny=GY-A.hw*.9,drop=(i,T0)=>{/* T0 = landing of her jump */const x=i?S.cxh:S.nx;return{x,T0}};
-  const reps=[drop(0,S.ctl[1]+11),drop(1,S.ctl[3]+11)];
-  /* the bar: in her hands overhead, let go at the top of the jump, falls on him, rests there */
-  let bx=null,by=null;const[hx,hy]=hand(cx);
-  if(t>=14&&t<reps[0].T0-6){bx=hx;by=hy-10}
-  for(let i=0;i<2;i++){const r=reps[i],L0=r.T0-6,L1=r.T0-1;
-    if(t>=L0&&t<L1){const f=(t-L0)/(L1-L0),x0=S['lx'+i]||(S['lx'+i]=hx),y0=S['ly'+i]||(S['ly'+i]=hy-10);bx=x0+(r.x-x0)*f;by=y0+(GY-pr-A.hw*.35-y0)*f*f}
-    if(t===L1){FS('crush');FS('bone');FS('splatbig');FS('slam',.8);cx.shake=mx(cx.shake||0,10);
-      if(i===0){const hp=BD(cx).filter(p=>p.cy<A.ny);if(!hp.length){const{top}=headOf(cx);S.hp=top}else S.hp=hp;for(const p of S.hp)p.oy=(p.oy||0)-A.h*.05;
-        jet(cx,r.x+8,GY-A.hw*.6,13,-PI/2+.5);jet(cx,r.x-6,GY-A.hw*.6,10,-PI/2-.6);for(let j=0;j<24;j++)cx.P.add(r.x,GY-A.hw,U(-7,7),U(-9,-2),U(1.5,3.4),BLOODC);teeth(cx,r.x+20,GY-30,4,4);FS('scream',.6)}
-      else{rg(cx,'ribcage',r.x,GY-A.hw*1.2,U(-3,-1),U(-7,-5),8,A.h*.12);rg(cx,'heart',r.x,GY-A.hw,U(1,3),U(-8,-6),10,A.h*.06);meatBits(cx,r.x,GY-A.hw,6,0,.42);jet(cx,r.x,GY-A.hw,14,-PI/2);for(let j=0;j<26;j++)cx.P.add(r.x,GY-A.hw,U(-8,8),U(-10,-2),U(1.5,3.4),BLOODC)}}
-    if(t>=L1&&(i===1||t<reps[1].T0-6-8)){bx=r.x;by=GY-pr-A.hw*.35+(t-L1<3?(3-(t-L1))*-4:0)}}
-  /* between reps she picks the bar back up */
-  const P0=reps[1].T0-6-8;if(t>=P0&&t<reps[1].T0-6){const f=(t-P0)/8;bx=reps[0].x+(hx-reps[0].x)*f;by=(GY-pr-A.hw*.35)+(hy-10-(GY-pr-A.hw*.35))*f;if(t===P0){FS('squelch',.7);FS('gurgle',.6)}}
-  if(t===16||t===44)FS('wsoft',.6);if(t===24||t===52)FS('whoosh',.6);if(t===34)FS('gurgle',.5);
-  drawR(cx,c,t);
-  if(bb&&bx!=null)drawFR(c,bb,bx,by,0,1);
-  if(t>reps[0].T0)endPool(cx,d,t,reps[0].T0,S.nx)}
-reg(870,'Spotter','kick',m_spotter);
-
 /* #871 BBQ: uppercut him onto a grill that comes up under him; he sizzles; she flips him with a spatula: well done on that side. */
 function m_bbq(cx,t,c,d){seam(cx,t);const S=cx.st,A=AN(cx),X=tX(cx);
   if(t===0){const k=A.h*1.2/953,b=bb7(cx);S.k=k;S.gx=X+36;S.gy=GY+4-(577-162)*k;S.th=(b[2]-b[0])*.5;S.cyB=sy0(cx)+(b[1]+b[3])/2;S.cxB=sx0(cx)+(b[0]+b[2])/2;
@@ -15737,7 +15501,7 @@ for(const[n,nm,fn]of CROWFINS)reg(n,nm,'ultra',fn,{stay:1,only:'jokesta'});
 /* older crow finishers Jokesta also gets (everyone else keeps them too) */
 const FIN_ALSO={jokesta:[334],
   /* Sushi Korey (b159): only knife and blade finishers (kunai, katana, sai, machete, cleaver, slashes, Knife Thrower) */
-  sushikorey:[572,592,593,594,595,596,597,598,599,606,609,610,748,752,754,762,763,771,784,785,786,866]};
+  sushikorey:[572,592,593,594,595,596,597,598,763,784,785,786,866]};
 /* Crow Swarm (334) drew flat black shapes for its birds; it now draws the real crow art with the moonlight rim */
 {const _c7=crow7;let cwi=0;crow7=function(g,x,y,s,fl_,dir=1){const im=CROWS_OK()?crowImg():null;if(!(im&&im.complete&&im.naturalWidth))return _c7(g,x,y,s,fl_,dir);
   const RIM=crowRim()||im,RO=RIM===im?0:4,f=CROW_FR[fl_>.15?((Math.floor(x*.37+y*.11)%3+3)%3):3],sc=s*2.7/f[2],w=f[2]*sc,h=f[3]*sc;
@@ -15790,7 +15554,7 @@ function active(){return !!FV.cx&&(!!G.fin||!!(G.roundEnd&&G.roundEnd.fat))}
 function pose(){const P=FV.frame&&FV.frame.pose;if(!P)return{an:'idle',k:0};const c=FV.cx.win,n=nFrames(c,P.an);return{an:P.an,k:clamp(P.k|0,0,n-1),r:P.r||0,l:P.l||0}}
 function mapX(x,def){return def.x+(x-LX)*uOf()*FV.dir}
 /* drawn where the fighters go: the winner by the game itself, then the move's layers */
-function drawWorld(){if(!(G.fin&&G.fin.fat)&&!active())return false;if(!ensure())return false;const S2=sides();if(!S2)return false;const[att,def]=S2,fr=FV.frame,u=uOf();NB=!S.blood;
+function drawWorld(){if(!(G.fin&&G.fin.fat)&&!active())return false;if(!ensure())return false;const S2=sides();if(!S2)return false;const[att,def]=S2,fr=FV.frame,u=uOf();NB=!S.blood;{const F=G.fin;FV.sub=FV.stop>0?0:F&&F.t<TICKS?(F.t&1)*.5:((FV.hold|0)&1)*.5}
   if(fr.pre&&fr.pre.length){ctx.save();screenT();for(const f of fr.pre){ctx.fillStyle=rgba(f.fill);ctx.fillRect(0,0,960,540)}ctx.restore();useCam(1)}
   const P=fr.pose,sx=att.x,sy=att.y,sf=att.facing;att.x=mapX(P.x,def);att.y=GROUND-(P.lift||0)*u;att.facing=FV.dir;
   try{drawFighterLit(att,'fpose')}finally{att.x=sx;att.y=sy;att.facing=sf}useCam(1);
@@ -16007,22 +15771,22 @@ Parts.prototype.step=function(){this.xs();
   /* anything still written straight into the old list of stains */
   if(this.splats.length){for(const s of this.splats)this.stain(s[0],s[2]*s[2]*1.6,s[3]);this.splats=[]}
   this.stepX()};
-Parts.prototype.draw=function(c){this.xs();const col0=q=>q.col&&!isRed(q.col)?q.col:null,pl=this.pl.map(p=>[p.w>120?'smear'+(1+p.s%3):p.w>54?'pool'+p.s:'blob'+p.b,p.x,p.y,p.w,p.fp,p.col]).sort((a,b)=>b[3]-a[3]),fxb=[],fxf=[],dots=[],drops=[],imgs=[];
+Parts.prototype.draw=function(c){this.xs();const col0=q=>q.col&&!isRed(q.col)?q.col:null,pl=this.pl.map(p=>[p.w>120?'smear'+(1+p.s%3):p.w>54?'pool'+p.s:'blob'+p.b,p.x,p.y,p.w,p.fp,p.col]).sort((a,b)=>b[3]-a[3]),fxb=[],fxf=[],dots=[],drops=[],imgs=[],TH=[];
   for(const f of this.fx){const u=f.t/f.life,k=1-(1-mn(1,u*1.6))**3,w=f.w*(f.s0+(1-f.s0)*k),al=u<.5?1:1-(u-.5)/.5;(f.back?fxb:fxf).push([f.nm,f.x,f.y,w,f.a,f.sq*(1+u*.25),al,f.fp,f.col])}
-  for(const q of this.p){if(q.img){let al=1;if(q.life<20&&q.kind==='fadeimg')al=mx(0,q.life/20);imgs.push([q.img,q.x,q.y,q.a,al,q.rest?q.y+(q.fz||0):1e4+q.y])}
+  for(const q of this.p){if(q.img){let al=1;if(q.life<20&&q.kind==='fadeimg')al=mx(0,q.life/20);imgs.push([q.img,q.x,q.y,q.a,al,q.rest?q.y+(q.fz||0):1e4+q.y,q.rest?0:q.vx,q.rest?0:q.vy,q.rest?0:q.vr])}
     else if(q.kind==='blood'&&blOK()){const s=q.rest?0:Math.hypot(q.vx,q.vy);drops.push([q.x,q.y,q.r,s,Math.atan2(q.vy,q.vx),col0(q),q.age,(q.x*7+q.age)|0])}
     else{let al=240;if(q.kind==='smoke'||q.kind==='spark'||q.kind==='dust'||q.kind==='rain')al=clamp(q.life/25,0,1)*(q.kind==='smoke'?150:230);dots.push([q.x,q.y,q.r,q.col,al,q.kind==='rain'?[q.vx,q.vy]:null,q.kind,q.vx,q.vy])}}
   imgs.sort((a,b)=>a[5]-b[5]);const rp=this.rp.map(r=>[r.nm,r.w,r.N.map(p=>[p.x,p.y])]);
-  const LP=new Map(),LD=new Map(),gk=(M,c_)=>{const k=c_?c_.map(v=>v>>4).join():'';let e=M.get(k);if(!e)M.set(k,e={c:c_,L:[]});return e.L},useL=lqOK();if(useL){for(const p of this.pl)lqPool(gk(LP,p.col),p.x,p.y,p.w*1.08,p.s*7+p.b+p.y*.31);for(const q of drops)lqDrop(gk(LD,q[5]),q[0],q[1],q[2]*.92,cos(q[4])*q[3],sin(q[4])*q[3]);for(const q of this.p)if(q.lk){const o=q.lk;if(o.life<=0||q.life<=0||!lqThread(gk(LD,col0(q)),o.x,o.y,o.r,q.x,q.y,q.r,q.lm))q.lk=null}}
+  const LP=new Map(),LD=new Map(),gk=(M,c_)=>{const k=c_?c_.map(v=>v>>4).join():'';let e=M.get(k);if(!e)M.set(k,e={c:c_,L:[]});return e.L},useL=lqOK();if(useL){for(const p of this.pl)lqPool(gk(LP,p.col),p.x,p.y,p.w*1.08,p.s*7+p.b+p.y*.31);for(const q of drops)lqDrop(gk(LD,q[5]),q[0],q[1],q[2]*.92,cos(q[4])*q[3],sin(q[4])*q[3]);for(const q of this.p)if(q.lk){const o=q.lk;if(o.life<=0||q.life<=0||!lqThread(gk(LD,col0(q)),o.x,o.y,o.r,q.x,q.y,q.r,q.lm))q.lk=null;else TH.push([col0(q),o.x,o.y,o.r,q.x,q.y,q.r,o.vx,o.vy,q.vx,q.vy,q.lm])}}
   c.ops.unshift(g=>{if(useL){for(const e of LP.values())liquid(g,e.L,{floor:1,col:e.c,nb:NB})}else for(const[nm,x,y,w,fp,col]of pl)blD(g,nm,x,y,w*(w>120?1.3:1.12),0,(w>120?.15:w>54?.2:.26)/blA(nm),1,fp,col);for(const f of fxb)blD(g,...f)});
-  c.fn(g=>{for(const[im,x,y,a,al]of imgs){g.save();g.globalAlpha=al;g.translate(x,y);if(a)g.rotate(-a*DEG);g.drawImage(im,-im.width/2,-im.height/2);g.restore()}
+  c.fn(g=>{for(const[im,x,y,a,al,z_,vx,vy,vr]of imgs){g.save();g.globalAlpha=al;g.translate(x+vx*FV.sub,y+vy*FV.sub);if(a||vr)g.rotate(-(a+vr*FV.sub)*DEG);g.drawImage(im,-im.width/2,-im.height/2);g.restore()}
     for(const[nm,w,N]of rp)ropeD(g,nm,w,N)});
   c.fn(g=>{
     for(const[x,y,r,col,al,rv,kd,vx,vy]of dots){if(rv){g.strokeStyle=rgba(col,al);g.lineWidth=mx(1,r|0);g.beginPath();g.moveTo(x,y);g.lineTo(x-rv[0]*2,y-rv[1]*2);g.stroke()}
       else if(kd==='smoke'){const rr=mx(2,r*1.9),gr=g.createRadialGradient(x,y,0,x,y,rr);gr.addColorStop(0,rgba(col,al*.55));gr.addColorStop(1,rgba(col,0));g.fillStyle=gr;g.fillRect(x-rr,y-rr,rr*2,rr*2)}
       else if(kd==='dust'&&r>1.6&&blOK()){const w=r*2.9;blD(g,'rock'+(1+(fl(r*9)&1)),x,y,w,(x+y)*.05,1,al/255,false,isRed(col)?null:[col[0]*.7,col[1]*.7,col[2]*.7])}
       else{g.fillStyle=rgba(col,al);g.beginPath();g.arc(x,y,mx(.3,r),0,2*PI);g.fill()}}
-    if(useL)for(const e of LD.values())liquid(g,e.L,{col:e.c,nb:NB});const B=g.getTransform();if(!useL)for(const[x,y,r,s,a,col,age,k]of drops){const big=r>4.4&&age>2,im=blm(big?'blob'+(1+(k%6+6)%6):'drop'+(1+(k&1)),big?r*5:r*5,col);if(!im)continue;
+    if(useL){if(!FV.sub)for(const e of LD.values())liquid(g,e.L,{col:e.c,nb:NB});else{const M=new Map(),u=FV.sub;for(const q of drops)lqDrop(gk(M,q[5]),q[0]+cos(q[4])*q[3]*u,q[1]+sin(q[4])*q[3]*u,q[2]*.92,cos(q[4])*q[3],sin(q[4])*q[3]);for(const h of TH)lqThread(gk(M,h[0]),h[1]+h[7]*u,h[2]+h[8]*u,h[3],h[4]+h[9]*u,h[5]+h[10]*u,h[6],h[11]);for(const e of M.values())liquid(g,e.L,{col:e.c,nb:NB})}}const B=g.getTransform();if(!useL)for(const[x,y,r,s,a,col,age,k]of drops){const big=r>4.4&&age>2,im=blm(big?'blob'+(1+(k%6+6)%6):'drop'+(1+(k&1)),big?r*5:r*5,col);if(!im)continue;
       if(big){const w=r*3.7;g.setTransform(B);g.translate(x,y);g.rotate(age*.12+a);g.drawImage(im,-w/2,-w*im.height/im.width/2,w,w*im.height/im.width)}
       else{const st=1+mn(2.6,s/8),L=r*2.3*st,th=r*2.1/sqrt(st);g.setTransform(B);g.translate(x,y);g.rotate(a);g.drawImage(im,-L*.7,-th/2,L,th)}}g.setTransform(B);
     for(const f of fxf)blD(g,...f)})};
@@ -16032,7 +15796,7 @@ gutRopeD=function(c,x0,y0,x1,y1,t,sag=40){const n=15,N=[];for(let i=0;i<n;i++){c
 
 /* ---- bursts ---- */
 const LENSN=['blob1','blob2','blob3','blob4','blob5','blob6','blob2','blob4','blob3','sheet2'];
-function lensHit(n){const C=CUR;if(!C||!blOK())return;const L=C._lens||(C._lens=[]);for(let i=0;i<n&&L.length<9;i++){const sd=U(0,1)<.42,x=sd?U(-30,70):U(850,985),top=U(0,1)<.14&&!L.some(q=>q.nm==='drip');L.push(top?{nm:'drip',x:U(380,820),y:-74,w:U(200,260),a:0,t:0,d:U(.3,.7)}:{nm:LENSN[RI(0,LENSN.length-1)],x,y:U(20,520),w:U(60,190),a:U(0,6.28),t:0,d:U(.1,.5)})}}
+function lensHit(n){const C=CUR;if(!C||!blOK())return;const L=C._lens||(C._lens=[]);for(let i=0;i<n&&L.length<3;i++){const sd=U(0,1)<.42,x=sd?U(-30,70):U(850,985),top=false&&!L.some(q=>q.nm==='drip');L.push(top?{nm:'drip',x:U(380,820),y:-74,w:U(200,260),a:0,t:0,d:U(.3,.7)}:{nm:LENSN[RI(0,LENSN.length-1)],x,y:U(20,520),w:U(60,190),a:U(0,6.28),t:0,d:U(.1,.5)})}}
 bloodburst=function(P,x,y,n=40,sp=9,up=10,col=BLOODC){if(n>=8)FS(n>=150?'spray':'splat',n<30?.35:mn(1,.5+n/160));
   if(lqOK()&&P.p.length<1500){const k=sqrt(n/40);lqStrings(P,x,y,mn(34,4+fl(n*.23)),(sp+up)*.62*mn(1.5,.75+k*.3),col,{up:up*.22,r:mn(1.6,.95+n/240)});lqMist(P,x,y,mn(60,6+fl(n*.38)),sp*1.15,up*.7,col);if(n>=70)lqStrings(P,x,y,9,(sp+up)*.34,col,{r:2.1,up:up*.25});if(n>=90&&isRed(col))lensHit(n>=150?3:1)}
   else{const m=mn(150,fl(n*1.05));for(let i=0;i<m;i++){const a=U(0,2*PI),k=sqrt(U(0,1)),big=U(0,1);P.add(x+U(-4,4),y+U(-4,4),cos(a)*sp*k*1.15,-U(-2,up)*U(.5,1.15)+sin(a)*sp*.35*k,big<.1?U(4.2,7.5):big<.4?U(2.4,4.2):U(1,2.4),col)}}
@@ -16042,7 +15806,7 @@ bloodburst=function(P,x,y,n=40,sp=9,up=10,col=BLOODC){if(n>=8)FS(n>=150?'spray':
     if(n>=130&&y>GY-90)P.sp('fan',x,GY-w*.22,w*1.1,{...o,life:14,g:.1});
     if(n>=90&&isRed(col))lensHit(n>=150?3:1)}
   /* every solid hit knocks meat loose */
-  if(n>=45&&CUR&&isRed(col)&&blOK()&&CUR.st&&(CUR.st._mt|0)<26){const k=n>=110?5:n>=70?3:2;for(let i=0;i<k;i++){CUR.st._mt=(CUR.st._mt|0)+1;const[nm,h]=BP_FILL[RI(0,BP_FILL.length-1)],im=bp(nm,h*(nm[0]==='g'||nm[0]==='w'||nm[0]==='b'?.62:.6)*U(.7,1.1),U(0,1)<.5);if(!im)continue;P.add(x+U(-10,10),y+U(-10,10),U(-sp,sp)*1.1,-U(up*.35,up*1.05),0,null,{img:im,vr:U(-22,22),gp:1});const q=P.p[P.p.length-1];if(q&&q.img===im)q.wet=1}}
+  if(n>=45&&CUR&&isRed(col)&&blOK()&&CUR.st&&(CUR.st._mt|0)<5){const k=n>=110?5:n>=70?3:2;for(let i=0;i<k;i++){CUR.st._mt=(CUR.st._mt|0)+1;const[nm,h]=BP_FILL[RI(0,BP_FILL.length-1)],im=bp(nm,h*(nm[0]==='g'||nm[0]==='w'||nm[0]==='b'?.62:.6)*U(.7,1.1),U(0,1)<.5);if(!im)continue;P.add(x+U(-10,10),y+U(-10,10),U(-sp,sp)*1.1,-U(up*.35,up*1.05),0,null,{img:im,vr:U(-22,22),gp:1});const q=P.p[P.p.length-1];if(q&&q.img===im)q.wet=1}}
   if(n>=40&&P.jets&&P.jets.length<4)P.jets.push({x,y,col,t:0,a:U(-2.5,-.65),pw:mn(17,7+n/22),dur:RI(18,32)})};
 splash=function(P,x,y,n=10,sp=5,up=5,col=BLOODC){P._in=1;for(let i=0;i<n;i++)P.add(x+U(-6,6),y,U(-sp,sp),U(-up,1),U(0,1)<.2?U(3,5):U(1.2,3.2),col);P._in=0};
 /* organs, meat and guts out of a burst. The first one of a body is the big one: a wall of gore, then everything it threw */
@@ -16062,7 +15826,7 @@ function burstArt(P,x,y,w,first,speed){const k=(FV.fat?FV.fat.n:0)+(first?0:3),L
 
 /* ---- textures on the body ---- */
 const TXC=new Map();
-function texTile(nm,s){const k=nm+fl(s);let c=TXC.get(k);if(c)return c;const im=blm('t_'+nm,s/2);if(!im)return null;c=cv(s*2,s*2);const g=g2(c);for(const[i,j]of[[0,0],[1,0],[0,1],[1,1]]){g.save();g.translate(i?s*2:0,j?s*2:0);g.scale(i?-1:1,j?-1:1);g.drawImage(im,0,0,s+.5,s+.5);g.restore()}TXC.set(k,c);return c}
+function texTile(nm,s){const k=nm+fl(s);let c=TXC.get(k);if(c)return c;const im=blm('t_'+nm,s/2);if(!im)return null;c=cv(s*2,s*2);const g=g2(c);for(const[i,j]of[[0,0],[1,0],[0,1],[1,1]]){g.save();g.translate(i?s*2:0,j?s*2:0);g.scale(i?-1:1,j?-1:1);g.drawImage(im,0,0,s+.5,s+.5);g.restore()}if(/^(muscle|guts)$/.test(nm)){g.globalCompositeOperation='multiply';g.fillStyle=nm==='guts'?'rgb(206,84,78)':'rgb(222,120,108)';g.fillRect(0,0,c.width,c.height)}TXC.set(k,c);return c}
 /* the body wrapped in a painted texture, keeping its own light and shade */
 function texIm(im,nm,s=150,k=.85){const T=texTile(nm,s);if(!T||!im)return null;const c=copy(im),g=g2(c);g.globalCompositeOperation='source-atop';g.globalAlpha=k;g.fillStyle=g.createPattern(T,'repeat');g.fillRect(0,0,c.width,c.height);g.globalCompositeOperation='hard-light';g.globalAlpha=.5;const l=copy(im),h=g2(l);h.globalCompositeOperation='saturation';h.fillStyle='#808080';h.fillRect(0,0,l.width,l.height);h.globalCompositeOperation='destination-in';h.drawImage(im,0,0);g.drawImage(l,0,0);g.globalAlpha=1;g.globalCompositeOperation='destination-in';g.drawImage(im,0,0);return c}
 {const _m=muscleIm,_c=charIm;muscleIm=im=>texIm(im,'muscle',150,.88)||_m(im);charIm=im=>{const t=texIm(im,'char',170,.72);return t?lumMix(t,[40,28,22],.3,.6):_c(im)};
@@ -16178,12 +15942,6 @@ const PAY_X=[
   (cx,u,S)=>{if(u===0){heavy(cx,12);bloodburst(cx.P,S.x,GY-20,120,8,15)}if(u<13&&u%2===0){cx.P.rope({x:S.x+U(-20,20),y:GY-8,len:U(190,300),n:15,vy:-U(12,19),vy2:-U(2,8),vx:U(-6,6),vx2:U(-7,7),w:U(18,25)});FS('squelch',.7)}if(u===8){cx.st._big=1;goreBurst(cx.P,S.x,GY-30,10,8,15,true);cx.P.sp('erupt',S.x,GY-150,240,{life:12,g:.2})}}
 ];
 const NOPAY=new Set([]),PAYT=n=>40+(n*7)%9;
-for(const f of LIST){const o=f.fx;f.fx=(cx,t,c,d)=>{const st=cx.st;o(cx,t,c,d);const T=PAYT(f.n);
-  if(t===T&&!NOPAY.has(f.n)&&blOK()&&GA.ok){let n=0,a=0;for(const q of cx.P.p)if(q.img&&(q.gp||q.gore||q.wet)){n++;a+=q.img.width*q.img.height}if((n<15&&a<170000)||!st._big){const A=AN(cx),B=st._dbt!=null&&st._dbt>=t-1?BD(cx):[],fa=st.fall||(B[0]&&B[0].fall),dn=fa&&t>fa[0]+4,low=B.length&&B.every(p=>p.cy+(p.oy||0)>GY-A.h*.3);let sx=0,sw=0;for(const p of B){const w=p.im.width*p.im.height;sx+=(p.cx+(p.ox||0))*w;sw+=w}
-      const S={t0:t,k:fl(f.n*1.37),A,x:sw?sx/sw:LX,f:99};if(B.length&&!dn&&!low&&sw>A.h*A.h*.12&&B.some(p=>p.im.height>A.h*.5)&&B.length<4&&!B.some(p=>p.a)){S.m=PAY_B[(f.n*5+fl(f.n/9))%PAY_B.length];S.f=S.m.T}
-      else{if(dn)S.x=pivot(cx,fa[1])+fa[1]*A.h*.5;S.x=clamp(S.x,LX-240,LX+260);S.x_=PAY_X[(f.n*3+fl(f.n/7))%PAY_X.length]}
-      st._pay=S;const th=themeOf(f);if(th){st._el=1;elemBurst(cx,th,S.x,S.m?A.y(.45):GY-70,380)}}}
-  const S=st._pay;if(S&&!S.off){const u=t-S.t0;try{if(S.m)S.m.f(cx,u,c,S);else S.x_(cx,u,S,c)}catch(e){S.off=1;console.warn('fatality pay',f.n,e)}if(u>40)S.off=0}}}
 /* the flash of the hit: two frames, then gone, so the kill is never fogged */
 function flashQ(cx,a){let n=0;cx.sops.push(g=>{const k=a*.3*mx(0,1-n++/2);if(k<=0)return;g.fillStyle=`rgba(255,246,232,${k})`;g.fillRect(0,0,960,540)})}
 /* E51-END */
@@ -16255,9 +16013,48 @@ const LQS=new Map();
 function lqStamp(k,nb){const key=k+(nb?'n':'');let c=LQS.get(key);if(c)return c;if(!lqOK())return null;c=cv(256,256);const L=[];lqSplat(L,128,120,235,k*3.7+1);for(let r=0;r<3;r++){const x=128+(r-1)*26,l=30+((k*7+r*5)%5)*13;for(let j=0;j<10;j++)L.push(x+Math.sin(j)*1.5,130+l*j/9,3.4-j*.18,4.4,0);L.push(x,132+l,4.6,5.6,0)}liquid(g2(c),L,{nb});LQS.set(key,c);return c}
 /* the camera kills' flat splats become the same liquid */
 {const _x=xp;xp=function(nm,h,w){if(/^(s_splat|s_burst|s_blobs|r_splat|s_mist)$/.test(nm)&&lqOK()){const z=mx(8,h||w||100),k=nm.length+fl(z)%6,key='lq'+nm+fl(z)+(NB?'n':'');let im=XPC.get(key);if(im)return im;const s=lqStamp(k%6,NB);if(s){im=resize(s,z*1.15,z*1.15);XPC.set(key,im);return im}}return _x(nm,h,w)}}
+/* ===== e61: gore that comes from the kill (Dec 27) =====
+   A body holds one heart, one liver, one set of guts: each comes out once, and only out of the wound. Everything else that flies is torn off
+   HIM (his own drawing, meat along the tear). Flesh and blood have real weight, blood leaves in the direction of the blow, and it moves at sixty frames. */
+const RED_T=[214,92,84],BONE_T=[238,205,184],TNT=new Map();
+function wetIm(im,T){if(!im)return im;let c=TNT.get(im);if(c)return c;c=cv(im.width,im.height);const g=g2(c);g.drawImage(im,0,0);g.globalCompositeOperation='multiply';g.fillStyle=`rgb(${T})`;g.fillRect(0,0,c.width,c.height);g.globalCompositeOperation='destination-in';g.drawImage(im,0,0);if(im._pt)c._pt=im._pt;TNT.set(im,c);if(TNT.size>220)TNT.delete(TNT.keys().next().value);return c}
+{const _b=bp;bp=function(nm,h,flip){const im=_b(nm,h,flip);return NB||/^(blob|dots)/.test(nm)?im:wetIm(im,/^(bone|rib|spn|pelvis|skull)/.test(nm)?BONE_T:RED_T)};
+ const _g=gp,FL=/^(guts|gutcoil|lungs|heart|liver|brain|meat|tongue|stomach|fleshchunk|fleshstrip|torsocut|neckstump|kid)/;gp=function(nm,sc,flip){const im=_g(nm,sc,flip);return im&&!NB&&FL.test(nm)?wetIm(im,RED_T):im}}
+/* weight: anything thrown without its own gravity falls like flesh, not like paper */
+{const _a=Parts.prototype.add;Parts.prototype.add=function(x,y,vx,vy,r,col,o={}){const k=o.kind||'blood';if(o.g==null&&(k==='blood')){o={...o,g:o.img?1.25:1.5};vx*=1.12;vy*=vy<0?1.42:1.1}
+  return _a.call(this,x,y,vx,vy,r,col,o)}}
+/* blood out of a wound: sprays, not a star. Most of it goes with the blow (away from the winner and up), a little comes back */
+{const _s=lqStrings;lqStrings=function(P,x,y,n,sp,col,o={}){if(o.a!=null)return _s(P,x,y,mx(2,Math.ceil(n*.7)),sp,col,{...o,r:(o.r||1)*.78});
+  const C=CUR,bl=C?(C.st._bd!=null?C.st._bd:(C.st._bd=U(-1.05,-.35))):-.7,R=(o.r||1);n=Math.ceil(n*.85);
+  for(let i=0;i<n;i++){if(P.p.length>1500)return;const back=U(0,1)<.27,a0=back?-PI-bl*U(.5,1.5):bl+(U(-1,1)+U(-1,1))*.62,v=sp*(back?.62:1)*(.35+1.0*Math.pow(U(0,1),1.4)),m=RI(3,8),r0=U(1.3,4.3)*R*(U(0,1)<.12?1.5:1),adv=U(0,1.6),ox=U(-15,15),oy=U(-13,13);let prev=null;
+    for(let j=0;j<m;j++){const u=j/m,vv=v*(1-u*.42)*U(.93,1.05),a=a0+U(-.05,.05);P.add(x+ox+cos(a)*vv*adv,y+oy+sin(a)*vv*adv,cos(a)*vv+(o.vx||0),(sin(a)*vv-(o.up||0)*.4)/1.2,mx(.6,r0*(j===0?1:U(.35,.85))),col);const q=P.p[P.p.length-1];if(q&&!q.img&&q.kind==='blood'){if(prev&&U(0,1)<.6){q.lk=prev;q.lm=U(12,34)}prev=q}}}
+  lqMist(P,x,y,mn(46,n*2),sp*.9,3,col)}}
+/* what is inside him, once each */
+const INSIDE=[['gut1',74],['liver',44],['heart',38],['lungs',62],['gut3',62],['kid1',28],['org4',30],['rib1',58],['kid2',28],['gut2',58],['spn3',26]];
+/* a torn piece of his own body */
+function ownBit(){const C=CUR;if(!C||!C.L)return null;const B=C._ob||(C._ob=[]);if(B.length>=9)return B[RI(0,8)];const im=C._L0||(C._L0=C.L),b=C._bb0||(C._bb0=bbox(im));if(!b)return null;const h=b[3]-b[1];for(let k=0;k<6;k++){const s=h*U(.07,.13),x=U(b[0]+s,b[2]-s*2),y=U(b[1]+h*.2,b[3]-h*.12),d=g2(im).getImageData(x+s/2,y+s/2,1,1).data;if(d[3]<200)continue;const p=tornPiece(im,x|0,y|0,s|0,(s*U(.7,1.2))|0,'flesh');B.push(p);return p}return null}
+function flesh(P,x,y,n,sp,up){const C=CUR;if(!C||NB)return;const st=C.st;if(st._bud==null){st._bud=22;st._in=0}const d=st._bd!=null?st._bd:-.7;
+  for(let i=0;i<n&&st._bud>0;i++){st._bud--;let im=null;const organ=i%3===0&&st._in<INSIDE.length;if(organ){const[nm,h]=INSIDE[st._in++];im=bp(nm,h,U(0,1)<.5)}else if(U(0,1)<.6)im=ownBit();if(!im){const[nm,h]=[['meat1',26],['meat3',34],['meat5',30],['meat7',28],['meat9',30]][RI(0,4)];im=bp(nm,h*U(.7,1.15),U(0,1)<.5)}if(!im)continue;
+    const a=U(0,1)<.72?d+(U(-1,1)+U(-1,1))*.55:-PI-d*U(.6,1.4),v=organ?U(.25,.6):U(.35,1);P.add(x+U(-16,16),y+U(-20,14),cos(a)*sp*v,sin(a)*up*v*.8-U(0,2),0,null,{img:im,vr:U(-1,1)*(organ?9:20),gp:1});const q=P.p[P.p.length-1];if(q&&q.img===im)q.wet=1}}
+goreBurst=function(P,x,y,n=10,speed=14,up=20){const C=CUR;if(!C||!blOK())return;P.xs();const st=C.st,first=!st._big;st._big=(st._big|0)+1;flesh(P,x,y,first?mn(12,mx(7,n)):mn(4,Math.ceil(n*.4)),speed,up);
+  if(first){lqStrings(P,x,y,16,(speed+up)*.55,BLOODC,{r:1.25,up:3});lensHit(1);if(!NB)P.rope({x,y,len:U(120,190),vx:U(2,9),vy:-U(3,8),vx2:U(-3,6),vy2:U(-4,2),w:U(13,17)});if(!st._el&&FV.fat){st._el=1;elemBurst(C,themeOf(FV.fat),x,y,360)}}};
+{const _g=gibOut;gibOut=function(cx,x,y,n,sp=10,up=12,icy=false){if(icy)return _g(cx,x,y,Math.ceil(n*.6),sp,up,icy);FS('gib',mn(1,.5+n/30));flesh(cx.P,x,y,mn(5,Math.ceil(n*.3)),sp,up)}}
+{const _m=meatBits;meatBits=function(cx,x,y,n=6,vx=0,sc=.42){return _m(cx,x,y,mn(4,Math.ceil(n*.6)),vx,sc*.9)}}
+/* only a bomb, a blast or a crushing blow blows him apart. In these he comes apart where he stands and drops in a heap */
+const NOBLOW=new Set([96,182,183,206,220,240,261,270,275,276,431,432,439,453,454,460,486,491,510,515,516,542,556,561,566,574]);
+{const _c=chunks;chunks=function(P,im,x0,y0,cw,ch,speed=12,up=18,...a){if(!(CUR&&FV.fat&&NOBLOW.has(FV.fat.n)&&cw*ch>=12&&im&&im.height>90))return _c(P,im,x0,y0,cw,ch,speed,up,...a);if(CUR.st._heap)return;CUR.st._heap=1;const b=bbox(im);if(!b)return;const h=b[3]-b[1],cuts=[0,.17,.44,.68,1.01];FS('ripslow',.7);FS('splat');
+  for(let i=0;i<4;i++){const y=fl(b[1]+h*cuts[i]),e=mn(b[3],fl(b[1]+h*cuts[i+1])),pc=cv(b[2]-b[0]+8,e-y+10);g2(pc).drawImage(im,b[0]-4,y-5,pc.width,pc.height,0,0,pc.width,pc.height);const g=g2(pc);if(i)g.clearRect(0,0,pc.width,5);if(i<3)g.clearRect(0,pc.height-5,pc.width,5);if(!im._ice&&!im._skel){if(i)seamOn(pc,0,6,pc.width,6+U(-4,4),9);if(i<3)seamOn(pc,0,pc.height-6,pc.width,pc.height-6+U(-4,4),9)}
+    P.add(x0+(b[0]+b[2])/2+U(-3,3),y0+(y+e)/2,U(-2.6,2.6),-U(.5,2.5),0,null,{img:pc,vr:U(-4,4)})}lqStrings(P,x0+(b[0]+b[2])/2,y0+b[1]+h*.45,7,9,BLOODC,{r:1.1})};
+ const _f=flesh;flesh=function(P,x,y,n,sp,up){const q=FV.fat&&NOBLOW.has(FV.fat.n);return _f(P,x,y,q?Math.ceil(n*.6):n,q?sp*.45:sp,q?up*.45:up)}}
+lensHit=function(){};
+/* once he is open he keeps bleeding: the pool spreads under wherever the body ends up */
+{const _b=bloodburst;bloodburst=function(P,x,y,n=40,sp=9,up=10,col=BLOODC){if(n>=24&&isRed(col)&&CUR)CUR.st._wet=(CUR.st._wet|0)+n;return _b(P,x,y,n,sp,up,col)}}
+const DRYN=/burn|ash|char|coal|dust|stone|statue|fossil|marble|porcelain|glass|ice|frost|froz|freez|cryo|gold|midas|crystal|diamond|acid|plasma|laser|vapor|smoke|glitch|pixel|bone|skelet|shadow|void|portal|swallow|soul|sand|snow|lava|magma|molten|hell|fire|inferno|flame|napalm/i;
+for(const f of LIST){if(DRYN.test(f.name)||f.only)continue;const o=f.fx;f.fx=(cx,t,c,d)=>{o(cx,t,c,d);const st=cx.st;if(t>34&&t<100&&t%2===0&&st._wet>=40&&!NB&&blOK()&&!st.blank){let x=LX;const B=st._dbt!=null&&st._dbt>=t-1?BD(cx):[],fa=st.fall||(B[0]&&B[0].fall);if(B.length)x=fa&&t>fa[0]+6?pivot(cx,fa[1])+fa[1]*AN(cx).h*.45:AN(cx).tx;else{let a=0,k=0;for(const q of cx.P.p)if(q.img&&(q.gore||q.wet)&&q.y>GY-90){a+=q.x;k++}if(!k)return;x=a/k}if(x>LX-420&&x<LX+420)cx.P.stain(x+U(-46,46),16+mn(22,st._wet*.05))}}}
+/* E61-END */
 /* E52-END */
 /* blood on the winner: painted splashes that only stick to the sprite itself */
-function bloodOn(g,f){const C=FV.cx;if(!C||!C._lens||!C._lens.length||!S.blood||!blOK())return;const n=mn(7,1+C._lens.length),u=uOf();if(lqOK()){for(let i=0;i<n;i++){const q=(i*7.31+FV.key*.137)%1,y=(i*3.77+FV.key*.071)%1,im=lqStamp((i+fl(FV.key))%6);if(!im)break;const w=(58+q*62)*u*1.25;g.drawImage(im,f.x+f.facing*(10+q*50-12)*u*1.4-w/2,f.y-(78+y*205)*u*1.25-w/2,w,w)}return}for(let i=0;i<n;i++){const q=(i*7.31+FV.key*.137)%1,z=(i*3.77+FV.key*.071)%1;blD(g,i%2?'dots'+(1+i%3):'blob'+(1+i%6),f.x+f.facing*(10+q*50-12)*u*1.4,f.y-(70+z*215)*u*1.25,(26+q*46)*u*1.3,q*6,1,.9)}}
+function bloodOn(g,f){const C=FV.cx;if(!C||!C._lens||!C._lens.length||!S.blood||!blOK())return;const n=mn(3,1+C._lens.length),u=uOf();if(lqOK()){for(let i=0;i<n;i++){const q=(i*7.31+FV.key*.137)%1,y=(i*3.77+FV.key*.071)%1,im=lqStamp((i+fl(FV.key))%6);if(!im)break;const w=(30+q*34)*u*1.25;g.drawImage(im,f.x+f.facing*(10+q*50-12)*u*1.4-w/2,f.y-(110+y*90)*u*1.25-w/2,w,w)}return}for(let i=0;i<n;i++){const q=(i*7.31+FV.key*.137)%1,z=(i*3.77+FV.key*.071)%1;blD(g,i%2?'dots'+(1+i%3):'blob'+(1+i%6),f.x+f.facing*(10+q*50-12)*u*1.4,f.y-(70+z*215)*u*1.25,(26+q*46)*u*1.3,q*6,1,.9)}}
 /* where the camera wants to be: in on the kill, a touch closer on the hit, easing back so the whole mess is in view at the end */
 function camAt(){const F=G.fin,R=G.roundEnd,D=sides();if(!D)return null;const i=FV.i-INTRO-STRIKE,z=i<-14?1.25:i<6?1.45:i<44?1.62:i<70?1.5:1.38;return{z:z*(((STAGES[G.stage]||{}).fsize||1)>1.15?.92:1),x:D[1].x*.72+D[0].x*.28}}
 const API={start,update,ensure,reset,active,playing,pose,drawWorld,drawScreen,shake,preload,force:null,dbg:()=>FV,stats:()=>({ms:FV.ms,i:FV.i,fat:FV.fat&&FV.fat.n}),fx:{ok:powOK,im:fxm},liquid,lqThread,lqDrop,lqPool,lqOK,lqStamp,blood:{ok:blOK,draw:blD,rgb:null},soak:bloodOn,cam:camAt,busy:()=>active(),list:()=>LIST.map(f=>({n:f.n,name:f.name,need:f.need,props:f.props})),TICKS};
@@ -17235,7 +17032,7 @@ function drawWorld(stg){
   for(const p of G.projs)drawProj(ctx,p);
   drawParts(ctx);drawBlood(ctx);
   drawThrows(true);
-  ENV.drawFront();
+  if(!FATAL.busy())ENV.drawFront();   /* no ground fog over a finisher: the blood on the floor has to show */
   drawStageFront(stg,tick);
 }
 function render(){
@@ -18204,7 +18001,7 @@ async function netApi(){
   return null;
 }
 /* online play only pairs games with the same fighting rules (bumped whenever moves change) */
-const NET_RV=14;
+const NET_RV=15;
 const encIn=o=>{let m=0;ACTS.forEach((a,i)=>{if(o&&o[a])m|=1<<i});return m};
 const decIn=m=>{const o={};ACTS.forEach((a,i)=>o[a]=!!(m>>i&1));return o};
 function netRandom(){let t=NET.rng=(NET.rng+0x6D2B79F5)>>>0;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}
