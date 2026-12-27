@@ -1572,6 +1572,7 @@ const CHAIN={punch:{punch:'jab2',kick:'kick'},dash:{punch:'jab2',kick:'kick'},ja
   gut:{punch:'upper',kick:'launch'},haym:{kick:'chase'},chp:{kick:'chase'},palm:{kick:'chase'},fknee:{punch:'hook',kick:'spin'},axe:{punch:'upper',kick:'launch'},sweep:{punch:'pound',kick:'drop'},slide:{punch:'pound',kick:'drop'},rollk:{punch:'pound',kick:'drop'},chk:{punch:'pound',kick:'drop'},pound:{kick:'launch'}};
 /* the same strings with Down or Back held on the last button (Toward is left alone, since most people hold it all the way through) */
 const CHAINX={dn:{punch:'gut',kick:'sweep'},bk:{punch:'shove',kick:'axe'}},CHAINX_V={punch:1,jab2:1,kick:1,kick2:1,dash:1,gut:2};
+const DJ_TOP=286;   /* how high a double jump can carry the feet: any higher and the somersault leaves the screen */
 const HVY={hpunch:1,hkick:1},HVY_FROM={punch:1,jab2:1,kick:1,kick2:1,dash:1,lowp:1,lowk:1,gut:1,rknee:1,rollp:1,risep:1,rise:1,smash:1};
 /* strings in the air: they only ever run forward down this list, and the juggle limit still ends them */
 const AIRCHAIN={apunch:{punch:'skyhook',kick:'flipk'},skyp:{punch:'hammer',kick:'skyk'},jkick:{punch:'hammer',kick:'flipk'},skyhook:{punch:'hammer',kick:'skyk'},
@@ -1588,7 +1589,7 @@ const SIG_END=[['Uppercut','Rush','Hammer','Blast'],['High Kick','Flying Kick','
 function sigNames(c){const pk=PK_NAMES[c.id],g=sigOf(c),b=(i,re)=>{let t=pk?pk[i].replace(re,'').trim():'';const n=String(c.name);return t||(n.length>16?n.split(' ')[0]:n)};
   const P=b(0,/\s*(Jab|Punch|Fist)$/),K=b(1,/\s*(Kick|Boot|Kicks)$/);return{p:P+' '+['Rising Rush','Rush','Hammer Rush','Blast Rush'][g.ep],k:K+' '+['Sky Storm','Storm','Knee Storm','Spin Storm'][g.ek],a:K+' '+(g.ea?'Air Slam':'Air Raid'),u:P+' Onslaught'}}
 const CHAIN_T={jab2:'punch',hook:'punch',upper:'punch',kick:'kick',kick2:'kick',launch:'kick',spin:'kick',lowk:'kick',sweep:'kick',chase:'kick',drop:'kick',skyp:'punch',skyk:'kick',skyhook:'punch',hammer:'punch',flipk:'kick',gut:'punch',shove:'punch',axe:'kick',pound:'punch'};
-const AIRV={apunch:1,akick:1,stomp:1,jkick:1,fkick:1,dpunch:1,skyhook:1,hammer:1,flipk:1,skyp:1,skyk:1,flipp:1,wallp:1,wallk:1},ROLL_T=22,FLIP_T=20;
+const AIRV={apunch:1,akick:1,stomp:1,jkick:1,fkick:1,dpunch:1,skyhook:1,hammer:1,flipk:1,skyp:1,skyk:1,flipp:1,wallp:1,wallk:1},ROLL_T=22,FLIP_T=24,JFLIP_T=24;
 const mv=a=>MOVES[a.v||a.type];
 /* ---------- super powers: Block + Ultra with a full meter. One per fighter, picked from the colour of their aura (PWR_OVR overrides) ---------- */
 const PW_T=420;
@@ -2317,7 +2318,7 @@ const XGHOST={chp:1,chk:1,haym:1,fknee:1,wallp:1,wallk:1,flipp:1,rgrab:1,sp_slid
 const XLAST=new WeakMap();
 /* wheelchairs tip, they don't somersault along the floor */
 const XWHEEL=/*XWHEEL*/{"pow":1,"eeronalmond":1}/*XWHEEL-END*/;
-function xPose(f,st){
+function xPose(f,st){let dy=0;
   if(st==='fpose'){const P=FATAL.pose();if(!/^x\d/.test(P.an)||!XART[f.c.id])return null;const e=xartLoad(f.c.id),F=XART[f.c.id].f[+P.an.slice(1)];return e&&F?{img:e.img,F,r:P.r||0,l:P.l||0,ghost:false}:null}
   if(f.menu||f.photo||!f.c.sheet||f.c.custom||st==='ko'||st==='down'||st==='hit'||!XART[f.c.id])return null;
   if(SPK.edits&&SPK.edits[f.c.sheet]&&!spkEmpty(SPK.edits[f.c.sheet]))return null;   /* redrawn in the sprite editor: keep to those pictures */
@@ -2347,7 +2348,8 @@ function xPose(f,st){
   else if(a&&a.v==='sup'){const S=SUPS[a.si],k=a.f,q=S&&XSUP[S[2]?S[2].ty:S[0]];if(q==null)return null;n=k<=5?0:k<=13?4:k<=34?q:16;l=k<=13?-.06*Math.min(1,k/8):k<22?.08*(1-(k-13)/9):0}
   else if(a&&a.type==='ultra'){const m=mv(a),Q=a.v==='u_kick'?XKICK:a.v==='u_air'?XAIR:null,h=a.f-m.startup;if(h<=0){n=a.v==='u_air'?18:a.f<5?4:28;l=a.v==='u_air'?0:-.05}else{const i=Math.min(5,h>>2);n=h>m.active?(Q?(h<m.active+9?Q[5]:Q===XAIR?27:14):h<m.active+9?5:4):Q?Q[i]:i===5?5:sigOf(f.c).u[i];l=h<=m.active?.06*(1-(h&3)/4):0;ghost=h<=m.active}}
   else if(a)return null;
-  else if(st==='jump'&&f.flipT>0){n=18;const p=1-f.flipT/FLIP_T,fw=f.vx*f.facing<-.5?-1:1;r=Math.PI*(2*p-1)*fw}
+  else if(st==='jump'&&f.flipT>0){n=18;dy=30;const p=1-f.flipT/FLIP_T,fw=f.vx*f.facing<-.5?-1:1;r=Math.PI*(2*p-1)*fw}
+  else if(st==='jump'&&f.jfT>0&&f.jfT<=JFLIP_T&&!XWHEEL[f.c.id]){n=18;const p=1-f.jfT/JFLIP_T;dy=Math.min(26,p*110,(1-p)*110);r=Math.PI*(2*p-1)*(f.jfD||1)}
   else if(f.runN>0&&f.dashT>0&&f.ground){n=(f.runN/6|0)%2?11:22;l=.03}
   else if(f.dashT>0&&f.ground){n=f.dashD===f.facing?(f.dashT>4?11:22):27;ghost=true}
   else if((f.hP>13||f.hK>13)&&f.ground&&!f.block&&st==='idle')n=f.hP>13?28:4;   /* winding up a charged hit */
@@ -2357,9 +2359,9 @@ function xPose(f,st){
   if(!F)return null;
   /* a quick smear of the picture before, for two ticks after each change */
   let was=null;if(a&&S.fx){const w=XLAST.get(f);if(!w||tick-w.t>40||tick<w.t)XLAST.set(f,{F,t:tick,at:-99,p:null});else{if(w.F!==F){w.p=w.F;w.at=tick;w.F=F}w.t=tick;if(w.p&&tick-w.at<3&&!r)was=[w.p,tick-w.at]}}
-  return{img:e.img,F,r,l,ghost,was}}
+  return{img:e.img,F,r,l,ghost,was,dy}}
 function drawXPose(g,f,X,s){const F=X.F,q=F[6]||1,u=Math.abs(q),Z=charShape(f.c),mid=F[3]*u/2,cy=F[5]*u-mid;
-  const put=()=>{g.scale(f.facing*s*Z.w,s*Z.h);if(X.l)g.rotate(X.l);if(X.r){g.translate(0,-cy);g.rotate(X.r);g.translate(0,cy)}if(q<0)g.scale(-1,1);g.drawImage(X.img,F[0],F[1],F[2],F[3],-F[4]*u,-F[5]*u,F[2]*u,F[3]*u)};
+  const put=()=>{if(X.dy)g.translate(0,X.dy);g.scale(f.facing*s*Z.w,s*Z.h);if(X.l)g.rotate(X.l);if(X.r){g.translate(0,-cy);g.rotate(X.r);g.translate(0,cy)}if(q<0)g.scale(-1,1);g.drawImage(X.img,F[0],F[1],F[2],F[3],-F[4]*u,-F[5]*u,F[2]*u,F[3]*u)};
   if(X.ghost&&S.fx)for(const[k,al]of[[2,.2],[1,.38]]){g.save();g.globalAlpha=al;g.translate(f.x-Math.sign(f.vx||f.facing)*k*30,f.y);put();g.restore()}
   if(X.was){const[B,n]=X.was,b=B[6]||1,v=Math.abs(b);g.save();g.globalAlpha=n?.18:.34;g.translate(f.x-f.facing*n*5,f.y);g.scale(f.facing*s*Z.w*(b<0?-1:1),s*Z.h);g.drawImage(X.img,B[0],B[1],B[2],B[3],-B[4]*v,-B[5]*v,B[2]*v,B[3]*v);g.restore()}
   g.save();g.translate(f.x,f.y);if(f.flash>0&&S.fx)g.filter='brightness(2.6) saturate(.2)';put();g.filter='none';g.restore()}
@@ -9020,7 +9022,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='12-26 b193';
+const PADSEEN={};const BUILD='12-26 b194';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
@@ -9293,7 +9295,7 @@ class Fighter{
     /* finisher combo: down, down, toward the rival, then punch (a missed second down still counts, so slow screens don't eat it) */
     {const fw=this.facing>0?'right':'left',s=this.fseq||(this.fseq=[]);if(pressed('down'))s.push(['d',this.anim]);if(pressed(fw))s.push(['f',this.anim]);while(s.length>3)s.shift();
      if(pressed('punch')&&s.length>=2&&s[s.length-2][0]==='d'&&s[s.length-1][0]==='f'&&this.anim-s[s.length-2][1]<=70&&canFinish(this,opp)){this.fseq=[];startFinisher(this,opp);this.prev={...inp};return}}
-    if(this.pushT>0)this.pushT--;if(this.hopT>0)this.hopT--;if(this.dashT>0&&this.dashD===-this.facing)this.hopT=9;if(this.parT>0)this.parT--;if(this.flipT>0)this.flipT--;if(this.rollCD>0)this.rollCD--;
+    if(this.pushT>0)this.pushT--;if(this.hopT>0)this.hopT--;if(this.dashT>0&&this.dashD===-this.facing)this.hopT=9;if(this.parT>0)this.parT--;if(this.flipT>0)this.flipT--;if(this.jfT>0)this.jfT=this.ground||this.stun>0||this.atk?0:this.jfT-1;if(this.rollCD>0)this.rollCD--;
     /* a roll: Down, then tap Left or Right twice. Nothing can hit the first two thirds of it */
     if(this.rollT>0){if(this.stun>0)this.rollT=0;else{this.rollT--;this.block=false;this.buf=null;this.dashT=0;this.vx=this.rollD*9*this.c.speed;if(this.rollT%6===3)burst(this.x,GROUND-4,'#9a9080',3,2);this.physics();if(!this.rollT){this.vx=0;this.facing=opp.x>=this.x?1:-1}
       /* punch, kick or special out of the end of a roll */
@@ -9376,8 +9378,8 @@ if(this.ground&&!(this.stun>0))this.jug=0;
         const dir=(inp.right?1:0)-(inp.left?1:0);
         if(this.ground){if(this.dashT>0){this.dashT--;this.vx=this.dashD*13*this.c.speed;
           /* keep Toward held after a dash and it turns into a run */
-          if(!this.dashT&&this.dashD===this.facing&&dir===this.dashD){this.dashT=1;this.runN=(this.runN||0)+1;this.vx=this.dashD*8.6*this.c.speed;if(this.runN%8===1)burst(this.x-this.dashD*14,GROUND-4,'#9a9080',3,2)}else this.runN=0}else this.vx=dir*4.2*this.c.speed*(this.slow>0?.5:1);if(pressed('up')){this.dashT=0;this.vy=-15.5;this.vx=dir*5*this.c.speed;sfx('jump')}}
-        else if(pressed('up')&&!this.dj&&!this.launched&&!(this.wallT>24)){this.dj=1;this.flipT=FLIP_T;this.vy=-13;this.vx=dir*5*this.c.speed;sfx('jump');burst(this.x,this.y,'#b8c4e0',6,3);pfx(this,null,'@blue_rings',this.x,this.y+6,{T:12,w:170,s0:.4,s1:1.2,a:.75,sy:.35})}   // double jump
+          if(!this.dashT&&this.dashD===this.facing&&dir===this.dashD){this.dashT=1;this.runN=(this.runN||0)+1;this.vx=this.dashD*8.6*this.c.speed;if(this.runN%8===1)burst(this.x-this.dashD*14,GROUND-4,'#9a9080',3,2)}else this.runN=0}else this.vx=dir*4.2*this.c.speed*(this.slow>0?.5:1);if(pressed('up')){this.dashT=0;this.vy=-15.5;this.vx=dir*5*this.c.speed;this.jfT=dir?JFLIP_T+7:0;this.jfD=dir*this.facing<0?-1:1;sfx('jump')}}
+        else if(pressed('up')&&!this.dj&&!this.launched&&!(this.wallT>24)){this.dj=1;this.flipT=FLIP_T;this.jfT=0;this.vy=-Math.max(5,Math.min(13,Math.sqrt(1.5*Math.max(0,this.y-DJ_TOP))));this.vx=dir*5*this.c.speed;sfx('jump');burst(this.x,this.y,'#b8c4e0',6,3);pfx(this,null,'@blue_rings',this.x,this.y+6,{T:12,w:170,s0:.4,s1:1.2,a:.75,sy:.35})}   // double jump
         if(this.buf){const a=this.buf.a;this.bufFw=this.buf.fw;this.bufBk=this.buf.bk;this.buf=null;this.tryAct(a,opp);this.bufFw=this.bufBk=false}
       }else if(this.ground)this.vx*=this.stun>0?.8:.4;}
     }
@@ -17127,7 +17129,7 @@ function showMoves(ci){
   const sg=sigNames(c);
   const groups=[
     [`Only ${c.name}`,[[sg.p,'{S} + {P} or {H}','Half meter. Five hits, in an order only '+c.name+' has'],[sg.k,'{S} + {K} or {G}','Half meter. Five kicks of their own'],[sg.a,'{up}, {S} + {P} or {K}','Half meter. Four hits in the air'],[sg.u,'{U} + {P} or {K}','Full meter. Ten hits with everything they have']]],
-    ['Basics',[[pk[0],'{P}','Fast jab'],[pk[1],'{K}','Longer reach'],['Low punch','{d} + {P}','From a crouch'],['Low kick','{d} + {K}','Up close, at the shins'],['Block','{d}','Takes most of the damage'],['Jump, double jump','{u}, {u}','']]],
+    ['Basics',[[pk[0],'{P}','Fast jab'],[pk[1],'{K}','Longer reach'],['Low punch','{d} + {P}','From a crouch'],['Low kick','{d} + {K}','Up close, at the shins'],['Block','{d}','Takes most of the damage'],['Jump, double jump','{u}, {u}','The second one somersaults'],['Flip','{u} + {fw}','Flips at them'],['Backflip','{u} + {bk}','Flips away']]],
     ['Heavy buttons',[['Haymaker','{H}','One press. Steps in with a big one'],['Spin kick','{G}','One press. Knocks down'],['Running palm','{fw} + {H}','Sends them back'],['Leaping knee','{fw} + {G}',''],['Ground pound','{bk} + {H}','Also hits them lying down'],['High heel kick','{bk} + {G}','Slow and heavy, cracks a guard'],
       ['Rising uppercut','{d} + {H}','Launches, and stops jumpers'],['Slide','{d} + {G}','Goes in low, knocks down'],['Hook','{d} + {fw} + {H}','Sends them flying'],['Uppercut','{d} + {bk} + {H}','Launches. Then {P} or {K} to follow'],['Running knee','{d} + {fw} + {G}',''],['Stomp down','{d} + {bk} + {G}','Also hits them lying down'],['Spring punch','Dash, then {H}',''],['Spring kick','Dash, then {G}',''],
       ['Hammer fists','{up}, {H}','Straight down'],['Somersault kick','{up}, {G}',''],['Rising hook','{up}, {bk} + {H}','Hits above you'],['Jump side kick','{up}, {bk} + {G}',''],['Stomp','{up}, {d} + {G}','Bounces off them'],['Diving punch','{up}, {fw} + {H}',''],['Flying kick','{up}, {fw} + {G}','Knocks down'],
@@ -17729,7 +17731,7 @@ async function netApi(){
   return null;
 }
 /* online play only pairs games with the same fighting rules (bumped whenever moves change) */
-const NET_RV=11;
+const NET_RV=12;
 const encIn=o=>{let m=0;ACTS.forEach((a,i)=>{if(o&&o[a])m|=1<<i});return m};
 const decIn=m=>{const o={};ACTS.forEach((a,i)=>o[a]=!!(m>>i&1));return o};
 function netRandom(){let t=NET.rng=(NET.rng+0x6D2B79F5)>>>0;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}
