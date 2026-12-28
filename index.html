@@ -1428,7 +1428,7 @@ const CHARS=[
  {id:'fawx',nu:true,cut:'fawx',sheet:'fawx',sprite:'fawx',name:"Fawx",title:"Platinum waves past her hips, fox-fire hands",aura:'#ffa02a',shoulder:-120,speed:1.1,power:.98,proj:'hellfire',special:"Fawxfire Blast",ultra:"FAWX FLURRY",finisher:"OUTFAWXED",line:"You were so busy looking, you forgot to block."},
  {id:'moonstar',nu:true,cut:'moonstar',sheet:'moonstar',sprite:'moonstar',name:"Cemetery",title:"Blond curls, spiral jersey, one crooked grin",aura:'#d8e6ff',shoulder:-120,speed:1.02,power:1.05,proj:'energy',special:"Crescent Moon Blast",ultra:"CEMETERY FLURRY",finisher:"FULL MOON",line:"Look up. It's the last pretty thing you'll see."},
  {id:'xluckyghoulx',nu:true,cut:'xluckyghoulx',sheet:'xluckyghoulx',sprite:'xluckyghoulx',name:"xluckyghoulx",title:"Purple hair, fur boots, a voice that hurts",aura:'#c23cff',shoulder:-120,speed:1.05,power:1.03,proj:'energy',special:"Siren Song",ultra:"LUCKY GHOUL FLURRY",finisher:"LAST NOTE",line:"Sing along. You know how it ends."},
- {id:'bethbooski',nu:true,cut:'bethbooski',sheet:'bethbooski',sprite:'bethbooski',name:"Beth Booski",title:"Red lace corset, pink braids, fishnets",aura:'#ff3a5a',shoulder:-120,speed:1,power:1,proj:'carnival',special:"Corset Heart Blast",ultra:"BOOSKI FLURRY",finisher:"HEARTBREAKER",line:"I'll break more than your heart."},
+ {id:'bethbooski',nu:true,cut:'bethbooski',sheet:'bethbooski',sprite:'bethbooski',name:"Booski",title:"Red lace corset, pink braids, fishnets",aura:'#ff3a5a',shoulder:-120,speed:1,power:1,proj:'carnival',special:"Corset Heart Blast",ultra:"BOOSKI FLURRY",finisher:"HEARTBREAKER",line:"I'll break more than your heart."},
  {id:'bezzbelieve',nu:true,cut:'bezzbelieve',sheet:'bezzbelieve',sprite:'bezzbelieve',name:"Bezz Believe",title:"Long dreads, chest full of ink, ripped denim",aura:'#ffb82a',shoulder:-120,speed:1,power:1,proj:'hellfire',special:"Hustle Blast",ultra:"BEZZ FLURRY",finisher:"MAKE A BELIEVER",line:"You didn't believe me? You will."},
  {id:'bloodyruckus',nu:true,cut:'bloodyruckus',sheet:'bloodyruckus',sprite:'bloodyruckus',name:"Bloody Ruckus",title:"Paisley bucket hat, saw blade jersey",aura:'#cfe0ff',shoulder:-120,speed:1,power:1,proj:'energy',special:"Saw Blade Blast",ultra:"RUCKUS FLURRY",finisher:"RAISE HELL",line:"Somebody call for a ruckus?"},
  {id:'ceaserbeavers',nu:true,cut:'ceaserbeavers',sheet:'ceaserbeavers',sprite:'ceaserbeavers',name:"Ceaser Beavers",title:"Gray bandana, gold medallion, all khaki",aura:'#ffb42a',shoulder:-120,speed:1,power:1,proj:'chain',special:"Medallion Blast",ultra:"CEASER FLURRY",finisher:"HAIL CEASER",line:"Bow down or get laid down."},
@@ -9122,7 +9122,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='12-27 b207';
+const PADSEEN={};const BUILD='12-27 b208';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
