@@ -12,10 +12,20 @@
 </style>
 </head>
 <body>
-<!-- The game itself is hosted on Cloudflare (no size limit there); itch.io just shows it. -->
-<iframe src="https://the-last-verse.zachjohnson618.workers.dev/"
-        allow="autoplay; fullscreen; gamepad; clipboard-write; encrypted-media; picture-in-picture"
-        allowfullscreen title="The Last Verse"></iframe>
-<a href="https://the-last-verse.zachjohnson618.workers.dev/" target="_blank" rel="noopener">open in new tab</a>
+<!-- The game itself is hosted on Cloudflare (no size limit there); itch.io just shows it.
+     If Cloudflare can't be reached, the full copy on GitHub is shown instead. -->
+<a id="own" target="_blank" rel="noopener">open in new tab</a>
+<script>
+(function(){
+  var MAIN='https://the-last-verse.zachjohnson618.workers.dev/',BACKUP='https://freak618.github.io/the-last-verse/',done=0;
+  function show(u){if(done)return;done=1;clearTimeout(t);
+    var f=document.createElement('iframe');f.allow='autoplay; fullscreen; gamepad; clipboard-write; encrypted-media; picture-in-picture';
+    f.allowFullscreen=true;f.title='The Last Verse';f.src=u;document.body.insertBefore(f,document.body.firstChild);document.getElementById('own').href=u;f.focus()}
+  /* ask the main site for a small picture. If it fails or takes over 8 seconds, use the backup, but only when that one answers */
+  function ask(u,ok,no){var i=new Image();i.onload=ok;i.onerror=no;i.src=u+'icon-192.png?up='+Date.now()}
+  var t=setTimeout(function(){ask(BACKUP,function(){show(BACKUP)},function(){show(MAIN)})},8000);
+  ask(MAIN,function(){show(MAIN)},function(){ask(BACKUP,function(){show(BACKUP)},function(){show(MAIN)})});
+})();
+</script>
 </body>
 </html>
