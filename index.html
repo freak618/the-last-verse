@@ -10189,7 +10189,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='12-29 b221';
+const PADSEEN={};const BUILD='12-29 b222';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
@@ -20586,7 +20586,7 @@ function cap(s){return s.split(' ').map(w=>w.charAt(0)+w.slice(1).toLowerCase())
 
 /* what plays behind the menus: recorded fights (muted loops), one after another from a random start. No live fight runs there,
    so no fighter sheets or stage paintings load for it. [video, still shown until it plays] */
-const MENU_VIDS=[["media/menufight_1-bdab9266.mp4","media/menufight_1-43ff51c2.webp"],["media/menufight_2-2496f9c2.mp4","media/menufight_2-66d9f21d.webp"],["media/menufight_3-041e19f9.mp4","media/menufight_3-606db892.webp"]];
+const MENU_VIDS=[["media/menufight_1-b26fcf21.mp4","media/menufight_1-e6e367c0.webp"],["media/menufight_2-20267355.mp4","media/menufight_2-c439e7ae.webp"],["media/menufight_3-f0c2b211.mp4","media/menufight_3-3c83bee9.webp"]];
 let MV=null,MV_I=-1,MV_T=0,MV_N=0,MV_RDY=0;const MV_PO={};
 function mvPoster(i){let im=MV_PO[i];if(!im){im=MV_PO[i]=new Image();im.src=MENU_VIDS[i][1]}return im.complete&&im.naturalWidth?im:null}
 function mvNext(){MV_I=MV_I<0?Math.floor(REAL_RANDOM()*MENU_VIDS.length):(MV_I+1)%MENU_VIDS.length;MV_N++;MV._pp=0;MV_RDY=0;MV.src=MENU_VIDS[MV_I][0]}
