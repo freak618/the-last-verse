@@ -141,6 +141,13 @@ kbd{font-family:var(--body);font-weight:700;font-size:13px;background:#1f1e24;co
 .mchat .msg b{margin-right:.4em}.mchat .msg.old{opacity:0}.mchat.open .msg.old{opacity:.85}
 .mchat form{display:none;width:100%;pointer-events:auto}.mchat.open form{display:flex}
 .mchat input{flex:1;min-width:0;background:#141317;color:#fff3d6;border:2px solid #ffd21a;border-radius:2px;padding:.3em .5em;font-size:max(14px,1.6cqw)}
+@keyframes voxp{50%{box-shadow:0 0 0 .22em rgba(255,210,26,.55)}}
+.mchat .mbar{display:flex;flex-wrap:wrap;gap:.3em;align-items:center}
+@media (pointer:coarse){.mchat .mbar button{min-width:40px;min-height:32px}}
+@media (pointer:coarse) and (orientation:portrait){.mchat .mbar button{min-width:32px;min-height:30px;padding:.1em .2em}}
+.mchat .vtog,.mchat .vx{pointer-events:auto;background:rgba(10,9,12,.7);border:2px solid var(--ash);border-radius:2px;color:#fff;font-size:max(14px,1.6cqw);padding:.1em .4em;cursor:pointer}
+.mchat .vtog.wait,.mchat .vtog.ask{border-color:#ffd21a;animation:voxp 1.2s infinite}.mchat .vtog.on{border-color:#3bd16f}.mchat .vtog.mut{border-color:#e02020;opacity:.85}
+.mchat .vx[hidden]{display:none}.mchat .vsay{font-size:max(11px,1.2cqw);color:#fff3d6;background:rgba(10,9,12,.62);padding:.12em .5em;border-radius:2px}.mchat .vsay:empty{display:none}.mchat .vtog.talk{box-shadow:0 0 0 .2em rgba(59,209,111,.75)}
 .mchat .mtog{pointer-events:auto;background:rgba(10,9,12,.7);border:2px solid var(--ash);border-radius:2px;color:#fff;font-size:max(14px,1.6cqw);padding:.1em .4em;cursor:pointer}
 .fe-main .fe-live{position:absolute;top:3%;right:3%;left:auto;width:auto;justify-self:end;z-index:5;display:flex;align-items:center;gap:.45em;background:rgba(10,9,12,.72);border:2px solid rgba(255,255,255,.18);border-radius:999px;padding:.3em .9em;font:700 max(12px,1.5cqw) var(--body);color:#fff3d6;letter-spacing:.04em}
 .fe-live b{font-size:1.15em;color:#7dff9a}.fe-live i{font-style:normal;opacity:.8;text-transform:uppercase;font-size:.8em;letter-spacing:.1em}
@@ -10268,7 +10275,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='12-31 b232';
+const PADSEEN={};const BUILD='12-31 b233';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
@@ -21756,11 +21763,12 @@ async function netOpen(role,code,lb){
   for(const p of(room.peers?room.peers():[]))if(!p.sameTab)netOnPres(p);
 }
 function netLeave(){
+  voxReset();
   if(typeof net4Leave==='function')net4Leave();
   NET.leaving=true;NET.live=false;
   NET.unsub.forEach(u=>{try{u()}catch(e){}});NET.unsub=[];
   try{if(NET.dc)NET.dc.close()}catch(e){}try{if(NET.pc)NET.pc.close()}catch(e){}NET.dc=NET.pc=null;
-  if(NET.room){const r=NET.room;NET.room=null;try{r.presence({lv:null,code:null,role:null,offer:null,answer:null,pick:null,start:null,ack:null,inp:null,chat:null}).catch(()=>{})}catch(e){}
+  if(NET.room){const r=NET.room;NET.room=null;try{r.presence({lv:null,code:null,role:null,offer:null,answer:null,pick:null,start:null,ack:null,inp:null,chat:null,vo:null,vof:null,van:null}).catch(()=>{})}catch(e){}
     try{if(r.leave)r.leave().catch(()=>{})}catch(e){}}
   NET.opp=null;NET.link='none';mchatReset();G.netStage=false;
   if(G.type==='online'&&G.mode!=='title')G.type='cpu';
@@ -21780,6 +21788,7 @@ function netOnPres(p){
   if(!NET.opp){NET.opp=p.peer;NET.connT=performance.now();NET.lastHeard=performance.now();netConnected()}
   NET.oppPres=s;NET.lastHeard=performance.now();
   if(s.chat)mchatOnPres(p.peer,s.chat);
+  voxOnPres(s);
   if(NET.role==='host'){
     if(!NET.pc&&!NET.noRTC&&!NETQ.relayOnly)netMakeOffer();
     if(s.answer&&NET.pc&&NET.answered!==s.answer.join('\n')){NET.answered=s.answer.join('\n');NET.pc.setRemoteDescription({type:'answer',sdp:NET.answered+'\r\n'}).catch(()=>{})}
@@ -22182,10 +22191,11 @@ const MCHAT={el:null,mine:[],seq:0,seen:new Map(),open:false,shown:false};
 const mchatOn=()=>!window.claude&&!!((NET.room&&NET.opp)||(N4.room&&N4.peers&&N4.peers.size));
 function mchatEl(){if(MCHAT.el&&MCHAT.el.isConnected)return MCHAT.el;
   const d=document.createElement('div');d.className='mchat';d.hidden=true;
-  d.innerHTML=`<div class="log" aria-live="polite"></div><form><input maxlength="120" placeholder="Say something · Enter sends · Esc closes" aria-label="Match chat" autocomplete="off"></form><button type="button" class="mtog" aria-label="Chat">💬</button>`;
+  d.innerHTML=`<div class="log" aria-live="polite"></div><form><input maxlength="120" placeholder="Say something · Enter sends · Esc closes" aria-label="Match chat" autocomplete="off"></form><div class="mbar"><button type="button" class="mtog" aria-label="Chat">💬</button><button type="button" class="vtog" aria-label="Voice chat">🎤</button><button type="button" class="vx vvol" hidden aria-label="Their volume">🔊</button><button type="button" class="vx vend" hidden aria-label="Leave voice chat">✖</button><span class="vsay" aria-live="polite"></span></div>`;
   ov.parentNode.appendChild(d);MCHAT.el=d;
   const f=d.querySelector('form'),i=d.querySelector('input');
   d.querySelector('.mtog').onclick=()=>mchatOpen(!MCHAT.open);
+  const vb=(q,fn)=>{const b=d.querySelector(q);b.onclick=()=>{b.blur();fn()}};vb('.vtog',()=>voxPress());vb('.vend',()=>voxLeave());vb('.vvol',()=>voxVol());
   f.onsubmit=e=>{e.preventDefault();mchatSend(i.value);i.value='';if(G.mode==='fight')mchatOpen(false)};
   i.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();mchatOpen(false)}};
   i.onkeyup=e=>e.stopPropagation();
@@ -22205,7 +22215,55 @@ function mchatOnPres(peer,arr){if(!Array.isArray(arr))return;const last=MCHAT.se
   for(const c of arr){if(!c||typeof c.n!=='number'||c.n<=last)continue;top=Math.max(top,c.n);mchatAdd(String(c.f||'Player').slice(0,16),String(c.m||''),false)}
   MCHAT.seen.set(peer,top)}
 function mchatReset(){MCHAT.mine=[];MCHAT.seq=0;MCHAT.seen.clear();if(MCHAT.el){MCHAT.el.querySelector('.log').innerHTML='';MCHAT.el.hidden=true}MCHAT.open=false;MCHAT.shown=false}
-setInterval(()=>{const on=mchatOn();if(on===MCHAT.shown)return;MCHAT.shown=on;const d=mchatEl();d.hidden=!on;if(!on){MCHAT.open=false;d.classList.remove('open')}},300);
+setInterval(()=>{const on=mchatOn();if(on===MCHAT.shown)return;MCHAT.shown=on;const d=mchatEl();d.hidden=!on;voxUI();if(!on){MCHAT.open=false;d.classList.remove('open')}},300);
+/* ---------- voice chat (b233): 1v1 online matches. Off until a player presses the mic, and silent until both have. The sound goes straight from one
+   player to the other on a link of its own, so the fight's link is never touched; the room's notes only carry the handshake. Nothing is recorded ---------- */
+const VOX={on:false,busy:false,k:'',stream:null,pc:null,el:null,mute:false,vol:1,st:'',their:null,fk:'',ans:'',told:'',t:0,timer:null};
+const voxCan=()=>!window.claude&&typeof RTCPeerConnection!=='undefined'&&!!(NET.room&&NET.opp);
+const voxId=()=>REAL_RANDOM().toString(36).slice(2,10);
+function voxUI(say){if(!MCHAT.el)return;const d=MCHAT.el,b=d.querySelector('.vtog');if(say!=null){d.querySelector('.vsay').textContent=say;clearTimeout(VOX.sayT);if(say)VOX.sayT=setTimeout(()=>{const q=d.querySelector('.vsay');if(q)q.textContent=''},6500)}
+  b.hidden=!voxCan();b.style.display=b.hidden?'none':'';const live=VOX.st==='live';
+  b.className='vtog'+(!VOX.on?(VOX.their?' ask':''):VOX.mute?' mut':live?' on':' wait');b.textContent=VOX.on&&VOX.mute?'🔇':'🎤';
+  b.title=!VOX.on?(VOX.their?'Your opponent wants to talk. Press to join':'Voice chat'):VOX.mute?'Your mic is off. Press to talk':'Your mic is on. Press to mute';b.setAttribute('aria-label',b.title);
+  d.querySelector('.vend').hidden=!VOX.on;const v=d.querySelector('.vvol');v.hidden=!VOX.on;v.textContent=VOX.vol>=1?'🔊':VOX.vol>0?'🔉':'🔈';v.title='Their volume: '+Math.round(VOX.vol*100)+'%'}
+async function voxPress(){if(!voxCan()||VOX.busy)return;
+  if(VOX.on){VOX.mute=!VOX.mute;if(VOX.stream)VOX.stream.getAudioTracks().forEach(t=>t.enabled=!VOX.mute);voxUI(VOX.mute?'Your mic is off':'Your mic is on');return}
+  const md=navigator.mediaDevices;if(!md||!md.getUserMedia){voxUI('Voice chat needs the game open in its own tab');return}
+  VOX.busy=true;voxUI('Allow the microphone to talk');const room=NET.room;let st=null,err='';
+  try{st=await md.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false})}catch(e){err=e&&e.name||'x'}
+  VOX.busy=false;if(!st){voxUI(err==='NotFoundError'?'No microphone found':window.top!==window?'Mic blocked here. Open the game in its own tab':'The microphone is blocked for this site');return}
+  if(NET.room!==room||!voxCan()){st.getTracks().forEach(t=>t.stop());return}
+  VOX.stream=st;VOX.on=true;VOX.mute=false;VOX.k=voxId();VOX.st='wait';st.getAudioTracks().forEach(t=>t.onended=()=>{if(VOX.stream===st)voxLeave('Your microphone was unplugged')});
+  setPres({vo:{k:VOX.k,f:chatName()}});voxUI(VOX.their?'Connecting…':'Waiting for your opponent to press their mic');voxStep()}
+function voxDrop(){clearTimeout(VOX.t);const p=VOX.pc;VOX.pc=null;VOX.fk='';VOX.ans='';if(p)try{p.close()}catch(e){}if(VOX.el){VOX.el.srcObject=null}clearInterval(VOX.timer);VOX.timer=null}
+function voxLeave(say){if(!VOX.on)return;voxDrop();if(VOX.stream)VOX.stream.getTracks().forEach(t=>{t.onended=null;t.stop()});VOX.stream=null;VOX.on=false;VOX.mute=false;VOX.st='';VOX.k='';
+  if(NET.room)setPres({vo:null,vof:null,van:null});voxUI(typeof say==='string'?say:'You left voice chat')}
+function voxReset(){voxDrop();if(VOX.stream)VOX.stream.getTracks().forEach(t=>{t.onended=null;t.stop()});Object.assign(VOX,{stream:null,on:false,mute:false,st:'',k:'',their:null,told:''});voxUI('')}
+function voxVol(){VOX.vol=VOX.vol>=1?.5:VOX.vol>0?0:1;if(VOX.el){VOX.el.volume=VOX.vol;VOX.el.muted=!VOX.vol}voxUI('Their volume: '+Math.round(VOX.vol*100)+'%')}
+/* what the other player's notes say about voice */
+function voxOnPres(s){const o=s.vo&&typeof s.vo.k==='string'?s.vo:null,was=VOX.their;VOX.their=o?o.k.slice(0,16):null;
+  if(VOX.their!==was){if(VOX.pc)voxDrop();if(VOX.on)VOX.st='wait';
+    if(VOX.their&&!VOX.on&&VOX.told!==VOX.their){VOX.told=VOX.their;voxUI(String(chatClean(o.f||'Your opponent')).slice(0,16)+' wants to talk. Press 🎤 to join')}
+    else if(!VOX.their&&was)voxUI(VOX.on?'Your opponent left voice chat':'');else voxUI()}
+  if(VOX.on&&VOX.their)voxStep(s)}
+function voxPC(){const pc=VOX.pc=new RTCPeerConnection({iceServers:ICE}),st=VOX.stream;
+  pc.ontrack=e=>{if(VOX.pc!==pc)return;const a=VOX.el||(VOX.el=Object.assign(document.createElement('audio'),{autoplay:true}));a.setAttribute('playsinline','');a.srcObject=e.streams[0]||new MediaStream([e.track]);a.volume=VOX.vol;a.muted=!VOX.vol;const p=a.play();if(p)p.catch(()=>voxUI('Press the speaker to hear them'))};
+  pc.onconnectionstatechange=()=>{if(VOX.pc!==pc)return;const c=pc.connectionState;
+    if(c==='connected'){clearTimeout(VOX.t);if(VOX.st!=='live'){VOX.st='live';voxUI('Voice chat is on')}clearInterval(VOX.timer);VOX.timer=setInterval(()=>{const r=pc.getReceivers()[0],q=r&&r.getSynchronizationSources?r.getSynchronizationSources()[0]:null;if(MCHAT.el)MCHAT.el.querySelector('.vtog').classList.toggle('talk',!!(q&&q.audioLevel>.02))},160)}
+    else if(c==='failed')voxLeave('Voice couldn’t connect on this network')};
+  st.getAudioTracks().forEach(t=>pc.addTrack(t,st));clearTimeout(VOX.t);VOX.t=setTimeout(()=>{if(VOX.pc===pc&&VOX.st!=='live')voxLeave('Voice couldn’t connect on this network')},20000);return pc}
+/* the handshake: the host offers, the guest answers. Both carry the two players' mic ids, so an old one is never used */
+async function voxStep(s){s=s||NET.oppPres||{};if(!VOX.on||!VOX.their||!VOX.stream)return;const pair=NET.role==='host'?VOX.k+VOX.their:VOX.their+VOX.k;
+  try{
+    if(NET.role==='host'){
+      if(!VOX.pc){const pc=voxPC();await pc.setLocalDescription(await pc.createOffer());await netGather(pc);if(VOX.pc===pc)setPres({vof:{p:pair,s:voxLines(pc.localDescription.sdp)}})}
+      else if(s.van&&s.van.p===pair&&Array.isArray(s.van.s)&&VOX.ans!==pair&&VOX.pc.signalingState==='have-local-offer'){VOX.ans=pair;await VOX.pc.setRemoteDescription({type:'answer',sdp:s.van.s.join('\r\n')+'\r\n'})}
+    }else if(s.vof&&s.vof.p===pair&&Array.isArray(s.vof.s)&&VOX.fk!==pair){VOX.fk=pair;const pc=voxPC();VOX.fk=pair;await pc.setRemoteDescription({type:'offer',sdp:s.vof.s.join('\r\n')+'\r\n'});await pc.setLocalDescription(await pc.createAnswer());await netGather(pc);
+      if(VOX.pc===pc)setPres({van:{p:pair,s:voxLines(pc.localDescription.sdp)}})}
+  }catch(e){if(VOX.on)voxLeave('Voice couldn’t connect')}}
+const voxLines=sdp=>{let c=0;return sdp.split(/\r?\n/).filter(l=>l&&!/^a=(extmap|ssrc|rtcp-fb)/.test(l)&&(!l.startsWith('a=candidate')||/ udp /i.test(l)&&++c<=6)).map(l=>l.slice(0,900))};
+/* V joins, then turns your mic off and on */
+addEventListener('keydown',e=>{if(e.code!=='KeyV'||e.repeat||!MCHAT.shown||MCHAT.open||!voxCan()||ACTS.some(a=>S.binds.p1[a]==='KeyV'))return;const t=e.target;if(t&&/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName))return;e.preventDefault();voxPress()},true);
 // Enter opens chat during a fight; on the menus Enter picks things, so T opens it there (the 💬 button works anywhere)
 addEventListener('keydown',e=>{if(!MCHAT.shown||MCHAT.open||e.repeat)return;
   const want=G.mode==='fight'?'Enter':'KeyT';if(e.code!==want||ACTS.some(a=>S.binds.p1[a]===want))return;
