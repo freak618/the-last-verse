@@ -141,6 +141,178 @@ kbd{font-family:var(--body);font-weight:700;font-size:13px;background:#1f1e24;co
 .mchat .msg b{margin-right:.4em}.mchat .msg.old{opacity:0}.mchat.open .msg.old{opacity:.85}
 .mchat form{display:none;width:100%;pointer-events:auto}.mchat.open form{display:flex}
 .mchat input{flex:1;min-width:0;background:#141317;color:#fff3d6;border:2px solid #ffd21a;border-radius:2px;padding:.3em .5em;font-size:max(14px,1.6cqw)}
+/* ---------- the online lobby and everything around it (ui.js) ---------- */
+.overlay.pt-ov{padding:0;overflow:hidden;background:#0a0809}
+.frame:has(.pt-full) .screen{container-type:inline-size}
+body.phone .frame:has(.pt-full) .screen{position:absolute;inset:0;width:100%;height:100%;margin:0;border:0;aspect-ratio:auto;z-index:80}
+body.phone .frame:has(.pt-full) .bar{display:none}
+.pt{--go:#c8161f;--gold:#ffc52e;--ok:#3fdc7f;box-sizing:border-box;font-family:var(--body);color:#fff3d6;text-align:left}
+.pt *{box-sizing:border-box}.pt [hidden]{display:none!important}
+.pt svg,.pt-bar svg{width:1.25em;height:1.25em;fill:currentColor;flex:none;display:block}
+.pt p,.pt h3,.pt h4{margin:0}
+.pt .btn{display:inline-flex;align-items:center;justify-content:center;gap:.45em;min-height:40px;padding:0 .9em;font:700 15px/1 var(--body);letter-spacing:.05em;text-transform:uppercase;color:#fff3d6;background:rgba(16,11,12,.86);border:2px solid #4b3c36;border-radius:3px;white-space:nowrap;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.pt .btn:hover{background:#2c1d1c;border-color:#8d6b52}
+.pt .btn:active{transform:translateY(1px)}
+.pt .btn:focus{outline:none}
+.pt .btn:focus-visible,.pt-p:focus-visible{outline:3px solid #ffd21a;outline-offset:2px}
+.pt .btn.go{background:var(--go);border-color:#ff5a3c;color:#fff}.pt .btn.go:hover{background:#e2222b}
+.pt .btn.on{background:#5c0d13;border-color:#ff5a3c;color:#fff}
+.pt .btn[disabled]{opacity:.5;cursor:default}
+.pt-party{position:absolute;inset:0;overflow:hidden;user-select:none;-webkit-user-select:none}
+.pt-cv{position:absolute;inset:0;width:100%!important;height:100%!important}
+/* people */
+.pt-ppl{position:absolute;inset:0}
+.pt-p{position:absolute;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;-webkit-tap-highlight-color:transparent;border-radius:6px}
+.pt-tag{position:relative;display:flex;flex-direction:column;align-items:center;max-width:var(--tw);width:max-content;text-shadow:0 1px 3px #000,0 0 6px #000}
+.pt-nm{display:flex;align-items:center;gap:.25em;font:700 19px/1.05 var(--head);letter-spacing:.03em;max-width:100%;padding:.12em .4em 0;border-radius:3px}
+.pt-nm b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pt-nm i{flex:none;font-size:.78em}.pt-crown{color:var(--gold)}.pt-mic.m1{color:#b7c4bd}.pt-mic.m2,.pt-mic.m3{color:#c9a9a2}
+.pt-p.me .pt-nm{font-size:23px}
+.pt-p.talk .pt-nm{background:var(--ok);color:#04150b;text-shadow:none}.pt-p.talk .pt-nm i{color:#04150b}
+.pt-st{display:flex;align-items:center;gap:.25em;font:700 13px/1.25 var(--body);text-transform:uppercase;letter-spacing:.06em;color:#c9bca6;white-space:nowrap}
+.pt-p.ready .pt-st{background:var(--gold);color:#241400;text-shadow:none;padding:0 .45em;border-radius:2px}
+.pt-p.fight .pt-st{color:#ff8a6a}.pt-p.wait .pt-st{color:var(--gold)}.pt-p.away{opacity:.7}
+.pt-p.plus{justify-content:flex-end;padding-bottom:8%;gap:3px;text-shadow:0 1px 3px #000}.pt-p.plus .pt-st{color:var(--gold)}
+.pt-plus{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:2px dashed rgba(255,197,46,.75);background:rgba(10,7,8,.55);color:var(--gold);font:700 36px/1 var(--body);padding-bottom:4px;animation:ptplus 2.4s ease-in-out infinite;}
+.pt-p.plus:hover .pt-plus,.pt-p.plus:focus .pt-plus{border-style:solid;background:#5c0d13;color:#fff}
+@keyframes ptplus{50%{box-shadow:0 0 18px rgba(255,180,40,.55)}}
+/* top */
+.pt-top{position:absolute;z-index:20;left:0;right:0;top:0;display:flex;align-items:center;gap:10px;padding:10px 14px}
+.pt-top .btn{flex:none}
+.pt-back{font-size:26px!important;width:44px;padding:0 0 3px!important}
+.pt-tabs{display:flex;gap:4px;min-width:0;overflow-x:auto;scrollbar-width:none;padding:4px;margin:-4px}.pt-tabs::-webkit-scrollbar{display:none}
+.pt-tabs .btn{background:none;border-color:transparent;font:700 24px/1 var(--head);letter-spacing:.05em;color:#cdbfa8;text-shadow:0 1px 4px #000;border-radius:0;padding:.1em .5em 0}
+.pt-tabs .btn.on{color:#fff;border-bottom-color:var(--go);background:linear-gradient(0deg,rgba(200,22,31,.38),transparent)}
+.pt-code{display:flex;gap:6px;margin-left:auto}
+.pt-code i{font-style:normal;color:#b9aa94;font-size:.85em}.pt-code b{font:700 22px/1 var(--head);letter-spacing:.12em;color:var(--gold);padding-top:.12em}
+.pt-mid2{position:absolute;z-index:15;left:50%;top:60px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;width:min(94%,620px);pointer-events:none}
+.pt-line{min-width:0;display:flex;justify-content:flex-end;gap:6px}.pt-line .pt-more{margin-right:auto;border-color:var(--gold);color:var(--gold);flex:none}.pt-line .pt-more.on{background:#2a1c0c;opacity:1}.pt-more .pt-dots{margin-right:3px}.pt-more .pt-dots i{width:5px;height:5px}
+.pt .btn.gold{border-color:var(--gold);color:var(--gold)}
+.pt-line .btn{min-height:34px;font-size:15px;text-transform:none;letter-spacing:.02em;max-width:100%;overflow:hidden;gap:.35em}
+.pt-line b{color:var(--gold);text-transform:uppercase}.pt-line b.now{color:#ff7a5a}.pt-line i{font-style:normal;color:#b9aa94}.pt-line u{text-decoration:none;color:#8f8272}
+.pt-say{display:none;max-width:100%;padding:.5em .9em;background:rgba(12,8,9,.93);border:2px solid var(--gold);border-radius:3px;font-size:16px;line-height:1.25;text-align:center;text-wrap:balance}
+.pt-say.on{display:block}.pt-say.bad{border-color:#ff5a3c}
+/* bottom left: chat, quick words, the mic */
+.pt-bl{position:absolute;z-index:16;left:14px;bottom:12px;width:min(47%,560px);display:flex;flex-direction:column;gap:6px}
+.pt-log{height:78px;overflow-y:auto;overscroll-behavior:contain;font-size:16px;line-height:1.28;text-shadow:0 1px 2px #000;scrollbar-width:thin;user-select:text;-webkit-user-select:text;mask-image:linear-gradient(transparent,#000 14px)}
+.pt-log::before{content:"";display:block;height:14px}
+.pt-log p{overflow-wrap:anywhere}.pt-log .sys{color:#b9aa94;font-style:italic}
+.pt-quick{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;overscroll-behavior:contain;touch-action:pan-x}
+.pt-quick::-webkit-scrollbar{display:none}
+.pt-quick .btn{min-height:36px;flex:none;font-size:15px;text-transform:none;letter-spacing:.01em;padding:0 .75em;touch-action:pan-x}
+.pt-talk{display:flex;gap:6px;align-items:stretch}
+.pt-form{flex:1;display:flex;min-width:0}
+.pt-form input,.pt-find,.pt-url{flex:1;min-width:0;width:100%;height:44px;padding:0 .7em;font:500 17px var(--body);color:#fff3d6;background:rgba(12,8,9,.92);border:2px solid #4b3c36;border-radius:3px;user-select:text;-webkit-user-select:text}
+.pt-form input{border-right:0;border-radius:3px 0 0 3px}.pt-form .btn{min-height:44px;border-radius:0 3px 3px 0}
+.pt input:focus{outline:none;border-color:var(--gold)}
+.pt input::placeholder,.pt-bar input::placeholder{color:#93866f}
+.pt .pt-micb{min-height:44px;min-width:146px;font-size:17px;border-color:var(--gold);color:var(--gold)}
+.pt .pt-micb.m1{background:#0f6b38;border-color:var(--ok);color:#fff}.pt .pt-micb.m2{border-color:#ff5a3c;color:#ffb9a8}
+.pt-bl.solo .pt-log:empty,.pt-bl.solo .pt-quick,.pt-bl.solo .pt-form{visibility:hidden}
+/* bottom right: what to press */
+.pt-bot{display:contents}
+.pt-br{position:absolute;z-index:16;right:14px;bottom:12px;width:min(40%,380px);display:flex;flex-wrap:wrap;gap:7px}.pt-br>*{flex:1 1 100%}.pt-br>.pt-mode{flex:1 1 55%}.pt-br>.pt-mode~.pt-sec{flex:1 1 30%}
+.pt .pt-main{min-height:76px;font:700 42px/1 var(--head);letter-spacing:.04em;padding:.12em .3em 0;border-width:3px;white-space:normal;text-wrap:balance;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.5)}
+.pt .pt-main.go{background:linear-gradient(#dc1f29,#a30d16)}.pt .pt-main.yes{background:linear-gradient(#ffcf47,#e39a10);border-color:#fff0b8;color:#241400}.pt .pt-main.stop{font-size:32px}
+.pt .pt-main:focus-visible{outline:none;border-color:#ffd21a;box-shadow:inset 0 0 0 3px #ffd21a}
+.pt .pt-main svg{width:.8em;height:.8em;margin-top:-.12em}
+.pt-hint{font-size:15px;line-height:1.2;text-align:center;color:#e3d6bf;min-height:1.2em;text-shadow:0 1px 3px #000}
+.pt .pt-sec{min-height:44px;font-size:17px}
+.pt .pt-mode{display:grid;grid-template-columns:1fr auto;justify-items:start;gap:1px 10px;padding:6px 12px;min-height:52px;text-align:left}
+.pt-mode i{font:500 13px/1 var(--body);font-style:normal;color:#b9aa94;text-transform:none;letter-spacing:0}.pt-mode b{font:700 24px/1 var(--head);letter-spacing:.03em;grid-row:2}.pt-mode em{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;color:var(--gold);font-size:14px}
+.pt-mode:has(~.pt-sec) em{display:none}
+.pt .pt-mode[disabled]{opacity:1;border-color:transparent}
+.pt-seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}
+.pt .tm0.on{background:#a8141c}.pt .tm1.on{background:#1d4fb8;border-color:#7fb0ff}
+.pt-dots{display:inline-flex;gap:4px;margin-right:8px;vertical-align:middle}.pt-dots i,.pt-load i{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:ptdot 1s infinite}.pt-dots i:nth-child(2),.pt-load i:nth-child(2){animation-delay:.15s}.pt-dots i:nth-child(3),.pt-load i:nth-child(3){animation-delay:.3s}
+@keyframes ptdot{0%,60%,100%{opacity:.25}30%{opacity:1}}
+/* side panels */
+.pt-dr.fe-dlg{position:absolute;inset:0 0 0 auto;width:min(100%,430px);z-index:40;display:flex;flex-direction:column;place-items:stretch;gap:10px;padding:14px;background:#0b0809;border-left:3px solid var(--go)}
+.pt-dr.k-fighter{width:min(100%,720px)}
+.pt-dh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none}
+.pt-dh h3,.pt-box h3{font:700 32px/1 var(--head);letter-spacing:.03em;text-transform:uppercase;color:#f6e7c6;overflow-wrap:anywhere}
+.pt .pt-x{width:44px;padding:0}
+.pt-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:7px;padding:4px;margin:-4px;scrollbar-width:thin}
+.pt-scroll>*{flex:none}
+.pt-scroll h4{font:700 19px/1 var(--head);letter-spacing:.05em;color:var(--gold);margin-top:8px}
+.pt-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px}.pt-two .btn{min-height:48px;font-size:16px}
+.pt-row{display:flex;align-items:center;gap:7px;min-height:48px;padding:4px 0 4px 10px;border-bottom:1px solid #2d2422}
+.pt-rn{flex:1;min-width:0;display:flex;flex-direction:column}.pt-rn b{font-size:18px;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pt-rn b.big{font:700 30px/1 var(--head);letter-spacing:.14em;color:var(--gold)}
+.pt-row i{font-style:normal;font-size:14px;line-height:1.2;color:#b9aa94}.pt-rn i.menus{color:#7fe0a5}.pt-n{color:#cdbfa8}
+.pt-row .btn{font-size:14px;padding:0 .7em}
+.pt-nil{color:#b9aa94;font-size:16px;line-height:1.3;padding:4px 0}
+.pt .pt-wide{margin-top:8px}
+.pt .pt-mc{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:12px;white-space:normal;text-align:left}.pt-mc b{font:700 27px/1 var(--head);letter-spacing:.03em}.pt-mc span{font:500 16px/1.25 var(--body);text-transform:none;letter-spacing:0;color:#d8cab2}
+.pt-stg{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;gap:8px;text-align:center}.pt-stg b{font-size:18px}.pt-stg .btn{font-size:26px}
+.pt-rk{display:grid;grid-template-columns:1fr auto auto;gap:14px;font-size:17px;padding:3px 4px}.pt-rk span{color:#cdbfa8}
+.pt-res{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;font-size:17px;padding:6px 8px;background:#171112}.pt-res span:first-child{text-align:right}.pt-res b{font:700 21px/1 var(--head);color:var(--gold)}.pt-res .l{opacity:.55}.pt-res .w{font-weight:700}.pt-res.live{border-left:3px solid #ff7a5a}
+.pt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));grid-auto-rows:max-content;gap:7px;align-content:start}.pt .pt-find{flex:none}
+.pt .pt-f{flex-direction:column;gap:0;padding:0 0 5px;min-height:0;overflow:hidden;justify-content:flex-start;white-space:normal;position:relative}
+.pt-f canvas{width:100%!important;height:auto!important;aspect-ratio:120/168;display:block;flex:none}
+.pt-f b{font:700 13px/1.05 var(--body);letter-spacing:0;padding:4px 3px 0;text-wrap:balance;overflow-wrap:anywhere}.pt-f i{font:500 12px/1.1 var(--body);font-style:normal;text-transform:none;letter-spacing:0;color:#ffb0a0;padding-top:2px}
+.pt .pt-f.lock canvas,.pt .pt-f.soon canvas{filter:grayscale(1) brightness(.5)}.pt .pt-f.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+/* small boxes */
+.pt-dlg.fe-dlg{position:absolute;z-index:60;padding:12px;background:rgba(4,2,3,.72)}
+.pt-box{width:min(100%,400px);max-height:100%;overflow-y:auto;padding:18px;background:#150f10;border:2px solid #6b5140;border-top:4px solid var(--go);display:flex;flex-direction:column;gap:12px;font-size:17px;line-height:1.3}
+.pt-box p b{color:var(--gold);letter-spacing:.08em}
+.pt-btns{display:flex;flex-wrap:wrap;gap:8px}.pt-btns .btn{flex:1;min-height:46px;font-size:16px}.pt-btns.col{flex-direction:column}
+.pt-vol{display:flex;flex-direction:column;gap:6px}.pt-vol div{display:grid;grid-template-columns:48px 1fr 3.2em 48px;gap:8px;align-items:center;text-align:center}.pt-vol .btn{font-size:24px;padding:0}.pt-vol i{height:10px;background:linear-gradient(90deg,var(--ok) var(--v),#3a2f2c var(--v));border-radius:5px}
+/* code screen */
+.pt-mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:14px;text-align:center;background:radial-gradient(ellipse 90% 70% at 50% 115%,rgba(140,12,12,.55),rgba(6,4,5,.97) 62%)}
+.pt-mid .ov-h{font-size:40px}
+.pt-slots{display:flex;gap:8px}.pt-slots b{width:52px;height:60px;display:grid;place-items:center;font:700 46px/1 var(--head);padding-top:.14em;color:var(--gold);background:#120c0d;border:2px solid #4b3c36}.pt-slots b.cur{border-color:var(--gold)}
+.pt-jn{font-size:17px;max-width:32em;text-wrap:balance}
+.pt-keys{display:grid;grid-template-columns:repeat(8,minmax(0,56px));gap:6px;width:min(100%,500px);justify-content:center}.pt-keys .btn{padding:0;min-height:44px;font-size:20px}
+.pt-mid .pt-btns{width:min(100%,360px)}
+/* someone wants something */
+.pt-inv{position:absolute;left:50%;top:12%;transform:translateX(-50%);z-index:95;width:min(92%,390px);box-sizing:border-box;padding:14px 16px 16px;background:#150f10;border:2px solid #ffc52e;color:#fff3d6;font:500 18px/1.25 var(--body);box-shadow:0 10px 40px #000;overflow:hidden}
+.pt-inv[hidden]{display:none}.pt-inv p{margin:0 0 10px}.pt-inv .btn{min-height:46px;font-size:17px;letter-spacing:.04em}.pt-inv .btn.go{background:#c8161f;border-color:#ff5a3c;color:#fff}.pt-inv .btn[data-y="1"]{flex:1.6}
+.pt-invbar{position:absolute;left:0;bottom:0;height:4px;width:100%;background:#ffc52e;transform-origin:0 0;animation:ptinv 43s linear forwards}@keyframes ptinv{to{transform:scaleX(0)}}
+/* the party bar outside the lobby */
+.pt-bar{display:flex;align-items:center;gap:6px;min-width:0;font:500 15px/1 var(--body);color:#fff3d6}
+.pt-bar[hidden]{display:none}.pt-bar button{font:700 14px/1 var(--body);color:inherit;cursor:pointer;min-height:32px;-webkit-tap-highlight-color:transparent}
+.frame .bar .pt-bar{flex:1;height:32px;margin:0 6px}.frame.pt-on .bar .ch{display:none}
+.pt-bp{display:flex;align-items:center;gap:4px;background:none;border:0;padding:0 2px;flex:none}.pt-bp b{color:#ffc52e;text-transform:uppercase;letter-spacing:.06em;margin-right:3px}.pt-bp[disabled]{cursor:default}
+.pt-bp i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#171112;border:2px solid var(--c);color:var(--c);font:700 13px/1 var(--body);font-style:normal}.pt-bp i.away{opacity:.35}.pt-bp i.talk{background:#3fdc7f;border-color:#3fdc7f;color:#04150b}
+.pt-tick{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.3}.pt-tick u{text-decoration:none;color:#b9aa94}
+.pt-bb,.pt-bq button{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:none;background:#171112;border:2px solid #4b3c36;border-radius:3px;padding:0 9px;position:relative}
+.pt-bm{border-color:#ffc52e;color:#ffc52e!important;text-transform:uppercase}.pt-bm.m1{background:#0f6b38;border-color:#3fdc7f;color:#fff!important}.pt-bm.m2{border-color:#ff5a3c;color:#ffb9a8!important}
+.pt-bc em{font-style:normal;background:#c8161f;color:#fff;border-radius:9px;min-width:17px;padding:2px 4px;font-size:12px}
+.pt-bq,.pt-bf,.pt-bt,.pt-bx{display:none}.pt-bq button{white-space:nowrap}
+.pt-bar.open .pt-bp,.pt-bar.open .pt-tick,.pt-bar.open .pt-bm,.pt-bar.open .pt-bc{display:none}
+.pt-bar.open .pt-bq{display:flex;gap:5px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}.pt-bar.open .pt-bt,.pt-bar.open .pt-bx{display:inline-flex}
+.pt-bar.typing .pt-bf{display:flex;flex:1.3;min-width:0}.pt-bar.typing .pt-bt{display:none}.pt-bf input{width:100%;min-width:0;height:32px;box-sizing:border-box;font:500 16px var(--body);background:#120c0d;color:#fff3d6;border:2px solid #ffc52e;border-radius:3px;padding:0 8px}
+body.phone .pt-bar.say:not(.open) .pt-bp{display:none}body.phone .pt-bar.say:not(.open) .pt-tick{padding-left:6px}
+/* phones: the free strip above the screen lying down, below it standing up. The brand name makes room */
+body.phone .frame.pt-on :is(.tbrand,.tled,.tlbl){visibility:hidden}
+body.phone .frame>.pt-bar{position:absolute;z-index:85}
+@media (orientation:landscape){body.phone .frame>.pt-bar{left:calc(50% - var(--sw)/2);top:max(1px,env(safe-area-inset-top,0px));width:var(--sw);height:32px}
+  body.phone .frame.pt-on .bar:has(#pauseBtn:not([hidden])){top:auto;bottom:0}
+  body.phone .frame.pt-on .screen{margin-top:14px}}
+@media (orientation:portrait){body.phone .frame>.pt-bar{left:22px;width:calc(100vw - 48px);top:calc(var(--st) + var(--sh) + 1px);height:32px}
+  body.phone .pt-bar.typing .pt-bq{display:none}body.phone .pt-bar:not(.say) .pt-tick{visibility:hidden}
+  body.phone .frame>.pt-bar .pt-bp{gap:2px}body.phone .frame>.pt-bar .pt-bp i{width:20px;height:20px;font-size:11px}body.phone .frame>.pt-bar .pt-bp b{font-size:12px}body.phone .frame>.pt-bar .pt-bm span{display:none}}
+/* a phone lying down */
+@media (max-height:480px){
+  .pt-top{padding:5px max(8px,env(safe-area-inset-right,0px)) 0 max(8px,env(safe-area-inset-left,0px));gap:5px}.pt-top .btn{min-height:36px}.pt-tabs .btn{font-size:19px;padding:.1em .4em 0}.pt-back{width:40px}.pt-top .pt-code b{font-size:19px}
+  .pt-mid2{top:auto;bottom:128px;left:8px;transform:none;align-items:flex-start;gap:3px}.pt-line .btn{min-height:32px;font-size:14px}.pt-say{font-size:14px;padding:.35em .7em}
+  .pt-bl{left:max(8px,env(safe-area-inset-left,0px));bottom:7px;gap:4px;width:calc(100% - 262px - max(8px,env(safe-area-inset-left,0px)) - max(8px,env(safe-area-inset-right,0px)))}.pt-log{height:37px;font-size:14px;mask-image:none}.pt-log::before{display:none}.pt-quick .btn{min-height:34px;font-size:14px}.pt .pt-micb{min-width:134px;font-size:15px;min-height:40px}.pt-form input,.pt-form .btn{height:40px;min-height:40px}
+  .pt-br{right:max(8px,env(safe-area-inset-right,0px));bottom:5px;width:246px;gap:4px}.pt .pt-main{min-height:50px;font-size:29px;border-width:2px}.pt .pt-main.stop{font-size:25px}.pt-hint{font-size:13px}.pt .pt-mode{min-height:40px;padding:3px 9px}.pt-mode b{font-size:19px}.pt-mode i{font-size:11px}.pt .pt-sec{min-height:36px;font-size:15px}.pt-seg .btn{min-height:32px;font-size:13px}
+  .pt-nm{font-size:15px}.pt-p.me .pt-nm{font-size:17px}.pt-st{font-size:11px}.pt-plus{width:40px;height:40px;font-size:28px}
+  .pt-dr.fe-dlg{padding:8px max(10px,env(safe-area-inset-right,0px)) 8px 12px;gap:6px}.pt-dh h3{font-size:25px}.pt-box{padding:12px 14px;gap:8px}.pt-box h3{font-size:25px}.pt-box .pt-btns.col{flex-direction:row}
+  .pt-mid{gap:7px;padding:6px}.pt-mid .ov-h{font-size:27px}.pt-slots b{width:42px;height:44px;font-size:34px}.pt-jn{font-size:15px}.pt-keys{grid-template-columns:repeat(11,minmax(0,54px));width:min(100%,640px);gap:5px}.pt-keys .btn{min-height:40px}.pt-mid .pt-btns .btn{min-height:38px}
+}
+/* a phone standing up */
+@container (max-width:600px){
+  .pt-top{flex-wrap:wrap;gap:6px 6px;padding:max(8px,env(safe-area-inset-top,0px)) 10px 0}.pt-tabs{order:5;width:100%;justify-content:space-between}.pt-tabs .btn{font-size:20px;padding:.1em .35em 0}.pt-top .btn{padding-inline:.65em}.pt-back{width:42px}.pt-top .btn{font-size:14px}.pt-top .pt-back{font-size:26px}.pt-code{margin-left:0;flex:1}.pt-top .pt-code .btn{flex:1 1 auto}
+  .pt-mid2{top:calc(100px + env(safe-area-inset-top,0px))}
+  .pt-bot{position:absolute;z-index:16;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:7px}.pt-bl,.pt-br{position:static;width:auto}.pt-log{height:56px}.pt-bl.solo .pt-log:empty,.pt-bl.solo .pt-quick{display:none}.pt .pt-main{min-height:66px;font-size:36px}
+  .pt-form .btn{padding:0 .7em}.pt .pt-micb{min-width:0;font-size:15px;padding:0 .7em}
+  .pt-nm{font-size:16px}.pt-p.me .pt-nm{font-size:18px}.pt-st{font-size:12px}
+  .pt-dr.fe-dlg,.pt-dr.k-fighter{width:100%;border-left:0;border-top:3px solid var(--go);padding-top:max(12px,env(safe-area-inset-top,0px))}
+  .pt-keys{grid-template-columns:repeat(6,1fr);max-width:360px}.pt-keys .btn{min-height:46px}
+}
+@media (prefers-reduced-motion:reduce){.pt-plus{animation:none}}
 @keyframes voxp{50%{box-shadow:0 0 0 .22em rgba(255,210,26,.55)}}
 .mchat .mbar{display:flex;flex-wrap:wrap;gap:.3em;align-items:center}
 @media (pointer:coarse){.mchat .mbar button{min-width:40px;min-height:32px}}
@@ -10275,7 +10447,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='12-31 b233';
+const PADSEEN={};const BUILD='12-31 b234';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
@@ -21312,7 +21484,7 @@ const ACT={
   pmusic(){feJukebox({pause:true})},
   jbtrack(d){const i=+d.i;if(i===JB.i&&JB.el&&!JB.el.paused)JB.el.pause();else jbPlay(i)},
   mode(d){G.type=d.m;G.pick=[];G.crew=[null,null];showSelect()},
-  back(){if(G.type==='online'){if(G.net4lobby&&N4.room){net4ShowLobby();return}showTitle();return}if(G.pick.length){G.pick=[];G.crew=[null,null];showSelect()}else showTitle()},
+  back(){if(G.type==='online'){if(G.net4lobby&&N4.room){net4ShowLobby();return}if(ptyBackAsk())return;showTitle();return}if(G.pick.length){G.pick=[];G.crew=[null,null];showSelect()}else showTitle()},
   pick(d){
     const pc=CHARS[+d.i];if(!pc)return;
     if(G.type==='online'){if(pc.custom)return;G.pick=[pc];if(G.net4lobby&&N4.room){net4Pick(pc);return}netPick(pc,null);return}
@@ -21465,7 +21637,7 @@ Object.assign(ACT,{
   next(){showLadderCard()},
   rematch(){const st=G.stage;feVS({c1:G.c1,c2:G.c2,stage:st,codes:G.type==='pvp',go:()=>{startMatch(G.c1,G.c2,{ai1:G.type==='watch'?new AI(CPU_LVL[S.cpu]||.6):null,ai2:G.type==='cpu'||G.type==='watch'?new AI(CPU_LVL[S.cpu]||.6):null,stage:st,need:S.need||2});beginFight()}})},
   reselect(){G.pick=[];G.crew=[null,null];showSelect()},
-  title(){if(NET.room||N4.room)netLeave();if(NET.lobby){const L=NET.lobby;NET.lobby=null;if(L.kind==='tour'&&!L.reported)lbReport(L,'opp')}if(LB.quick){LB.quick=false;lbSend({t:'cancel'})}if(LB.view&&LB.view!=='title')lbView('');showTitle()},
+  title(){if(ptyTitle())return;if(NET.room||N4.room)netLeave();if(NET.lobby){const L=NET.lobby;NET.lobby=null;if(L.kind==='tour'&&!L.reported)lbReport(L,'opp')}if(LB.quick){LB.quick=false;lbSend({t:'cancel'})}if(LB.view&&LB.view!=='title')lbView('');showTitle()},
   resume(){togglePause()},
   moves(d){showMoves(d.c)},
   settings(){showSettings()},
@@ -21663,7 +21835,7 @@ function sigRoom(name,role){
     leave(){closed=true;clearInterval(hb);clearInterval(watch);send(other,{t:'bye'});setTimeout(()=>{try{ws&&ws.close()}catch(e){}},150);return Promise.resolve()}};
   return new Promise(ok=>{let settled=false;const done=v=>{if(!settled){settled=true;ok(v)}};
     const t=setTimeout(()=>{done(null);try{ws&&ws.close()}catch(e){}},10000);
-    try{ws=new WebSocket(`${SIG_URL}peerjs?key=peerjs&id=${encodeURIComponent(me)}&token=${token}&version=1.5.4`)}catch(e){clearTimeout(t);done(null);return}
+    try{ws=sigSock(HOST,me,token,role)}catch(e){clearTimeout(t);done(null);return}
     ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(_){return}
       if(m.type==='OPEN'){clearTimeout(t);
         hb=setInterval(()=>{try{ws.readyState===1&&ws.send('{"type":"HEARTBEAT"}')}catch(e){}},5000);
@@ -21708,13 +21880,13 @@ const CHAT_BAD=/n+[i1!]+g+[g3]+|f+[a@]+g+|r+[e3]+t+[a@]+r+d|k+[i1]+k+[e3]|c+h+[i
 const chatClean=t=>String(t).replace(CHAT_BAD,m=>'*'.repeat(m.length));
 const chatName=()=>{if(!S.chatName){S.chatName='Juggalo'+(1000+Math.floor(Math.random()*9000));saveS()}return S.chatName};
 const chatCol=n=>{let h=0;for(const c of String(n))h=(h*31+c.charCodeAt(0))>>>0;return`hsl(${h%360},80%,66%)`};
-function showNetMenu(msg){
+function showNetMenu(msg){if(ptyCatch(msg)||(typeof ptyMenu==='function'&&ptyMenu(msg)))return;
   G.mode='select';G.type='online';G.importOpen=false;
   showOv(`<h2 class="ov-h">Online</h2>
     <p class="ov-small">${lbOn()?'Create a room and it shows up below under your name. Anyone online can jump in with Join.':window.claude?'Fight a friend over the internet. You both need this game open in Claude and signed in, so invite them from the Share menu first. Two tabs of your own work for testing.':'Fight friends over the internet. Host a 1v1 and send the four-letter code, or host a 2v2 tag-team room for up to four players (five-letter code; the CPU fills any open spot). Friends pick Online and type the code in.'}</p>
     ${lbOn()?'':`<div class="row"><button class="btn red" data-act="nethost">Host 1v1</button><button class="btn red" data-act="net4host">Host 2v2 (4 players)</button><button class="btn" data-act="netjoinform">Join with a code</button><button class="btn" data-back data-act="title">Back</button></div>`}
     ${lbOn()?`<div class="row lb-name"><label for="lbName">Screen name</label><input id="lbName" maxlength="16" value="${esc(chatName())}" autocomplete="off" spellcheck="false"><button class="btn" data-act="lbname">Save</button></div>
-    <div class="row"><button class="btn red" data-act="lbmake">Create Room</button><button class="btn red" data-act="lbfind">Find Match</button><button class="btn red" data-act="lbtours">Tournaments</button><button class="btn" data-back data-act="title">Back</button></div>
+    <div class="row"><button class="btn red" data-act="lbmake">Create Room</button><button class="btn red" data-act="lbfind">Find Match</button><button class="btn red" data-act="lbtours">Tournaments</button><button class="btn" data-back data-act="${ptuHas()?'ptyhub':'title'}">Back</button></div>
     <div class="lb-rooms"><div><h4>Open rooms</h4><div class="lb-list" id="lbRoomList"><p class="ov-small">Connecting…</p></div></div>
       <div class="lb-who"><h4>Online now <span id="lbWhoN"></span></h4><div class="lb-whol" id="lbWho" role="list"><p class="ov-small">Connecting…</p></div></div></div>
     <p class="ov-small" id="lbCount">Connecting to the lobby…</p><p class="ov-small" id="lbNote" aria-live="polite"></p>
@@ -21724,7 +21896,7 @@ function showNetMenu(msg){
   if(lbOn()){lbView('menu');if(!LB.replaced)lbConnect();lbWhoDraw();lbRoomsDraw();lbRedraw(LB.replaced?'The lobby is open in another tab. Press Find Match or Tournaments to use it here.':null)}
 }
 function showNetLobby(){
-  if(NET.lobby){showOv(`<h2 class="ov-h">${NET.lobby.kind==='tour'?esc(NET.lobby.tname||'Tournament'):'Quick match'}</h2><p class="ov-p">vs ${esc(NET.lobby.opp||'')}</p><p class="ov-p" id="netStatus" aria-live="polite">Connecting…</p><div class="row"><button class="btn" data-back data-act="title">Cancel</button></div>`);return}
+  if(NET.lobby){showOv(`<h2 class="ov-h">${NET.lobby.kind==='tour'?esc(NET.lobby.tname||'Tournament'):NET.lobby.kind==='party'?'Party fight':'Quick match'}</h2><p class="ov-p">vs ${esc(NET.lobby.opp||'')}</p><p class="ov-p" id="netStatus" aria-live="polite">Connecting…</p><div class="row"><button class="btn" data-back data-act="title">Cancel</button></div>`);return}
   if(lbOn()&&!LB.priv){const host=NET.role==='host'?chatName():LB.joinHost;   // a listed room: no code, just the name and mode
     showOv(`<h2 class="ov-h">${host?esc(host)+'’s room':'Joining a room'}</h2><p class="ov-small lb-roommode">1v1</p>
     <p class="ov-p" id="netStatus" aria-live="polite">${NET.role==='host'?'Your room is listed in Online for everyone. Waiting for someone to join…':'Joining…'}</p>
@@ -21746,7 +21918,7 @@ async function netOpen(role,code,lb){
   showNetLobby();
   let room=null;
   try{room=await api.join('lv-'+code.toLowerCase(),role)}catch(e){room=null}
-  if((room==='taken'||!room&&api.sig)&&NET.lobby){const L=NET.lobby;netLeave();G.type='online';if(L.kind==='tour')lbSend({t:'tfail',tid:L.tid,r:L.r,i:L.i,code:L.code});else lbSend({t:'fail',code:L.code});NET.lobby=L;lbAfter('Couldn’t open the match room. Trying again…');return}
+  if((room==='taken'||!room&&api.sig)&&NET.lobby){const L=NET.lobby;if(L.kind==='party'){ptyAfter('Couldn’t open the fight room.');return}netLeave();G.type='online';if(L.kind==='tour')lbSend({t:'tfail',tid:L.tid,r:L.r,i:L.i,code:L.code});else lbSend({t:'fail',code:L.code});NET.lobby=L;lbAfter('Couldn’t open the match room. Trying again…');return}
   if(room==='taken'){if(role==='host'&&!NET.leaving){ACT.nethost();return}room=null}
   if(!room&&api.sig){if(!NET.leaving)showNetMenu('Couldn’t reach the matchmaking server. Check your connection and try again.');return}
   if(!room){room=api}  // named rooms unavailable: share the lobby and filter by code
@@ -21755,9 +21927,9 @@ async function netOpen(role,code,lb){
   NET.unsub.push(room.onPeers(ch=>{
     for(const p of[...ch.joined,...ch.updated])if(!p.sameTab)netOnPres(p);
     for(const p of ch.left)if(p.peer===NET.opp)netOppLeft();
-  },e=>{if(NET.leaving)return;const c=e&&e.code,L=NET.lobby;netLeave();G.type='online';if(L){NET.lobby=L;lbAfter(c==='missing'?'Couldn’t reach your opponent’s room.':'Lost the match room.');return}showNetMenu(c==='missing'?'No match found with that code. Check the four letters and try again.':c==='full'?'That match already has two players.':c==='closed'?'Lost the connection to the online server. Try again.':'The online room closed ('+c+'). Try again.')}));
+  },e=>{if(NET.leaving)return;const c=e&&e.code,L=NET.lobby;if(PTY.m){ptyCatch(c==='missing'?'Couldn’t reach your opponent’s room.':'Lost the fight room.');return}netLeave();G.type='online';if(L){NET.lobby=L;lbAfter(c==='missing'?'Couldn’t reach your opponent’s room.':'Lost the match room.');return}showNetMenu(c==='missing'?'No match found with that code. Check the four letters and try again.':c==='full'?'That match already has two players.':c==='closed'?'Lost the connection to the online server. Try again.':'The online room closed ('+c+'). Try again.')}));
   setPres({lv:1,code:NET.code,role,rv:NET_RV});
-  if(role==='host'&&NET.lobby){const L=NET.lobby;lbSend(L.kind==='tour'?{t:'tready',tid:L.tid,r:L.r,i:L.i,code:L.code}:{t:'ready',code:L.code})}
+  if(role==='host'&&NET.lobby){const L=NET.lobby;if(L.kind==='party')ptyUp(L);else lbSend(L.kind==='tour'?{t:'tready',tid:L.tid,r:L.r,i:L.i,code:L.code}:{t:'ready',code:L.code})}
   const hb=setInterval(()=>{if(!NET.room){clearInterval(hb);return}if(!NET.live)setPres({hb:(Date.now()/1000|0)%100000})},1000);
   NET.unsub.push(()=>clearInterval(hb));
   for(const p of(room.peers?room.peers():[]))if(!p.sameTab)netOnPres(p);
@@ -21774,7 +21946,7 @@ function netLeave(){
   if(G.type==='online'&&G.mode!=='title')G.type='cpu';
 }
 function netOppLeft(){
-  const wasLive=NET.live,L=NET.lobby;
+  const wasLive=NET.live,L=NET.lobby;if(ptyOppLeft(wasLive))return;
   if(L){if(L.kind==='tour'&&!NET.ended)lbReport(L,'me');netLeave();G.type='online';NET.lobby=L;lbAfter(wasLive?'Your opponent left the match.':'Your opponent left the room.');return}
   netLeave();G.type='online';
   showNetMenu(wasLive?'Your opponent left the match.':'Your opponent left the room.');
@@ -21804,7 +21976,7 @@ function netConnected(){
   netStatus('Connected. Linking up…');
   setTimeout(()=>{if(NET.room&&NET.opp&&!NET.live&&G.mode==='select'&&!document.querySelector('.card'))netToSelect()},400);
 }
-function netToSelect(){G.type='online';G.pick=[];G.crew=[null,null];NET.myPick=null;setPres({pick:null});showSelect();netChStatus()}
+function netToSelect(){if(ptyAuto())return;G.type='online';G.pick=[];G.crew=[null,null];NET.myPick=null;setPres({pick:null});showSelect();netChStatus()}
 function netPick(c,crew){
   if(!c||c.custom)return;
   if(crew!==undefined)NET.myCrew=crew;
@@ -21836,7 +22008,7 @@ function netMaybeStart(){
 /* --- WebRTC (direct). Signalling rides on presence: the SDP as an array of lines --- */
 function netSdpLines(sdp){
   let L=sdp.split(/\r?\n/).filter(l=>l&&!/^a=(extmap|rtcp|ssrc|msid-semantic|ice-options)/.test(l));
-  let c=0;L=L.filter(l=>!l.startsWith('a=candidate')||/ udp /i.test(l)&&++c<=6);
+  let c=0;let r=0;L=L.filter(l=>!l.startsWith('a=candidate')||/ udp /i.test(l)&&(/ typ relay/.test(l)?++r<=3:++c<=6));
   return L.map(l=>l.slice(0,900));
 }
 function netGather(pc){return new Promise(res=>{if(pc.iceGatheringState==='complete')return res();const t=setTimeout(res,2500);
@@ -21965,7 +22137,7 @@ function netStep(){
   if(NET.tickN%60===0)netChStatus();
   if(G.netOver&&!NET.ended)netMatchOver(G.netOver.w);
 }
-function netOverBtns(draw,mine){const L=NET.lobby;
+function netOverBtns(draw,mine){const L=NET.lobby;if(L&&L.kind==='party')return ptyOver(draw,mine,NET.side);
   const plain=`<div class="row"><button class="btn red" data-act="netrematch">Rematch</button><button class="btn" data-act="netrepick">Change fighters</button>${L?`<button class="btn" data-act="lbagain">Find another</button>`:''}<button class="btn" data-act="title">Leave</button></div>`;
   if(!L||L.kind!=='tour')return plain;
   const sc=L.score=L.score||[0,0];if(!draw)sc[mine?0:1]++;const need=Math.ceil((L.bo||1)/2),done=sc[0]>=need||sc[1]>=need;
@@ -22060,7 +22232,7 @@ function lbRoomsDraw(){const el=document.getElementById('lbRoomList'),pe=documen
 /* the room I'm hosting, as the lobby should list it */
 function lbMyRoom(){if(LB.priv)return null;
   if(NET.room&&NET.role==='host'&&!NET.lobby&&NET.code)return{code:NET.code,kind:'1v1',n:NET.opp?2:1,st:G.mode==='fight'?'fight':NET.opp?'full':'open'};
-  if(N4.room&&N4.role==='host'&&N4.code){const n=1+(N4.peers?N4.peers.size:0);return{code:N4.code,kind:'2v2',n,st:N4.live?'fight':n>=4?'full':'open'}}
+  if(N4.room&&N4.role==='host'&&N4.code&&!N4.party){const n=1+(N4.peers?N4.peers.size:0);return{code:N4.code,kind:'2v2',n,st:N4.live?'fight':n>=4?'full':'open'}}
   return null}
 /* what the lobby is told about this tab: which screen (main menu gets the live count) and the room it hosts */
 setInterval(()=>{if(!lbOn()||LB.replaced)return;
@@ -22072,7 +22244,9 @@ function lbLive(){const e=document.getElementById('feLive');if(!e)return;if(!lbO
 function lbClose(){LB.want=false;LB.quick=false;LB.view='';if(LB.ws){const w=LB.ws;LB.ws=null;try{w.close()}catch(e){}}LB.ok=false}
 const lbBusy=()=>!!(NET.room||N4.room);
 function lbMsg(m){
+  if(ptyLobbyMsg(m))return;
   if(m.t==='n'){LB.online=m.online;lbLive();return}
+  if(m.t==='pgo'){ptyGoTo(m);return}if(m.t==='pno'){ptyAskNo(m);return}if(m.t==='pasked')return;
   if(m.t==='rooms'){LB.rooms=m;LB.online=m.online;lbLive();if(LB.view==='rooms'){lbRoomsDraw();lbRedraw()}if(LB.view==='menu'){lbWhoDraw();lbRoomsDraw()}return}
   if(m.t==='invite'){if(lbBusy()||G.mode==='fight'){lbSend({t:'answer',from:m.from,yes:false});return}lbInvShow(m);return}
   if(m.t==='invgone'){lbInvHide();return}
@@ -22188,7 +22362,7 @@ Object.assign(ACT,{
 /* ---------- match chat: only inside an online match, only the players in it see it ----------
    Messages ride along on the room's own presence notes, so nothing goes through a server we keep. */
 const MCHAT={el:null,mine:[],seq:0,seen:new Map(),open:false,shown:false};
-const mchatOn=()=>!window.claude&&!!((NET.room&&NET.opp)||(N4.room&&N4.peers&&N4.peers.size));
+const mchatOn=()=>!window.claude&&!ptuMatch()&&!!((NET.room&&NET.opp)||(N4.room&&N4.peers&&N4.peers.size));
 function mchatEl(){if(MCHAT.el&&MCHAT.el.isConnected)return MCHAT.el;
   const d=document.createElement('div');d.className='mchat';d.hidden=true;
   d.innerHTML=`<div class="log" aria-live="polite"></div><form><input maxlength="120" placeholder="Say something · Enter sends · Esc closes" aria-label="Match chat" autocomplete="off"></form><div class="mbar"><button type="button" class="mtog" aria-label="Chat">💬</button><button type="button" class="vtog" aria-label="Voice chat">🎤</button><button type="button" class="vx vvol" hidden aria-label="Their volume">🔊</button><button type="button" class="vx vend" hidden aria-label="Leave voice chat">✖</button><span class="vsay" aria-live="polite"></span></div>`;
@@ -22219,7 +22393,7 @@ setInterval(()=>{const on=mchatOn();if(on===MCHAT.shown)return;MCHAT.shown=on;co
 /* ---------- voice chat (b233): 1v1 online matches. Off until a player presses the mic, and silent until both have. The sound goes straight from one
    player to the other on a link of its own, so the fight's link is never touched; the room's notes only carry the handshake. Nothing is recorded ---------- */
 const VOX={on:false,busy:false,k:'',stream:null,pc:null,el:null,mute:false,vol:1,st:'',their:null,fk:'',ans:'',told:'',t:0,timer:null};
-const voxCan=()=>!window.claude&&typeof RTCPeerConnection!=='undefined'&&!!(NET.room&&NET.opp);
+const voxCan=()=>!window.claude&&!PTY.m&&typeof RTCPeerConnection!=='undefined'&&!!(NET.room&&NET.opp);
 const voxId=()=>REAL_RANDOM().toString(36).slice(2,10);
 function voxUI(say){if(!MCHAT.el)return;const d=MCHAT.el,b=d.querySelector('.vtog');if(say!=null){d.querySelector('.vsay').textContent=say;clearTimeout(VOX.sayT);if(say)VOX.sayT=setTimeout(()=>{const q=d.querySelector('.vsay');if(q)q.textContent=''},6500)}
   b.hidden=!voxCan();b.style.display=b.hidden?'none':'';const live=VOX.st==='live';
@@ -22261,7 +22435,7 @@ async function voxStep(s){s=s||NET.oppPres||{};if(!VOX.on||!VOX.their||!VOX.stre
     }else if(s.vof&&s.vof.p===pair&&Array.isArray(s.vof.s)&&VOX.fk!==pair){VOX.fk=pair;const pc=voxPC();VOX.fk=pair;await pc.setRemoteDescription({type:'offer',sdp:s.vof.s.join('\r\n')+'\r\n'});await pc.setLocalDescription(await pc.createAnswer());await netGather(pc);
       if(VOX.pc===pc)setPres({van:{p:pair,s:voxLines(pc.localDescription.sdp)}})}
   }catch(e){if(VOX.on)voxLeave('Voice couldn’t connect')}}
-const voxLines=sdp=>{let c=0;return sdp.split(/\r?\n/).filter(l=>l&&!/^a=(extmap|ssrc|rtcp-fb)/.test(l)&&(!l.startsWith('a=candidate')||/ udp /i.test(l)&&++c<=6)).map(l=>l.slice(0,900))};
+const voxLines=sdp=>{let c=0,r=0;return sdp.split(/\r?\n/).filter(l=>l&&!/^a=(extmap|ssrc|rtcp-fb)/.test(l)&&(!l.startsWith('a=candidate')||/ udp /i.test(l)&&(/ typ relay/.test(l)?++r<=3:++c<=6))).map(l=>l.slice(0,900))};
 /* V joins, then turns your mic off and on */
 addEventListener('keydown',e=>{if(e.code!=='KeyV'||e.repeat||!MCHAT.shown||MCHAT.open||!voxCan()||ACTS.some(a=>S.binds.p1[a]==='KeyV'))return;const t=e.target;if(t&&/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName))return;e.preventDefault();voxPress()},true);
 // Enter opens chat during a fight; on the menus Enter picks things, so T opens it there (the 💬 button works anywhere)
@@ -22269,6 +22443,786 @@ addEventListener('keydown',e=>{if(!MCHAT.shown||MCHAT.open||e.repeat)return;
   const want=G.mode==='fight'?'Enter':'KeyT';if(e.code!==want||ACTS.some(a=>S.binds.p1[a]===want))return;
   const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='SELECT'||t.tagName==='TEXTAREA'))return;
   e.preventDefault();e.stopPropagation();mchatOpen(true)},true);
+
+/* =====================================================================
+   PARTIES: up to eight friends stay together between fights, like a console
+   party. The party lives on our own server (/party/CODE); it says who fights
+   whom and hands out a room code, then the usual 1v1 and 2v2 code plays the
+   fight. The party's own connection and its voice chat stay up meanwhile.
+   ===================================================================== */
+const PTY_BASE=LOBBY_URL.replace(/\/lobby.*$/,'');   // wss://host: the party, the mailbox and /turn live beside the lobby
+const PTY={on:false,code:'',id:'',me:null,s:null,log:[],ws:null,err:null,net:'off',m:null,fns:new Set(),dead:new Set(),box:[],
+  joining:false,make:null,link:false,quiet:false,off:false,kill:false,find:null,mine:false,tries:0,rx:0,name:'',timer:null,nextT:null,nextAt:0,shownAt:-1e9};
+
+/* Trying it out first: until PTY_OPEN is true the new lobby (and our own mailbox) is only on for people who opened the game once with ?newlobby
+   or a party link. Everyone else keeps the usual online menu. ?newlobby=0 puts it back. */
+const PTY_OPEN=true;
+const PTY_GO=PTY_OPEN||(()=>{try{const k='lastverse.newlobby',v=QS.get('newlobby');if(v==='0'){localStorage.removeItem(k);return false}if(v!==null||QS.has('party'))localStorage.setItem(k,'1');return localStorage.getItem(k)==='1'}catch(e){return QS.has('newlobby')||QS.has('party')}})();
+if(!PTY_GO)PTY.kill=PTY.off=true;
+
+/* ---------- link servers: STUN always, relays (TURN) when our server has them. ICE is one shared list, so every new link gets them ---------- */
+const PTYICE={at:0,p:null};
+const PTY_HTTP=PTY_BASE.replace(/^ws/,'http');
+function ptyIce(){
+  if(window.claude||QS.has('nettest')||typeof fetch==='undefined')return Promise.resolve();
+  if(PTYICE.p&&Date.now()-PTYICE.at<80*60e3)return PTYICE.p;
+  PTYICE.at=Date.now();
+  const get=fetch(PTY_HTTP+'/turn').then(r=>r.ok?r.json():null).then(j=>{
+    const L=j&&Array.isArray(j.ice)?j.ice.filter(x=>x&&x.urls):[];if(L.length)ICE.splice(0,ICE.length,...L)}).catch(()=>{PTYICE.at=Date.now()-75*60e3});   // try again in five minutes
+  return PTYICE.p=Promise.race([get,new Promise(r=>setTimeout(r,1200))]);   // never hold a match up for it
+}
+
+/* ---------- the mailbox socket: our own server first, the public PeerJS server as the spare, looking like one WebSocket.
+   Both players always meet: the host sits on both servers at once and answers each guest where they came in; a guest asks
+   ours first (3 s), and if the host isn't there or nothing answers, the public one, then ours once more. Old versions of the
+   game only know the public one and still find us. A dropped socket comes back by itself with the same id. ---------- */
+const SIG_OWN=QS.get('sig1')||PTY_BASE+'/sig/',SIG_PUB=QS.get('sig2')||'wss://0.peerjs.com:443/';
+function sigSock(host,me,token,role){
+  const S={readyState:0,onmessage:null,onclose:null,onerror:null},q=`peerjs?key=peerjs&id=${encodeURIComponent(me)}&token=${token}&version=1.5.4`;
+  const own={k:'own',url:SIG_OWN+encodeURIComponent(host)+'/'+q},pub={k:'pub',url:SIG_PUB+q};
+  const legs=QS.has('sig')||!PTY_GO?[{k:'pub',url:SIG_URL+q}]:role==='host'?[own,pub]:[own,pub,{...own,k:'own2'}];
+  for(const L of legs)Object.assign(L,{ws:null,st:'new',tries:0,wait:[],beat:0});
+  const route=new Map();let closed=false,opened=false,at=0,met=false,sent=[],timer=null;
+  const hey=JSON.stringify({type:'CANDIDATE',dst:host,payload:{candidate:{candidate:'',sdpMLineIndex:0,sdpMid:'0'},type:'data',connectionId:'dc_lv',lv:{t:'p',p:{here:1}}}});   // tells the host which server this guest is on now
+  const give=m=>{if(!closed&&S.onmessage)S.onmessage({data:typeof m==='string'?m:JSON.stringify(m)})};
+  const end=()=>{if(closed)return;closed=true;clearTimeout(timer);S.readyState=3;for(const L of legs)try{L.ws&&L.ws.close()}catch(e){}if(S.onclose)S.onclose({})};
+  const up=L=>{S.via=L.k;if(opened)return;opened=true;S.readyState=1;ptyIce().then(()=>give('{"type":"OPEN"}'))};
+  const stale=s=>/"lv":\{"t":"p","p":\{"(inp|hb)"/.test(s);   // inputs and heartbeats go stale, the rest waits for the socket to come back
+  const put=(L,s)=>{if(L.ws&&L.ws.readyState===1&&L.st==='open')try{L.ws.send(s)}catch(e){}
+    else if(L.st!=='dead'&&!stale(s)&&L.wait.length<60)L.wait.push(s)};
+  const open=(L,ms)=>{let ws=null,done=false;const lost=()=>{if(done)return;done=true;clearTimeout(t);if(closed||L.ws!==ws)return;L.ws=null;fell(L)};
+    const t=setTimeout(()=>{const w=ws;lost();try{w&&w.close()}catch(e){}},ms);
+    try{ws=new WebSocket(L.url)}catch(e){L.ws=null;lost();return}
+    L.ws=ws;ws.onerror=()=>{};ws.onclose=lost;
+    ws.onmessage=e=>{if(closed||L.ws!==ws)return;let m;try{m=JSON.parse(e.data)}catch(_){return}
+      if(m.type==='OPEN'){clearTimeout(t);L.st='open';L.was=true;L.tries=0;const w=L.wait;L.wait=[];
+        if(role==='guest'&&!met){up(L);sent.forEach(s=>put(L,s))}
+        else{if(role==='guest'){const C=legs[at];if(C!==L&&C.st!=='open'){at=legs.indexOf(L);w.push(...C.wait);C.wait=[];w.unshift(hey)}}ready();w.forEach(s=>put(L,s))}return}
+      if(m.type==='ID-TAKEN'||m.type==='ERROR'||m.type==='INVALID-KEY'){
+        if(role==='host'&&m.type==='ID-TAKEN'&&!L.was&&!opened&&(L===own||legs.length===1||own.st==='dead')){done=true;clearTimeout(t);give(m);end();return}
+        lost();try{ws.close()}catch(e){}return}
+      if(m.type==='EXPIRE'){if(role==='guest'&&!met){if(m.src===host)next();return}give(e.data);return}
+      if(m.src){if(role==='host'){const o=route.get(m.src);route.set(m.src,L);if(o&&o!==L&&o.wait.length){const mine=o.wait.filter(s=>s.includes(`"dst":"${m.src}"`));o.wait=o.wait.filter(s=>!mine.includes(s));mine.forEach(s=>put(L,s))}}else if(m.src===host&&!met){met=true;sent=[]}}
+      give(e.data)}};
+  /* a fight on a direct link doesn't need the mailbox, so losing it must not end the fight */
+  const direct=()=>!!(NET.dc&&NET.dc.readyState==='open')||[...N4.links.values()].some(l=>l.dc&&l.dc.readyState==='open');
+  /* a socket closed or never opened */
+  const fell=L=>{if(closed)return;
+    if(role==='guest'&&!met){L.st='dead';if(L===legs[at])next();return}
+    if(role==='guest'&&legs.length>1&&L.tries===2&&L===legs[at]){const o=L.k==='pub'?own:pub;if(o.st!=='open'&&o.st!=='try'){o.st='try';o.was=true;o.tries=3;open(o,5000)}}   // the server we met on is gone: the host sits on the other one too
+    if(L.was&&(L.tries<6||direct())){L.st='back';setTimeout(()=>{if(!closed)open(L,5000)},[300,1000,2000,3000,5000,6000][Math.min(5,L.tries++)]);return}
+    L.st='dead';if(legs.every(x=>x.st==='dead'||x.st==='new'))end();else ready()};
+  /* the host starts as soon as ours is there; the public one alone will do if ours is down or slow */
+  const ready=()=>{if(opened||role!=='host')return;if(legs.length===1){if(legs[0].st==='open')up(legs[0])}else if(own.st==='open')up(own);else if(pub.st==='open'&&(own.st==='dead'||own.late))up(pub)};
+  /* guest: on to the next server, saying everything again from the start */
+  const next=()=>{const L=legs[at];if(L){const w=L.ws;L.ws=null;L.st='dead';if(w)try{w.close()}catch(e){}}at++;
+    const N=legs[at];if(!N){if(opened)give({type:'EXPIRE',src:host,dst:me});else end();return}
+    timer=setTimeout(()=>{if(!closed)open(N,at===1?7000:8000)},at===2?700:0)};
+  /* inputs that have to go through our own server: the newest one, about 11 a second (each carries the last 20 frames, nothing is lost) */
+  const held=new Map(),slim=(L,s)=>{const m=L.k!=='pub'&&/"dst":"([^"]+)".*?"lv":\{"t":"(?:p","p"|fw","id":"([^"]+)","p"):\{"inp":\{/.exec(s.slice(0,400));if(!m){put(L,s);return}
+    const k=m[1]+'|'+(m[2]||''),h=held.get(k)||{at:-1e9,t:0,s:null};held.set(k,h);h.s=s;if(h.t)return;
+    const go=()=>{h.t=0;h.at=performance.now();const x=h.s;h.s=null;put(L,x)},d=88-(performance.now()-h.at);if(d<=0)go();else h.t=setTimeout(go,d)};
+  S.send=s=>{
+    if(s==='{"type":"HEARTBEAT"}'){for(const L of legs)if(L.st==='open'&&(L.k==='pub'||++L.beat%5===0))put(L,s);return}
+    if(role==='guest'){const L=legs[Math.min(at,legs.length-1)];if(!met){if(!stale(s)&&sent.length<80)sent.push(s);if(L.st==='open')put(L,s)}else slim(L,s);return}
+    const d=/"dst":"([^"]+)"/.exec(s),L=d&&route.get(d[1]);slim(L||(own.st==='open'?own:legs[legs.length-1]),s)};
+  S.close=()=>{closed=true;clearTimeout(timer);S.readyState=3;for(const L of legs)try{L.ws&&L.ws.close()}catch(e){}};
+  S.cut=k=>{for(const L of legs)if(L.k===k&&L.ws){L.url='ws://127.0.0.1:1/';L.ws.close()}};   // for tests
+  S.legs=()=>legs.map(L=>L.k+':'+L.st).join(' ');
+  setTimeout(()=>{if(closed)return;if(role!=='host'){open(legs[0],legs.length===1?9000:3000);return}
+    for(const L of legs)L.st='try';for(const L of legs)open(L,9000);setTimeout(()=>{own.late=true;ready()},3000)},0);
+  PTY.sock=S;return S}
+
+/* ---------- the party's connection ---------- */
+const ptyOk=()=>lbOn()&&!PTY.kill&&!QS.has('noparty');
+function ptyOn(fn){PTY.fns.add(fn);return()=>PTY.fns.delete(fn)}
+function ptyEmit(ev,d){for(const f of[...PTY.fns])try{f(ev,d)}catch(e){console.error(e)}}
+/* what a player pressed or typed while the line was down is kept and sent when it's back (the last word counts, chat keeps five) */
+const PTY_KEEP=/^(chat|ready|team|set|start|stop|look)$/;
+function ptySend(m){const w=PTY.ws;if(w&&w.readyState===1&&PTY.net==='on')try{w.send(JSON.stringify(m));return true}catch(e){}
+  if((PTY.on||PTY.joining)&&PTY_KEEP.test(m.t)){if(m.t!=='chat')PTY.box=PTY.box.filter(x=>x.t!==m.t||m.t==='set');PTY.box.push(m);if(PTY.box.length>12)PTY.box.shift();return true}return false}
+function ptyChat(t){t=chatClean(String(t||'').trim()).slice(0,160);return t?ptySend({t:'chat',x:t}):false}
+function ptyInvite(id){if(PTY.on)lbSend({t:'pinv',to:id,code:PTY.code})}
+const ptyLink=()=>(/\.workers\.dev$/.test(location.host)?location.origin:'https://the-last-verse.zachjohnson618.workers.dev')+'/?party='+PTY.code;
+const ptyMem=id=>((PTY.s&&PTY.s.mem)||[]).find(p=>p.id===id)||null;
+const ptyHere=()=>((PTY.s&&PTY.s.mem)||[]).filter(p=>p.st!=='away').length;   // who is really here, held seats aside
+const ptyMatch=()=>!!PTY.m;
+const ptyCodeOf=v=>String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5);
+/* the fighter I stand in the lobby with; fights that start from the lobby begin with them */
+const ptyFighter=id=>{const c=id&&byId(id);return c&&!c.custom&&!c.villain&&playable().includes(c)?c:null};
+const ptyLookId=()=>ptyFighter(S.ptyLook)?S.ptyLook:'';
+function ptyLook(id){if(!ptyFighter(id))return false;S.ptyLook=id;saveS();ptySend({t:'look',c:id});return true}
+const ptyEmote=k=>ptySend({t:'emote',k});
+/* this tab remembers its party, so a reload walks straight back in */
+function ptyKeep(o){try{o?sessionStorage.setItem('lastverse.party',JSON.stringify(o)):sessionStorage.removeItem('lastverse.party')}catch(e){}}
+function ptyKept(){try{return JSON.parse(sessionStorage.getItem('lastverse.party')||'null')}catch(e){return null}}
+const ptyKeepNow=()=>{if(PTY.on)ptyKeep({code:PTY.code,mine:PTY.mine,mid:PTY.m&&!PTY.m.done?PTY.m.mid:''})};
+/* the server can switch parties off for everyone (party:false), and an older server doesn't have them: then the online menu is the usual one */
+function ptyHealth(){if(PTY.hp)return PTY.hp;if(typeof fetch==='undefined')return PTY.hp=Promise.resolve();
+  const get=fetch(PTY_HTTP+'/lobby/health').then(r=>r.json()).then(j=>{if(j&&j.party===false){PTY.kill=PTY.off=true;ptyDrop(true);ptyEmit('off')}}).catch(()=>{PTY.hp=null});
+  return PTY.hp=Promise.race([get,new Promise(r=>setTimeout(r,2000))])}
+/* Online was opened: everyone always has a party, even if it's just them */
+async function ptyHome(){if(!ptyOk()||PTY.on||PTY.joining||PTY.homing)return;PTY.homing=true;await ptyHealth();PTY.homing=false;if(!ptyOk()||PTY.on||PTY.joining)return;
+  const o=ptyKept();if(o&&o.code){PTY.quiet=true;PTY.mine=!!o.mine;ptyStart(o.code)}else ptyMake({open:false})}
+function ptyMake(o,code){PTY.make=o||{};PTY.make.use=code||'';PTY.makeN=0;PTY.quiet=true;ptyStart(code||ptyNew())}
+function ptyCreate(o){if(!ptyOk())return;ptySeek(false);ptyDrop(PTY.on,true);ptyMake(o)}
+const ptyNew=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='';while(c.length<5)c+=A[REAL_RANDOM()*A.length|0];return c};
+function ptyJoin(code){code=ptyCodeOf(code);if(!ptyOk())return;ptySeek(false);
+  if(code.length!==5){PTY.err={code:'missing',m:'Party codes are five letters and numbers.'};ptyEmit('err');return}
+  if(PTY.on&&PTY.code===code){ptyShowIt();return}ptyMove(code)}
+function ptyMove(code){ptyDrop(PTY.on||PTY.joining,true);PTY.make=null;PTY.mine=PTY.quiet=false;ptyStart(code)}
+function ptyStart(code){Object.assign(PTY,{code,joining:true,since:performance.now(),tries:0,err:null,s:null,me:null,log:[]});ptyIce();ptyConnect()}
+function ptyConnect(){
+  clearTimeout(PTY.timer);if(!PTY.code||(PTY.ws&&PTY.ws.readyState<=1))return;
+  PTY.net='link';ptyEmit('state');
+  let ws;try{ws=new WebSocket(`${PTY_BASE}/party/${PTY.code}${PTY.make||PTY.mine?'?new=1':''}`)}catch(e){ptyLost();return}
+  PTY.ws=ws;PTY.rx=performance.now();PTY.ping=0;
+  const slow=setTimeout(()=>{if(PTY.ws===ws&&PTY.net!=='on'){PTY.ws=null;try{ws.close()}catch(e){}ptyLost()}},7000);
+  ws.onopen=()=>{PTY.name=chatName();const h={t:'hi',pid:lbPid(),name:PTY.name,c:ptyLookId(),mid:PTY.late?PTY.late.mid:PTY.m?PTY.m.mid:''},k=PTY.make,o=PTY.s;   // mid: the fight this page is still in
+    if(k||PTY.mine)h.set=k?{open:!!k.open,name:chatClean(k.name||''),mode:k.mode||'ko'}:o?{open:o.open,name:o.name,mode:o.mode,stage:o.stage||''}:{open:false};try{ws.send(JSON.stringify(h))}catch(e){}};
+  ws.onmessage=e=>{if(PTY.ws!==ws)return;PTY.rx=performance.now();if(e.data==='pong')return;let m;try{m=JSON.parse(e.data)}catch(_){return}ptyMsg(m)};
+  ws.onclose=e=>{clearTimeout(slow);if(PTY.ws!==ws)return;PTY.ws=null;PTY.shut=[e.code,e.reason];ptyLost()};
+  ws.onerror=()=>{}}
+/* the line dropped: keep trying, the seat is held for 90 seconds */
+function ptyLost(){
+  if(!PTY.on&&!PTY.joining)return;PTY.net='link';PTY.tries++;
+  if(!PTY.on&&(PTY.tries>4||performance.now()-PTY.since>12000)){ptyFail('net','Can’t reach the party server right now.');return}
+  ptyEmit('state');clearTimeout(PTY.timer);PTY.timer=setTimeout(ptyConnect,Math.min(12000,400*Math.pow(1.9,PTY.tries-1))*(.8+REAL_RANDOM()*.4))}
+/* couldn't get in, or no longer welcome. Nobody is left standing outside: there's always a party of one to go back to */
+function ptyFail(code,m){const was=PTY.on,link=PTY.link,quiet=PTY.quiet&&!was;PTY.link=PTY.quiet=false;ptyDrop();
+  if(code!=='net')ptyKeep(null);
+  if(code==='net'){PTY.off=true;PTY.offAt=Date.now()}
+  if(PTY.find){if(code==='net')ptySeek(false);else{if(PTY.find.last)PTY.find.not.push(PTY.find.last);ptyFind();return}}   // looking for anyone: try the next party without a word
+  PTY.err={code,m};if(code!=='net'&&code!=='replaced')ptyHome();
+  if(quiet&&code!=='net'&&code!=='replaced')return;   // the party from before the reload is over: a fresh one, quietly
+  ptyEmit('err');if(code==='net')ptyEmit('off');if(was||link)ptyShowIt(m)}
+/* forget the party on this side; `bye` gives the seat up at once instead of holding it; `swap` = straight into another one */
+function ptyDrop(bye,swap){
+  const was=PTY.on,w=PTY.ws;if(PTY.m){if(bye&&!PTY.m.done)ptyQuit();else ptyOut()}
+  PTY.box=[];if(bye)ptySend({t:'bye'});PTY.ws=null;clearTimeout(PTY.timer);clearTimeout(PTY.nextT);clearInterval(PTY.nextI);PTY.nextT=PTY.nextI=null;PTY.nextAt=0;pvxReset();
+  Object.assign(PTY,{on:false,joining:false,fresh:false,mine:false,code:'',id:'',me:null,s:null,net:'off',log:[],box:[],late:null});
+  if(w)setTimeout(()=>{try{w.close()}catch(e){}},bye?150:0);
+  if(was||bye){ptyKeep(null);if(QS.has('party'))try{const u=new URL(location.href);u.searchParams.delete('party');history.replaceState(null,'',u)}catch(e){}}
+  if(was&&!swap)ptyEmit('closed')}
+function ptyLeave(){ptySeek(false);ptyDrop(true)}
+function ptyShowIt(note){if(typeof ptyShow==='function')ptyShow(note);else showNetMenu(note)}
+function ptyMsg(m){
+  if(m.t==='you'){const first=!PTY.on;PTY.id=m.id;PTY.net='on';PTY.tries=0;PTY.off=false;if(m.code)PTY.code=m.code;PTY.on=true;PTY.joining=false;
+    if(first){PTY.fresh=true;PTY.err=null;if(PTY.make)PTY.mine=true;const old=ptyKept();if(old&&old.code===PTY.code&&old.mid)PTY.dead.add(old.mid)}
+    PTY.make=null;ptyKeepNow();if(!PTY.m)ptySend({t:'back'});PVX.hello=true;const b=PTY.box;PTY.box=[];for(const x of b)ptySend(x);return}
+  if(m.t==='party'){PTY.s=m;PTY.me=ptyMem(PTY.id);
+    pvxSync();ptyNext();if(ptyHere()>1&&!PVX.auto){PVX.auto=true;pvxAuto()}   // nobody's mic opens while they're alone
+    if(ptyHere()>1&&PTY.find)ptySeek(false);
+    if(PTY.fresh){PTY.fresh=false;const calm=PTY.quiet&&(m.mem||[]).length<2;PTY.link=PTY.quiet=false;if(PTY.find&&m.leader===PTY.id)ptyOpenUp();   // sent to a party nobody was in after all: it's ours now, open to the next one
+      ptyEmit('join');
+      if(!calm&&!PTY.m&&!lbBusy()&&(G.mode!=='fight'||G.demo)&&!(typeof ptyShown==='function'&&ptyShown()))ptyShowIt()}
+    ptyEmit('state');return}
+  if(m.t==='chat'){PTY.log.push(m);if(PTY.log.length>60)PTY.log.shift();ptyEmit('chat',m);return}
+  if(m.t==='log'){PTY.log=(m.L||[]).slice(-60);ptyEmit('chat');return}
+  if(m.t==='emote'){ptyEmit('emote',m);return}
+  if(m.t==='go'){ptyGo(m);return}
+  if(m.t==='end'){const M=PTY.m;if(M&&M.mid===m.mid&&!M.done)setTimeout(()=>{if(PTY.m===M&&!M.done){M.done=1;ptyAfter(m.why==='forfeit'?'Your opponent left. You win!':m.why==='retry'?'Setting the fight up again…':m.why==='done'?'':'That fight is over.')}},m.why==='done'?2500:m.why==='retry'?0:600);return}   // our own fight may be a moment behind
+  if(m.t==='rtc'){pvxRtc(m.from,m.d);return}
+  if(m.t==='perr'){
+    if(m.code==='taken'&&PTY.make&&PTY.makeN++<6){const w=PTY.ws;PTY.ws=null;try{w&&w.close()}catch(e){}if(PTY.make.use){PTY.make=null;PTY.mine=false}else PTY.code=ptyNew();   // the code the lobby gave us: somebody it sent there opened it first, so just walk in
+      ptyConnect();return}
+    if(/^(missing|full|kicked|locked|taken|replaced|closed|bad)$/.test(m.code)){ptyFail(m.code,m.m||{missing:'That party isn’t there any more.',full:'That party is full.',kicked:'You were removed from the party.',locked:'That party is closed. Ask to join instead.',replaced:'Your party is open in another tab.'}[m.code]||'The party closed.');return}
+    PTY.err={code:m.code,m:m.m};ptyEmit('err')}
+}
+/* ---------- play with anyone: the lobby names an open party with room, or says to open ours for the next one who looks.
+   A party that filled up meanwhile is skipped without a word. While we wait alone we ask again now and then, so two people
+   who opened one each still end up together (the server only sends the newer one over) ---------- */
+function ptyRandom(){if(!ptyOk())return false;if(PTY.find)return true;
+  PTY.find={n:0,ask:0,t:null,not:[],alone:false,at:performance.now()};LB.replaced=false;ptyEmit('find');ptyFind();return true}
+function ptySeek(on){if(on||!PTY.find)return;clearTimeout(PTY.find.t);PTY.find=null;ptyEmit('find')}
+function ptyFind(){const F=PTY.find;if(!F)return;clearTimeout(F.t);F.waiting=false;const n=PTY.on?ptyHere():0;
+  if(PTY.joining){F.t=setTimeout(ptyFind,300);return}   // still on the way into a party: ask with its code
+  if(F.n>=4){F.n=0;F.not=[];ptyOpenUp();return}
+  if(!LB.ok){LB.want=true;if(!LB.ws)lbConnect();if(++F.ask>20){F.ask=0;ptyOpenUp();return}F.t=setTimeout(ptyFind,400);return}   // the lobby line is just coming up
+  F.ask=0;F.waiting=true;lbSend({t:'pfind',code:PTY.on?PTY.code:'',n,not:F.not});F.t=setTimeout(()=>{F.n++;ptyFind()},5000)}
+/* nobody to join yet: my own party is open to everyone, and I keep an ear out */
+function ptyOpenUp(use){const F=PTY.find;if(PTY.on)ptySend({t:'set',open:true});else if(!PTY.joining)ptyMake({open:true},use);
+  if(F){if(PTY.on&&ptyHere()>1){ptySeek(false);return}F.alone=true;clearTimeout(F.t);F.t=setTimeout(ptyFind,9000+REAL_RANDOM()*5000);ptyEmit('find')}}
+/* the lobby's answer to a search, or somebody said yes to "ask to join" */
+function ptyGoTo(m){const F=PTY.find,code=ptyCodeOf(m.code);
+  if(m.id&&PTY.ask){clearTimeout(PTY.ask.t);PTY.ask=null;ptyEmit('ask')}
+  if(!m.id){if(!F||!F.waiting)return;F.waiting=false;clearTimeout(F.t);if(!code||(PTY.on&&code===PTY.code)){ptyOpenUp(ptyCodeOf(m.use));return}
+    F.n++;F.alone=false;F.last=code;ptyMove(code);return}
+  if(code&&ptyOk()&&!lbBusy()&&!(PTY.on&&PTY.code===code)){ptySeek(false);ptyMove(code)}}
+/* ask somebody to let me into their closed party. PTY.ask = {to,st:'wait'|'no'|'late',m}, event 'ask' */
+function ptyAsk(to){if(!ptyOk()||PTY.ask&&PTY.ask.st==='wait')return false;const A=PTY.ask={to,st:'wait',m:''};lbSend({t:'pask',to});A.t=setTimeout(()=>{if(PTY.ask===A){A.st='late';A.m='No answer. Try again in a minute.';ptyEmit('ask')}},48000);ptyEmit('ask');return true}
+function ptyAskNo(m){const A=PTY.ask;if(!A||A.st!=='wait')return;clearTimeout(A.t);A.st=m&&m.late?'late':'no';A.m=m&&m.m||'';ptyEmit('ask')}
+/* the next fight starts a few seconds after everybody is back: the leader's game says when, everyone's does if the leader's doesn't
+   (the server ignores what comes too early or twice) */
+function ptyNext(){const s=PTY.s,idle=s&&s.st==='run'&&!(s.games||[]).some(g=>g.st!=='done');
+  if(!idle){clearTimeout(PTY.nextT);clearInterval(PTY.nextI);PTY.nextT=PTY.nextI=null;PTY.nextAt=0;return}
+  PTY.nextAt=s.nextIn==null?0:Date.now()+s.nextIn;clearTimeout(PTY.nextT);PTY.nextT=null;
+  if(s.leader===PTY.id&&s.nextIn!=null)PTY.nextT=setTimeout(()=>ptySend({t:'next'}),s.nextIn+120);
+  if(!PTY.nextI)PTY.nextI=setInterval(()=>ptySend({t:'next'}),16000+REAL_RANDOM()*2000)}
+
+/* ---------- a party fight: the room code comes from the party, everything in the fight is the usual online code ---------- */
+function ptyGo(m){
+  if(!m.mid||!m.code||(PTY.m&&PTY.m.mid===m.mid))return;
+  if(PTY.dead.has(m.mid)){if(m.re)ptySend({t:'fail',mid:m.mid});return}   // this page was reloaded at the start of it: a fresh room for both
+  if(PTY.m)ptyOut();
+  if(lbBusy()){ptySend({t:'ready',on:false});ptySend({t:'fail',mid:m.mid});return}   // fighting a stranger right now
+  if(LB.quick){LB.quick=false;lbSend({t:'cancel'})}lbInvHide();lbView('');
+  const lb={kind:'party',mid:m.mid,code:m.code,role:m.role,opp:m.opp||(m.vs||[]).join(' & '),team:m.team,a:m.a||[],b:m.b||[],c:m.c||{},stage:m.stage||''};
+  PTY.m={mid:m.mid,kind:m.kind,role:m.role,opp:lb.opp,done:0,live:false,at:performance.now(),lb};
+  for(const id in lb.c)ensureChars(byId(lb.c[id]));   // everyone's art starts loading now
+  ptyKeepNow();G.paused=false;clearTimeout(PTY.nextT);clearInterval(PTY.nextI);PTY.nextT=PTY.nextI=null;PTY.nextAt=0;
+  ptyEmit('go',m);ptyEmit('match');
+  if(m.kind==='2v2')net4Open(m.role,m.code,lb);else netOpen(m.role,m.code,lb)}
+const ptyUp=L=>ptySend({t:'up',mid:L.mid});
+/* fights from the lobby skip the select screens: the fighter from the lobby is picked for you once per room, as soon as both
+   fighters' art is here (8 s at most, online fights don't wait for art). Anything that can't be used falls back to the select */
+function ptyAuto(){const L=NET.lobby,R=NET.room;if(!L||L.kind==='tour'||!R||NET.auto===R||NET.mseq)return false;NET.auto=R;
+  const c=ptyFilter(L);if(!c)return false;
+  setPres({look:c.id});G.pick=[c];NET.myPick=null;const k=L.stage?STAGES.findIndex(x=>x.id===L.stage):-1,t0=performance.now();
+  showOv(`<h2 class="ov-h">${esc(c.name)}</h2><p class="ov-p">vs ${esc(L.opp||'your opponent')}</p><p class="ov-p" id="netStatus" aria-live="polite">Getting the fight ready…</p><div class="row"><button class="btn" data-back data-act="title">Leave</button></div>`);
+  document.querySelector('.ov-h').before(portrait(c));
+  const t=setInterval(()=>{if(NET.room!==R||NET.live||NET.myPick){clearInterval(t);return}
+    const o=byId((NET.oppPres||{}).look),d=performance.now()-t0;ensureChars(c,o);
+    const link=NET.link==='direct'&&NET.ping>0||d>5000||NET.noRTC;   // the fight's input delay is set at the start by the link there is then, so give the direct one its moment
+    if(link&&(artReady(c)&&(o?artReady(o):d>1500))||d>8000){clearInterval(t);NET.myPick=c.id;NET.myCrew=null;netStageDone(k)}},120);
+  return true}
+const ptyFilter=L=>ptyFighter(L.c&&L.c[PTY.id])||ptyFighter(S.ptyLook);
+/* who is on my side of a party fight */
+function ptySides(){const g=PTY.m&&PTY.m.lb;if(!g)return{a:true,us:[PTY.id],them:[]};
+  const a=(g.a||[]).includes(PTY.id);return{a,us:(a?g.a:g.b)||[],them:(a?g.b:g.a)||[]}}
+/* tell the party how it went. won: true, false or null (a draw) */
+function ptyReport(won,mine,theirs,left){const M=PTY.m;if(!M||M.done)return;M.done=1;const s=ptySides();
+  const m={t:'res',mid:M.mid,win:won===null?null:won===s.a?'a':'b',sc:s.a?[mine|0,theirs|0]:[theirs|0,mine|0]};if(left)m.left=1;
+  if(!ptySend(m))PTY.late=m;ptyKeepNow()}
+/* the end-of-match screen: one button, and it goes back by itself */
+function ptyOver(draw,mine,side){const M=PTY.m;if(!M)return'';M.at=performance.now();ptyReport(draw?null:!!mine,G.wins[side],G.wins[1-side]);
+  let n=8;clearInterval(M.t);M.t=setInterval(()=>{n--;const e=document.getElementById('ptyCd');if(e)e.textContent=n>0?` (${n})`:'';if(n<=0)ptyBack()},1000);
+  return`<div class="row"><button class="btn red" data-act="ptyback">Back to party<span id="ptyCd"> (8)</span></button></div>`}
+function ptyBack(){const M=PTY.m;if(!M||performance.now()-M.at<900)return;   // the other side may still need our last moves
+  M.done=1;clearInterval(M.t);M.t=null;ptyAfter('')}
+/* out of the fight room, whatever happened there */
+function ptyOut(){const M=PTY.m;if(M){clearInterval(M.t);PTY.dead.add(M.mid);if(PTY.dead.size>40)PTY.dead.delete(PTY.dead.values().next().value)}
+  PTY.m=null;NET.lobby=null;netLeave();N4.party=null;ptyKeepNow();ptyEmit('match')}
+function ptyAfter(note){const M=PTY.m;if(M&&M.done&&M.t)return;   // the result is on screen, it goes back by itself
+  if(M&&!M.done){if(M.live||NET.live||N4.live)ptyReport(!ptyMyFault(),0,0,1);else{M.done=1;ptySend({t:'fail',mid:M.mid})}}
+  ptyOut();if(PTY.on)ptySend({t:'back'});G.type='online';G.mode='select';pauseBtn.hidden=true;ptyShowIt(note||'')}
+/* the link broke during a fight: was it this side? (asleep, offline, or just back from it) */
+const ptyMyFault=()=>document.hidden||navigator.onLine===false||PTY.net!=='on'||performance.now()-PTY.shownAt<6000;
+/* leaving a fight on purpose gives it to the other side */
+function ptyQuit(){if(PTY.m&&!PTY.m.done)ptyReport(false,0,0);ptyOut()}
+/* hooks in the 1v1 and 2v2 code: true = the party took care of it */
+function ptyCatch(note){if(!PTY.m)return false;ptyAfter(typeof note==='string'?note:'');return true}
+function ptyTitle(){const M=PTY.m;if(!M)return false;const d=M.done;if(d){clearInterval(M.t);M.t=null}else ptyReport(false,0,0);ptyAfter(d?'':'You left the fight.');return true}
+function ptyOppLeft(live){const M=PTY.m;if(!M)return false;if(M.done)return true;if(live)M.live=true;ptyAfter(live?'Your opponent left the fight.':'Your opponent left the room.');return true}
+function ptyDropped(id,q){const M=PTY.m,t=N4.slotPeer?N4.slotPeer.indexOf(id)>>1:-1,nm=(q&&q.pres&&q.pres.name)||'A player';N4.live=false;N4.ended=true;pauseBtn.hidden=true;
+  if(!M||M.done)return;ptyReport(t<0||ptyMyFault()?false:t!==(N4.mySlot>>1),0,0,1);ptyAfter(nm+' left the fight.')}
+function ptyBackAsk(){if(!PTY.m||PTY.m.done)return false;
+  showOv(`<h2 class="ov-h">Leave this fight?</h2><p class="ov-small">Your opponent wins it. You stay in the party.</p><div class="row"><button class="btn red" data-back data-act="ptystay">Keep going</button><button class="btn" data-act="title">Leave the fight</button></div>`);return true}
+Object.assign(ACT,{ptyback(){ptyBack()},ptystay(){if(!PTY.m)return ptyShowIt();if(N4.room)net4ShowLobby();else if(NET.room&&NET.opp)netToSelect();else showNetLobby()}});
+/* once a second while in a party: a new screen name, a ping, slow pickers, and the 2v2 room starting by itself. Every wait here has an end */
+setInterval(()=>{
+  if(!PTY.on&&!PTY.joining)return;const now=performance.now(),M=PTY.m;
+  if(PTY.net==='on'){
+    if(PTY.name!==chatName()){PTY.name=chatName();ptySend({t:'name',name:PTY.name})}
+    if(PTY.late&&ptySend(PTY.late))PTY.late=null;
+    if(now-PTY.rx>30000&&!PTY.ping){PTY.ping=now;PTY.pingN=0;PTY.pingMs=9000;try{PTY.ws.send('ping')}catch(e){}}
+    if(PTY.ping){if(PTY.rx>PTY.ping)PTY.ping=0;else if(++PTY.pingN>3&&now-PTY.ping>PTY.pingMs){PTY.ping=0;const w=PTY.ws;PTY.ws=null;try{w.close()}catch(e){}ptyLost()}}}
+  if(!M||M.done)return;
+  if((NET.live||N4.live)&&!M.live){M.live=true}
+  if(M.live)return;
+  if(now-M.at>120000){ptyAfter('That fight never got going. Back in the party.');return}
+  if(M.kind!=='2v2'){   // a minute to choose, then the game chooses, so the line keeps moving
+    if(NET.room&&NET.opp&&!(NET.pres.pick&&NET.pres.pick.id)){M.sel=M.sel||now;if(now-M.sel>60000){M.sel=now;NET.myCrew=null;if(!byId(NET.myPick))NET.myPick=rnd(playable().filter(c=>!c.custom)).id;netStageDone(-1)}}
+    else if(!NET.opp&&now-M.at>30000)ptyAfter('Your opponent didn’t make it to the room.');
+    return}
+  if(!N4.room||!N4.lobby){if(now-M.at>30000)ptyAfter('Couldn’t reach the fight room.');return}
+  const L=M.lb;
+  if(N4.mySlot>=0&&!N4.myPick){const c=ptyFilter(L);
+    if(c&&!M.sel){if(Object.values(L.c).every(id=>artReady(byId(id)))||now-M.at>9000){M.sel=now;net4Pick(c)}}
+    else if(!M.sel){M.sel=now;ACT.n4pick()}else if(now-M.sel>60000){const r=rnd(playable().filter(c=>!c.custom));if(r)net4Pick(r)}}
+  if(N4.role==='host'&&!N4.pending&&N4.view==='lobby'){const g=ptySides(),want=g.us.length+g.them.length,here=N4.lobby.slots.filter(Boolean).length;
+    if(L.stage&&!N4.stage&&STAGES.some(x=>x.id===L.stage))N4.stage=L.stage;
+    if(net4Ready().ok&&(here>=want||now-M.at>40000)){M.rdy=M.rdy||now;const all=[...N4.links.values()].filter(l=>l.dc&&l.dc.readyState==='open'&&l.ping).length>=here-1;if(now-M.rdy>(all?900:6000)){M.rdy=0;net4Start()}}else M.rdy=0;
+    if(here<2&&now-M.at>45000)ptyAfter('Nobody made it to the room.')}
+},1000);
+/* a 1v1 whose direct link didn't come up plays through the mailbox; the direct link is tried again up to three times meanwhile.
+   Dropping the old try is enough: the host's next note from the guest makes a new offer */
+setInterval(()=>{const pc=NET.pc,now=performance.now();if(!NET.room||!NET.api||!NET.api.sig||NET.role!=='host'||!NET.opp||!pc||NET.link==='direct'){if(!NET.room)PTY.re=null;return}
+  const R=PTY.re&&PTY.re.room===NET.room?PTY.re:PTY.re={room:NET.room,n:0,pc:null,at:0};if(R.pc!==pc){R.pc=pc;R.at=now;return}
+  if(R.n<3&&(pc.connectionState==='failed'?now-R.at>3000:now-R.at>14000)){R.n++;NET.dc=null;NET.pc=null;try{pc.close()}catch(e){}}},1000);
+/* after a gap in the line both sides can end up waiting for a frame that has dropped out of the last 20 each of them repeats.
+   While a fight is held up, say the last 90 again, so it picks up where it stopped */
+setInterval(()=>{const n=NET.live?NET:N4.live?N4:null;if(!n||n.stall<20)return;const hi=n.localHi,m=[];let f=hi;while(f>=0&&m.length<90&&n.local.has(f))m.unshift(n.local.get(f--));if(m.length<=20)return;
+  if(n===NET){const x={t:'in',f:hi,m,F:NET.F,a:NET.F-NET.remoteLatest};if(!netSendRaw(x)||NET.link!=='direct')setPres({hl:hi,inp:x})}   // two notes at once: not held back or replaced like a lone input note is
+  else{const x={t:'i4',n:N4.started,s:N4.mySlot,f:hi,m,F:N4.F,a:N4.F-Math.min(...n4Others().map(s=>N4.latest[s]))};let all=true;for(const s of n4Others())if(!net4Raw(N4.links.get(N4.slotPeer[s]),x))all=false;if(!all)setPres4({hl:hi,inp:x})}},300);
+/* the other side's game stopped (their tab is in the background) while their line still answers: the fight would wait for ever.
+   After 12 seconds without a single new frame it counts as left, in every kind of online fight */
+const PTYW={f:-1,at:0};
+setInterval(()=>{const n=NET.live?NET:N4.live?N4:null,now=performance.now();if(!n||document.hidden||n.F!==PTYW.f||now-PTYW.seen>3000){PTYW.f=n?n.F:-1;PTYW.at=PTYW.seen=now;return}
+  PTYW.seen=now;if(now-PTYW.at<12000||now-PTY.shownAt<12000)return;PTYW.f=-1;
+  if(n===NET)netOppLeft();else{const o=n4Others(),s=o.reduce((a,s)=>N4.got[s]<N4.got[a]?s:a,o[0]),id=N4.slotPeer[s];net4Dropped(id,N4.peers.get(id))}},1000);
+/* back from sleep or from another app: check the line at once instead of waiting for it to time out */
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;PTY.shownAt=performance.now();ptyWake()});
+addEventListener('online',()=>ptyWake());addEventListener('pageshow',e=>{if(e.persisted)ptyWake()});
+function ptyWake(){if(!PTY.on&&!PTY.joining)return;PTY.tries=0;PTY.since=performance.now();
+  if(!PTY.ws||PTY.ws.readyState>1){PTY.ws=null;ptyConnect()}else if(PTY.net==='on'){PTY.ping=performance.now();PTY.pingN=0;PTY.pingMs=4000;try{PTY.ws.send('ping')}catch(e){}}
+  pvxWake()}
+/* ?party=CODE in the address, or a reload: join once the opening screens are out of the way (that press also lets sound play) */
+{const link=ptyCodeOf(QS.get('party')),old=ptyKept(),code=link||(old&&old.code)||'';
+ if(code){const t=setInterval(()=>{if(PTY.on||PTY.joining||!ptyOk()){clearInterval(t);return}
+   if(G.mode!=='title'||ov.hidden||document.querySelector('.fe-intro,.fe-presents,.fe-mature')||!ov.querySelector('.fe-main'))return;
+   clearInterval(t);PTY.link=!!link;PTY.quiet=!link;PTY.mine=!link&&!!old.mine;ptyStart(code)},300)}}
+
+/* ---------- party voice: everyone hears everyone, up to eight. The sound goes straight from player to player (one link per pair),
+   only the handshake passes through the party. The links are made as soon as you're in, so talking is instant; you listen
+   without a microphone, which is asked for when you press the mic. In every pair the smaller id makes the offer and the other
+   can ask for one ("hey"), so a broken pair is mended alone. A silent slot is agreed from the start, so turning a mic on or
+   off never needs a new handshake. Nothing is recorded ---------- */
+const PVX={mic:0,busy:false,off:false,locked:false,note:'',why:'',stream:null,P:new Map(),vols:new Map(),n:Math.floor(REAL_RANDOM()*1e9).toString(36),g:0,timer:null,mine:0,mineT:-1e9,an:null,pool:[],ask:0};
+const PVX_ASK={audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1},video:false};
+const pvxCan=()=>typeof RTCPeerConnection!=='undefined'&&PTY.on;
+PVX.st=id=>{const q=PVX.P.get(id);return q?q.st:'off'};
+PVX.level=id=>id===PTY.id?(PVX.mic===1?PVX.mine:0):((PVX.P.get(id)||{}).lvl||0);
+PVX.talk=id=>id===PTY.id?PVX.mic===1&&performance.now()-PVX.mineT<350:performance.now()-((PVX.P.get(id)||{}).said||-1e9)<350;
+PVX.vol=id=>PVX.vols.has(id)?PVX.vols.get(id):1;
+function pvxNote(t){PVX.note=t||'';clearTimeout(PVX.noteT);if(t)PVX.noteT=setTimeout(()=>{PVX.note='';ptyEmit('voice')},6500);ptyEmit('voice')}
+const pvxTell=(id,d)=>ptySend({t:'rtc',to:id,d});
+const pvxTrack=()=>PVX.stream?PVX.stream.getAudioTracks()[0]||null:null;
+function pvxSync(){
+  if(!pvxCan()||!PTY.s)return;const mem=PTY.s.mem||[];
+  for(const[id,q]of PVX.P)if(!mem.some(p=>p.id===id)){pvxCut(q);PVX.P.delete(id)}
+  /* a new page or a new line to the party: links from before a reload are stale on the other side, "hey" says so */
+  if(PVX.hello){PVX.hello=false;if(PVX.mic)ptySend({t:'mic',on:true,mute:PVX.mic===2});for(const p of mem)if(p.id!==PTY.id&&p.st!=='away')pvxTell(p.id,PVX.off?{k:'bye'}:{k:'hey',n:PVX.n})}
+  for(const p of mem){if(p.id===PTY.id)continue;const q=pvxQ(p.id),was=q.away;q.away=p.st==='away';q.mic=p.mic|0;if(was&&!q.away){q.tries=0;if(q.st==='fail'){clearTimeout(q.t);q.t=0}}
+    if(!q.pc&&!q.t&&pvxWant(q))pvxLink(q)}
+}
+function pvxQ(id){let q=PVX.P.get(id);if(!q){q={id,pc:null,tx:null,rx:null,st:'off',lvl:0,said:-1e9,tries:0,t:0,dt:0,at:0,el:null,g:'',n:'',out:false,mic:0,away:false};PVX.P.set(id,q)}return q}
+const pvxWant=q=>pvxCan()&&!PVX.off&&!q.out&&!q.away;
+function pvxCut(q){clearTimeout(q.t);clearTimeout(q.dt);q.t=q.dt=0;const pc=q.pc;q.pc=q.tx=q.rx=null;q.lvl=0;q.st='off';if(pc){pc.ontrack=pc.onicecandidate=pc.onconnectionstatechange=null;try{pc.close()}catch(e){}}if(q.el){q.el.srcObject=null;PVX.pool.push(q.el);q.el=null}}
+function pvxLink(q,fix){if(PTY.id<q.id)pvxOffer(q);else{q.st='link';pvxTell(q.id,{k:'hey',n:PVX.n,w:1,r:fix?1:0});clearTimeout(q.t);q.t=setTimeout(()=>{q.t=0;pvxFix(q)},9000);ptyEmit('voice')}}
+/* this pair didn't come up or broke: only this one is done again, a little later each time, and never given up on */
+function pvxFix(q){const n=++q.tries;pvxCut(q);if(!pvxWant(q)){ptyEmit('voice');return}
+  q.st=n>4?'fail':'link';q.t=setTimeout(()=>{q.t=0;if(pvxWant(q))pvxLink(q,1);else{q.st='off';ptyEmit('voice')}},n>4?20000:300+n*n*350);ptyEmit('voice')}
+function pvxPC(q,g){pvxCut(q);const pc=q.pc=new RTCPeerConnection({iceServers:ICE,bundlePolicy:'max-bundle'});q.g=g;q.at=performance.now();q.st='link';q.sent=false;q.ice=[];
+  pc.ontrack=e=>{if(q.pc!==pc)return;const a=q.el||(q.el=PVX.pool.pop()||pvxAudio());a.srcObject=new MediaStream([e.track]);q.rx=e.receiver;pvxVolSet(q);pvxPlay(a)};
+  pc.onicecandidate=e=>{if(q.pc===pc&&q.sent&&e.candidate&&e.candidate.candidate)pvxTell(q.id,{k:'ice',g,c:e.candidate.toJSON()})};
+  pc.onconnectionstatechange=()=>{if(q.pc!==pc)return;const c=pc.connectionState;clearTimeout(q.dt);q.dt=0;
+    if(c==='connected'){clearTimeout(q.t);q.t=0;q.tries=0;q.st='live';pvxLevels();ptyEmit('voice')}
+    else if(c==='failed')pvxFix(q);else if(c==='disconnected')q.dt=setTimeout(()=>{if(q.pc===pc&&pc.connectionState!=='connected')pvxFix(q)},4000)};
+  q.t=setTimeout(()=>{if(q.pc===pc&&q.st!=='live')pvxFix(q)},12000);ptyEmit('voice');return pc}
+/* speech at about 24 kbit/s, one channel, nearly nothing while silent. This text says what we want to receive, so the other side sends that */
+const pvxSdp=s=>s.replace(/a=fmtp:(\d+) (minptime=[^\r\n]*)/g,(l,n,r)=>`a=fmtp:${n} ${r.replace(/;?(stereo|sprop-stereo|maxaveragebitrate|usedtx)=\d+/g,'')};stereo=0;sprop-stereo=0;maxaveragebitrate=24000;usedtx=1`);
+const pvxGather=pc=>new Promise(ok=>{if(pc.iceGatheringState==='complete')return ok();const t=setTimeout(ok,1200);pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState==='complete'){clearTimeout(t);ok()}})});
+/* the mic may be switched on while a handshake is under way: put whatever is the mic now in the slot, last */
+const pvxPut=q=>q.tx?q.tx.sender.replaceTrack(pvxTrack()).catch(()=>{}):null;
+async function pvxOffer(q){if(!pvxWant(q))return;const g=PVX.n+'.'+(++PVX.g);let pc;
+  try{pc=pvxPC(q,g);q.tx=pc.addTransceiver('audio',{direction:'sendrecv'});await pvxPut(q);await pc.setLocalDescription(await pc.createOffer());await pvxGather(pc);
+    if(q.pc===pc){q.sent=true;pvxTell(q.id,{k:'off',g,n:PVX.n,s:pvxSdp(pc.localDescription.sdp)})}
+  }catch(e){if(q.pc===pc)pvxFix(q)}}
+async function pvxAnswer(q,d){let pc;
+  try{pc=pvxPC(q,d.g);await pc.setRemoteDescription({type:'offer',sdp:d.s});if(q.pc!==pc)return;q.tx=pc.getTransceivers()[0];q.tx.direction='sendrecv';await pvxPut(q);
+    await pc.setLocalDescription(await pc.createAnswer());if(q.pc===pc)pvxLate(q);await pvxGather(pc);if(q.pc===pc){q.sent=true;pvxTell(q.id,{k:'ans',g:d.g,s:pvxSdp(pc.localDescription.sdp)});pvxPut(q)}
+  }catch(e){if(q.pc===pc)pvxFix(q)}}
+function pvxLate(q){const L=q.ice||[];q.ice=null;for(const c of L)q.pc.addIceCandidate(c).catch(()=>{})}
+function pvxRtc(from,d){
+  if(!pvxCan()||!d||typeof d!=='object'||!from||from===PTY.id||!ptyMem(from))return;const q=pvxQ(from);
+  if(d.n){if(q.n&&q.n!==d.n){pvxCut(q);q.tries=0}q.n=d.n}   // they reloaded
+  if(d.k==='bye'){pvxCut(q);q.out=true;ptyEmit('voice');return}
+  if(PVX.off){if(d.k==='hey'||d.k==='off')pvxTell(from,{k:'bye'});return}
+  if(d.k==='hey'){q.out=false;q.away=false;
+    if(PTY.id<from){const busy=q.pc&&performance.now()-q.at<3000;if(!busy&&(d.r||q.st!=='live')){clearTimeout(q.t);q.t=0;pvxOffer(q)}}
+    else if(!q.pc&&!q.t)pvxLink(q);return}
+  if(d.k==='off'&&typeof d.s==='string'){q.out=false;q.away=false;if(PTY.id>from)pvxAnswer(q,d);return}
+  if(!q.pc||d.g!==q.g)return;   // from an older try
+  if(d.k==='ans'&&typeof d.s==='string'&&q.pc.signalingState==='have-local-offer'){const pc=q.pc;pc.setRemoteDescription({type:'answer',sdp:d.s}).then(()=>{if(q.pc===pc){pvxLate(q);pvxPut(q)}}).catch(()=>{if(q.pc===pc)pvxFix(q)});return}
+  if(d.k==='ice'&&d.c){if(q.ice)q.ice.push(d.c);else q.pc.addIceCandidate(d.c).catch(()=>{})}
+}
+/* --- the speakers. iPhones only let a sound element play after a tap has touched it, so one tap readies a set of them --- */
+function pvxAudio(){const a=document.createElement('audio');a.autoplay=true;a.setAttribute('playsinline','');return a}
+function pvxPlay(a){const p=a.play();if(p)p.then(()=>{if(PVX.locked&&![...PVX.P.values()].some(q=>q.el&&q.el.paused)){PVX.locked=false;ptyEmit('voice')}}).catch(()=>{if(a.srcObject&&a.paused&&!PVX.locked){PVX.locked=true;ptyEmit('voice')}})}
+const PVX_HUSH='data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQIAAACAgA==';
+function pvxTap(){if(!lbOn())return;
+  if(IOS&&!PVX.blessed&&(PTY.on||PTY.joining||G.type==='online')){PVX.blessed=true;while(PVX.pool.length<7)PVX.pool.push(pvxAudio());for(const a of PVX.pool)if(!a.srcObject){a.src=PVX_HUSH;const p=a.play();if(p)p.catch(()=>{PVX.blessed=false})}}
+  if(PVX.locked)for(const q of PVX.P.values())if(q.el&&q.el.paused)pvxPlay(q.el)}
+for(const ev of['touchend','click','keydown'])addEventListener(ev,pvxTap,true);
+function pvxVolSet(q){if(!q.el)return;const v=PVX.vol(q.id);q.el.volume=v;q.el.muted=v<.03}
+function pvxVol(id,v){v=Math.max(0,Math.min(1,+v||0));PVX.vols.set(id,v);const q=PVX.P.get(id);if(q)pvxVolSet(q);ptyEmit('voice')}
+/* --- the microphone: press once to talk, then it mutes and unmutes. The choice is remembered: next time the mic joins by
+   itself, but only where the browser already said yes, it never pops the question by itself --- */
+async function pvxPerm(){try{return(await navigator.permissions.query({name:'microphone'})).state}catch(e){return''}}
+const pvxKeep=()=>{S.ptyMic=PVX.mic;saveS()};
+async function pvxAuto(){if(!S.ptyMic||PVX.mic||PVX.busy)return;const want=S.ptyMic;if(await pvxPerm()==='granted'&&PTY.on&&!PVX.mic&&!PVX.busy&&!PVX.off)pvxStart(want)}
+function pvxMic(){
+  if(!pvxCan()){if(PTY.on){PVX.why='unsupported';pvxNote('Voice chat doesn’t work in this browser')}return Promise.resolve()}if(PVX.busy)return Promise.resolve();
+  if(PVX.off)pvxListen();
+  if(PVX.mic){PVX.mic=PVX.mic===1?2:1;const t=pvxTrack();if(t)t.enabled=PVX.mic===1;ptySend({t:'mic',on:true,mute:PVX.mic===2});pvxKeep();pvxLevels();pvxNote(PVX.mic===2?'Your mic is off':'Your mic is on');return Promise.resolve()}
+  return pvxStart(1,true)}
+/* PVX.why says what went wrong, for the screen to explain: blocked, dismissed, system, nomic, inuse, frame, unsupported */
+async function pvxStart(st0,asked){
+  const md=navigator.mediaDevices;if(!md||!md.getUserMedia){PVX.why=window.top!==window?'frame':'unsupported';pvxNote('Voice chat needs the game open in its own tab');return}
+  PVX.busy=true;const n=++PVX.ask;if(asked)pvxNote('Allow the microphone to talk');else ptyEmit('voice');let st=null,er=null;
+  try{st=await md.getUserMedia(PVX_ASK)}catch(e){er=e||{}}
+  if(!st&&/^(OverconstrainedError|AbortError)$/.test(er.name)&&n===PVX.ask)try{st=await md.getUserMedia({audio:true})}catch(e){er=e||{}}   // a fussy microphone: any settings will do
+  if(n!==PVX.ask){if(st)st.getTracks().forEach(t=>t.stop());return}
+  if(!st){const p=er.name==='NotAllowedError'?await pvxPerm():'';if(n!==PVX.ask)return;PVX.busy=false;
+    PVX.why=er.name==='NotFoundError'?'nomic':er.name==='NotReadableError'||er.name==='AbortError'?'inuse':/system/i.test(er.message||'')?'system':window.top!==window?'frame':p==='prompt'?'dismissed':'blocked';
+    pvxNote({nomic:'No microphone found. You can still listen and chat',inuse:'Another app is using the microphone',system:'Your device is blocking the microphone for this browser',frame:'Mic blocked here. Open the game in its own tab',dismissed:'Press the mic again and choose Allow'}[PVX.why]||'The microphone is blocked for this site');return}
+  PVX.busy=false;if(!PTY.on||PVX.off){st.getTracks().forEach(t=>t.stop());return}
+  PVX.why='';PVX.mic=st0;pvxUse(st);ptySend({t:'mic',on:true,mute:PVX.mic===2});pvxKeep();pvxSync();pvxLevels();pvxNote(PVX.mic===2?'Your mic is off':'Your mic is on')}
+function pvxUse(st){PVX.stream=st;const t=pvxTrack();t.enabled=PVX.mic!==2;t.onended=()=>{if(PVX.stream===st)pvxLostMic()};
+  for(const q of PVX.P.values())pvxPut(q);
+  try{if(PVX.src)PVX.src.disconnect();PVX.src=PVX.an=null;if(AC&&!IOS){PVX.an=AC.createAnalyser();PVX.an.fftSize=512;PVX.src=AC.createMediaStreamSource(st);PVX.src.connect(PVX.an)}}catch(e){PVX.an=null}}
+/* unplugged, or the phone took it: try the next microphone once, then say so */
+async function pvxLostMic(){if(!PVX.mic||PVX.busy)return;if(document.hidden)return;   // pvxWake sees to it when the phone is back
+  PVX.busy=true;const n=++PVX.ask;let st=null;if(await pvxPerm()!=='denied')try{st=await navigator.mediaDevices.getUserMedia(PVX_ASK)}catch(e){}
+  if(n===PVX.ask){PVX.busy=false;if(st&&PVX.mic){pvxUse(st);return}PVX.why='nomic';pvxMicOff('Your mic was turned off. Press it to talk')}if(st)st.getTracks().forEach(t=>t.stop())}
+function pvxMicOff(say){PVX.ask++;PVX.busy=false;if(PVX.stream){const s=PVX.stream;PVX.stream=null;s.getTracks().forEach(t=>{t.onended=null;t.stop()})}
+  try{if(PVX.src)PVX.src.disconnect()}catch(e){}PVX.src=PVX.an=null;for(const q of PVX.P.values())pvxPut(q);
+  if(PVX.mic){PVX.mic=0;ptySend({t:'mic',on:false,mute:false})}PVX.mine=0;if(typeof say==='string')pvxNote(say)}
+/* leave voice: no mic, and nobody is heard either */
+function pvxLeave(){if(PVX.off||!PTY.on)return;pvxMicOff();pvxKeep();PVX.off=true;for(const q of PVX.P.values()){pvxTell(q.id,{k:'bye'});pvxCut(q)}pvxNote('You left voice chat')}
+function pvxListen(){if(!PVX.off)return;PVX.off=false;for(const q of PVX.P.values()){q.tries=0;if(!q.away)pvxTell(q.id,{k:'hey',n:PVX.n})}pvxSync();ptyEmit('voice')}
+function pvxReset(){pvxMicOff();for(const q of PVX.P.values())pvxCut(q);PVX.P.clear();clearInterval(PVX.timer);PVX.timer=null;PVX.off=PVX.locked=PVX.hello=PVX.auto=false;PVX.note=PVX.why='';clearTimeout(PVX.noteT)}
+/* a phone woke up: a mic the system took away is asked for again, and quiet or failed pairs are tried at once */
+function pvxWake(){if(!pvxCan())return;for(const q of PVX.P.values()){if(q.el&&q.el.paused)pvxPlay(q.el);if(q.st==='fail'||q.pc&&/failed|disconnected/.test(q.pc.connectionState)){q.tries=0;pvxFix(q)}}
+  const t=pvxTrack();if(PVX.mic&&(!t||t.readyState==='ended'))pvxLostMic()}
+/* who is talking: a glance at each link's own meter, a few times a second */
+let pvxWho='';
+function pvxLevels(){if(PVX.timer)return;PVX.timer=setInterval(()=>{const now=performance.now();let any=false;
+  for(const q of PVX.P.values()){if(q.st!=='live'){q.lvl=0;continue}any=true;let v=0;
+    try{const s=q.rx&&q.rx.getSynchronizationSources?q.rx.getSynchronizationSources()[0]:null;if(s){if(s.timestamp!==q.ts||s.rtpTimestamp!==q.rt){q.ts=s.timestamp;q.rt=s.rtpTimestamp;q.tsT=now}if(now-q.tsT<400)v=s.audioLevel||0}}catch(e){}q.lvl=v;if(v>.015)q.said=now}   // no new packets = silence, whatever the last level was
+  if(PVX.mic===1){any=true;if(PVX.an&&AC.state==='running'){const b=PVX.buf||(PVX.buf=new Float32Array(512));PVX.an.getFloatTimeDomainData(b);let m=0;for(const x of b)m=Math.max(m,Math.abs(x));PVX.mine=m;if(m>.03)PVX.mineT=now}
+    else{const q=[...PVX.P.values()].find(q=>q.st==='live'&&q.tx);if(q)q.tx.sender.getStats().then(r=>r.forEach(x=>{if(x.type==='media-source'&&x.audioLevel!=null){PVX.mine=x.audioLevel;if(x.audioLevel>.015)PVX.mineT=performance.now()}})).catch(()=>{})}}
+  if(!any){clearInterval(PVX.timer);PVX.timer=null}
+  const k=[PTY.id,...PVX.P.keys()].filter(id=>PVX.talk(id)).join();if(k!==pvxWho){pvxWho=k;ptyEmit('voice')}},150)}
+/* V is the mic in a party, like it is in a 1v1 */
+addEventListener('keydown',e=>{if(e.code!=='KeyV'||e.repeat||!PTY.on||MCHAT.open||voxCan()||ACTS.some(a=>S.binds.p1[a]==='KeyV'))return;const t=e.target;if(t&&/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName))return;e.preventDefault();pvxMic()},true);
+TEST_API.pty=()=>({on:PTY.on,code:PTY.code,id:PTY.id,net:PTY.net,off:PTY.off,find:!!PTY.find,m:PTY.m&&{mid:PTY.m.mid,kind:PTY.m.kind,role:PTY.m.role,done:PTY.m.done,live:PTY.m.live},s:PTY.s,err:PTY.err,mic:PVX.mic,note:PVX.note,why:PVX.why,
+  voice:[...PVX.P.values()].map(q=>[q.id.slice(0,6),q.st,+q.lvl.toFixed(3),q.tries]),sig:PTY.sock?PTY.sock.via+' | '+PTY.sock.legs():''});
+
+/* =====================================================================
+   THE LOBBY: the online home. Everyone in the party stands on a stage as the fighter they picked; join, play, chat and talk from here.
+   Also: friends / fighter / mode panels, join by code, invites, and the party bar shown outside the lobby.
+   Reads PTY / PVX (net.js) and never touches the fight itself. Everything a player typed goes through esc().
+   ===================================================================== */
+const PTU={tab:'',sheet:null,out:new Map(),inv:null,unread:0,tick:'',tickT:0,chat:false,type:false,was:false,parties:[],note:'',noteT:0,bar:null,code:'',rooms:false,sc:new Map(),strip:new Map(),bg:null,lay:null,joining:''};
+const PTI=(()=>{const s=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`,m='<path d="M12 15a3.6 3.6 0 0 0 3.6-3.6V5.6a3.6 3.6 0 0 0-7.2 0v5.8A3.6 3.6 0 0 0 12 15z"/><path d="M5 11.2h2.2a4.8 4.8 0 0 0 9.6 0H19a7 7 0 0 1-5.9 6.9V22h-2.2v-3.9A7 7 0 0 1 5 11.2z"/>';return{
+  mic:s(m),off:s(m+'<path d="M3.2 2.2 21.6 20.6" stroke="#ff4a3a" stroke-width="2.8" stroke-linecap="round"/>'),
+  crown:s('<path d="M2.5 7.5 7 11l5-7.5L17 11l4.500-3.500L19.600 19H4.400z"/>'),
+  chat:s('<path d="M3 4h18v12.500H11.500L6.500 21v-4.500H3z"/>'),
+  send:s('<path d="M3 4l19 8-19 8 3-8z"/>'),
+  tick:s('<path d="M4 12.600 9.600 18 20.500 6.200" fill="none" stroke="currentColor" stroke-width="3.800"/>'),
+  link:s('<path d="M14.500 3H21v6.500h-2.600V7.400l-7.600 7.700-1.900-1.900 7.700-7.600h-2.100z"/><path d="M5.600 5.600h5V3H3v18h18v-7.600h-2.600v5H5.600z"/>'),
+  keys:s('<path d="M2 5.500h20v13H2zM5 8v2h2V8zm4 0v2h2V8zm4 0v2h2V8zm4 0v2h2V8zM5 12v2h2v-2zm12 0v2h2v-2zm-8 1.600v2h6v-2z" fill-rule="evenodd"/>'),
+  x:s('<path d="M5 5l14 14M19 5 5 19" stroke="currentColor" stroke-width="3.200" stroke-linecap="round"/>')}})();
+const PTQ=['Ready?','Good fight!','Again!','One sec','Turn on your mic','Gotta go'];
+const PTM={ko:['Winner Stays','The winner keeps fighting. The loser goes to the back of the line.'],pairs:['Everyone Fights','All of you at the same time, two by two.'],'2v2':['2v2 Tag Teams','Two against two. The CPU fills any empty spot.']};
+const PTERR={missing:'That party isn’t there any more. Check the code and try again.',full:'That party is full. Eight players is the most.',kicked:'The leader took you out of that party.',locked:'That party is invite only. Ask the leader to let you in.'};
+const ptuHas=()=>lbOn()&&typeof PTY!=='undefined'&&!PTY.off,ptuOn=()=>ptuHas()&&!!PTY.on&&!!PTY.s;
+const ptuV=()=>typeof PVX!=='undefined'?PVX:{};
+/* my fighter: the saved pick, else the last one played, else anyone who can fight */
+const ptuOkC=c=>!!c&&!c.custom&&!c.villain&&!c.secret&&isUnlocked(c);
+function ptuMyC(){const c=byId(S.ptyLook);if(ptuOkC(c))return c;const l=typeof FE!=='undefined'&&FE.lastPick;return ptuOkC(l)?l:playable().find(x=>ptuOkC(x)&&x.sheet)||CHARS[0]}
+/* what is on screen: the real party, or just me while it is still being set up */
+function ptuS(){if(ptuOn())return PTY.s;return{solo:1,code:'',name:chatName(),open:false,mode:'ko',leader:'me',max:8,st:'idle',line:[],games:[],stage:'',mem:[{id:'me',name:chatName(),c:ptuMyC().id,ready:false,mic:0,st:'here',w:0,l:0,streak:0}]}}
+const ptuMyId=()=>ptuOn()?PTY.id:'me',ptuMem=id=>(ptuS().mem||[]).find(m=>m.id===id)||null,ptuMe=()=>ptuMem(ptuMyId()),ptuLead=()=>ptuS().leader===ptuMyId();
+const ptuHere=s=>s.mem.filter(m=>m.st!=='away').length;
+const ptuNm=id=>{const m=ptuMem(id);return m?esc(m.name):'Someone'},ptuNms=a=>(a||[]).map(ptuNm).join(' + ');
+const ptuMatch=()=>typeof ptyMatch==='function'&&!!ptyMatch();
+const ptuFight=()=>G.mode==='fight'&&!G.demo,ptuTouch=()=>document.body.classList.contains('phone');
+const ptyShown=()=>!ov.hidden&&!!ov.querySelector('.pt-party');
+const ptuEl=q=>ov.querySelector(q),ptuR=n=>ov.querySelector(`[data-r="${n}"]`);
+/* new html for one part of the screen, only when it changed; the cursor, scroll and controller spot stay where they were */
+function ptuSet(el,html){if(!el||el._h===html)return false;const a=document.activeElement,k=a&&el.contains(a)?a.dataset.k||'':null,top=el.scrollTop,lf=el.scrollLeft;el._h=html;el.innerHTML=html;el.scrollTop=top;el.scrollLeft=lf;
+  if(k!==null){let b=null;if(k)b=[...el.querySelectorAll('[data-k]')].find(x=>x.dataset.k===k&&!x.disabled);b=b||ptuEl('.fe-dlg .btn')||ptuEl('.pt-main');if(b)b.focus({preventScroll:true})}return true}
+
+/* ---------- opening it ---------- */
+/* every "back to online" in the game lands here, unless the player asked for the plain room list or parties are switched off */
+function ptyMenu(msg){if(!lbOn()||typeof PTY==='undefined'||PTU.rooms)return false;
+  if(PTY.off){if(!PTY.kill&&Date.now()-(PTY.offAt||0)>15000){PTU.retry=performance.now();ptyHome()}return false}   /* the usual menu; meanwhile see if parties are back */
+  ptyShow(String(msg||'').replace(/<[^>]*>/g,''));return true}
+function ptyShow(note){
+  if(!ptuHas()){showNetMenu(esc(note||''));return}
+  if(NET.room||N4.room)return;   /* a fight room is still open: net.js brings us back when it is over */
+  PTU.rooms=false;ensureDemo();G.mode='select';G.type='online';G.importOpen=false;G.paused=false;G.netStage=false;PTU.unread=0;ptuChat(false);
+  if(!ptyShown()){PTU.sheet=null;PTU.tab='';PTU.lay=null;PTU.sc.clear();
+    showOv(`<div class="pt pt-party pt-full"><canvas class="pt-cv" aria-hidden="true"></canvas>
+      <div class="pt-ppl" data-r="ppl"></div><header class="pt-top" data-r="top"></header>
+      <div class="pt-mid2"><p class="pt-say" data-r="say" aria-live="polite"></p></div>
+      <div class="pt-bot"><section class="pt-bl"><div class="pt-log" data-r="log" aria-live="polite"></div><div class="pt-quick" data-r="quick"></div>
+        <div class="pt-talk"><span data-r="talk"></span><form class="pt-form"><input id="ptChat" maxlength="160" placeholder="Type here to chat" aria-label="Party chat" autocomplete="off" enterkeyhint="send"><button class="btn" type="submit" aria-label="Send">${PTI.send}</button></form></div></section>
+      <section class="pt-br" data-r="play"></section></div><div data-r="sheet"></div><aside class="pt-dr" data-r="dr" hidden></aside></div>`);
+    ov.classList.add('pt-ov');FE.cur={id:'ptylobby',frame:ptuFrame,back:ptuBack,input:ptuInput};
+    ptuEl('.pt-form').onsubmit=e=>{e.preventDefault();const i=ptuEl('#ptChat');if(!i.value.trim())return;if(ptuSay(i.value))i.value=''};
+    LB.replaced=false;LB.want=true;if(!LB.ok)lbConnect();lbView('menu');ptuLook();ptyHome()}
+  if(note)ptuNote(note);chEl.textContent='The Last Verse · Online';ptuDraw();const b=ptuEl('.pt-main');if(b&&document.activeElement!==ptuEl('#ptChat')&&!PTU.tab)b.focus({preventScroll:true})}
+const ptuLook=()=>{if(typeof ptyLook==='function'&&!(typeof ptyLookId==='function'&&ptyLookId()))ptyLook(ptuMyC().id)};
+/* left and right run through the fighters one by one; everything else is the usual menu */
+function ptuInput(m){const a=document.activeElement;if(!a||!a.classList.contains('pt-f')||m.a!=='left'&&m.a!=='right')return false;const L=[...a.parentNode.children].filter(b=>!b.hidden),n=L[(L.indexOf(a)+(m.a==='right'?1:-1)+L.length)%L.length];n.focus({preventScroll:true});feReveal(n);SFX.navtick();return true}
+function ptuBack(){if(PTU.tab)ACT.ptytab({t:''});else ACT.ptymenu()}
+function ptuNote(t,ms=6000){PTU.note=t||'';clearTimeout(PTU.noteT);if(t)PTU.noteT=setTimeout(()=>{PTU.note='';ptuDraw()},ms);if(ptyShown())ptuDraw()}
+
+/* ---------- joining. net.js does the work and always lands the player somewhere; here it is asked for and explained ---------- */
+const ptuBusy=()=>!!(PTY.find||PTU.joining);
+/* a party of one is left without asking; a real one asks first */
+function ptuJoin(c,o={}){c=String(c).toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5);if(ptuOn()&&PTY.code===c){ptyShow();return}
+  if(ptuOn()&&PTY.s.mem.length>1&&!o.sure){PTU.swap=[c,o];ptyShow();PTU.from='';ptuSheet({k:'swap'});return}
+  ptuQuickOff();PTU.joining=c;PTU.byCode=!!o.code;PTU.sheet=null;PTU.tab='';clearTimeout(PTU.jt);PTU.jt=setTimeout(()=>{if(PTU.joining===c)ptuJoinBad('')},20000);
+  if(!ptyShown())ptyShow();ptyJoin(c,o.pass);ptuDraw()}
+function ptuJoinBad(ec){const t=PTERR[ec]||'Couldn’t get in. Check your internet and try again.',k=PTU.byCode;PTU.joining='';PTU.byCode=false;clearTimeout(PTU.jt);if(k&&!ptuFight())ptuJoinScreen(t);else ptuNote(t,9000);ptyHome()}
+function ptuRandom(){ptuQuickOff();PTU.tab='';PTU.sheet=null;if(!ptyShown())ptyShow();ptyRandom();ptuDraw()}
+/* stop looking or joining: back to my own lobby, closed again unless I like it open */
+function ptuStop(){const f=PTY.find;if(f)ptySeek(false);if(f&&ptuOn()&&ptuLead()&&PTY.s.mem.length<2&&S.ptyOpen!==true)ptySend({t:'set',open:false});if(PTU.joining){PTU.joining='';clearTimeout(PTU.jt);ptyLeave();ptyHome()}ptuDraw()}
+function ptuQuickOff(){if(LB.quick){LB.quick=false;lbSend({t:'cancel'})}}
+
+/* ---------- who stands where ---------- */
+/* places on the stage: x across, y = floor line, h = height, all in shares of the screen. The first is always me, front and centre */
+const PTL={wide:[[.5,.735,.41,0],[.315,.71,.385,0],[.685,.71,.385,0],[.14,.7,.37,0],[.86,.7,.37,0],[.408,.525,.29,1],[.592,.525,.29,1],[.228,.525,.29,1]],
+  tall:[[.5,.6,.2,0],[.17,.585,.18,0],[.83,.585,.18,0],[.335,.45,.14,1],[.665,.45,.14,1],[.5,.325,.115,2],[.17,.325,.115,2],[.83,.325,.115,2]]};
+/* how tall this fighter stands next to everybody else, read off his own standing pictures: wheelchairs low, giants high, but never into the row behind */
+const ptuTall=c=>{const A=crowdSmall(c)&&CROWD_ART[c.id][1],v=A?Math.max(...A.map(f=>f[3]*(f[4]||1)))/255:charSize(c)*(charShape(c).h||1);return clamp(v,.6,1.1)};
+function ptuPlaces(){const e=ptuEl('.pt-party');if(!e)return null;const W=e.clientWidth,H=e.clientHeight,tall=H>W,L=PTL[tall?'tall':'wide'],s=ptuS(),me=ptuMyId(),n=s.mem.length,
+    T=Math.min(s.max||8,tall?n<4?3:n<5?5:8:n<5?5:n<7?7:8),order=[...s.mem].sort((a,b)=>(b.id===me)-(a.id===me));
+  /* standing up, the buttons take what they need and the people share the rest */
+  let f=1,y0=0;if(tall){const b=ptuEl('.pt-bot'),t=ptuEl('.pt-top');y0=(t?t.offsetHeight:90)+6;f=Math.max(.5,Math.min(1.25,((b?b.offsetTop:H*.62)-y0-12)/(.6*H-94)))}
+  const y=v=>tall?y0+(v*H-94)*f:v*H,hf=tall?Math.min(1.12,f):1;
+  return PTU.lay={W,H,tall,f,y,at:L.slice(0,Math.max(T,Math.min(8,n))).map((p,i)=>{const m=order[i]||null,c=m&&byId(m.c),k=c?ptuTall(c):1;return{x:p[0]*W,y:y(p[1]),h:p[2]*H*hf,hh:p[2]*H*hf*k,row:p[3],m}})}}
+/* ---------- the picture: a real stage behind, everyone alive in front of it. One canvas, about 30 pictures a second ---------- */
+const ptuStage=()=>{const id=ptuS().stage;let k=id?STAGES.findIndex(x=>x.id===id):-1;if(k<0||!STAGES[k].full)k=STAGES.findIndex(x=>x.id==='midway');return k};
+function ptuBg(W,H,q,tall){const k=ptuStage(),st=STAGES[k],im=st&&STIMG[st.img],ok=!!(im&&im.ok),rows=[...new Set(PTU.lay.at.map(p=>p.row))].filter(r=>r>0).sort((x,y)=>y-x),key=[k,W,H,q,ok,tall,rows.length,PTU.lay.f.toFixed(2)].join();if(PTU.bg&&PTU.bg.key===key)return PTU.bg;if(st)stageNeed(k);
+  const cv=PTU.bg?PTU.bg.cv:document.createElement('canvas');cv.width=Math.round(W*q);cv.height=Math.round(H*q);const g=cv.getContext('2d');g.fillStyle='#0a0809';g.fillRect(0,0,cv.width,cv.height);g.scale(q,q);
+  const L=PTL[tall?'tall':'wide'],ty=(r,f)=>f(...L.filter(p=>p[3]===r).map(p=>p[1])),Y=PTU.lay.y,fl=Y(rows.length?ty(rows[0],Math.max):tall?.54:.62);
+  /* the painting stands behind the last row; its ground is drawn on towards us, so everybody is on one floor */
+  if(ok){const F=st.full,G0=Math.min(.9,F.feet-.05),hz=fl-H*(tall?.02:.035),s=Math.max(W/im.width,hz/(im.height*G0)),w=im.width*s,x=(W-w)/2,y=hz-im.height*G0*s,sy=im.height*G0,gb=H*(tall?.8:.9);g.imageSmoothingQuality='high';
+    g.drawImage(im,0,0,im.width,sy,x,y,w,hz-y);g.drawImage(im,0,sy,im.width,im.height-sy,x,hz-.5,w,gb-hz);
+    const f=g.createLinearGradient(0,hz,0,gb);f.addColorStop(0,'rgba(10,8,9,0)');f.addColorStop(.5,tall?'rgba(10,8,9,.62)':'rgba(10,8,9,.35)');f.addColorStop(1,'#0a0809');g.fillStyle=f;g.fillRect(0,hz,W,gb-hz+1)}
+  let a=g.createLinearGradient(0,0,0,H);a.addColorStop(0,'rgba(6,3,4,.66)');a.addColorStop(.2,'rgba(6,3,4,.08)');a.addColorStop(.6,'rgba(6,3,4,.14)');a.addColorStop(.85,'rgba(6,3,4,.8)');a.addColorStop(1,'rgba(6,3,4,.95)');g.fillStyle=a;g.fillRect(0,0,W,H);
+  a=g.createRadialGradient(W/2,H*.45,Math.min(W,H)*.3,W/2,H*.45,Math.max(W,H)*.68);a.addColorStop(0,'rgba(0,0,0,0)');a.addColorStop(1,'rgba(0,0,0,.45)');g.fillStyle=a;g.fillRect(0,0,W,H);
+  return PTU.bg={cv,key}}
+let ptuFT=0;
+function ptuFrame(){const now=performance.now();if(document.hidden||now-ptuFT<(LOW_MEM?40:31))return;const dt=Math.min(6,(now-ptuFT)/16.7);ptuFT=now;
+  const cv=ptuEl('.pt-cv'),P=PTU.lay;if(!cv||!P)return;const e=cv.parentElement;if(e.clientWidth!==P.W||e.clientHeight!==P.H){ptuPlaces();ptuPpl();return}
+  const q=Math.min(LOW_MEM?1.6:2,window.devicePixelRatio||1),W=P.W,H=P.H,w=Math.round(W*q),h=Math.round(H*q);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+  const g=cv.getContext('2d');g.setTransform(1,0,0,1,0,0);g.drawImage(ptuBg(W,H,q,P.tall).cv,0,0,w,h);g.setTransform(q,0,0,q,0,0);
+  ptuSharp(now);const s=ptuS(),V=ptuV(),dr=[...P.at].sort((a,b)=>b.row-a.row||Math.abs(b.x-W/2)-Math.abs(a.x-W/2));
+  for(const p of dr){const m=p.m,me=m&&m.id===ptuMyId(),rx=p.h*.36;let col='120,90,80',al=.22,A=null;
+    if(m){A=PTU.sc.get(m.id);if(!A){A={t:REAL_RANDOM()*90,in:now,win:now+1500,rd:m.ready,c:m.c};PTU.sc.set(m.id,A)}A.t+=dt;
+      if(m.ready&&!A.rd)A.win=now+1700;A.rd=m.ready;if(A.c!==m.c){A.c=m.c;A.in=now;A.win=now+1500}
+      if(V.talk&&V.talk(m.id)){col='70,235,120';al=.45+Math.min(.4,(V.level?V.level(m.id):.3))}else if(m.ready){col='255,190,50';al=.5}else if(s.mode==='2v2'&&m.team!=null){col=m.team?'70,140,255':'255,60,50';al=.5}else if(me){col='255,120,60';al=.42}}
+    /* the light they stand in */
+    g.save();g.globalCompositeOperation='lighter';g.translate(p.x,p.y);g.scale(1,.2);const r=g.createRadialGradient(0,0,0,0,0,rx*1.5);r.addColorStop(0,`rgba(${col},${al})`);r.addColorStop(1,`rgba(${col},0)`);g.fillStyle=r;g.beginPath();g.arc(0,0,rx*1.5,0,7);g.fill();g.restore();
+    if(!m)continue;
+    g.fillStyle='rgba(0,0,0,.6)';g.beginPath();g.ellipse(p.x,p.y,rx*.8,rx*.13,0,0,7);g.fill();
+    const c=byId(m.c)||null,k=Math.min(1,(now-A.in)/320);if(!c)continue;g.save();g.globalAlpha=(m.st==='away'?.32:1)*k;g.translate(p.x,p.y-(1-k)*p.h*.08);ptuBody(g,c,p,A,now<A.win,me);g.restore()}}
+/* one person: me from the full fight sheet; everybody else from the small crowd pictures (30 KB instead of megabytes, so joining is instant and phones keep
+   their memory), then sharper once their sheet is here. Computers
+   fetch those one after another in the background, which also has the art ready for the fight */
+function ptuSharp(now){if(LOW_MEM||now<(PTU.shT||0))return;PTU.shT=now+1200;const L=PTU.lay.at.filter(p=>p.m&&p.m.st!=='away').map(p=>byId(p.m.c)).filter(c=>c&&c.sheet&&!c.custom);if(L.some(c=>SHEET_LOAD[c.sheet]&&!(BUILTIN_SHEETS[c.sheet]&&BUILTIN_SHEETS[c.sheet].ok)))return;const c=L.find(c=>!SHEET_LOAD[c.sheet]&&!SHEET_FAIL[c.sheet]);if(c)ensureSheet(c.sheet)}
+function ptuBody(g,c,p,A,win,me){const cs=Math.max(.3,charSize(c)*(charShape(c).h||1)),H=p.hh,face=p.x>PTU.lay.W/2+4?-1:1;
+  const own=me||!crowdSmall(c);if(own&&c.sheet&&!c.custom)ensureSheet(c.sheet);{const SH=!c.custom&&BUILTIN_SHEETS[c.sheet];if(SH&&SH.ok){const q=SH.meta.chars[c.sprite],fr=k=>SH.meta.frames[k],top=SH._top||(SH._top=Math.max(1,...(q.anims.idle||[]).map(k=>fr(k)[5]*(fr(k)[6]||1)))),k=H/(top*q.scale*charSize(c)*(charShape(c).h||1));g.scale(k,k);
+      try{drawFighter(g,{c,x:0,y:0,vx:0,vy:0,hp:100,ground:true,facing:face,anim:A.t|0,walkT:0,atk:null,flash:0,photo:false,menu:true},win?'win':'idle')}catch(e){}return}}
+  const A0=crowdSmall(c)&&CROWD_ART[c.id];if(A0){let B=PTU.strip.get(c.id);if(!B){B={im:new Image(),ok:false,L:[]};PTU.strip.set(c.id,B);let x=0;for(const f of[...A0[1],...(A0[2]||[])]){B.L.push([x,...f]);x+=f[0]}B.n=A0[1].length;B.top=Math.max(...A0[1].map(f=>f[3]*(f[4]||1)));B.im.onload=()=>{B.ok=true};B.im.onerror=()=>{B.bad=true};B.im.src='assets/crowd/'+c.id+'-'+A0[0]+'.webp'}
+    if(B.ok){const W=win&&B.L.length>B.n,i=Math.floor(A.t/9),f=B.L[W?B.n+i%(B.L.length-B.n):i%B.n],k=H/B.top,z=f[5]||1;g.scale(k*face*z,k*z);g.imageSmoothingQuality='high';g.drawImage(B.im,f[0],0,f[1],f[2],-f[3],-f[4],f[1],f[2]);return}if(!B.bad)return}
+  const k=H/194.62;g.scale(k,k);try{drawFighter(g,{c,x:0,y:0,facing:face,anim:A.t|0,walkT:0,atk:null,flash:0,vy:0,photo:true,menu:true},'idle')}catch(e){}}
+
+/* ---------- the writing on top ---------- */
+function ptuSt(s,m){const g=(s.games||[]).find(g=>g.st!=='done'&&[...g.a,...g.b].includes(m.id));if(m.st==='away')return['away','Away'];if(m.st==='fight'||g)return['fight','Fighting'];
+  if(s.st==='run'&&s.mode==='ko'){const k=ptuPos(s,m.id);if(k>=0)return['wait',k===0?'Up next':`${k+1}${['st','nd','rd'][k]||'th'} in line`]}
+  return m.ready?['ready','Ready']:s.leader===m.id?['lead','Leader']:['idle','Not ready']}
+/* how many fights before this player is up (0 = next) */
+function ptuPos(s,id){const live=(s.games||[]).filter(g=>g.st!=='done').flatMap(g=>[...g.a,...g.b]),l=(s.line||[]).filter(i=>{const m=ptuMem(i);return m&&m.st!=='away'&&!live.includes(i)}),p=l.indexOf(id);return p<0?-1:live.length?p:Math.max(0,p-1)}
+function ptuPpl(){const R=ptuR('ppl'),P=PTU.lay;if(!R||!P)return;const s=ptuS(),V=ptuV(),me=ptuMyId(),many=s.mem.length>1;
+  if(ptuSet(R,P.at.map((p,i)=>{const w=Math.max(56,Math.min(P.W*(P.tall?.31:.175),p.h*.62)),tg=P.H<480?many?28:18:many?36:24,css=`left:${(p.x-w/2).toFixed(1)}px;top:${(p.y-p.hh*1.02-tg).toFixed(1)}px;width:${w.toFixed(1)}px;height:${(p.hh*1.02+tg+4).toFixed(1)}px;z-index:${10-p.row*3+(i===0?1:0)};--tw:${Math.round(P.W*(P.tall?i===0?.34:P.at.length>3?.27:.3:P.at.length>5?.135:.17))}px`,m=p.m;
+    if(!m)return`<button class="pt-p plus" data-nav data-act="ptytab" data-t="friends" data-k="e${i}" style="${css}" aria-label="Invite a friend"><span class="pt-plus">+</span><span class="pt-st">Invite</span></button>`;
+    const st=ptuSt(s,m),mine=m.id===me,mic=!mine&&V.vol&&V.vol(m.id)===0?3:mine?V.mic|0:m.mic|0;
+    return`<button class="pt-p ${st[0]}${mine?' me':''}" data-nav data-act="ptyseat" data-id="${esc(m.id)}" data-k="s${esc(m.id)}" style="${css}"><span class="pt-tag"><span class="pt-nm">${m.id===s.leader&&many?`<i class="pt-crown">${PTI.crown}</i>`:''}<b>${esc(m.name)}</b>${many&&mic?`<i class="pt-mic m${mic}">${mic===1?PTI.mic:PTI.off}</i>`:''}</span>${many?`<span class="pt-st">${st[0]==='ready'?PTI.tick:''}${st[1]}</span>`:''}</span></button>`}).join(''))||PTU.tagW!==P.W)ptuTags(R,P)}
+/* no name ever lies on another: whoever stands further back moves up a little */
+function ptuTags(R,P){PTU.tagW=P.W;const L=[...R.querySelectorAll('.pt-tag')];for(const t of L)t.style.transform='';const box=R.getBoundingClientRect(),min=(ptuEl('.pt-top').offsetHeight||50)-2,B=L.map(t=>{const r=t.getBoundingClientRect();return{t,x:r.left-box.left,y:r.top-box.top,w:r.width,h:r.height,d:0,s:0}}).sort((a,b)=>b.y-a.y),done=[];
+  for(const b of B){for(let n=0;n<12;n++){const o=done.find(o=>b.x<o.x+o.w+3&&b.x+b.w+3>o.x&&b.y<o.y+o.h&&b.y+b.h>o.y);if(!o)break;const up=o.y-b.h-1;if(up<min)break;b.d+=up-b.y;b.y=up}
+    const over=Math.max(0,4-b.x)-Math.max(0,b.x+b.w+4-P.W);b.x+=over;done.push(b);if(b.d||over)b.t.style.transform=`translate(${over.toFixed(1)}px,${b.d.toFixed(1)}px)`}}
+const ptuMicW=()=>{const V=ptuV();return V.busy?'Press Allow':V.mic===1?'Mic on':V.mic===2?'Muted':V.why&&V.why!=='dismissed'?'Mic problem':'Turn on mic'},ptuMicM=()=>{const V=ptuV();return V.busy?9:V.mic|0};
+const ptuMicHTML=()=>`<button class="btn pt-micb m${ptuMicM()}" data-act="ptymic" data-k="mic">${ptuMicM()===2?PTI.off:PTI.mic}<span>${ptuMicW()}</span></button>`;
+/* the mic didn't come on: what to press, in this browser */
+function ptuWhy(){const w=ptuV().why,ua=navigator.userAgent;if(!w)return'';if(w==='blocked')return IOS?'Your mic is blocked. Open Settings, then Safari, then Microphone, and pick Allow.':/Firefox/.test(ua)?'Your mic is blocked. Press the mic sign left of the web address and remove the block.':ptuTouch()?'Your mic is blocked. Press the sign left of the web address, then Permissions, then Microphone.':'Your mic is blocked. Press the sign left of the web address and turn Microphone on.';
+  return{dismissed:'You didn’t press Allow. Press the mic again to try once more.',system:'Your device blocks the mic for this browser. Turn it on in your device’s settings.',nomic:'No microphone found. Plug one in and press the mic again.',inuse:'Another app is using your mic. Close it and press the mic again.',frame:'The mic only works when the game is open in its own tab.',unsupported:'Voice doesn’t work in this browser. Chat still does.'}[w]||''}
+function ptuDraw(){if(!ptyShown())return;const s=ptuS(),me=ptuMe(),L=ptuLead(),run=s.st==='run',here=ptuHere(s),many=s.mem.length>1,V=ptuV(),T=PTU.tab,code=esc(s.code||'');ptuPlaces();ptuPpl();
+  ptuSet(ptuR('top'),`<button class="btn pt-back" data-act="ptymenu" data-k="menu" aria-label="Main menu">‹</button>
+    <nav class="pt-tabs">${[['','Lobby'],['friends','Friends'],['fighter','Fighter'],['tour','Brackets']].map(([k,n])=>`<button class="btn${(T==='mode'||T==='fights'?'':T)===k?' on':''}" data-tab data-act="${k==='tour'?'lbtours':'ptytab'}" data-t="${k}" data-k="t${k}">${n}</button>`).join('')}</nav>
+    <span class="pt-code">${code?`<button class="btn" data-act="ptycopy" data-k="code" aria-label="Copy the party code ${code}"><i>Code</i><b>${code}</b></button><button class="btn pt-linkb" data-act="ptylink" data-k="link">${PTI.link}<span>Invite</span></button>`:''}</span>${many?'<button class="btn pt-leave" data-act="ptyleave" data-k="leave">Leave</button>':''}`);
+  /* who is up, and one line of news */
+  const live=(s.games||[]).filter(g=>g.st!=='done'),nx=s.mode==='ko'?(s.line||[]).filter(i=>{const m=ptuMem(i);return m&&m.st!=='away'}):[];let ln='';
+  if(live.length)ln=`<b class="now">Now</b>${live.slice(0,2).map(g=>` <span>${ptuNms(g.a)} <i>vs</i> ${ptuNms(g.b)}</span>`).join(' <u>·</u>')}${live.length>2?` <u>+${live.length-2} more</u>`:''}`;
+  else if(run&&nx.length>1)ln=`<b>Next</b> <span>${ptuNm(nx[0])} <i>vs</i> ${ptuNm(nx[1])}</span>`;
+  const last=(s.games||[]).filter(g=>g.st==='done').pop();if(!live.length&&last&&last.win!=null){const a=last.a.includes(last.win);ln=`<span>${ptuNms(a?last.a:last.b)} <i>beat</i> ${ptuNms(a?last.b:last.a)}</span>${ln?' <u>·</u> '+ln:''}`}
+  const more=many&&s.mem.length<(s.max||8)&&(L||s.open)?`<button class="btn pt-more${s.open?' on':''}" data-act="ptymore" data-k="more"${L?'':' disabled'}>${s.open?'<i class="pt-dots"><i></i><i></i><i></i></i>Open to new players':'Find more players'}</button>`:'';
+  if((s.games||[]).length)ln=`<button class="btn" data-act="ptytab" data-t="fights" data-k="ln">${ln||'Fights'}</button>`;
+  const lost=ptuOn()&&PTY.net&&PTY.net!=='on',say=lost?'Lost the connection. Getting you back in…':(performance.now()<(PTU.whyT||0)&&ptuWhy())||PTU.note||V.note||(V.locked&&many?'Tap anywhere to hear your party':''),R1=ptuR('say');ptuSet(R1,esc(say));R1.classList.toggle('on',!!say);R1.classList.toggle('bad',!!lost);
+  /* chat: always there */
+  const lg=ptuR('log'),end=lg.scrollTop+lg.clientHeight>=lg.scrollHeight-24;ptuEl('.pt-bl').classList.toggle('solo',!many);
+  if(ptuSet(lg,(ptuOn()&&PTY.log||[]).slice(-60).map(c=>{const t=esc(chatClean(c.x||''));return c.sys?`<p class="sys">${t}</p>`:`<p><b style="color:${chatCol(c.name)}">${esc(c.name)}</b> ${t}</p>`}).join(''))&&end)lg.scrollTop=1e6;
+  ptuSet(ptuR('quick'),PTQ.map((q,i)=>`<button class="btn" data-act="ptyquick" data-i="${i}" data-k="q${i}">${q}</button>`).join(''));
+  ptuSet(ptuR('talk'),ptuMicHTML());
+  /* the big buttons */
+  const busy=me&&me.st==='fight',rd=s.mem.filter(m=>m.ready&&m.st!=='away').length,mr=me&&me.ready,dots='<i class="pt-dots"><i></i><i></i><i></i></i>',main=(cls,act,txt,x='')=>`<button class="btn pt-main ${cls}" data-act="${act}" data-k="main"${x}>${txt}</button>`;let b='',hint='',top='';
+  if(PTU.joining){b=main('stop','ptystoplook','Cancel');hint=dots+'Getting you in'}
+  else if(!many&&PTY.find){b=main('stop','ptystoplook','Stop looking');hint=dots+(PTY.find.alone?'Your lobby is open. The next player lands here':'Finding you a party')}
+  else if(LB.quick){b=main('stop','ptyquickoff','Cancel');hint=dots+'Finding someone to fight'}
+  else if(!many){b=main('go','ptyrandom','Join random players')+`<button class="btn pt-sec" data-act="ptyplay" data-k="qm">Quick 1v1 fight</button>`;hint=LB.ok&&LB.online>1?`${LB.online-1} other player${LB.online===2?'':'s'} online`:''}
+  else{top=`<button class="btn pt-mode" data-act="ptytab" data-t="mode" data-k="mode"${L?'':' disabled'}><i>${L?'Mode':'Leader picks the mode'}</i><b>${(PTM[s.mode]||PTM.ko)[0]}</b>${L?'<em>Change</em>':''}</button>`;
+    if(s.mode==='2v2'&&!busy)top=`<div class="pt-seg" role="group" aria-label="Your side">${[[0,'Red'],[null,'Any side'],[1,'Blue']].map(([k,n])=>`<button class="btn tm${k}${(me.team==null?null:me.team)===k?' on':''}" data-act="ptyteam" data-v="${k}" data-k="tm${k}">${n}</button>`).join('')}</div>`+top;
+    const k=run&&s.mode==='ko'?ptuPos(s,me&&me.id):-1,turn=k===0?'You’re up next':k>0?`${k} fight${k>1?'s':''} until you’re up`:'You’re in the next one';
+    if(run){if(L)top+=`<button class="btn pt-sec" data-act="ptystop" data-k="stop">Stop fights</button>`;b=busy?main('stop','',PTI.tick+'Fighting',' disabled'):mr?main('stop','ptyready','Sit out'):main('go','ptyready','Get in line');hint=busy?'':mr?turn:'You’re watching. Press it to fight'}
+    else if(L){b=here<2?main('go','ptytab','Invite',' data-t="friends"'):main('go','ptystart','Play');hint=here<2?'Waiting for them to come back':rd-(mr?1:0)<1?'Nobody else is ready yet':`${rd+(mr?0:1)} of ${here} ready`}
+    else{b=main(mr?'yes':'go','ptyready',mr?PTI.tick+'Ready':'Ready');hint=mr?`Waiting for ${ptuNm(s.leader)} to press Play`:'Press it when you want to fight'}}
+  ptuSet(ptuR('play'),`${ln||more?`<div class="pt-line">${more}${ln}</div>`:''}${top}${b}<p class="pt-hint">${hint}</p>`);
+  const D=ptuR('dr'),h=T==='friends'?ptuFriends(s):T==='mode'?ptuModes(s):T==='fights'?ptuFights(s):T==='fighter'?'F':'';D.hidden=!h;D.className='pt-dr'+(h?' fe-dlg k-'+T:'');if(h==='F')ptuPicker(D);else ptuSet(D,h);
+  ptuSet(ptuR('sheet'),ptuSheetHTML(s));ptuGlow()}
+const ptuHead=t=>`<div class="pt-dh"><h3>${t}</h3><button class="btn pt-x" data-no data-act="ptytab" data-t="" data-k="dx" aria-label="Close">${PTI.x}</button></div>`;
+
+/* ---------- friends: link, code, who is online, open parties ---------- */
+function ptuPeople(){const s=ptuS(),names=new Set(s.mem.filter(m=>m.st!=='away').map(m=>m.name));return((LB.rooms||{}).people||[]).filter(p=>p.id!==LB.me&&!names.has(p.name))}
+function ptuFriends(s){const P=ptuPeople(),free=p=>p.st==='menus'||p.st==='hosting'||p.p,full=s.mem.length>=(s.max||8),L=ptuLead();P.sort((a,b)=>!!b.p-!!a.p||!!free(b)-!!free(a)||a.name.localeCompare(b.name));const O=PTU.parties.filter(p=>p.code!==s.code);
+  return`${ptuHead('Friends')}<div class="pt-scroll"><div class="pt-two">${s.code?`<button class="btn go" data-act="ptylink" data-k="ilink">${PTI.link}Send invite link</button>`:''}<button class="btn" data-act="ptyjoinform" data-k="jc">Join with code</button></div>
+    ${s.code?`<div class="pt-row"><span class="pt-rn"><b class="big">${esc(s.code)}</b><i>Your party code</i></span>${L?`<button class="btn${s.open?' on':''}" data-act="ptyopen" data-k="open" aria-pressed="${!!s.open}">${s.open?'Anyone can join':'Invite only'}</button>`:`<i>${s.open?'Anyone can join':'Invite only'}</i>`}</div>`:'<p class="pt-nil">Setting up your party…</p>'}
+    <h4>Online now</h4>${P.length?P.map(p=>{const o=PTU.out.get(p.id),f=free(p),id=esc(p.id);return`<div class="pt-row"><span class="pt-rn"><b>${esc(p.name)}</b><i class="${p.p?'menus':p.st}">${p.p?'In an open party':{fighting:'Fighting',searching:'Looking for a fight',hosting:'In a room',playing:'Playing'}[p.st]||'In the menus'}</i></span>${
+      o?`<button class="btn" disabled>${o==='no'?'Said no':'Asked'}</button>`:`${p.p?`<button class="btn go" data-act="ptygo" data-c="${esc(p.p)}" data-k="g${id}">Join</button>`:f?`<button class="btn" data-act="ptypask" data-id="${id}" data-k="a${id}">Ask to join</button>`:''}${!f?'<button class="btn" disabled>Busy</button>':!full&&s.code?`<button class="btn${p.p?'':' gold'}" data-act="ptyask" data-id="${id}" data-k="i${id}">Invite</button>`:''}`}</div>`}).join(''):`<p class="pt-nil">${LB.ok?'Nobody else is online right now. Send a friend the link.':'Looking for players…'}</p>`}
+    ${O.length?'<h4>Open parties</h4>'+O.map(p=>{const f=p.n>=p.max;return`<div class="pt-row"><span class="pt-rn"><b>${esc(p.name)}</b><i>${(PTM[p.mode]||PTM.ko)[0]}</i></span><span class="pt-n">${p.n|0}/${p.max|0}</span><button class="btn${f?'':' go'}" data-act="ptygo" data-c="${esc(p.code)}" data-k="p${esc(p.code)}"${f?' disabled':''}>${f?'Full':'Join'}</button></div>`}).join(''):''}
+    <button class="btn pt-wide" data-act="ptyrooms" data-k="rooms">Rooms and challenges</button></div>`}
+const ptuStages=()=>STAGES.filter(x=>x.full&&x.name&&!x.secret&&!x.hidden);
+function ptuModes(s){const sg=STAGES.find(x=>x.id===s.stage);return`${ptuHead('How do we fight?')}<div class="pt-scroll">${Object.keys(PTM).map(k=>`<button class="btn pt-mc${s.mode===k?' on':''}" data-act="ptymode" data-m="${k}" data-k="m${k}"><b>${PTM[k][0]}</b><span>${PTM[k][1]}</span></button>`).join('')}
+    <h4>Stage</h4><div class="pt-stg"><button class="btn" data-act="ptystage" data-d="-1" data-k="s-" aria-label="Stage before">‹</button><b>${sg?esc(sg.name):'Random'}</b><button class="btn" data-act="ptystage" data-d="1" data-k="s+" aria-label="Next stage">›</button></div></div>`}
+function ptuFights(s){const G0=s.games||[];return ptuHead('Fights')+'<div class="pt-scroll">'+s.mem.slice().sort((a,b)=>(b.w||0)-(a.w||0)).map(m=>`<div class="pt-rk"><b style="color:${chatCol(m.name)}">${esc(m.name)}</b><span>${m.w||0} won</span><span>${m.l||0} lost</span></div>`).join('')+'<h4>Results</h4>'+(G0.slice().reverse().map(g=>{const d=g.st==='done',wa=d&&g.a.includes(g.win),wb=d&&g.b.includes(g.win),sc=g.sc||[0,0];
+    return`<div class="pt-res${d?'':' live'}"><span class="${wa?'w':wb?'l':''}">${ptuNms(g.a)}</span><b>${d?`${sc[0]|0}–${sc[1]|0}`:'Now'}</b><span class="${wb?'w':wa?'l':''}">${ptuNms(g.b)}</span></div>`}).join('')||'<p class="pt-nil">No fights yet.</p>')+'</div>'}
+/* ---------- your fighter: everyone in the game, the same faces and locks as the select screen ---------- */
+function ptuPicker(D){const cur=(ptuMe()||{}).c;if(D._h!=='F'){D._h='F';D.innerHTML=`${ptuHead('Your fighter')}<input class="pt-find" type="search" placeholder="Search fighters" aria-label="Search fighters" autocomplete="off" spellcheck="false"><div class="pt-scroll pt-grid"></div>`;
+    const gr=D.querySelector('.pt-grid'),rk=c=>isSoon(c)?2:isUnlocked(c)?0:1,L=CHARS.filter(c=>!c.villain&&!c.custom&&!c.secret).sort((a,b)=>rk(a)-rk(b)||a.name.localeCompare(b.name));
+    for(const c of L){const b=document.createElement('button'),k=rk(c);b.type='button';b.className='btn pt-f'+['',' lock',' soon'][k];b.dataset.act='ptypick';b.dataset.c=c.id;b.appendChild(artCanvas(c,bust));b.insertAdjacentHTML('beforeend',`<b>${esc(c.name)}</b>${k?`<i>${k===1?'Locked':'Coming soon'}</i>`:''}`);if(k)b.setAttribute('aria-disabled','true');gr.appendChild(b);
+      if(k===2&&c.soonImg&&!soonIm(c))SOON_IM[c.id].addEventListener('load',()=>{const q=b.querySelector('canvas');if(q&&q.isConnected)q.getContext('2d').drawImage(bust(c),0,0,q.width,q.height)},{once:true})}
+    const f=D.querySelector('.pt-find');f.oninput=()=>{const q=f.value.trim().toLowerCase();for(const b of gr.children)b.hidden=!!q&&!b.querySelector('b').textContent.toLowerCase().includes(q);gr.scrollTop=0}}
+  for(const b of D.querySelectorAll('.pt-f'))b.classList.toggle('on',b.dataset.c===cur)}
+
+/* ---------- small boxes: a person, leaving, the link ---------- */
+function ptuSheetHTML(s){const q=PTU.sheet;if(!q)return'';let b='';const m=q.id?ptuMem(q.id):null,V=ptuV();if(q.id&&!m){PTU.sheet=null;return''}const id=m&&esc(m.id);
+  if(q.k==='leave')b=`<h3>Leave the party?</h3><p>You can come back with the code <b>${esc(s.code)}</b>.</p><div class="pt-btns"><button class="btn go" data-no data-act="ptyclose" data-k="z0">Stay</button><button class="btn" data-act="ptyleaveyes" data-k="z1">Leave</button></div>`;
+  else if(q.k==='swap')b=`<h3>Join another party?</h3><p>You’ll leave the one you’re in.</p><div class="pt-btns"><button class="btn go" data-act="ptyswapyes" data-k="z1">Join</button><button class="btn" data-no data-act="ptyclose" data-k="z0">Stay here</button></div>`;
+  else if(q.k==='kick')b=`<h3>Take ${esc(m.name)} out?</h3><p>They can’t come back to this party.</p><div class="pt-btns"><button class="btn go" data-no data-act="ptyclose" data-k="z0">Keep them</button><button class="btn" data-act="ptykickyes" data-id="${id}" data-k="z1">Take them out</button></div>`;
+  else if(q.k==='link')b=`<h3>Your invite link</h3><p>Send it to your friends. It opens the game right in your party.</p><input class="pt-url" readonly value="${esc(q.url)}" aria-label="Invite link"><div class="pt-btns"><button class="btn go" data-no data-act="ptyclose" data-k="z0">Done</button></div>`;
+  else{const v=V.vol?V.vol(m.id):1;b=`<h3 style="color:${chatCol(m.name)}">${esc(m.name)}</h3><p>${m.w||0} won, ${m.l||0} lost</p>
+      <div class="pt-vol"><span>How loud they are</span><div><button class="btn" data-act="ptyvol" data-id="${id}" data-d="-1" data-k="v-" aria-label="Quieter">−</button><i style="--v:${Math.round(v*100)}%"></i><b>${v?Math.round(v*100)+'%':'Off'}</b><button class="btn" data-act="ptyvol" data-id="${id}" data-d="1" data-k="v+" aria-label="Louder">+</button></div></div>
+      <div class="pt-btns col"><button class="btn" data-act="ptyvol" data-id="${id}" data-d="0" data-k="v0">${v?'Mute them':'Unmute them'}</button>${ptuLead()?`<button class="btn" data-act="ptylead" data-id="${id}" data-k="zl">Make them leader</button><button class="btn" data-act="ptykick" data-id="${id}" data-k="zk">Take them out</button>`:''}<button class="btn go" data-no data-act="ptyclose" data-k="z0">Done</button></div>`}
+  return`<div class="fe-dlg pt-dlg" role="dialog"><div class="pt-box">${b}</div></div>`}
+function ptuSheet(q){PTU.sheet=q;ptuDraw();const f=q?ptuEl('.pt-dlg [data-no]'):PTU.from&&ptuEl(`[data-k="${CSS.escape(PTU.from)}"]`)||ptuEl('.pt-main');if(f)f.focus({preventScroll:true})}
+
+/* ---------- the code screen: tap it, type it or paste it. It joins on the fifth letter ---------- */
+const PTA='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function ptuJoinScreen(note){ensureDemo();G.mode='select';G.type='online';PTU.code='';PTU.rooms=false;PTU.tab='';PTU.sheet=null;
+  showOv(`<div class="pt pt-mid pt-join pt-full"><h2 class="ov-h">Party code</h2><div class="pt-slots" aria-live="polite"></div><p class="pt-jn" aria-live="polite">${note?esc(note):'Your friend can see it at the top of their lobby.'}</p>
+    <div class="pt-keys">${[...PTA].map(c=>`<button class="btn" data-act="ptykey" data-c="${c}">${c}</button>`).join('')}</div><div class="pt-btns"><button class="btn" data-act="ptykey" data-c="<">Delete</button><button class="btn" data-back data-act="ptyhub">Back</button></div></div>`);
+  ov.classList.add('pt-ov');FE.cur={id:'ptyjoin',rawKey(c){const k=/^Key([A-Z])$/.exec(c)||/^(?:Digit|Numpad)([0-9])$/.exec(c);if(k){ptuKey(k[1]);return true}if(c==='Backspace'&&PTU.code){ptuKey('<');return true}return false}};ptuSlots()}
+function ptuSlots(){const e=ptuEl('.pt-slots');if(e)e.innerHTML=[0,1,2,3,4].map(i=>`<b class="${i===PTU.code.length?'cur':''}">${PTU.code[i]||''}</b>`).join('')}
+function ptuKey(c){if(c==='<')PTU.code=PTU.code.slice(0,-1);else{if(!PTA.includes(c)||PTU.code.length>4)return;PTU.code+=c}SFX.navtick();ptuSlots();if(PTU.code.length===5)ptuJoin(PTU.code,{code:1})}
+document.addEventListener('paste',e=>{if(!ptuEl('.pt-join'))return;const t=String(e.clipboardData&&e.clipboardData.getData('text')||''),m=/party=([a-z0-9]{5})/i.exec(t),c=m?m[1]:t.replace(/[^a-z0-9]/gi,'');if(c.length!==5)return;e.preventDefault();PTU.code=c.toUpperCase();ptuSlots();ptuJoin(PTU.code,{code:1})});
+const ptyCats=()=>lbOn()&&typeof PTY!=='undefined'?[{id:'online',name:'Online',modes:[{id:'online',name:'Online Lobby',glyph:'♛',desc:'Join random players or bring your friends, up to 8 together. Talk, chat and fight each other.'},{id:'ptyrandom',name:'Join Random',glyph:'◎',desc:'One press and you’re in a party with other players.'},{id:'ptyjoinform',name:'Join a Friend',glyph:'⌗',desc:'Got a code from a friend? Type it in and you’re in their party.'},{id:'lbtours',name:'Brackets',glyph:'♚',desc:'Join an online bracket or start your own.'}]}]:[];
+function ptyLaunch(id){if(!/^(ptyrandom|ptyjoinform|lbtours)$/.test(id))return false;PTU.rooms=false;if(id!=='lbtours'&&!ptuHas()){showNetMenu();return true}ACT[id]({});return true}
+
+/* ---------- the lobby server's messages about parties ---------- */
+function ptyLobbyMsg(m){
+  if(m.t==='pgo')return false;   /* net.js */
+  if(!/^(parties|pinvite|pinvr|pinvsent|pask|pasked|pno|paskno)$/.test(m.t)&&!(m.t==='invfail'&&m.p)){if(ptyShown())setTimeout(ptuDraw,0);return false}
+  if(!ptuHas())return true;const busy=ptuFight()||ptuMatch()||NET.room||N4.room,late=(id,n)=>{for(const[k,o]of PTU.out)if(k===id||o&&o.name===n){PTU.out.set(k,'no');setTimeout(()=>{PTU.out.delete(k);ptuDraw()},6000)}};
+  if(m.t==='parties')PTU.parties=(m.list||[]).slice(0,60);
+  else if(m.t==='pinvite'){if(busy||ptuOn()&&PTY.code===m.code)lbSend({t:'pans',from:m.from,yes:false});else ptuInvShow(m,'wants you in their party','Join','Not now',yes=>{lbSend({t:'pans',from:m.from,yes});if(yes)ptuJoin(m.code,{sure:1})})}
+  else if(m.t==='pask'){const ans=yes=>lbSend({t:'paskr',from:m.from,yes,code:PTY.code});if(!ptuOn())ans(false);else if(busy)ans(false);else ptuInvShow(m,'wants to join your party','Let them in','No',ans)}
+  else if(m.t==='pinvr'){if(m.yes){PTU.out.delete(m.id);ptuNote(`${m.name} is coming!`)}else{late(m.id,m.name);ptuNote(m.late?`${m.name} didn’t answer.`:`${m.name} can’t right now.`)}}
+  else if(m.t==='pno'||m.t==='paskno'){late(m.id,m.name);if(typeof ptyAskNo==='function')ptyAskNo();ptuNote(m.m||`${m.name||'They'} can’t right now.`)}
+  else if(m.t==='invfail'){if(PTU.last)PTU.out.delete(PTU.last);PTU.last='';ptuNote(m.m)}
+  ptuDraw();return true}
+/* one yes/no box for invites and for people who ask to come in */
+function ptuInvShow(m,txt,yes,no,fn){let d=document.getElementById('ptInv');if(!d){d=document.createElement('div');d.id='ptInv';d.className='pt-inv';d.setAttribute('role','alertdialog');frameEl.appendChild(d);
+    d.addEventListener('pointerdown',e=>e.stopPropagation());d.addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(b)ptuInvAns(b.dataset.y==='1')})}
+  if(PTU.inv)ptuInvAns(false);PTU.inv=fn;d.hidden=false;d.innerHTML=`<p><b style="color:${chatCol(m.name)}">${esc(m.name)}</b> ${txt}</p><div class="pt-btns"><button class="btn go" data-y="1">${padList().length?'<kbd>X</kbd> ':''}${yes}</button><button class="btn" data-y="0">${no}</button></div><i class="pt-invbar"></i>`;
+  clearTimeout(PTU.invT);PTU.invT=setTimeout(()=>ptuInvAns(false),43000);try{SFX.navok()}catch(e){}}
+function ptuInvAns(yes){const fn=PTU.inv,d=document.getElementById('ptInv');clearTimeout(PTU.invT);PTU.inv=null;if(d)d.hidden=true;if(fn)fn(yes)}
+/* a controller says yes with X from the menus (not while picking a fighter, where X does something else) */
+{const f=feInput;feInput=function(m){if(PTU.inv&&m.a==='alt'&&(G.mode==='title'||ptyShown())){ptuInvAns(true);return}return f(m)}}
+
+/* ---------- the party bar, outside the lobby: beside the screen, never on top of the fight ---------- */
+function ptuBar(){if(PTU.bar)return PTU.bar;const d=PTU.bar=document.createElement('div');d.className='pt-bar';d.hidden=true;
+  d.innerHTML=`<button type="button" class="pt-bp" data-b="party"></button><span class="pt-tick" aria-live="polite"></span><button type="button" class="pt-bb pt-bm" data-b="mic"></button><button type="button" class="pt-bb pt-bc" data-b="chat" aria-label="Party chat"></button>
+    <form class="pt-bf"><input maxlength="160" placeholder="Type here, Enter sends" aria-label="Party chat" autocomplete="off" enterkeyhint="send"></form><div class="pt-bq">${PTQ.map((q,i)=>`<button type="button" data-q="${i}">${q}</button>`).join('')}</div><button type="button" class="pt-bb pt-bt" data-b="type" aria-label="Type a message">${PTI.keys}</button><button type="button" class="pt-bb pt-bx" data-b="close" aria-label="Close chat">${PTI.x}</button>`;
+  d.addEventListener('pointerdown',e=>{e.stopPropagation();if(e.target.tagName!=='INPUT')e.preventDefault()});   /* the fight keeps the keyboard */
+  d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();b.blur();if(b.dataset.q){ptuSay(PTQ[+b.dataset.q]);ptuChat(false);return}
+    const k=b.dataset.b;if(k==='mic')ACT.ptymic();else if(k==='chat')ptuChat(true,!ptuTouch());else if(k==='type')ptuChat(true,true);else if(k==='close')ptuChat(false);else if(k==='party'&&!ptuFight()&&!ptuMatch())ptyShow()});
+  d.querySelector('form').onsubmit=e=>{e.preventDefault();const i=d.querySelector('input');ptuSay(i.value);i.value='';ptuChat(false)};return d}
+function ptuChat(on,type){if(!on&&!PTU.bar)return;const d=ptuBar();PTU.chat=!!on;PTU.type=!!(on&&type);d.classList.toggle('open',PTU.chat);d.classList.toggle('typing',PTU.type);const i=d.querySelector('input');
+  if(PTU.type){for(const k in keys)keys[k]=false;i.focus({preventScroll:true})}else if(document.activeElement===i)i.blur();if(on)PTU.unread=0}
+function ptuBarDraw(){const on=ptuOn()&&PTY.s.mem.length>1&&!ptuEl('.pt-full');if(!on&&!PTU.bar)return;const d=ptuBar();if(d.hidden===on){d.hidden=!on;if(!on&&PTU.chat)ptuChat(false)}if(frameEl.classList.contains('pt-on')!==on)frameEl.classList.toggle('pt-on',on);if(!on)return;
+  const ph=ptuTouch(),p=ph?frameEl:document.querySelector('.frame .bar');if(d.parentNode!==p){if(ph)p.appendChild(d);else p.insertBefore(d,p.querySelector('.knobs'))}
+  const s=PTY.s,f=ptuFight()||ptuMatch(),b=d.querySelector('.pt-bp');b.disabled=f;b.setAttribute('aria-label',f?'Your party':'Back to the lobby');
+  ptuSet(b,`${f?'':'<b>Lobby</b>'}${s.mem.map(m=>`<i data-id="${esc(m.id)}" class="${m.st==='away'?'away':''}" style="--c:${chatCol(m.name)}" title="${esc(m.name)}">${esc(([...String(m.name)][0]||'?').toUpperCase())}</i>`).join('')}`);
+  const V=ptuV(),mb=d.querySelector('.pt-bm'),mm=V.busy?9:V.mic|0,cl='pt-bb pt-bm m'+mm;if(mb.className!==cl)mb.className=cl;ptuSet(mb,(mm===2?PTI.off:PTI.mic)+`<span>${ptuMicW()}</span>`);
+  ptuSet(d.querySelector('.pt-bc'),PTI.chat+(PTU.unread?`<em>${Math.min(9,PTU.unread)}</em>`:''));
+  const lost=PTY.net&&PTY.net!=='on',note=lost?'Getting you back in…':(performance.now()<(PTU.whyT||0)&&ptuWhy())||V.note||(V.locked?'Tap anywhere to hear your party':'')||PTU.note,t=performance.now()<PTU.tickT?PTU.tick:note?esc(note):'';ptuSet(d.querySelector('.pt-tick'),t);d.classList.toggle('say',!!t)}
+/* who is talking: a glow only, nothing is redrawn */
+function ptuGlow(){const V=ptuV();if(!V.talk)return;for(const e of[...(ptyShown()?ov.querySelectorAll('.pt-p[data-id]'):[]),...(PTU.bar&&!PTU.bar.hidden?PTU.bar.querySelectorAll('i[data-id]'):[])]){const t=!!V.talk(e.dataset.id);if(e.classList.contains('talk')!==t)e.classList.toggle('talk',t)}}
+let ptuSaid=0;function ptuSay(t){t=chatClean(String(t||'').trim()).slice(0,160);const n=performance.now();if(!t)return false;if(!ptuOn()){ptuNote('Not connected yet. Try again in a second.');return false}if(n-ptuSaid<450)return false;ptuSaid=n;ptyChat(t);return true}
+setInterval(()=>{if(typeof PTY==='undefined'||!lbOn())return;if(!PTY.on&&!PTU.was&&!ptyShown())return;ptuGlow();ptuBarDraw();if(ptyShown()){const V=ptuV(),k=[V.note,V.busy,V.mic,V.why,V.locked,PTY.net,LB.quick,LB.ok,LB.online].join();if(k!==PTU.vk){PTU.vk=k;ptuDraw()}}},140);
+addEventListener('resize',()=>{if(ptyShown())setTimeout(ptuDraw,60)});
+/* typing never reaches the game; Up, Down and Esc leave the box so nobody gets stuck in it */
+document.addEventListener('keydown',e=>{const t=e.target;if(!t||t.tagName!=='INPUT'||!t.closest('.pt,.pt-bar'))return;const bar=t.closest('.pt-bar'),out=q=>{const b=ptuEl(q)||ptuEl('.pt-main');if(b)b.focus({preventScroll:true});else t.blur()};
+  if(e.key==='Escape'){e.preventDefault();if(bar)ptuChat(false);else out('.pt-dr:not([hidden]) .btn')}
+  else if(!bar&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();out(t.classList.contains('pt-find')?'.pt-f:not([hidden])':e.key==='ArrowUp'?'.pt-quick .btn':'.pt-micb')}
+  e.stopPropagation()},true);
+document.addEventListener('keyup',e=>{const t=e.target;if(t&&t.tagName==='INPUT'&&t.closest('.pt,.pt-bar'))e.stopPropagation()},true);
+/* Enter chats during a fight, T everywhere else: the same keys the 1v1 chat uses */
+addEventListener('keydown',e=>{if(!ptuOn()||PTU.chat||e.repeat||capture)return;const want=G.mode==='fight'?'Enter':'KeyT';if(e.code!==want||ACTS.some(a=>S.binds.p1[a]===want))return;const t=e.target;if(t&&/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)||ptuEl('.pt-join'))return;
+  if(ptyShown()){if(PTU.sheet||PTU.tab)return;e.preventDefault();e.stopPropagation();ptuEl('#ptChat').focus({preventScroll:true});return}
+  if(PTU.bar&&!PTU.bar.hidden){e.preventDefault();e.stopPropagation();ptuChat(true,true)}},true);
+
+/* ---------- news from the party ---------- */
+function ptuEvent(n,d){
+  const on=ptuOn();
+  if(on){PTU.was=true;if(PTU.joining&&(PTY.code===PTU.joining&&PTY.net==='on')){PTU.joining='';clearTimeout(PTU.jt);if(!ptuFight()&&!ptuMatch()){ptyShow();ptuNote(PTY.s.mem.length>1?'You’re in! Say hi.':'You’re in!',4500)}}}
+  if(n==='join'){PTU.n0=0;PTU.tab='';PTU.sheet=null;PTU.parties=PTU.parties.filter(p=>p.code!==PTY.code);if(PTU.retry&&performance.now()-PTU.retry<5000&&!PTU.rooms&&document.getElementById('lbWho')){PTU.retry=0;ptyShow()}}
+  if(n==='err'){const e=PTY.err||{};if(PTY.on||!PTU.joining&&!/^(net|taken)$/.test(e.code)){if(ptyShown()){PTU.sheet=null;ptuNote(PTERR[e.code]||e.m||'')}}else if(PTU.joining&&e.code!=='net')ptuJoinBad(e.code)}
+  if(n==='off'){PTU.joining='';clearTimeout(PTU.jt);if(ptyShown()||ptuEl('.pt-join'))showNetMenu('Parties aren’t answering right now. You can still play here.')}
+  if(n==='ask'&&PTY.ask&&PTY.ask.st==='late')ptuNote('They didn’t answer. Try again later or join random players.');
+  if(n==='emote'&&d&&d.id){const A=PTU.sc.get(d.id);if(A)A.win=performance.now()+1900}
+  if(n==='chat'&&on){const L=PTY.log||[],c=L[L.length-1];if(c&&!c.sys&&c.id!==PTY.id){if(!ptyShown()&&!PTU.chat)PTU.unread++;try{SFX.navtick()}catch(e){}}
+    if(c){PTU.tick=c.sys?`<u>${esc(chatClean(c.x))}</u>`:`<b style="color:${chatCol(c.name)}">${esc(c.name)}</b> ${esc(chatClean(c.x))}`;PTU.tickT=performance.now()+6000}}
+  ptuDraw();ptuBarDraw()}
+queueMicrotask(()=>{if(lbOn()&&typeof ptyOn==='function')ptyOn(ptuEvent)});
+async function ptuCopy(t){try{await navigator.clipboard.writeText(t);return true}catch(e){}
+  try{const i=document.createElement('textarea'),a=document.activeElement;i.value=t;i.style.cssText='position:fixed;opacity:0';document.body.appendChild(i);i.select();const ok=document.execCommand('copy');i.remove();if(a&&a.focus)a.focus({preventScroll:true});return ok}catch(e){return false}}
+async function ptuShare(url){if(ptuTouch()&&navigator.share){try{await navigator.share({title:'The Last Verse',text:'Join my party in The Last Verse!',url});return}catch(e){if(e&&e.name==='AbortError')return}}
+  if(await ptuCopy(url))ptuNote('Link copied. Send it to your friends.');else{PTU.from='link';ptuSheet({k:'link',url})}}
+const ptuOut=d=>{const p=ptuPeople().find(x=>x.id===d.id);if(!p)return false;const o={name:p.name};PTU.out.set(d.id,o);PTU.last=d.id;setTimeout(()=>{if(PTU.out.get(d.id)===o){PTU.out.delete(d.id);ptuDraw()}},46000);return true};
+Object.assign(ACT,{
+  ptyshow(){ptyShow()},ptyhub(){PTU.rooms=false;ptyShow()},ptyrooms(){ptuStop();ptuQuickOff();PTU.rooms=true;showNetMenu()},
+  ptyrandom(){ptuRandom()},ptystoplook(){ptuStop()},
+  ptyjoinform(){ptuStop();ptuJoinScreen()},ptykey(d){ptuKey(d.c)},ptygo(d){ptuJoin(d.c)},ptyswapyes(){const[c,o]=PTU.swap;PTU.sheet=null;ptuJoin(c,{...o,sure:1})},
+  ptymenu(){ptuStop();ptuQuickOff();PTU.sheet=null;PTU.tab='';lbView('');showTitle()},
+  ptytab(d){PTU.tab=d.t||'';PTU.sheet=null;ptuDraw();const b=ptuEl({friends:'.pt-dr .pt-scroll .btn',fighter:'.pt-f.on',mode:'.pt-mc.on',fights:'.pt-dr .pt-x'}[PTU.tab]||'.pt-main');if(b){b.focus({preventScroll:true});if(PTU.tab==='fighter')b.scrollIntoView({block:'center'})}},
+  ptyseat(d){if(d.id===ptuMyId()){ACT.ptytab({t:'fighter'});return}PTU.from='s'+d.id;ptuSheet({k:'seat',id:d.id})},ptyclose(){ptuSheet(null)},
+  ptypick(d){const c=byId(d.c);if(!ptuOkC(c)){SFX.navno&&SFX.navno();return}FE.lastPick=c;ptyLook(c.id);ensureSheet(c.sheet);if(ptuOn()&&ptuMe())ptuMe().c=c.id;ACT.ptytab({t:''})},
+  ptymode(d){if(!PTM[d.m])return;S.ptyMode=d.m;saveS();if(ptuOn()){ptySend({t:'set',mode:d.m});PTY.s.mode=d.m}ACT.ptytab({t:''})},
+  ptystage(d){const L=['',...ptuStages().map(x=>x.id)],s=ptuS(),i=Math.max(0,L.indexOf(s.stage||'')),v=L[(i+ +d.d+L.length)%L.length];if(!ptuOn())return;ptySend({t:'set',stage:v});PTY.s.stage=v;ptuDraw()},
+  ptyplay(){ptuStop();LB.quick=true;LB.note='';if(LB.ok)lbSend({t:'find'});else lbConnect();ptuDraw()},
+  ptyquickoff(){ptuQuickOff();ptuDraw()},
+  ptyready(){const m=ptuMe();if(m)ptySend({t:'ready',on:!m.ready})},ptystart(){const m=ptuMe();if(m&&!m.ready)ptySend({t:'ready',on:true});ptySend({t:'start'})},ptystop(){ptySend({t:'stop'});ptuNote('This is the last fight.')},
+  ptyteam(d){ptySend({t:'team',k:d.v==='null'?null:+d.v})},
+  ptymore(){const s=ptuS();if(s.open){ptySend({t:'set',open:false});ptuNote('Closed. Only people you invite can join now.',4500)}else{ptyRandom();ptuNote('Your party is open. New players can drop in any time.',4500)}},
+  ptyopen(){const s=ptuS();S.ptyOpen=!s.open;saveS();if(s.open&&PTY.find)ptySeek(false);ptySend({t:'set',open:!s.open})},
+  /* say what is about to happen before the browser asks */
+  ptymic(){if(typeof pvxMic!=='function')return;if(!ptuOn()){ptuNote('Your lobby is still loading. Try again in a second.');return}const V=ptuV(),go=()=>{const was=V.mic;Promise.resolve(pvxMic()).catch(()=>{}).then(()=>{if(!was)PTU.whyT=V.mic?0:performance.now()+15000;if(V.mic&&!was)ptuNote('');ptuDraw()})};
+    if(V.mic||S.ptyMic){go();return}ptuNote('Your browser will ask for your mic. Press Allow and everyone can hear you.',12000);clearTimeout(PTU.mt);PTU.mt=setTimeout(go,900)},
+  ptyquick(d){ptuSay(PTQ[+d.i])},
+  ptyask(d){if(ptuOut(d)){ptyInvite(d.id);ptuDraw()}},ptypask(d){if(ptuOut(d)){if(!ptyAsk(d.id)){PTU.out.delete(d.id);ptuNote('You’re already asking someone. Give them a moment.')}else ptuNote('Asked. You go straight in when they say yes.');ptuDraw()}},
+  ptycopy(){ptySend({t:'share'});ptuCopy(PTY.code).then(ok=>ptuNote(ok?'Code copied.':'Your code is '+PTY.code,4000))},ptylink(){if(ptuOn()){ptySend({t:'share'});ptuShare(ptyLink())}},
+  ptyvol(d){const v=PVX.vol(d.id);pvxVol(d.id,+d.d?Math.max(0,Math.min(1,Math.round((v+.2*+d.d)*5)/5)):v?0:1);ptuDraw()},
+  ptylead(d){ptySend({t:'lead',id:d.id});ptuSheet(null)},ptykick(d){ptuSheet({k:'kick',id:d.id})},ptykickyes(d){ptySend({t:'kick',id:d.id});ptuSheet(null)},
+  ptyleave(){PTU.from='leave';ptuSheet({k:'leave'})},ptyleaveyes(){PTU.sheet=null;ptyLeave();PTU.sc.clear();ptyHome();ptuDraw();const b=ptuEl('.pt-main');if(b)b.focus({preventScroll:true})},
+});
 
 /* =====================================================================
    ONLINE 2v2: four players, two tag teams (the co-op rules), rollback.
@@ -22308,7 +23262,7 @@ function sigHub(name,role){
     leave(){closed=true;clearInterval(hb);clearInterval(watch);toAll({t:'bye'});setTimeout(()=>{try{ws&&ws.close()}catch(e){}},150);return Promise.resolve()}};
   return new Promise(ok=>{let settled=false;const done=v=>{if(!settled){settled=true;ok(v)}};
     const t=setTimeout(()=>{done(null);try{ws&&ws.close()}catch(e){}},10000);
-    try{ws=new WebSocket(`${SIG_URL}peerjs?key=peerjs&id=${encodeURIComponent(me)}&token=${token}&version=1.5.4`)}catch(e){clearTimeout(t);done(null);return}
+    try{ws=sigSock(HOST,me,token,role)}catch(e){clearTimeout(t);done(null);return}
     ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(_){return}
       if(m.type==='OPEN'){clearTimeout(t);
         hb=setInterval(()=>{try{ws.readyState===1&&ws.send('{"type":"HEARTBEAT"}')}catch(e){}},5000);
@@ -22345,8 +23299,8 @@ async function net4Api(){const t=testRoom();if(t)return t;if(!window.claude&&typ
 function setPres4(patch){Object.assign(N4.pres,patch);for(const k in patch)if(patch[k]===null)delete N4.pres[k];if(N4.room)N4.room.presence(patch).catch(()=>{})}
 const n4Name=id=>id===N4.me?chatName():((N4.peers.get(id)||{}).pres||{}).name||'Player';
 const n4PickOf=id=>{const c=id===N4.me?(N4.myPick&&byId(N4.myPick)):(((N4.peers.get(id)||{}).pres||{}).pick||{}).id&&byId(N4.peers.get(id).pres.pick.id);return c&&!c.custom&&!c.villain?c:null};
-async function net4Open(role,code){
-  netLeave();net4Leave();N4.leaving=false;
+async function net4Open(role,code,lb){
+  netLeave();net4Leave();N4.leaving=false;N4.party=lb||null;
   Object.assign(N4,{role,code,stage:'',me:null,pres:{},peers:new Map(),links:new Map(),lobby:role==='host'?{slots:[null,null,null,null],cpu:[null,null,null,null],v:1}:null,mySlot:-1,myPick:null,cpuSlot:null,
     started:0,mseq:0,pending:null,unsub:[],live:false,ended:true,view:null,offers:{},answers:{},sig:'',hostId:null});
   G.type='online';G.net4lobby=true;
@@ -22354,7 +23308,7 @@ async function net4Open(role,code){
   const api=await net4Api();
   if(!api){if(!N4.leaving)showNetMenu('Couldn’t reach the online server. Check your internet connection and try again.');return}
   let room=null;try{room=await api.join('lv4-'+code.toLowerCase(),role)}catch(e){room=null}
-  if(room==='taken'){if(role==='host'&&!N4.leaving){ACT.net4host();return}room=null}
+  if(room==='taken'){if(role==='host'&&!N4.leaving&&!lb){ACT.net4host();return}room=null}
   if(!room){if(!N4.leaving)showNetMenu('Couldn’t reach the matchmaking server. Check your connection and try again.');return}
   if(N4.leaving){try{room.leave&&room.leave()}catch(e){}return}
   N4.room=room;N4.me=room.me||('p'+Math.random().toString(36).slice(2,10));
@@ -22363,8 +23317,9 @@ async function net4Open(role,code){
     for(const p of ch.left)net4PeerLeft(p.peer);
   },e=>{if(N4.leaving)return;const c=e&&e.code;net4Leave();G.type='online';
     showNetMenu(c==='missing'?'No 2v2 room found with that code. Check the five letters and try again.':c==='full'?'That room already has four players.':c==='closed'?'Lost the connection to the room. Try again.':'The online room closed. Try again.')}));
-  if(role==='host'){N4.lobby.slots[0]=N4.me;N4.mySlot=0;N4.hostId=N4.me}
-  setPres4({lv:4,rv:NET_RV,code,role,name:chatName(),...(role==='host'?{lobby:N4.lobby}:{})});
+  if(role==='host'){const k=lb&&lb.team===1?2:0;N4.lobby.slots[k]=N4.me;N4.mySlot=k;N4.hostId=N4.me}
+  setPres4({lv:4,rv:NET_RV,code,role,name:chatName(),...(role==='host'?{lobby:N4.lobby}:lb?{want:{team:lb.team===1?1:0,n:++N4.wantN}}:{})});
+  if(lb&&role==='host')ptyUp(lb);
   const hb=setInterval(()=>{if(!N4.room){clearInterval(hb);return}setPres4({hb:(Date.now()/1000|0)%100000})},2000);
   N4.unsub.push(()=>clearInterval(hb));
   for(const p of(room.peers?room.peers():[]))if(!p.sameTab&&p.peer!==N4.me)net4OnPres(p);
@@ -22441,12 +23396,12 @@ function net4ShowLobby(msg){
       return`<div class="n4slot cpu${k?' set':''}"><b>CPU</b><span>${k?esc(k.name):'Random fighter'}</span>${can?`<span class="n4cpub"><button class="btn sm" data-act="n4cpu" data-s="${s}">Choose</button>${k?`<button class="btn sm" data-act="n4cpu" data-s="${s}" data-r="1">Random</button>`:''}</span>`:''}</div>`}
     return`<div class="n4slot${me?' me':''}"><b>${esc(n4Name(id))}${me?' (you)':''}${host(id)?' · host':''}</b><span>${c?esc(c.name):'Picking a fighter…'}</span></div>`};
   const direct=[...N4.links.values()].filter(l=>l.dc&&l.dc.readyState==='open').length;
-  const listed=lbOn()&&!LB.priv,hn=N4.role==='host'?chatName():(LB.joinHost||n4Name(N4.hostId));
-  showOv(`<h2 class="ov-h" style="margin:0">${listed?`${esc(hn)}’s room · 2v2 Tag Team`:`2v2 Room · <span class="ov-logo" style="font-size:inherit;letter-spacing:.14em;display:inline">${esc(N4.code)}</span>`}</h2>
-    <p class="ov-small">${N4.role==='host'?(listed?'Your room is listed in Online for everyone. Up to three players can join; open spots are played by the CPU.':'Share this five-letter code with up to three players (on stream or with friends). Open spots are played by the CPU.'):'Tag-team rules: one fighter per team on stage, the one waiting calls a tag with their tag button.'}</p>
+  const listed=lbOn()&&!LB.priv&&!N4.party,hn=N4.role==='host'?chatName():(LB.joinHost||n4Name(N4.hostId));
+  showOv(`<h2 class="ov-h" style="margin:0">${N4.party?'Party · 2v2 Tag Team':listed?`${esc(hn)}’s room · 2v2 Tag Team`:`2v2 Room · <span class="ov-logo" style="font-size:inherit;letter-spacing:.14em;display:inline">${esc(N4.code)}</span>`}</h2>
+    <p class="ov-small">${N4.party?'It starts by itself once everyone is here. Open spots are played by the CPU.':N4.role==='host'?(listed?'Your room is listed in Online for everyone. Up to three players can join; open spots are played by the CPU.':'Share this five-letter code with up to three players (on stream or with friends). Open spots are played by the CPU.'):'Tag-team rules: one fighter per team on stage, the one waiting calls a tag with their tag button.'}</p>
     <div class="n4teams"><div class="n4team"><h3>Left team</h3>${card(0)}${card(1)}</div><div class="n4team"><h3>Right team</h3>${card(2)}${card(3)}</div></div>
     <p class="ov-p" id="netStatus" aria-live="polite">${esc(msg||(N4.role==='host'?R.why:R.ok?'Waiting for the host to start the match…':R.why))}</p>
-    <div class="row"><button class="btn red" data-act="n4pick">${N4.myPick?'Change fighter':'Pick your fighter'}</button><button class="btn" data-act="n4switch">Switch team</button>${N4.role==='host'?`<button class="btn" data-act="n4stage">Stage: ${esc(N4.stage?((STAGES.find(x=>x.id===N4.stage)||{}).name||'Random'):'Random')}</button><button class="btn red" data-act="n4start"${R.ok?'':' disabled'}>Start match</button>`:''}<button class="btn" data-act="title">Leave</button></div>
+    <div class="row"><button class="btn red" data-act="n4pick">${N4.myPick?'Change fighter':'Pick your fighter'}</button>${N4.party?'':'<button class="btn" data-act="n4switch">Switch team</button>'}${N4.role==='host'?`<button class="btn" data-act="n4stage">Stage: ${esc(N4.stage?((STAGES.find(x=>x.id===N4.stage)||{}).name||'Random'):'Random')}</button><button class="btn red" data-act="n4start"${R.ok?'':' disabled'}>Start match</button>`:''}<button class="btn" data-act="title">Leave</button></div>
     ${direct?`<p class="ov-small" style="margin:0">Direct link to ${direct} player${direct>1?'s':''}.</p>`:''}`);
 }
 function net4Pick(c){if(!c||c.custom)return;
@@ -22604,11 +23559,11 @@ function net4MatchOver(w){
   N4.ended=true;N4.live=false;G.mode='result';pauseBtn.hidden=true;setPres4({inp:null,ck:null});G.toast=null;N4.view='result';
   const mine=N4.mySlot>>1,draw=G.wins[0]===G.wins[1],won=w===mine;
   showOv(`<h2 class="ov-h">${draw?'Draw':won?'Your team wins':'Your team loses'}</h2><p class="ov-p">${draw?'Nobody took the match.':`${w===0?'Left':'Right'} team takes it ${Math.max(...G.wins)}–${Math.min(...G.wins)}.`}</p>
-    <div class="row">${N4.role==='host'?'<button class="btn red" data-act="n4start">Rematch</button>':''}<button class="btn" data-act="n4lobby">Back to the room</button><button class="btn" data-act="title">Leave</button></div>
-    <p class="ov-small">${N4.role==='host'?'Rematch keeps everyone’s fighters.':'The host can start a rematch from here.'} ${N4.rollbacks} rollbacks${N4.desync?` · ${N4.desync} sync warnings`:''}</p>`,true);n4Guard();
+    ${N4.party?ptyOver(draw,won,mine):`<div class="row">${N4.role==='host'?'<button class="btn red" data-act="n4start">Rematch</button>':''}<button class="btn" data-act="n4lobby">Back to the room</button><button class="btn" data-act="title">Leave</button></div>`}
+    <p class="ov-small">${N4.party?'':N4.role==='host'?'Rematch keeps everyone’s fighters.':'The host can start a rematch from here.'} ${N4.rollbacks} rollbacks${N4.desync?` · ${N4.desync} sync warnings`:''}</p>`,true);n4Guard();
 }
 function net4Dropped(id,q){
-  if(!N4.live)return;N4.live=false;N4.ended=true;G.mode='result';pauseBtn.hidden=true;setPres4({inp:null,ck:null});N4.view='result';
+  if(!N4.live)return;if(N4.party){ptyDropped(id,q);return}N4.live=false;N4.ended=true;G.mode='result';pauseBtn.hidden=true;setPres4({inp:null,ck:null});N4.view='result';
   const nm=(q&&q.pres&&q.pres.name)||(N4.slotPeer?N4.names[N4.slotPeer.indexOf(id)]:'')||'A player';
   if(id===N4.hostId&&N4.role!=='host'){net4Leave();G.type='online';showNetMenu(`${nm} (the host) left, so the room closed.`);return}
   N4.peers.delete(id);   /* if they're still around, their next heartbeat brings them back */
@@ -24592,6 +25547,7 @@ const FE_CATS=()=>[
     {id:'rawdog',name:'Raw Dogging',glyph:'∞',desc:'Endurance. One long run with no breaks: your health carries from fight to fight. Every win gives back 25% health and power, and a finisher adds 15% more. Every opponent hits a little harder. How far can you go?'},
     {id:'btower',name:'Throw an Event',glyph:'♖',desc:'Pick your fighter, then stack up to 30 opponents in the order you want to face them. One round a floor.'},
     {id:'tourney',name:'Battle of the Bands',glyph:'♚',desc:'Pick 16 fighters and build your own bracket. Play your fighter’s matches, watch or skip the rest.'}]},
+  ...ptyCats(),
   {id:'versus',name:'Versus',modes:[
     {id:'pvp',name:'Local Versus',glyph:'⚔',desc:'Two players, one keyboard or two controllers. Enter a Verse Code on the VS screen.'},
     {id:'features',name:'Features',glyph:'✌',desc:'Tag team. Two fighters a side, swap whenever you like. Whoever is waiting gets their wind back — but if either one drops, the round is gone.'},
@@ -24664,7 +25620,8 @@ function feLaunch(id){
   G.btower=id==='btower';if(G.btower){ACT.mode({m:'tower'});return}
   const opt={'opt-controls':'controls','opt-audio':'audio','opt-video':'video','opt-game':'game'}[id];
   if(opt){showSettings(opt);return}
-  if(id==='online'){if(window.claude){try{SFX.back&&SFX.back()}catch(e){}return}showNetMenu();return}
+  if(typeof ptyLaunch==='function'&&ptyLaunch(id))return;
+  if(id==='online'){PTU.rooms=false;if(window.claude){try{SFX.back&&SFX.back()}catch(e){}return}showNetMenu();return}
   if(id==='moves'){showMoves();return}
   if(id==='fighters'){showImport();return}
   if(id==='records'){feRecords();return}

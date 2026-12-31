@@ -1,13 +1,23 @@
-// Cloudflare deploy settings: publish this folder as a static site, plus the online lobby.
+// Cloudflare deploy settings: publish this folder as a static site, plus the online server.
 // Game files are served straight from the folder (the script below never runs for them);
-// worker.js only answers /lobby and /lobby/health.
+// worker.js answers /lobby, /lobby/health, /party/<CODE>, /sig/<room>/peerjs and /turn.
+// PARTY_ON "false" switches the party lobby off in every game that opens Online after that.
+// Optional secrets TURN_KEY_ID and TURN_KEY_TOKEN switch on Cloudflare TURN in /turn.
 {
   "name": "the-last-verse",
   "main": "worker.js",
   "compatibility_date": "2026-11-18",
   "assets": { "directory": ".", "binding": "ASSETS" },
+  "vars": { "PARTY_ON": "true" },
   "durable_objects": {
-    "bindings": [{ "name": "LOBBY", "class_name": "Lobby" }]
+    "bindings": [
+      { "name": "LOBBY", "class_name": "Lobby" },
+      { "name": "PARTY", "class_name": "Party" },
+      { "name": "SIG", "class_name": "Sig" }
+    ]
   },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Lobby"] }]
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["Lobby"] },
+    { "tag": "v2", "new_sqlite_classes": ["Party", "Sig"] }
+  ]
 }
