@@ -2824,8 +2824,8 @@ function mxPick(f,q,opp){const I=f.curIn||{},F=f.facing>0?'right':'left',B=f.fac
 const MX_MAX=10;
 /* ---------- the spiked bat (b226): extra moves for one man only. Both punch buttons together, the direction picks the swing. Nothing here is in MXI or in anybody else's strings ---------- */
 const BATF={unhappy:{n:'bt_home',fw:'bt_run',bk:'bt_smash',dn:'bt_low',db:'bt_up',df:'bt_poke',dd:'bt_pound',air:'bt_fly',airdn:'bt_spike',airbk:'bt_rise'}};
-function batPick(f,inp,A0){const T=BATF[f.c.id];if(!T||f.down||f.rollT>0||(A0&&A0.type!=='punch'&&A0.type!=='kick')||(A0&&(A0.th>0||XGRAB[A0.v]||A0.v==='stance'||SIG_V[A0.v]||(A0.hit&&(A0.miss||rtBusy(A0)))||(!A0.hit&&A0.f>5))))return null;
-  const fw=!!(f.facing>0?inp.right:inp.left),bk=!!(f.facing>0?inp.left:inp.right)&&!fw,dn=!!inp.down,n=!f.ground?(dn?T.airdn:bk?T.airbk:T.air):f.ddT>0&&dn?T.dd:dn?(fw?T.df:bk?T.db:T.dn):fw?T.fw:bk?T.bk:T.n;
+function batPick(f,inp,A0,T0){const T=T0||BATF[f.c.id];if(!T||f.down||f.rollT>0||(A0&&A0.type!=='punch'&&A0.type!=='kick')||(A0&&(A0.th>0||XGRAB[A0.v]||A0.v==='stance'||SIG_V[A0.v]||(A0.hit&&(A0.miss||rtBusy(A0)))||(!A0.hit&&A0.f>5))))return null;
+  const fw=!!(f.facing>0?inp.right:inp.left),bk=!!(f.facing>0?inp.left:inp.right)&&!fw,dn=!!inp.down,n=!f.ground?(dn?T.airdn:bk?T.airbk:fw&&T.airfw||T.air):f.ddT>0&&dn?T.dd:dn?(fw?T.df:bk?T.db:T.dn):fw?T.fw:bk?T.bk:T.n;
   const u=f.sU||'',c=u.split(',').length-2,ch=!!A0&&(A0.hit||c>1);if(ch&&(u.includes(','+n+',')||c>=MX_MAX))return null;return{n,ch}}
 
 function mxNext(f,v,btn,def){const T=f.ground?NX[v]:NXA[v],u=f.sU||'',ok=n=>n&&!u.includes(','+n+',')&&(f.ground?!AIRV[n]||n==='skyp'||n==='skyk'||(MX[n]&&MX[n].up):AIRV[n]||(MX[n]&&MX[n].up));
@@ -3265,6 +3265,113 @@ rtAdd({
  'a:fw:ultra':'x_star','a:bk:ultra':'x_sky','a:dn:ultra':'x_star','a:df:ultra':'x_sky','a:db:ultra':'x_sky',
 });
 
+/* ===== b236: more of them, on buttons that had nothing of their own ===== */
+rtAdd({
+ u_haym:['punch',"Step back haymaker",10,100,'64*4x-3 34*3x-1 63*3x10 78*7h1.5x9f14 60*5',{re:9}],
+ u_supp:['punch',"Sprint uppercut",10,90,'4*2x-3 22*4x12 62*3x10 51*8h1.5x7y11p13 38*6',{re:12,tl:1}],
+ u_rside:['kick',"Running side kick",10,112,'4*2x-3 61*3x12 66*3x9 21*6h1.5x8f15 6*5',{re:9}],
+ u_spin:['kick',"Leaping spin kick",10,106,'4*2x-3 27*2x7 18*6x9y7r0>1g 25*7h1.5x10k7 27*4',{re:9,tl:1}],
+ u_rise:['punch',"Kneeling double hammer",10,88,'88*4x4 87*3x9 84*4x7 13*6h1.5x6s11q 48*5',{gc:1,re:10}],
+ u_brk:['kick',"Breakdance kicks",11,104,'46*3x4 3*3hlx4 68*3x4 81*4hx4r-.15>.15 2*3 3*6h1.4lx5k5 47*5',{re:9}],
+ u_spring:['punch',"Coiled uppercut",10,84,'41*4 47*3x3 48*2x3 51*8h1.5x4y13p14 38*6',{re:13,tl:1}],
+ u_kip:['kick',"Kip-up dropkick",10,104,'69*4x-2 71*3 82*7h1.5x9y6f16 74*3 41*4',{re:11}],
+ u_brake:['punch',"Brake and back fist",9,104,'60*3x5 64*4x-2 34*2 77*6h1.5x7f13 16*5',{re:8}],
+ u_cswp:['kick',"Cartwheel to sweep",10,106,'60*3x9 68*3x9 81*4hx8r-.2>.1 2*3 3*6h1.4lx5k5 47*5',{re:9}],
+ u_rbody:['punch',"Roll to body blows",9,90,'41*3x10 35*2x9 1*3hlx7 4*2x5 1*3hlx6 20*6h1.4x7f12 4*4',{re:8}],
+ u_rshl:['punch',"Roll to shoulder launch",9,86,'19*3x7r0>.6 80*5hx9 84*6h1.4x4p13 31*4',{re:10,tl:1}],
+ u_rsld:['kick',"Roll to slide and high kick",9,102,'19*3x7r0>.6 66*4hlx9 47*2 23*6h1.4x5p12.5 14*4',{re:9,tl:1}],
+ u_rbck:['kick',"Roll to back flip kick",9,98,'41*3x9 68*3x8 81*6h1.4x-2p12r.1>-.15 18*8x-7y6r0>-1g 0*4',{re:6,tl:1}],
+ u_ljab:['punch',"Landing one-two-three",9,102,'4*2x6 1*3hx7 34*2 77*3hx6 28*2 29*6h1.4x9f12 11*4',{re:8}],
+ u_lelb:['punch',"Landing elbow",8,82,'35*2 67*3x5 79*6h1.3x7k6 67*4',{re:8}],
+ u_lknb:['kick',"Landing knee and boot",9,104,'35*2 14*4hx8 6*2 7*6h1.4x6f14 6*4',{re:8}],
+ u_lbk:['kick',"Landing step back kick",8,112,'4*3x-4 6*3 21*6h1.3x5f13 36*4',{re:8}],
+ u_lcl:['punch',"Landing clothesline",9,92,'73*3 63*3x9 78*6h1.4x9k7 60*4',{re:9}],
+ u_lsw:['kick',"Landing double sweep",9,110,'46*2x4 2*3hlx6 19*4r0>1x4 3*6h1.4lx5k5 47*4',{re:9}],
+ u_pghb:['punch',"Parry: grab and headbutts",12,96,'16*2 85*4hx8 87*3x-2 76*4hx8 87*2 76*7h1.5x7k7 87*4',{re:8}],
+ u_phk:['kick',"Parry: lean back high kick",11,106,'16*2 72*4x-4 6*3x7 23*7h1.5x7p13 14*5',{re:10,tl:1}],
+ u_pswh:['kick',"Parry: sweep to handstand",12,108,'35*2x5 3*4hlx6 68*3x5 81*7h1.5x5p13r-.15>.15 23*4',{re:9,tl:1}],
+ u_pflp:['kick',"Parry: flip heel drop",12,100,'16*2 4*2x6 18*7x8y9r0>1g 23*3v 10*7h1.5x6y-12s12q 41*4',{gc:1,re:9}],
+ u_pshl:['punch',"Parry: shoulder charge",12,98,'16*2 63*2x8 80*4hx13c 20*3hx7 28*2 29*7h1.5x11f16 11*4',{re:8}],
+ u_pbod:['punch',"Parry: body blows to slam",12,92,'35*3x9 1*3hlx7 4*2x5 1*3hlx6 49*4hx5 84*3 13*6h1.5x3s12q 48*5',{gc:1,re:9}],
+ u_faxe:['punch',"Flip to punch and hammer",9,88,'18*4r-.4>0 26*4h 84*3v 13*22h1.4y-9x4s13',{air:1,re:4,gc:1}],
+ u_fbck:['punch',"Flip to back fist and elbow",9,90,'18*4r-.4>0 38*2v 77*3hv 67*2v 79*20h1.4x5y-5s11',{air:1,re:4}],
+ u_fstp:['kick',"Flip to double stomp",9,92,'70*5r-.6>0 10*4hvx5 39*3v 10*22h1.4y-10x4s13',{air:1,re:4,otg:1}],
+ u_fkn:['kick',"Flip to knee and boot",9,98,'18*4r-.4>0 24*4hx7v 39*2v 25*22h1.4x8f12',{air:1,re:4}],
+ u_f3p:['punch',"Flip to triple punch",9,98,'18*4r-.4>0 8*3hvx5 38*2v 77*3hvx5 26*20h1.4x8k6',{air:1,re:4}],
+ u_fspd:['kick',"Flip to spinning dropkick",10,92,'18*3r-.3>0 70*4vr0>1g 82*20h1.5x10f14',{air:1,re:4}],
+ u_fspl:['kick',"Flip to high and low kick",9,104,'70*4r-.5>0 23*4hv 39*3v 9*20h1.4x7k6',{air:1,re:4}],
+ u_belb:['punch',"Retreating elbow drop",9,84,'18*4r.4>0 39*2v 67*2v 79*22h1.4x7y-9s12',{air:1,re:4}],
+ u_bjab:['punch',"Retreating jabs",8,100,'38*2v 8*3hvx2 26*3hvx2 38*2v 77*20h1.4x3f11',{air:1,re:4}],
+ u_bhl:['kick',"Retreating axe kick",9,98,'70*5r.5>0 37*2v 23*3v 10*22h1.4y-10x7s13',{air:1,re:4,gc:1}],
+ u_bup:['punch',"Turnaround uppercut smash",9,88,'70*5r.6>0g 51*4hvx8 84*3v 13*22h1.4y-9x4s13',{air:1,re:4}],
+ u_bdrp:['kick',"Spin-away dropkick",9,92,'18*5vr0>-1g 71*2v 82*22h1.4x8f14',{air:1,re:4}],
+ u_bcan:['kick',"Turnaround cannonball",10,90,'70*5r.6>0g 69*6hvx12r0>1g 39*2v 25*20h1.4x10k7',{air:1,re:4}],
+ u_selb:['punch',"Sky elbow drop",10,82,'18*4vr0>1g 67*3v 79*24h1.5x4y-12s13',{air:1,re:4,otg:1}],
+ u_sspl:['kick',"Sky triple boot",10,102,'38*2v 23*4hv 37*2v 9*4hvx6 39*2v 10*22h1.5y-9x4s12',{air:1,re:4}],
+ u_wbf:['punch',"Wall flip back fist",10,100,'70*4r-.7>0g 77*4hvx10 38*2v 8*20h1.4x9f12',{air:1,re:4}],
+ u_wcan:['kick',"Wall cannonball",11,88,'69*5vx12r0>1g 69*5hvx12r0>1g 71*2v 82*20h1.5x10f14',{air:1,re:4}],
+},{
+ 'gnd:bf:punch':'u_haym','gnd:bf:hpunch':'u_supp','gnd:bf:kick':'u_rside','gnd:bf:hkick':'u_spin','gnd:dd:punch':'u_rise','gnd:dd:kick':'u_brk','gnd:dd:hpunch':'u_spring','gnd:dd:hkick':'u_kip',
+ 'run:bk:hpunch run:db:hpunch':'u_brake','run:bk:hkick run:db:hkick':'u_cswp',
+ 'roll:dn:punch roll:df:punch roll:db:punch':'u_rbody','roll:dn:hpunch roll:df:hpunch roll:db:hpunch':'u_rshl','roll:dn:hkick roll:df:hkick roll:db:hkick':'u_rsld','roll:bk:kick':'u_rbck',
+ 'land:fw:punch':'u_ljab','land:bk:punch':'u_lelb','land:fw:kick':'u_lknb','land:bk:kick':'u_lbk','land:df:hpunch land:db:hpunch':'u_lcl','land:df:hkick land:db:hkick':'u_lsw',
+ 'par:fw:punch':'u_pghb','par:bk:kick':'u_phk','par:df:kick par:df:hkick':'u_pswh','par:bk:hkick':'u_pflp','par:fw:hpunch':'u_pshl','par:db:hpunch':'u_pbod',
+ 'jf:dn:punch jf:df:punch jf:dn:hpunch jf:df:hpunch':'u_faxe','jf:db:punch':'u_fbck','jf:dn:kick jf:df:kick':'u_fstp','jf:db:kick':'u_fkn','jf:db:hpunch':'u_f3p','jf:dn:hkick jf:df:hkick':'u_fspd','jf:db:hkick':'u_fspl',
+ 'jb:dn:punch jb:df:punch':'u_belb','jb:db:punch':'u_bjab','jb:dn:kick jb:df:kick jb:db:kick':'u_bhl','jb:dn:hpunch jb:df:hpunch jb:db:hpunch':'u_bup','jb:n:hkick jb:bk:hkick':'u_bdrp','jb:dn:hkick jb:df:hkick jb:db:hkick':'u_bcan',
+ 'flip:dn:punch flip:df:punch flip:db:punch':'u_selb','flip:df:hkick flip:db:hkick':'u_sspl','wall:db:punch wall:db:hpunch':'u_wbf','wall:db:kick wall:db:hkick':'u_wcan',
+},{});
+rtAdd({
+ v_frt:['special',"Freight train",17,98,'22*4x14b3 80*4hx14c 22*2x12 76*4hx11c 67*2x9 79*4hx9c 28*3 29*9h1.8x16f18b 11*4',{el:1}],
+ v_erup:['special',"Eruption hands",16,112,'47*4b3 48*3x5 50*4hx7c 84*3 13*4hx5q 73*3 90*9h1.6wf18qb 72*5',{el:1,gc:1}],
+ v_bul:['special',"Bullet rush",16,102,'22*3x14 80*4hx14c 1*3hx8c 34*2 20*3hx8c 32*2 1*3hx8c 63*2x9 78*8h1.8x13f17b 60*5',{el:1}],
+ v_cst:['special',"Counter storm",18,106,'16*2 79*3hx9c 34*2 77*3hx7c 6*2 7*4hx8c 6*2 21*4hx8c 35*2 49*3hx6 51*8h1.8x6y12p14b 38*6',{el:1,tl:1}],
+ v_cqk:['special',"Counter quake",18,104,'16*2x7 85*5hx9c 86*3 13*4hx5 48*2 84*4 13*9h1.8x3s12qb2 48*5',{el:1,gc:1}],
+ v_met:['special',"Meteor fists",16,92,'18*4vr-.4>0 26*3hvx7 38*2v 8*3hvx7 26*3hvx7 84*4v 83*26h1.7x13y-12s13b',{air:1,el:1,re:5,otg:1}],
+ v_whl:['special',"Heel drop wheel",16,96,'70*4vr0>1g 10*3hvx6 70*4vr0>1g 10*3hvx6 70*4vr0>1g 23*2v 10*26h1.7y-14x5s14bq',{air:1,el:1,re:5,gc:1}],
+ v_rcm:['special',"Reverse comet",16,94,'18*5vr0>-1gb3 71*2v 82*4hvx13 70*4vr0>1g 71*2v 82*24h1.7x13y-3f16b',{air:1,el:1,re:5}],
+ y_frt:['ultra',"Freight train fury",29,108,'4*3b3 22*4x17 80*5hx17cb 1*2hx9c 34*2 20*2hx9c 32*2 1*2hx9c 77*3hx9c 76*4hx9c 85*4hx8c 86*3 13*5hx5q 48*2 49*4hx7c 51*8hx6y13p14b 39*3v 25*4hvx9 84*4v 13*14h2.4y-14x4s15b2q 48*6',{tl:1}],
+ y_cnt:['ultra',"Counter massacre",30,112,'16*3b3 85*4hx10c 87*3 76*4hx9c 36*2 14*4hx8c 24*4hx8c 79*3hx8c 77*3hx8c 6*2 21*4hx9c 2*2 3*4hlx8c 68*3x6 81*5hx7cr-.2>.15 28*3 29*11h2.4x18cf21b 11*6',{}],
+ y_brk:['ultra',"Breakdance massacre",29,114,'69*4x14r0>1gb3 3*3hlx12c 2*3hlx9c 19*4r0>1x8 3*3hlx9c 68*3x7 81*4hx8cr-.2>.1 81*4hx8cr.1>-.2 81*4hx8cr-.2>.1 23*6hx6cp13b 18*6y10x6r0>1g 82*12h2.3x13vf18b 74*5',{tl:1}],
+ y_erth:['ultra',"Earth breaker",28,120,'47*5b3 84*5 13*5hx8cqb2 48*2 84*5 13*5hx7cqb2 35*3 50*5hx7c 51*7hx6y13p14 84*6v 13*14h2.5y-16x3s15b2q 48*7',{tl:1,gc:1}],
+ y_rain:['ultra',"Rain of boots",28,108,'18*4vr0>1gb3 10*3hvx6 39*2v 10*3hvx6 38*2v 9*3hvx8 39*2v 25*3hvx8 23*4hvx5 70*4vr0>1g 7*3hvx8 6*2v 21*3hvx8 70*4vr0>1g 10*26h2.6y-17x4s16b2q',{air:1,re:8}],
+ y_typh:['ultra',"Turnaround typhoon",28,104,'70*5vr.6>0gb3 26*3hvx12 8*3hvx9 38*2v 26*3hvx9 77*3hvx8 51*4hvx6 70*4vr0>1g 82*4hvx12 70*4vr0>1g 84*4v 83*26h2.5x14y-15s15b2q',{air:1,re:8,otg:1}],
+},{
+ 'gnd:bf:special':'v_frt','land:fw:special':'v_bul','land:df:special land:db:special':'v_erup','par:df:special':'v_cst','par:db:special':'v_cqk','jf:dn:special jf:df:special':'v_met','jf:db:special':'v_whl','jb:dn:special jb:df:special jb:db:special':'v_rcm',
+ 'gnd:bf:ultra':'y_frt','par:dn:ultra par:df:ultra par:db:ultra':'y_cnt','roll:dn:ultra roll:df:ultra roll:db:ultra':'y_brk','land:dn:ultra land:df:ultra land:db:ultra land:bk:ultra':'y_erth','jf:dn:ultra jf:df:ultra jf:db:ultra jf:bk:ultra flip:dn:ultra flip:df:ultra wall:dn:ultra':'y_rain','jb:dn:ultra jb:df:ultra jb:db:ultra jb:fw:ultra flip:bk:ultra flip:db:ultra wall:bk:ultra':'y_typh',
+},{});
+
+/* ===== b236: both punch buttons or both kick buttons together, the direction picks the move. Also out of any punch or kick that landed ===== */
+rtAdd({
+ w2_n:['punch',"Elbow, back fist, headbutt",11,92,'67*3x8 79*4hx8 34*2 77*4hx7 87*2x5 76*6h1.5x7k6 87*4',{re:8}],
+ w2_fw:['punch',"Shoulder to double palm",11,100,'63*3x10 80*5hx13c 48*3x5 12*6h1.5x7f15 13*4',{re:8}],
+ w2_bk:['punch',"Duck away and counter",11,100,'72*5x-5 73*2x5 35*2x10 50*4hx8 28*2 29*6h1.5x9f13 11*4',{re:8}],
+ w2_dn:['punch',"Gut punch, headbutt, uppercut",11,90,'73*3x8 1*4hlx7 87*2x5 76*4hx7 48*2 50*7h1.5x5p13 49*4',{re:11,tl:1}],
+ w2_df:['punch',"Leaping double hammer",11,92,'62*3x10 38*4x9y8 84*3vx6 13*7h1.5x5y-10s12q 48*5',{re:10,gc:1}],
+ w2_db:['punch',"Low guard to two uppercuts",11,88,'2*3 4*2x9 49*4hx8 35*2x6 51*7h1.5x5y11p13 38*5',{re:12,tl:1}],
+ w2_dd:['punch',"Kneeling grab and slam",11,100,'88*4 87*3x9 85*4hx8 86*3 84*2 13*6h1.6x4s12q 48*5',{re:9,gc:1}],
+ w2_air:['punch',"Air elbow and back fist",9,92,'67*3v 79*3hvx6 38*2v 77*20h1.4x7f11',{air:1,re:4}],
+ w2_afw:['punch',"Double superman punch",10,98,'62*3v 26*4hvx12 38*2v 26*20h1.4x12f13',{air:1,re:4}],
+ w2_adn:['punch',"Air headbutt dive",10,84,'38*2v 76*4hvx9 80*2v 83*22h1.4x11y-7k6',{air:1,re:4,otg:1}],
+ w2_abk:['punch',"Backspin sky uppercut",10,92,'18*4vr0>-1g 51*5hvx5 26*18h1.4x7k6',{air:1,re:4,tl:1}],
+ k2_n:['kick',"Low, middle, high",11,108,'2*3x6 3*4hlx6 6*2 7*4hx5 37*2 23*6h1.5x5p12.5 14*4',{re:9,tl:1}],
+ k2_fw:['kick',"Running knees to boot",11,98,'62*3x11 24*4hx10c 62*2x9 24*4hx8c 6*2 21*6h1.5x7f15 6*4',{re:8}],
+ k2_bk:['kick',"Lean back, slide under",10,104,'72*4x-4 46*2x5 66*7h1.4lx13k5 47*5',{re:9}],
+ k2_dn:['kick',"Sweep to heel drop",11,104,'46*2x7 3*4hlx6 37*3 23*3x4 10*7h1.5x5s11q 0*4',{re:9,gc:1}],
+ k2_df:['kick',"Slide, knee, side kick",11,104,'11*2x11 66*5hlx12c 47*2x7 14*4hx7 6*2 21*6h1.5x6f14 6*4',{re:8}],
+ k2_db:['kick',"Cartwheel to side kick",11,108,'68*4x9 81*4hx8r-.2>.1 14*2 21*6h1.5x6f14 36*4',{re:8,tl:1}],
+ k2_dd:['kick',"Front flip double heel",11,102,'4*2x7 18*7x8y10r0>1g 25*4hvx7 23*2v 10*7h1.5x4y-12s12q 41*4',{re:9,gc:1}],
+ k2_air:['kick',"Air side and front kick",9,102,'39*2v 25*4hvx7 37*2v 9*20h1.4x7f11',{air:1,re:4}],
+ k2_afw:['kick',"Flying kick, flip, dropkick",10,94,'39*2v 25*3hvx9 70*4vr0>1g 71*2v 82*20h1.4x11f14',{air:1,re:4}],
+ k2_adn:['kick',"Air kicks to stomp",10,96,'38*2v 9*3hvx5 39*2v 10*3hvx4 38*2v 10*22h1.4y-11x3s13',{air:1,re:4,gc:1}],
+ k2_abk:['kick',"Backspin heel drop",10,98,'18*6vr0>-1g 23*4hvx3 10*20h1.4y-7x4s12',{air:1,re:4}],
+ z_hbb:['punch',"Roll to headbutt and back fist",9,92,'87*3x7 76*4hx7 34*2 77*6h1.5x7f13 16*4',{re:8}],
+ z_elu:['punch',"Parry: elbow to uppercut",9,88,'67*2x8 79*4hx7 35*2x5 50*7h1.5x5p13 49*4',{re:11,tl:1}],
+},{'roll:bk:hpunch':'z_hbb','par:db:punch':'z_elu'},{});
+rtAdd({
+ y_judg:['ultra',"Judgement day",28,108,'88*8b3 87*3x13 76*4hx12c 85*4hx10c 86*3 76*4hx8c 48*2 49*4hx7c 50*4hx7c 77*3hx8c 79*3hx8c 84*6 13*8hx5cqb2 47*3 51*11h2.2x5y15p14.5b 38*8',{tl:1}],
+ y_cyc:['ultra',"Cyclone boots",28,116,'60*3x12b3 21*4hx14c 6*2x8 7*4hx10c 37*2 23*4hx8c 2*2 3*4hlx9c 19*4r0>1x8 68*3x7 81*5hx8cr-.2>.15 23*6hx6cp13b 38*3x5v 70*4vr0>1g 82*12h2.3x13vf18b 74*5',{tl:1}],
+},{'gnd:dd:ultra':'y_judg','run:bk:ultra run:db:ultra':'y_cyc'},{});
+const PAIRT={P:{n:'w2_n',fw:'w2_fw',bk:'w2_bk',dn:'w2_dn',df:'w2_df',db:'w2_db',dd:'w2_dd',air:'w2_air',airfw:'w2_afw',airdn:'w2_adn',airbk:'w2_abk'},K:{n:'k2_n',fw:'k2_fw',bk:'k2_bk',dn:'k2_dn',df:'k2_df',db:'k2_db',dd:'k2_dd',air:'k2_air',airfw:'k2_afw',airdn:'k2_adn',airbk:'k2_abk'}};
 /* the move list writes itself from the input tables, so it can never disagree with the buttons */
 function rtMenu(){const BT={punch:'{P}',kick:'{K}',hpunch:'{H}',hkick:'{G}',special:'{S}',ultra:'{U}'},DR={n:'',fw:'{fw} + ',bk:'{bk} + ',dn:'{d} + ',df:'{d} + {fw} + ',db:'{d} + {bk} + ',dd:'{d}, {d} + ',bf:'{bk}, {fw} + '},
   ST={gnd:'',dash:'Dash, ',run:'Run, ',hop:'Hop back, ',roll:'Roll, ',land:'As you land, ',par:'Parry, ',jf:'Jump toward, ',jb:'Jump back, ',flip:'Double jump, ',wall:'Wall jump, ',air:'{up}, '},MD={p:'After a punch lands, ',k:'After a kick lands, ',l:'After a low hit lands, ',a:'After an air hit lands, ',g:'Mid-combo, '};
@@ -3272,6 +3379,8 @@ function rtMenu(){const BT={punch:'{P}',kick:'{K}',hpunch:'{H}',hkick:'{G}',spec
   const A=[['New openings',[]],['Mid-combo moves',[]],['Power chains',[]],['Super chains',[]]],put=(id,s)=>{const t=CHAIN_T[id];return A[t==='special'?2:t==='ultra'?3:s]},done=new Set();
   for(const[T,L,g]of[[MXI,ST,0],[RTB,MD,1]])for(const k in T){const id=T[k];if(!MX[id]||!MX[id].rt||done.has(g+id))continue;const[s,d,b]=k.split(':');if(!L[s])continue;done.add(g+id);put(id,g)[1].push([RT_NAMES[id],L[s]+(DR[d]||'')+BT[b],note(id)])}
   const nm=v=>{const n=RT_NAMES[v]||MXN[v]||({punch:'jab',kick:'kick',ultra:'super',special:'power shot',rollp:'roll uppercut'})[v]||v;return n.toLowerCase()},cap=t=>t[0].toUpperCase()+t.slice(1);
+  const PD={n:'',fw:'{fw} + ',bk:'{bk} + ',dn:'{d} + ',df:'{d} + {fw} + ',db:'{d} + {bk} + ',dd:'{d}, {d} + ',air:'{up}, ',airfw:'{up}, {fw} + ',airdn:'{up}, {d} + ',airbk:'{up}, {bk} + '};
+  for(const[k,t,q]of[['P','Both punch buttons together','{P} + {H}'],['K','Both kick buttons together','{K} + {G}']])A.push([t,Object.keys(PAIRT[k]).map(d=>[RT_NAMES[PAIRT[k][d]],PD[d]+q,note(PAIRT[k][d])])]);
   A.push(['Chain combos',RT_COMBOS.map(([k,m,h])=>{const[s,q]=k.split('|'),M=m.split('>').map(nm);return[cap(M[0])+', '+M[M.length-1],ST[s]+q.split(',').map(x=>{const[d,b]=x.split(':');return(DR[d]||'')+BT[b]}).join(', then '),h+' hits. '+cap(M.join(', '))]})]);
   return A.filter(x=>x[1].length)}
 
@@ -10466,7 +10575,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='12-31 b235';
+const PADSEEN={};const BUILD='12-31 b236';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
@@ -10743,7 +10852,7 @@ class Fighter{
     /* a roll: Down, then tap Left or Right twice. Nothing can hit the first two thirds of it */
     if(this.rollT>0){if(this.stun>0)this.rollT=0;else{this.rollT--;this.block=false;this.buf=null;this.dashT=0;this.vx=this.rollD*9*this.c.speed;if(this.rollT%6===3)burst(this.x,GROUND-4,'#9a9080',3,2);this.physics();if(!this.rollT){this.vx=0;this.facing=opp.x>=this.x?1:-1}
       /* punch, kick or special out of the end of a roll */
-      if(this.rollT<=9&&pressed('ultra')&&this.meter>=100&&!(this.pw>0)&&!G.roundEnd){this.rollT=0;this.facing=opp.x>=this.x?1:-1;rtGo(this,'x_pin')}else if(this.rollT<=9&&pressed('special')&&this.meter>=50){this.rollT=0;this.facing=opp.x>=this.x?1:-1;this.rolA=1;const rn=mxPick(this,{a:'special',dn:inp.down,fw:this.facing>0?inp.right:inp.left,bk:this.facing>0?inp.left:inp.right});this.rolA=0;if(rn)rtGo(this,rn);else{this.startAtk('special','sp_slide');fxpLoad()}}else
+      if(this.rollT<=9&&pressed('ultra')&&this.meter>=100&&!(this.pw>0)&&!G.roundEnd){this.rollT=0;this.facing=opp.x>=this.x?1:-1;rtGo(this,inp.down?'y_brk':'x_pin')}else if(this.rollT<=9&&pressed('special')&&this.meter>=50){this.rollT=0;this.facing=opp.x>=this.x?1:-1;this.rolA=1;const rn=mxPick(this,{a:'special',dn:inp.down,fw:this.facing>0?inp.right:inp.left,bk:this.facing>0?inp.left:inp.right});this.rolA=0;if(rn)rtGo(this,rn);else{this.startAtk('special','sp_slide');fxpLoad()}}else
       if(this.rollT<=9&&(pressed('punch')||pressed('kick')||pressed('hpunch')||pressed('hkick'))){const p=pressed('punch')||pressed('hpunch');this.rollT=0;this.vx*=.4;this.facing=opp.x>=this.x?1:-1;this.rolA=1;const rn=mxPick(this,{a:pressed('hpunch')?'hpunch':pressed('hkick')?'hkick':p?'punch':'kick',dn:inp.down,fw:this.facing>0?inp.right:inp.left,bk:this.facing>0?inp.left:inp.right});this.rolA=0;if(rn)rtGo(this,rn);else this.startAtk(p?'punch':'kick',p?'rollp':'rollk')}
       this.prev={...inp};return}}
     this.curIn=inp;if(this.wake>0)this.wake--;
@@ -10780,6 +10889,7 @@ if(this.ground&&!(this.stun>0))this.jug=0;
       const kk=Math.max(nn(this.kAt),nn(this.hkAt))>=Math.max(nn(this.pAt),nn(this.hpAt));back();this.sAt=this.pAt=this.kAt=this.hpAt=this.hkAt=null;this.buf=null;this.block=false;this.startAtk('special',!this.ground?'sig_a':kk?'sig_k':'sig_p');fxpLoad();
       if(G.mode==='fight'){const N=sigNames(this.c);word(this.x,this.y-215*FSZ(),(!this.ground?N.a:kk?N.k:N.p).toUpperCase())}}
     else if(BATF[this.c.id]&&(pressed('punch')||pressed('hpunch'))&&near2(this.pAt,this.hpAt)&&!(this.stun>0)&&(this._b=batPick(this,inp,A0))){const B=this._b;this._b=null;this.pAt=this.hpAt=null;this.buf=null;this.block=false;this.parT=0;this.startAtk('punch',B.n,B.ch)}
+    else if((this._k=(pressed('kick')||pressed('hkick'))&&near2(this.kAt,this.hkAt)?'K':!BATF[this.c.id]&&(pressed('punch')||pressed('hpunch'))&&near2(this.pAt,this.hpAt)?'P':'')&&!(this.stun>0)&&(this._b=batPick(this,inp,A0,PAIRT[this._k]))){const B=this._b,k=this._k;this._b=null;if(k==='K')this.kAt=this.hkAt=null;else this.pAt=this.hpAt=null;this.buf=null;this.block=false;this.parT=0;this.startAtk(k==='K'?'kick':'punch',B.n,B.ch)}
     else if((pressed('hpunch')||pressed('hkick'))&&this.ground&&near2(this.hpAt,this.hkAt)&&!(this.stun>0)&&(!A0||(A0.f<=5&&!A0.hit&&(A0.type==='punch'||A0.type==='kick')))){this.hpAt=this.hkAt=null;this.buf=null;this.block=false;this.dashT=0;this.startAtk('punch','stance')}
     else if((pressed('punch')||pressed('kick'))&&inp.down&&this.ground&&near2(this.pAt,this.kAt)&&!(this.stun>0)&&(!A0||(A0.f<=5&&!A0.hit&&(A0.v==='lowp'||A0.v==='lowk'||A0.v==='taunt')))){this.pAt=this.kAt=null;this.buf=null;this.block=false;this.startAtk('punch','stance')}
     else if((pressed('punch')||pressed('kick'))&&A0&&A0.hit&&this.ground&&!inp.down&&this.pAt!=null&&this.kAt!=null&&Math.abs(this.pAt-this.kAt)<=1&&CHAINX_V[A0.v||A0.type]&&!(this.stun>0)){this.pAt=this.kAt=null;this.buf=null;this.startAtk('punch','cgrab')}
@@ -11947,6 +12057,7 @@ class AI{
       if(r<.22){me.dashT=6;me.dashD=dx>0?1:-1;inp.down=true}else if(r<.4){me.dashT=1;me.dashD=dx>0?1:-1;me.runN=2;inp.down=true}else if(r<.52){me.dashT=6;me.dashD=dx>0?1:-1;inp[aw]=true}
       else if(r<.6){me.dashT=1;me.dashD=dx>0?1:-1;me.runN=2;inp[tw]=true}else{me.hopT=9;if(r<.75)inp.down=true;else if(r<.88)inp[tw]=true}
       return inp}
+    if(me.stun===0&&!me.down&&!opp.down&&dist<(me.ground?210:160)&&(!me.atk||(me.atk.hit&&(me.atk.type==='punch'||me.atk.type==='kick')))&&Math.random()<.004+.012*this.l){const r=Math.random(),k=BATF[me.c.id]||Math.random()<.5;inp[k?'kick':'punch']=inp[k?'hkick':'hpunch']=true;if(r<.45)inp.down=true;if(r<.15||r>.75)inp[tw]=true;else if(r<.3||r>.58)inp[aw]=true;return inp}
     if(BATF[me.c.id]&&me.stun===0&&!me.down&&!opp.down&&dist<(me.ground?250:170)&&(!me.atk||(me.atk.hit&&(me.atk.type==='punch'||me.atk.type==='kick')))&&Math.random()<.008+.022*this.l){const r=Math.random();inp.punch=inp.hpunch=true;if(r<.45)inp.down=true;if(r<.15||r>.8)inp[tw]=true;else if(r<.3||r>.62)inp[aw]=true;return inp}
     /* the wider move list: any button with any direction, out of a stand, a dash, a run, a hop or a jump */
     if(!me.atk&&me.stun===0&&!me.down&&!opp.down&&dist<290&&Math.random()<(.014+.036*this.l)*(me.meter>=50?1.6:1)){const r=Math.random(),b=['punch','kick','hpunch','hkick','hpunch','hkick'][Math.random()*6|0];inp[b]=true;
@@ -11956,8 +12067,8 @@ class AI{
       if(r<.55)inp.down=true;if(r<.2||r>.8)inp[tw]=true;else if(r<.4||r>.65)inp[aw]=true;return inp}
     if(me.parT>0&&me.ground&&!me.atk&&Math.random()<.1+.3*this.l){inp[me.meter>=50&&Math.random()<.35?'special':['punch','kick','hpunch','hkick','hpunch','hkick'][Math.random()*6|0]]=true;{const r=Math.random();if(r<.5)inp.down=true;if(r<.17||r>.75)inp[tw]=true;else if(r<.34||r>.5)inp[aw]=true}return inp}
     if(me.rollT>0){if(me.rollT<9&&dist<190&&Math.random()<.35*this.l){inp[me.meter>=50&&Math.random()<.4?'special':['punch','kick','hpunch','hkick','hpunch','hkick'][Math.random()*6|0]]=true;{const r=Math.random();if(r<.5)inp.down=true;if(r<.17||r>.75)inp[tw]=true;else if(r<.34||r>.5)inp[aw]=true}}return inp}
-    if(me.landT>0&&me.ground&&!me.atk&&me.stun===0&&!opp.down&&dist<190&&Math.random()<.02+.06*this.l){inp[me.meter>=50&&Math.random()<.4?'special':Math.random()<.5?'hpunch':'hkick']=true;{const r=Math.random();if(r<.5)inp.down=true;if(r<.17||r>.75)inp[tw]=true;else if(r<.34||r>.5)inp[aw]=true}return inp}
-    if(me.jfT>0&&!me.ground&&!me.atk&&me.stun===0&&!opp.down&&dist<230&&Math.random()<.02+.07*this.l){inp[me.meter>=100&&!(me.pw>0)&&Math.random()<.3?'ultra':me.meter>=50&&Math.random()<.4?'special':['punch','kick','hpunch','hkick','hpunch','hkick'][Math.random()*6|0]]=true;if(Math.random()<.4)inp[tw]=true;return inp}
+    if(me.landT>0&&me.ground&&!me.atk&&me.stun===0&&!opp.down&&dist<190&&Math.random()<.02+.06*this.l){inp[me.meter>=50&&Math.random()<.4?'special':['punch','kick','hpunch','hkick'][Math.random()*4|0]]=true;{const r=Math.random();if(r<.5)inp.down=true;if(r<.17||r>.75)inp[tw]=true;else if(r<.34||r>.5)inp[aw]=true}return inp}
+    if(me.jfT>0&&!me.ground&&!me.atk&&me.stun===0&&!opp.down&&dist<230&&Math.random()<.02+.07*this.l){inp[me.meter>=100&&!(me.pw>0)&&Math.random()<.3?'ultra':me.meter>=50&&Math.random()<.4?'special':['punch','kick','hpunch','hkick','hpunch','hkick'][Math.random()*6|0]]=true;if(Math.random()<.4)inp[tw]=true;if(Math.random()<.4)inp.down=true;return inp}
     if(me.ground&&!me.atk&&me.stun===0&&!me.down&&!opp.down&&opp.ground&&dist<300&&me.meter>=100&&!(me.pw>0)&&Math.random()<.01+.03*this.l){const r=Math.random();if(r<.35){me.dashT=6;me.dashD=dx>0?1:-1}else if(r<.7){me.dashT=1;me.dashD=dx>0?1:-1;me.runN=2}else me.hopT=9;inp.ultra=true;{const r=Math.random();if(r<.5)inp.down=true;if(r<.17||r>.75)inp[tw]=true;else if(r<.34||r>.5)inp[aw]=true}return inp}
     if(!me.atk&&me.stun===0&&!me.down){
       if(!me.ground&&!opp.ground&&!opp.down&&dist<95*FSZ()&&Math.abs(me.y-opp.y)<100&&Math.random()<.05+.12*this.l){inp.punch=inp.kick=true;return inp}
@@ -21286,7 +21397,7 @@ function showMoves(ci){
       ['Rising uppercut','{d} + {H}','Launches, and stops jumpers'],['Slide','{d} + {G}','Goes in low, knocks down'],['Lunge punch','{d} + {fw} + {H}','Sends them flying'],['Uppercut','{d} + {bk} + {H}','Launches. Then {P} or {K} to follow'],['Running knee','{d} + {fw} + {G}',''],['Stomp down','{d} + {bk} + {G}','Also hits them lying down'],['Spring punch','Dash, then {H}',''],['Spring kick','Dash, then {G}',''],
       ['Hammer fists','{up}, {H}','Straight down'],['Somersault kick','{up}, {G}',''],['Rising hook','{up}, {bk} + {H}','Hits above you'],['Jump side kick','{up}, {bk} + {G}',''],['Stomp','{up}, {d} + {G}','Bounces off them'],['Diving punch','{up}, {fw} + {H}',''],['Flying kick','{up}, {fw} + {G}','Knocks down'],
       ['Easy knockback','{P} or {K}, then {H}','Sends them flying'],['Easy launcher','{P} or {K}, then {G}','Then {P} or {K} to follow them up'],['Easy uppercut','{P} or {K}, then {bk} + {H}','Launches']]],
-    ...(MX_MENU.length?[['More moves',MX_MENU]]:[]),...rtMenu(),...(MX_COMBOS.length?[['More combos',MX_COMBOS]]:[]),
+    ...(MX_MENU.length?[['More moves',MX_MENU]]:[]),...rtMenu().filter(x=>!BATF[c.id]||x[0]!=='Both punch buttons together'),...(MX_COMBOS.length?[['More combos',MX_COMBOS]]:[]),
     ['Command moves',[['Dash punch','{fw} + {P}','From a distance'],['Sweep','{fw} + {K}','Knocks down. Jump it or block'],['Palm smash','{bk} + {P}','Slow, cracks a guard'],['Push kick','{bk} + {K}','Boots them into the wall'],
       ['Rising uppercut','{d} + {fw} + {P}','Leaps up. Launches, and stops jumpers'],['Slide','{d} + {fw} + {K}','Slides in low. Knocks down'],['Double palm','{d} + {bk} + {P}','Shoves them right off you'],['High heel kick','{d} + {bk} + {K}','Slow and heavy, cracks a guard'],
       ['Haymaker','{bk}, {fw} + {P}','Steps in with a big one'],['Leaping knee','{bk}, {fw} + {K}',''],['Ground pound','{d}, {d} + {P}','Shakes the floor. Also hits them lying down'],['Stomp down','{d}, {d} + {K}','Also hits them lying down'],
@@ -21884,7 +21995,7 @@ async function netApi(){
   return null;
 }
 /* online play only pairs games with the same fighting rules (bumped whenever moves change) */
-const NET_RV=22;
+const NET_RV=23;
 const encIn=o=>{let m=0;ACTS.forEach((a,i)=>{if(o&&o[a])m|=1<<i});return m};
 const decIn=m=>{const o={};ACTS.forEach((a,i)=>o[a]=!!(m>>i&1));return o};
 function netRandom(){let t=NET.rng=(NET.rng+0x6D2B79F5)>>>0;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}
