@@ -1997,8 +1997,8 @@ function fxLive(g,n,im,x0,y0,w,h,part){const L=fxlOf(n),tk=tick;if(!L||S.gfx==='
     g.globalAlpha=a0*.85*al;g.drawImage(dot,px-r,py-r,r*2,r*2)}
   g.globalAlpha=a0;g.globalCompositeOperation=op}
 const SUP_C=new Map();
-const SUP_OVR={dizzydizz:["firenado","tsunami"],andrewsixberry:["starfall","spiritbomb"],ammi:["infernogate","meteor"],tmbrlynn:["twister","plasmalance"],neonmarker:["redlightning","darkstar"],twotone:["redlightning","infernogate"],erinhubbartt:["judgement","fallingsun"],bigbelly:["shockwave","meteor"],tyler:["plasmalance","thundertomb"],gunnsthestampede:["shockwave","infernogate"],jimmybiggz:["meteor","fallingsun"],polo:["magmabomb","hellfire"],prhymexample:["wraith","shadowclaw"],trapirljae:["ghostfire","spiritbomb"],veenogunna:["firebreath","tsunami"],anastasialemasters:["hellfire","redlightning"],preach:["wailingchoir","ghostfire"],ronniemisfit:["violetstorm","judgement"],johnreed:["starfall","violetstorm"],cassiejreed:["strangleroot","razorleaf"],biggnerdceo:["judgement","fallingsun"],kyotogarcia:["hellfire","redlightning"],kandyreign:["violetstorm","infernogate"],clintcollins:["spiritfist","judgement"],wywwayne:["hexorb","shadowclaw"],milarose:["violetstorm","darkstar"],mandirutherford:["redlightning","infernogate"],hollywook:["tsunami","thunderstrike"],boogermayne:["acidgeyser","toxicspill"],babyghoul:["ghostfire","infernogate"],mandylynn:["sonicboom", "shockwave"],crayzsteve:["chainlightning", "overload"],dtorch:["firebreath", "firewall"],bacongeneral:["icecomet", "crystaltomb"],deweylangston:["dragonbreath", "firenado"],lilhexxie:["hexorb", "violetstorm"],wiickedninja:["shadowclaw", "twister"],mikesteel:["stoneupper", "magmabomb"],replicon:['sonicboom','meteor'],bethbooski:['bloodnova','bloodshackles'],bezzbelieve:['sunlance','fallingsun'],bloodyruckus:['shockwave','sonicboom'],ceaserbeavers:['solarflare','judgement'],droc:['firebreath','magmabomb'],geraldrodriguez:['violetstorm','pulse'],hellgan:['hellfire','infernogate'],honkey:['sonicboom','staticcharge'],jacobydogg:['firewall','scorched'],jaymc:['meteorshower','sonicboom'],jonconner:['judgement','stoneupper'],kk:['pulse','starfall'],kidklown:['bloodtide','redlightning'],kingkokey:['spiritbomb','fallingsun'],mikejudd:['plasmalance','staticfield'],poptart:['firenado','immolate'],robertbsteele:['blackrain','ossuary'],rondon:['tsunami','plasmalance'],samanthasteele:['redlightning','starfall'],slydavicalator:['sunlance','shockwave'],stormieleigh:['thunderstrike','violetstorm'],toriaurora:['needlerain','absolutezero'],yukmouth:['supernova','toxicspill'],moonstar:['whiteout','spiritbomb'],xluckyghoulx:['darkhadou','redlightning'],fawx:['firewall','ghostfire'],fancy:['whiteout','spiritbomb'],chaos:['infernogate','redlightning'],nefariousnikki:['bloodtide','hellreach'],maggie:['bloodtide','redlightning'],star:['starfall','supernova'],yunggtizzytoon:['starfall','spiritbomb'],christopherstarosta:['spiritbomb','pulse'],oddjobbutcher:['firebreath','scorched'],dylankelley:['starfall','hellreach'],eldiablovega:['hellfire','infernogate'],gabeconerly:['whiteout','smother'],jaywalkmarchetti:['chains','staticcharge'],oleskeetpowell:['judgement','seraphlight'],joshhuntmitchell:['sonicboom','frostbreath'],lamontsanford:['shockwave','solarflare'],mattbritton:['tsunami','undertow'],shaydenadams:['sunlance','fallingsun'],sirenvonwicked:['banshee','wailingchoir'],titomontoya:['fist','magmabomb'],symbioticj:['miasma','acidgeyser'],illfortune:['hexorb','grimtouch'],bennysmoke:['miasma','smother'],bdahomie417:['solarflare','starfall'],amoneynichols:['firebreath','scald'],azazelthevilechurchling:['wailingchoir','circle'],wrathimus:['firewall','judgement'],tylervann:['bloodtide','maneater'],torgueflexington:['hellbeam','circle'],tonydee:['sonicboom','shockwave'],zabooedinburgh:['shadowclaw','bindingrings'],skylarpendergast:['icecomet','crystaltomb'],samiam:['dragonbreath','scorched'],samchabli:['blackrain','ossuary'],themaskedman:['ghostfire','wraith'],steelesommer:['magmabomb','fist'],skylerwilmoth:['darkstar','stasis'],ctk:['skull','immolate'],ryngwerm:['spiritbomb','spikes'],ronniepoore:['palerider','ghostfire'],ripjames:['tombstone','opencasket'],realnocaptrae:['palerider','faultline'],rashawnshields:['frostbreath','absolutezero'],nocaptk:['solarflare','firenado'],saimonquarters:['hungrydead','ironcage'],demonlordvio:['void','legion'],deadchef:['scald','lava'],davidgold:['sunlance','starfall'],cuzzalo:['skull','ossuary'],compdagreat:['chains','dustdevil'],kaydonwatkins:['icecomet','exsanguinate'],jigsaw:['razorleaf','stoneupper'],jekhivionspand:['hydrofist','pulse'],jaylengc:['tsunami','bindingrings'],jaytharipper:['shadowclaw','scythe'],jreign:['sunlance','judgement'],freighttrainmcconnell:['boulder','shockwave'],mrvbanks:['staticcharge','ironcage'],micange7o:['plasmalance','emeraldburst'],marshallpeynetsa:['skull','opencasket'],malicenefarious:['spiritfist','fist'],luhgoonie:['cavein','smother'],knox:['needlerain','hands'],kennyfreeman:['firenado','infernogate'],oddunique:['balllightning','thunderstrike'],matthewcooper:['miasma','strangleroot'],seckondchanyce:['palerider','sandstorm'],drufus:['balllightning','boulder'],chrismalvado:['firebreath','hellreach'],dustyleigh:['twister','storm'],illnickell:['toxicstorm','toxicspill'],bramblej:['razorleaf','strangleroot'],blazepropane:['firewall','groundzero'],bobbywaters:['tsunami','undertow'],brettbaxter:['meteor','meteorshower'],bumthewicked:['bloodtide','bloodnova'],hexrated:['chains','infernogate'],grezegutta:['sunlance','crystaltomb'],ghostlotus216:['ghostfire','wailingchoir'],ericshepherd:['spiritfist','shockwave'],hazardous:['acidspit','blightgeyser'],bobbyparrish:['deathball','stormfist'],jessicabluue:['whiteout','waterprison'],mannydivine:['seraph','seraphlight'],mallblack:['miasma','gravitywell'],jagdaapostol:['sonicboom','overload'],billyblaize:['razorleaf','ghostfire'],mogrimy:['scythe','exsanguinate'],prophetdriftwood:['banshee','damned'],bridgetohair:['hexorb','circle'],robzilla:['beam','groundzero'],kdoll:['staticcharge','stasis'],riotshultis:['fallingsun','supernova'],jbabyss:['darkstar','void'],jonnyraw:['firenado','lava'],loopnukem:['darkmeteor','groundzero'],dustindockter:['spikes','ossuary'],jarredbessellieu:['twister','staticfield'],mindcell:['plasmalance','thundertomb'],hotking:['fallingsun','hellfire']};   /* his are the green ones: [Toward + Ultra from far, Back + Ultra] */
-function supOf(c,slot){let v=SUP_C.get(c.id);if(!v&&SUP_OVR[c.id]){v=SUP_OVR[c.id].map(k=>SUPS.findIndex(s=>s[0]===k));if(v.some(i=>i<0))v=null;else SUP_C.set(c.id,v)}if(!v){let h=7;for(const ch of c.id)h=(h*31+ch.charCodeAt(0))%100003;const L=SUPS.length,a=h%L;let b=(Math.floor(h/L)*7+6)%L;if(b===a)b=(a+5)%L;const nv=i=>!!(SUPS[i][2]&&SUPS[i][2].ty==='nova');while(nv(a)&&nv(b))b=(b+1)%L;v=nv(a)?[b,a]:[a,b];SUP_C.set(c.id,v)}return v[slot]}   /* a burst round the caster only reaches point-blank, so it never sits on the far-range input */
+const SUP_OVR={dizzydizz:["firenado","tsunami"],andrewsixberry:["starfall","spiritbomb"],ammi:["infernogate","meteor"],tmbrlynn:["twister","plasmalance"],neonmarker:["redlightning","darkstar"],twotone:["redlightning","infernogate"],erinhubbartt:["judgement","fallingsun"],bigbelly:["shockwave","meteor"],tyler:["plasmalance","thundertomb"],gunnsthestampede:["shockwave","infernogate"],jimmybiggz:["meteor","fallingsun"],polo:["magmabomb","hellfire"],prhymexample:["wraith","shadowclaw"],trapirljae:["ghostfire","spiritbomb"],veenogunna:["firebreath","tsunami"],anastasialemasters:["hellfire","redlightning"],preach:["wailingchoir","ghostfire"],ronniemisfit:["violetstorm","judgement"],johnreed:["starfall","violetstorm"],cassiejreed:["strangleroot","razorleaf"],biggnerdceo:["judgement","fallingsun"],kyotogarcia:["hellfire","redlightning"],kandyreign:["violetstorm","infernogate"],clintcollins:["spiritfist","judgement"],wywwayne:["hexorb","shadowclaw"],milarose:["violetstorm","darkstar"],mandirutherford:["redlightning","infernogate"],hollywook:["tsunami","thunderstrike"],boogermayne:["acidgeyser","toxicspill"],babyghoul:["ghostfire","infernogate"],mandylynn:["sonicboom", "shockwave"],crayzsteve:["chainlightning", "overload"],dtorch:["firebreath", "firewall"],bacongeneral:["icecomet", "crystaltomb"],deweylangston:["dragonbreath", "firenado"],lilhexxie:["hexorb", "violetstorm"],wiickedninja:["shadowclaw", "twister"],mikesteel:["stoneupper", "magmabomb"],replicon:['sonicboom','meteor'],bethbooski:['bloodnova','bloodshackles'],bezzbelieve:['sunlance','fallingsun'],bloodyruckus:['shockwave','sonicboom'],ceaserbeavers:['solarflare','judgement'],droc:['firebreath','magmabomb'],geraldrodriguez:['violetstorm','pulse'],hellgan:['hellfire','infernogate'],honkey:['sonicboom','staticcharge'],jacobydogg:['firewall','scorched'],jaymc:['meteorshower','sonicboom'],jonconner:['judgement','stoneupper'],kk:['pulse','starfall'],kidklown:['bloodtide','redlightning'],kingkokey:['spiritbomb','fallingsun'],mikejudd:['plasmalance','staticfield'],poptart:['firenado','immolate'],robertbsteele:['blackrain','ossuary'],rondon:['tsunami','plasmalance'],samanthasteele:['redlightning','starfall'],slydavicalator:['sunlance','shockwave'],stormieleigh:['thunderstrike','violetstorm'],toriaurora:['needlerain','absolutezero'],yukmouth:['supernova','toxicspill'],moonstar:['whiteout','spiritbomb'],xluckyghoulx:['darkhadou','redlightning'],fawx:['firewall','ghostfire'],fancy:['whiteout','spiritbomb'],chaos:['infernogate','redlightning'],nefariousnikki:['bloodtide','hellreach'],maggie:['bloodtide','redlightning'],star:['starfall','supernova'],yunggtizzytoon:['starfall','spiritbomb'],christopherstarosta:['spiritbomb','pulse'],oddjobbutcher:['firebreath','scorched'],dylankelley:['starfall','hellreach'],eldiablovega:['hellfire','infernogate'],gabeconerly:['whiteout','smother'],jaywalkmarchetti:['chains','staticcharge'],oleskeetpowell:['judgement','seraphlight'],joshhuntmitchell:['sonicboom','frostbreath'],lamontsanford:['shockwave','solarflare'],mattbritton:['tsunami','undertow'],shaydenadams:['sunlance','fallingsun'],sirenvonwicked:['banshee','wailingchoir'],titomontoya:['fist','magmabomb'],symbioticj:['miasma','acidgeyser'],illfortune:['hexorb','grimtouch'],bennysmoke:['miasma','smother'],bdahomie417:['solarflare','starfall'],amoneynichols:['firebreath','scald'],azazelthevilechurchling:['wailingchoir','circle'],wrathimus:['firewall','judgement'],tylervann:['bloodtide','maneater'],torgueflexington:['hellbeam','circle'],tonydee:['sonicboom','shockwave'],zabooedinburgh:['shadowclaw','bindingrings'],skylarpendergast:['icecomet','crystaltomb'],samiam:['dragonbreath','scorched'],samchabli:['blackrain','ossuary'],themaskedman:['ghostfire','wraith'],steelesommer:['magmabomb','fist'],skylerwilmoth:['darkstar','stasis'],ctk:['skull','immolate'],ryngwerm:['spiritbomb','spikes'],ronniepoore:['palerider','ghostfire'],ripjames:['tombstone','opencasket'],realnocaptrae:['palerider','faultline'],rashawnshields:['frostbreath','absolutezero'],nocaptk:['solarflare','firenado'],saimonquarters:['hungrydead','ironcage'],demonlordvio:['void','legion'],deadchef:['scald','lava'],davidgold:['sunlance','starfall'],cuzzalo:['skull','ossuary'],compdagreat:['chains','dustdevil'],kaydonwatkins:['icecomet','exsanguinate'],jigsaw:['razorleaf','stoneupper'],jekhivionspand:['hydrofist','pulse'],jaylengc:['tsunami','bindingrings'],jaytharipper:['shadowclaw','scythe'],jreign:['sunlance','judgement'],freighttrainmcconnell:['boulder','shockwave'],mrvbanks:['staticcharge','ironcage'],micange7o:['plasmalance','emeraldburst'],marshallpeynetsa:['skull','opencasket'],malicenefarious:['spiritfist','fist'],luhgoonie:['cavein','smother'],knox:['needlerain','hands'],kennyfreeman:['firenado','infernogate'],oddunique:['balllightning','thunderstrike'],matthewcooper:['miasma','strangleroot'],seckondchanyce:['palerider','sandstorm'],drufus:['balllightning','boulder'],chrismalvado:['firebreath','hellreach'],dustyleigh:['twister','storm'],illnickell:['toxicstorm','toxicspill'],bramblej:['razorleaf','strangleroot'],blazepropane:['firewall','groundzero'],bobbywaters:['tsunami','undertow'],brettbaxter:['meteor','meteorshower'],bumthewicked:['bloodtide','bloodnova'],hexrated:['chains','infernogate'],grezegutta:['sunlance','crystaltomb'],ghostlotus216:['ghostfire','wailingchoir'],ericshepherd:['spiritfist','shockwave'],hazardous:['acidspit','blightgeyser'],bobbyparrish:['deathball','stormfist'],jessicabluue:['whiteout','waterprison'],mannydivine:['seraph','seraphlight'],mallblack:['miasma','gravitywell'],jagdaapostol:['sonicboom','overload'],billyblaize:['razorleaf','ghostfire'],mogrimy:['scythe','exsanguinate'],prophetdriftwood:['banshee','damned'],bridgetohair:['hexorb','circle'],robzilla:['beam','groundzero'],kdoll:['staticcharge','stasis'],riotshultis:['fallingsun','supernova'],jbabyss:['darkstar','void'],jonnyraw:['firenado','lava'],loopnukem:['darkmeteor','groundzero'],dustindockter:['spikes','ossuary'],jarredbessellieu:['twister','staticfield'],mindcell:['plasmalance','thundertomb'],hotking:['fallingsun','hellfire'],highdef:['corso','corso']};   /* his are the green ones: [Toward + Ultra from far, Back + Ultra] */
+function supOf(c,slot){let v=SUP_C.get(c.id);if(!v&&SUP_OVR[c.id]){v=SUP_OVR[c.id].map(k=>SUPS.findIndex(s=>s[0]===k));if(v.some(i=>i<0))v=null;else SUP_C.set(c.id,v)}if(!v){let h=7;for(const ch of c.id)h=(h*31+ch.charCodeAt(0))%100003;const L=SUPN,a=h%L;let b=(Math.floor(h/L)*7+6)%L;if(b===a)b=(a+5)%L;const nv=i=>!!(SUPS[i][2]&&SUPS[i][2].ty==='nova');while(nv(a)&&nv(b))b=(b+1)%L;v=nv(a)?[b,a]:[a,b];SUP_C.set(c.id,v)}return v[slot]}   /* a burst round the caster only reaches point-blank, so it never sits on the far-range input */
 /* ---------- more super attacks, written as data: each row is [key, NAME, {how it behaves}] and one small engine runs them all.
    ty: shot (flies across), drop (falls on the rival), rise (comes up out of the floor), hold (comes up and holds them),
        zone (a patch that keeps hurting), nova (bursts out of the caster). Everything it needs to remember is on f.sup. ---------- */
@@ -2105,7 +2105,39 @@ const SUPG=[
 
 ];
 for(const r of SUPG)SUPS.push(r);
-function supArt(c){const o=[];for(const sl of[0,1]){const R=SUPS[supOf(c,sl)],P=R[2];if(!P)continue;o.push(P.a,P.over,P.head,P.alt);if(P.imp)o.push(...P.imp);if(P.impF)o.push(...P.impF)}return o.filter(Boolean)}
+/* ---------- High Def's two Cane Corsos (b247), one black, one dark grey: they come from behind him at a gallop. The black one leaps, bites and hangs on; the grey one comes in over the top and takes them off their feet.
+   He has them on both super attacks, and during his super power they are let loose three times. Drawing and fight are kept apart: everything the fight needs is plain numbers in f.sup. ---------- */
+const SUPN=SUPS.length;SUPS.push(['corso','CORSO ATTACK']);
+const CORSO={"corsob0":["fxs_corsob0-9bd7920c.webp",471,295,-244.9,-292.6],"corsog0":["fxs_corsog0-f80cf077.webp",471,295,-244.9,-292.6],"corsob1":["fxs_corsob1-91356557.webp",407,280,-193.3,-277.4],"corsog1":["fxs_corsog1-99b5ebb9.webp",407,280,-193.3,-277.4],"corsob2":["fxs_corsob2-f8621704.webp",433,307,-190.5,-305.9],"corsog2":["fxs_corsog2-ca3648bf.webp",433,307,-190.5,-305.9],"corsob3":["fxs_corsob3-63d429ab.webp",411,332,-185.5,-330.6],"corsog3":["fxs_corsog3-2bf51937.webp",411,332,-185.5,-330.6]};
+for(const k in CORSO)FXS[k]=CORSO[k].slice(0,3);
+const dogLoad=()=>dogSnd('none');
+const hasCorso=c=>!!c&&c.id==='highdef',pwrName=(c,k)=>hasCorso(c)?'CORSO PACK':PWR[k][0];
+const DOGB={},dogL={};let dogAsked=0;
+function dogSnd(n,v=1,rt=1){try{if(!AC||G.demo||(typeof NET!=='undefined'&&NET.resim))return;if(!dogAsked){dogAsked=1;for(const k of['corso1','corso2','corso3','corsogrowl'])fileBuf('sfx/'+k+'.mp3').then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no))).then(b=>{DOGB[k]=b}).catch(()=>{})}
+  if(n==='bark')n='corso'+(1+Math.floor(REAL_RANDOM()*3));const b=DOGB[n],now=performance.now();if(!b||now-(dogL[n]||0)<120)return;dogL[n]=now;const s=AC.createBufferSource();s.buffer=b;s.playbackRate.value=rt*(.94+REAL_RANDOM()*.12);const g=AC.createGain();g.gain.value=.6*v;s.connect(g).connect(sfxBus);s.start()}catch(e){}}
+function corsoStart(f,opp,m){const d=f.facing,z=FSZ();f.sup={k:'corso',t:0,d,m:m||1,x:f.x-d*230*z,y:0,n:0,s:0,u:0,x2:f.x-d*640*z,y2:0,s2:0,u2:0,tx:opp.x};dogSnd('corsogrowl',1)}
+function corsoStep(f,opp,S_,hit,ok,end){const d=S_.d,z=FSZ(),t=S_.t,m=S_.m,far=x=>(opp.x-x)*d;
+  if(t===6||t===24||t===44)dogSnd('bark',.9,t===24?.86:1);
+  /* the black one: run, leap, bite and hang on, run off */
+  S_.u++;
+  if(S_.s===0){S_.x+=d*17;if(t%5===0)pfx(f,null,'@might_dust',S_.x-d*70*z,GROUND+12,{T:16,w:90*z,s0:.5,s1:1.3,foot:1,a:.5});if(ok&&!S_.n&&far(S_.x)>0&&far(S_.x)<250*z){S_.s=1;S_.u=0;sfx('whoosh')}}
+  else if(S_.s===1){S_.x+=d*15;S_.y=Math.sin(Math.min(1,S_.u/20)*Math.PI)*62*z;if(!S_.n&&ok&&Math.abs(far(S_.x))<118*z&&opp.y>GROUND-230*z){S_.n=1;if(hit(6*m,2,26,true)){S_.s=2;S_.u=0;S_.y=0;dogSnd('corsogrowl',.8,1.15)}}if(S_.s===1&&S_.u>=20){S_.s=3;S_.y=0}}
+  else if(S_.s===2){const held=opp.stun>0&&opp.bstun===0&&!opp.ko&&!opp.down;if(!held||!ok||S_.u>46){S_.s=3;S_.u=0}else{opp.stun=Math.max(opp.stun,5);opp.vx=0;opp.x=Math.max(WL+30,Math.min(WR-30,opp.x+d*Math.sin(S_.u*.9)*2.2));S_.x+=(opp.x-d*112*z-S_.x)*.5;if(S_.u%10===0){hit(1.8*m,0,16,false);bleed(opp.x-d*14*z,opp.y-95*z,7,-d,opp);dogSnd('corsogrowl',.5,1.25)}}}
+  else S_.x+=d*19;
+  /* the grey one */
+  S_.u2++;
+  if(S_.s2===0){S_.x2+=d*19;if(t%5===2)pfx(f,null,'@might_dust',S_.x2-d*70*z,GROUND+8,{T:16,w:90*z,s0:.5,s1:1.3,foot:1,a:.5});if(ok&&far(S_.x2)>0&&far(S_.x2)<290*z){S_.s2=1;S_.u2=0;sfx('whoosh');dogSnd('bark',1,.84)}}
+  else if(S_.s2===1){S_.x2+=d*17;S_.y2=Math.sin(Math.min(1,S_.u2/23)*Math.PI)*112*z;if(ok&&!S_.h2&&Math.abs(far(S_.x2))<112*z&&opp.y>GROUND-280*z){S_.h2=1;if(hit(9*m,9,30,true)){knock(opp,-9);S_.s=S_.s===2?3:S_.s;bleed(opp.x,opp.y-140*z,16,d,opp);G.shake=Math.max(G.shake,10);supImp(f,TH.blood,opp.x,0,0,opp.y-125*z)}}if(S_.u2>=23){S_.s2=3;S_.y2=0}}
+  else S_.x2+=d*20;
+  const out=x=>x<WL-320||x>WR+320;if(t>150||out(S_.x)&&S_.s!==2&&out(S_.x2)&&t>50)return end()}
+function corsoDraw(g,f,back){const Q=f.sup,z=FSZ(),d=Q.d,t=Q.t;
+  const one=(v,x,y,s,u,sz,sh)=>{let n,r=0,by=0,sx=1,sy=1;if(s===1){n=u<4?1:2;const a=Math.min(1,u/20);r=(-.30+.55*a);if(u<4){sy=.94;sx=1.05}}else if(s===2){n=3;r=.07*Math.sin(u*.95);by=Math.abs(Math.sin(u*.48))*4;sx=1+.03*Math.sin(u*.95)}else{const p=(t*.25+sh)%4,i=p|0;n=[0,1,2,1][i];const q=p/4*6.283;by=[2,8,16,7][i]+3*Math.sin(q);r=[.05,-.02,-.07,.03][i];sx=[.97,1,1.05,1][i];sy=2-sx}
+    const C=CORSO['corso'+v+n],im=fxp('corso'+v+n);if(!im)return;const k=.50*sz*z,w=C[1]*k*sx,h=C[2]*k*sy,ground=GROUND+(back?4:14);
+    g.save();g.globalAlpha=.42*Math.max(.3,1-y/(220*z));g.fillStyle='#000';g.beginPath();g.ellipse(x,ground,120*sz*z*.9,9*z,0,0,6.283);g.fill();g.restore();
+    const put=(dx,a)=>{g.save();g.globalAlpha=a;g.translate(x-d*dx,ground-y-by*z);g.scale(d<0?-1:1,1);g.translate(0,-80*k*2);g.rotate(r);g.translate(0,80*k*2);g.drawImage(im,C[3]*k*sx,C[4]*k*sy,w,h);g.restore()};
+    if(s!==2&&S.gfx!=='lowend'){if(!back)put(34*z,.13);put(17*z,back?.14:.24)}put(0,1)};
+  if(back)one('g',Q.x2,Q.y2,Q.s2,Q.u2,1,2);else one('b',Q.x,Q.y,Q.s,Q.u,1,0);g.globalAlpha=1}
+function supArt(c){const o=[];for(const sl of[0,1]){const R=SUPS[supOf(c,sl)],P=R[2];if(R[0]==='corso'&&!sl){o.push(...Object.keys(CORSO));dogLoad()}if(!P)continue;o.push(P.a,P.over,P.head,P.alt);if(P.imp)o.push(...P.imp);if(P.impF)o.push(...P.impF)}return o.filter(Boolean)}
 function supGStart(f,opp,i){const P=SUPS[i][2],d=f.facing,z=FSZ(),cl=x=>Math.max(WL+30,Math.min(WR-30,x));
   const S={k:'g',i,t:0,d,x:f.x+d*70*z,y:GROUND-(P.y||125)*z,tx:cl(opp.x),n:0,lt:-99,q:[],x0:f.x};
   if(P.ty==='zone')S.x=P.front?cl(f.x+d*P.front*z):S.tx;
@@ -2278,7 +2310,7 @@ function supGDraw(g,f,S){let P=SUPS[S.i][2];if(P.alt&&bloodOff())P={...P,a:P.alt
     case'nova':{const dl=P.delay||6,v=(t-dl)/18;if(t<dl){if(!fxOK())D('blue_rings',f.x,f.y-110*z,W0*.5*(1-t/dl)+40,{a:.6});break}if(fxOK()){const th=supTh(P),e=1-Math.pow(1-Math.min(1,v),3);fxd(g,th[3],f.x,f.y-110*z,W0*(.5+.8*e),{col:th[4],a:1.2*(1-v),r:.2+v*.2});if(P.a==='might_nova'||P.a==='supernova'){fxd(g,th[3],f.x,f.y-110*z,W0*(.3+.7*e),{col:th[4],a:1-v,r:-.7-v*.3,add:1});break}}
       D(P.a,f.x,f.y-110*z,W0*(.3+v*.95),{a:1.25*(1-v),add:P.add,r:P.spin?t*P.spin:0});break}
   }g.globalAlpha=1}
-function supStart(f,opp,i){if(SUPS[i][2])return supGStart(f,opp,i);const k=SUPS[i][0],d=f.facing,cl=x=>Math.max(WL+30,Math.min(WR-30,x)),hy=f.y-115*FSZ();
+function supStart(f,opp,i){if(SUPS[i][0]==='corso')return corsoStart(f,opp);if(SUPS[i][2])return supGStart(f,opp,i);const k=SUPS[i][0],d=f.facing,cl=x=>Math.max(WL+30,Math.min(WR-30,x)),hy=f.y-115*FSZ();
   const S={k,t:0,d,x:f.x+d*60,y:hy,tx:cl(opp.x),n:0};
   if(k==='meteor'){S.x=S.tx-d*340;S.y=GROUND-600}else if(k==='fist'){S.x=f.x-d*40}else if(k==='wraith'){S.x=f.x-d*220}
   else if(k==='void'){S.x=cl(f.x+d*340);S.y=GROUND-150}else if(k==='boulder'){S.x=S.tx;S.y=GROUND-640}else if(k==='storm'){S.x=S.tx;S.y=GROUND-350*FSZ()}
@@ -2287,6 +2319,7 @@ function supStart(f,opp,i){if(SUPS[i][2])return supGStart(f,opp,i);const k=SUPS[
 function supStep(f,opp){if(f.sup.k==='g')return supGStep(f,opp,f.sup);const S=f.sup,k=S.k,d=S.d,z=FSZ(),t=++S.t,P=f.c.power;
   const ok=!f.ko&&!opp.ko&&!opp.down&&!G.roundEnd,near=(x,r)=>Math.abs(opp.x-x)<r*z,
     hit=(dmg,kb,stun,hv)=>{const m0=f.meter,m1=opp.meter;applyHit(f,opp,dmg*P,kb,stun,f.x,hv);if(!(f.pw>0))f.meter=m0;if(!(opp.pw>0))opp.meter=Math.min(opp.meter,m1+2);return opp.stun>0&&opp.bstun===0&&!opp.ko&&!opp.down},end=()=>{f.sup=null};
+  if(k==='corso')return corsoStep(f,opp,S,hit,ok,end);
   switch(k){
     case'beam':{if(t>40)return end();if(t%6===0&&ok&&(opp.x-f.x)*d>30&&Math.abs(opp.y-GROUND)<170)hit(4,5,14,t%12===0);break}
     case'meteor':{S.x+=d*340/26;S.y+=600/26;if(t>=26){G.shake=Math.max(G.shake,14);sfx('boom');supImp(f,TH.fire,S.tx,470*z,12);pfx(f,'fire','burst',S.tx,GROUND-70,{T:26,w:380,s0:.4,s1:1.2});pfx(f,null,'@might_rocks',S.tx,GROUND+14,{T:28,w:340,s0:.6,s1:1.2,foot:1});
@@ -2314,7 +2347,7 @@ function supStep(f,opp){if(f.sup.k==='g')return supGStep(f,opp,f.sup);const S=f.
     case'lava':{if(t===16||t===36||t===56){S.tx=Math.max(WL+30,Math.min(WR-30,opp.x));supImp(f,TH.fire,S.tx,340*z,6);pfx(f,null,'@sup_lava',S.tx,GROUND+18,{T:28,w:250,s0:.6,s1:1.15,foot:1});sfx('boom');G.shake=Math.max(G.shake,7);
         {const g0=opp.ground;if(ok&&near(S.tx,64)&&opp.y>GROUND-200&&hit(9,2,24,true)){opp.burn=Math.max(opp.burn||0,100);if(g0){opp.vy=-9;opp.launched=1;opp.jug=1}}}}if(t>70)return end();break}
   }}
-function supDraw(g,f,back){const S=f.sup;if(S&&S.k==='g'){const P=SUPS[S.i][2];if(!!(P.back||P.ty==='nova'||(P.ty==='zone'&&(P.foot||P.cd==='well')))===!!back){if(!P.a&&P.cd)supCDraw(g,f,S,P);else{supGDraw(g,f,S);if(P.cod)supCod(g,f,S,P)}}return}if(!S||(S.k==='circle'||(S.k==='void'&&fxOK()))!==!!back)return;const z=FSZ(),t=S.t,D=(n,x,y,w,o)=>{const im=fxp(n);if(!im)return;o=o||{};const h=w*im.height/im.width*(o.sy||1);g.save();g.globalAlpha=o.a==null?1:o.a;g.translate(x,y);if(o.r)g.rotate(o.r);if(o.fx)g.scale(-1,1);fxLive(g,n,im,-w/2,o.foot?-h:-h/2,w,h,(o.a==null?1:o.a)>.6&&w>60);g.restore()};
+function supDraw(g,f,back){const S=f.sup;if(S&&S.k==='corso')return corsoDraw(g,f,back);if(S&&S.k==='g'){const P=SUPS[S.i][2];if(!!(P.back||P.ty==='nova'||(P.ty==='zone'&&(P.foot||P.cd==='well')))===!!back){if(!P.a&&P.cd)supCDraw(g,f,S,P);else{supGDraw(g,f,S);if(P.cod)supCod(g,f,S,P)}}return}if(!S||(S.k==='circle'||(S.k==='void'&&fxOK()))!==!!back)return;const z=FSZ(),t=S.t,D=(n,x,y,w,o)=>{const im=fxp(n);if(!im)return;o=o||{};const h=w*im.height/im.width*(o.sy||1);g.save();g.globalAlpha=o.a==null?1:o.a;g.translate(x,y);if(o.r)g.rotate(o.r);if(o.fx)g.scale(-1,1);fxLive(g,n,im,-w/2,o.foot?-h:-h/2,w,h,(o.a==null?1:o.a)>.6&&w>60);g.restore()};
   switch(S.k){
     case'beam':{if(fxOK()){const x=f.x+S.d*62*z;supBeam(g,f,x,f.y-122*z,Math.abs((S.d>0?WR+200:WL-200)-x),150*z*Math.min(1,t/5),[90,190,255],t,Math.min(1,(41-t)/6),S.d);break}const im=fxp('sup_beam');if(!im)break;const x0=f.x+S.d*70*z,x1=S.d>0?WR+200:WL-200,len=Math.abs(x1-x0),h=(150+Math.sin(t*1.3)*18)*z*Math.min(1,t/5)*Math.min(1,(41-t)/6);
       g.save();g.translate(x0,f.y-118*z);if(S.d<0)g.scale(-1,1);g.globalAlpha=.95;g.drawImage(im,0,0,im.width*.7,im.height,0,-h/2,len,h);g.restore();D('bolt_burst',x0,f.y-118*z,230*z,{r:t*.4});break}
@@ -2779,7 +2812,7 @@ const XMOVE={dash:[11,29,28],sweep:[0,3,2],apunch:[8,8,8],akick:[10,10,10],stomp
   palm:[22,17,28],dragon:[4,5,27],slide:[11,3,0],shove:[16,17,16],axe:[24,23,14],skyhook:[4,5,5],hammer:[5,13,13],flipk:[18,7,9],rollp:[0,5,4],rollk:[0,3,2],hopp:[27,29,28],hopk:[27,21,14],risep:[0,5,4],
   cntp:[16,29,28],cntk:[16,23,24],chase:[24,25,27],drop:[24,23,14],skyp:[4,5,8],skyk:[24,9,9],agrab:[12,12,13],sp_up:[4,5,27],sp_rush:[28,25,27],sp_lob:[92,94,94],sp_air:[8,13,8],erupt:[4,1,0]};
 /* super attacks: one wind-up for all of them, then the pose that fits what comes out (push it, throw it, slam the ground, raise it, let it burst) */
-const XSUP={shot:93,breath:93,reach:94,drop:95,hold:94,zone:95,rise:1,nova:95,beam:93,meteor:95,skull:93,fist:29,hands:1,wraith:93,chains:94,bats:95,void:95,boulder:13,storm:95,circle:1,scythe:29,wave:20,spikes:1,lava:1};
+const XSUP={corso:93,shot:93,breath:93,reach:94,drop:95,hold:94,zone:95,rise:1,nova:95,beam:93,meteor:95,skull:93,fist:29,hands:1,wraith:93,chains:94,bats:95,void:95,boulder:13,storm:95,circle:1,scythe:29,wave:20,spikes:1,lava:1};
 /* the six-hit rush: a different hit each time, ending on the uppercut */
 const XRUSH=[20,14,29,21,7,5];
 const XKICK=[14,21,7,23,9,25],XAIR=[8,9,26,7,25,13];
@@ -10598,7 +10631,7 @@ let padBlocked=false;
 /* a controller only counts once one of its buttons has actually been pressed: some phones report built-in sensors (the
    fingerprint reader and so on) as "gamepads" whose sticks drift or sit off-centre, which made menus move on their own.
    Each pad's resting stick and hat readings are remembered so a stick that sits off-centre is never read as held. */
-const PADSEEN={};const BUILD='1-2 b246';
+const PADSEEN={};const BUILD='1-2 b247';
 function padSeen(p){let s=PADSEEN[p.index];if(!s||s.id!==p.id){s=PADSEEN[p.index]={id:p.id,on:false,rest:(p.axes||[]).slice(),b0:p.buttons.map((_,k)=>rawPressed(p,k))}}
   if(!s.on&&p.buttons.some((_,k)=>rawPressed(p,k)&&!s.b0[k]))s.on=true;if(!s.on)s.b0=p.buttons.map((_,k)=>s.b0[k]&&rawPressed(p,k));return s}
 function padList(){
@@ -10872,7 +10905,7 @@ class Fighter{
   update(inp,opp){
     this.anim++;if(this.flash>0)this.flash--;if(this.comboShow>0)this.comboShow--;if(this.assistCD>0)this.assistCD--;if(this.propCD>0)this.propCD--;if(this.burnCD>0)this.burnCD--;
     this.trail+=(this.hp-this.trail)*.06;
-    if(this.pw>0){this.pw--;this.meter=100*this.pw/PW_T;if(this.anim%5===0)pwGlow(this,PWR[this.pwK][1],14);if(!this.pw)this.pwK=null}
+    if(this.pw>0){this.pw--;this.meter=100*this.pw/PW_T;if((this.pw===395||this.pw===265||this.pw===135)&&hasCorso(this.c)&&!this.sup&&!this.ko&&!G.roundEnd&&!G.fin&&!G.finWin)corsoStart(this,opp,.45);if(this.anim%5===0)pwGlow(this,PWR[this.pwK][1],14);if(!this.pw)this.pwK=null}
     if(this.burn>0){this.burn--;if(!this.ko&&!G.roundEnd&&!G.fin&&!G.finWin)this.hp=Math.max(1,this.hp-.05*DMG);if(this.anim%3===0)pwGlow(this,[255,110,30])}
     if(this.pois>0){this.pois--;if(!this.ko&&!G.roundEnd&&!G.fin&&!G.finWin){this.hp=Math.max(1,this.hp-.035*DMG);if(!(this.pw>0))this.meter=Math.max(0,this.meter-.25)}if(this.anim%4===0)pwGlow(this,[90,240,90])}
     if(this.slow>0){this.slow--;if(this.anim%4===0)pwGlow(this,[140,220,255])}
@@ -10988,7 +11021,7 @@ if(this.ground&&!(this.stun>0))this.jug=0;
       else if(this.parT>0&&this.ground&&this.buf&&(this.buf.a==='punch'||this.buf.a==='kick')){const p=this.buf.a==='punch',pn=mxPick(this,this.buf);if(pn){this.stun=this.bstun=0;this.parT=0;this.meter=Math.min(100,this.meter+5);rtGo(this,pn)}else{this.buf=null;this.block=false;this.stun=this.bstun=0;this.parT=0;this.startAtk(p?'punch':'kick',p?'cntp':'cntk');this.meter=Math.min(100,this.meter+5)}}
       else{
       if(this.block&&this.stun===0&&this.buf&&this.buf.a==='ultra'&&this.meter>=100&&!(this.pw>0)&&!G.roundEnd){this.buf=null;this.block=false;
-        this.pwK=pwrOf(this.c);this.pw=PW_T;G.superFlash={f:this,t:0,pw:this.pwK};fxpLoad();pfx(this,this.pwK,'extra',this.x,GROUND+10,{T:46,w:230,s0:.6,s1:1.5,foot:1,a:.9});pfx(this,this.pwK,'@might_dust',this.x,GROUND+14,{T:30,w:300,s0:.6,s1:1.6,foot:1});ENV.onBig(this.x,.6);sfx('ultra');crowdEvent('super',this.x,1);word(this.x,this.y-190,PWR[this.pwK][0]);if(isMe(this))stat('powers')}
+        this.pwK=pwrOf(this.c);this.pw=PW_T;G.superFlash={f:this,t:0,pw:this.pwK};fxpLoad();pfx(this,this.pwK,'extra',this.x,GROUND+10,{T:46,w:230,s0:.6,s1:1.5,foot:1,a:.9});pfx(this,this.pwK,'@might_dust',this.x,GROUND+14,{T:30,w:300,s0:.6,s1:1.6,foot:1});ENV.onBig(this.x,.6);sfx('ultra');crowdEvent('super',this.x,1);word(this.x,this.y-190,pwrName(this.c,this.pwK));if(isMe(this))stat('powers')}
       if(this.block&&this.stun===0&&this.buf&&this.buf.a==='special'&&this.meter>=50){const q=this.buf;this.buf=null;this.block=false;if(q.fw||q.bk){this.startAtk('special',q.fw?'sp_up':'sp_rush');fxpLoad()}else this.tryAct('erupt',opp)}
       /* push off: Toward + Punch while blocking a hit shoves the attacker away (a little meter) */
       if(this.block&&this.bstun>0&&this.buf&&this.buf.a==='punch'&&this.buf.fw&&this.meter>=10&&Math.abs(opp.x-this.x)<210*FSZ()){this.buf=null;this.meter-=10;this.stun=this.bstun=5;this.pushT=16;if(!opp.ko&&!opp.down){opp.vx=this.facing*15;if(opp.atk&&opp.atk.type!=='ultra')opp.atk=null}sfx('block');pfx(this,null,'@blue_rings',this.x+this.facing*60*FSZ(),this.y-110*FSZ(),{T:14,w:190,s0:.4,s1:1.3,a:.85})}
@@ -20100,7 +20133,7 @@ const GWORD=(()=>{
   function drain(g,nm,y,sx,sy,k){const S=A.sp[nm];if(!S)return;const N=k>0?200:1,W=S.w*sx,H=S.h*sy,[a,b,c,d]=S.s;for(let n=0;n<N;n++){const v=.5+.26*Math.sin(n*.14+sd)+.16*Math.sin(n*.37+sd*2)+.07*Math.sin(n*.8+sd),q=k>0?cl(k*1.5-v*.5):0;if(q>=1)continue;const sag=k>0?26*k*k*(1.4-v):0;g.drawImage(S.c,a+n*c/N,b+d*q,c/N,d*(1-q),CX-W/2+n*W/N-.3,y-H/2+H*q+sag,W/N+.6,H*(1-q)*(1-.35*cl(k)))}}
   return{ask,prep,on,draw,T,A,ready,fit,get ART(){return ART}}})();
 
-const API={start,update,ensure,reset,active,playing,pose,gword:GWORD,drawWorld,drawScreen,shake,preload,force:null,dbg:()=>FV,stats:()=>({ms:FV.ms,i:FV.i,fat:FV.fat&&FV.fat.n}),fx:{ok:powOK,im:fxm},liquid,lqThread,lqDrop,lqPool,lqOK,lqStamp,blood:{ok:blOK,draw:blD,rgb:null},soak:bloodOn,nm:()=>FV.fat?FV.fat.name:'',rim:(...a)=>DIR.rim(...a),cam:camAt,busy:()=>active(),list:()=>LIST.map(f=>({n:f.n,name:f.name,need:f.need,props:f.props})),TICKS};
+const API={start,update,ensure,reset,active,playing,pose,gword:GWORD,gb:goreBlood,drawWorld,drawScreen,shake,preload,force:null,dbg:()=>FV,stats:()=>({ms:FV.ms,i:FV.i,fat:FV.fat&&FV.fat.n}),fx:{ok:powOK,im:fxm},liquid,lqThread,lqDrop,lqPool,lqOK,lqStamp,blood:{ok:blOK,draw:blD,rgb:null},soak:bloodOn,nm:()=>FV.fat?FV.fat.name:'',rim:(...a)=>DIR.rim(...a),cam:camAt,busy:()=>active(),list:()=>LIST.map(f=>({n:f.n,name:f.name,need:f.need,props:f.props})),TICKS};
 return API})();
 
 /*FATAL-END*/
@@ -20342,8 +20375,111 @@ function drawHUD(){
     if(G.lastCombo)gtext(ctx,`LAST COMBO: ${G.lastCombo.hits} HITS · ${G.lastCombo.dmg} DAMAGE`,W/2,132,16,{font:HB,italic:true,sp:1,fill:['#ffe0d0','#ffa080'],lw:3})}
   comboHUD(f1,24,false);comboHUD(f2,W-24,true);
   meterRow(f1,false,h1,f2);meterRow(f2,true,h2,f1);
-  if(G.finWin&&!G.demo)bloodText(ctx,'FINISH THEM OFF?',W/2,H/2-110,G.finWin.t)
+  if(G.finWin&&!G.demo&&!FWORD.draw(ctx))bloodText(ctx,'FINISH THEM OFF?',W/2,H/2-110,G.finWin.t)
 }
+/* ===== FINISH THEM OFF? (b247): the same butchered meat as GORETALITY =====
+   A breath, three words of meat ripped in one after the other, the whole line slammed into the screen, then it lives: it thumps with the heartbeat,
+   the O bites, the eye under the question mark looks for the loser and then for you, and it is torn apart when the finisher starts or the time is up.
+   Drawing only: nothing here touches the fight. Without its art the old dripping text is drawn. */
+const FWORD=(()=>{
+  const FILE='stages/fin_word-27b5c946.webp',M={"I1":[0,0,126,376,-57.4,-171.5,102.7],"H1":[130,0,236,349,-131.7,-170.3,199.5],"F2":[370,0,191,344,-94.9,-157.0,183.6],"M":[565,0,291,339,-141.5,-152.3,270.7],"H2":[860,0,216,335,-108.0,-152.3,213.6],"E":[1080,0,206,335,-103.5,-151.9,202.5],"N":[1290,0,211,330,-106.6,-153.0,206.5],"I2":[1505,0,112,326,-56.5,-153.1,101.4],"O":[1621,0,222,323,-111.6,-152.4,219.1],"F1":[0,380,229,322,-111.8,-157.1,160.7],"S":[233,380,213,321,-108.6,-153.4,205.1],"T":[450,380,242,319,-120.4,-151.9,237.0],"Q":[696,380,186,223,-92.8,-152.0,184.3],"eye":[886,380,79,93,-39.8,73.9,184.3],"iris":[969,380,31,31,-15.4,97.3,184.3]};
+  const K='F1 I1 N I2 S H1 _ T H2 E M _ O F2 F1 Q'.split(' '),SC=.302,GAP=7,SP=74,CX=480,BY=134;
+  const TM=[7,9,11,13,15,18,0,27,29,31,34,0,43,45,47,51],PU=[21,37,54],SL=60,FRZ=3,FLY=7,XN=30;       /* when each letter lands, the punch after each word, the slam */
+  const HB=[8,62,114,164,212,258,302,344,384];
+  const L=[];{let x=0;K.forEach((k,i)=>{if(k==='_'){x+=SP;return}const m=M[k];x+=m[6]/2;L.push({k,x,w:L.filter(l=>l).length,at:TM[i],wd:i<6?0:i<11?1:2});x+=m[6]/2+GAP});const W=x-GAP;for(const l of L)l.x=(l.x-W/2)*SC}
+  const ORD=[...L.keys()].sort((a,b)=>L[a].at-L[b].at);
+  const img=new Image();let ok=false,asked=false;
+  const ask=()=>{if(asked)return;asked=true;try{FATAL.gword.ask()}catch(e){}img.decoding='async';img.onload=()=>{const go=()=>{ok=true};img.decode?img.decode().then(go,go):go()};img.onerror=()=>{asked=false};img.src=FILE};
+  const mkc=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));const g=c.getContext('2d');g.imageSmoothingQuality='high';return[c,g]};
+  const cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,ez=u=>u*u*(3-2*u),out3=u=>1-(1-u)**3,spring=(q,w,d)=>q<0?0:Math.exp(-q/d)*Math.cos(q*w);
+  let sd=1;const h=(a,b=0)=>{const v=Math.sin(a*127.1+b*311.7+sd*.731)*43758.5453;return v-Math.floor(v)};
+  const A={k:0,c:{}};
+  /* every letter cut once to the size it is shown at: the letter, its shadow, its gloss and three torn strips */
+  function prep(){ask();if(!ok)return;try{FATAL.gword.prep()}catch(e){}const k=Math.min(2,Math.max(1,ctx.canvas.width/960));if(A.k!==k){A.k=k;A.c={};A.q=Object.keys(M)}const n=A.q.shift();if(!n)return;cutOne(n)}
+  function cutOne(n){const k=A.k,m=M[n],s=SC*k*1.12,[c,g]=mkc(m[2]*s,m[3]*s);g.drawImage(img,m[0],m[1],m[2],m[3],0,0,c.width,c.height);const o={c};A.c[n]=o;if(n==='iris'||n==='eye')return;
+    const[d,f]=mkc(c.width/2+20*k,c.height/2+20*k);f.shadowColor='rgba(5,0,2,1)';f.shadowBlur=7*k;for(let i=0;i<2;i++)f.drawImage(c,10*k,10*k,c.width/2,c.height/2);f.globalCompositeOperation='source-in';f.shadowBlur=0;f.shadowColor='transparent';f.fillStyle='rgba(8,0,3,.95)';f.fillRect(0,0,d.width,d.height);o.d=d;
+    const[z,e]=mkc(c.width/2,c.height/2);e.drawImage(c,0,0,z.width,z.height);e.globalCompositeOperation='multiply';for(let i=0;i<2;i++)e.drawImage(z,0,0);e.globalCompositeOperation='destination-in';e.drawImage(c,0,0,z.width,z.height);o.s=z;
+    o.P=[];const C=[1,2].map(j=>{const p=[],y=c.height*(j===1?.38:.66),t=(h(m[0],j)-.5)*c.height*.3;for(let x=0;x<=10;x++)p.push([c.width*x/10,y+t*(x/10-.5)+(h(m[0]+x,j+4)-.5)*c.height*.1]);return p});
+    for(let j=0;j<3;j++){const[q,r]=mkc(c.width,c.height);r.beginPath();if(j)C[j-1].forEach((p,i)=>r[i?'lineTo':'moveTo'](p[0],p[1]));else{r.moveTo(0,0);r.lineTo(c.width,0)}if(j<2)[...C[j]].reverse().forEach(p=>r.lineTo(p[0],p[1]));else{r.lineTo(c.width,c.height);r.lineTo(0,c.height)}r.closePath();r.clip();r.drawImage(c,0,0);
+      r.globalCompositeOperation='source-atop';for(const[lw,co]of[[7*k,'rgba(60,0,8,.55)'],[2.6*k,'rgba(20,0,4,.9)']])for(const i of[j-1,j])if(C[i]){r.lineWidth=lw;r.strokeStyle=co;r.beginPath();C[i].forEach((p,n)=>r[n?'lineTo':'moveTo'](p[0],p[1]));r.stroke()}o.P.push(q)}}
+  const ready=()=>{if(!ok||!A.k)return false;while(A.q&&A.q.length)cutOne(A.q.shift());return true};
+  const T={F:null,t0:0,last:-1,use:false,x0:-1,ft:0,dir:1};
+  const play=(g,v,role)=>{try{if(typeof SNDX!=='undefined'&&!SNDX.quiet()&&SNDX.can(g))SNDX.play(g,v,{role,exact:1})}catch(e){}};
+  function sync(){const F=G.demo?null:G.finWin;
+    if(F&&T.F!==F){T.F=F;T.t0=tick;T.last=-1;T.x0=-1;sd=(tick%9973)+1;prep();T.use=ready()}
+    if(!F&&T.F){T.F=null;T.x0=T.use&&G.f1&&!G.paused?tick:-1;if(T.x0>=0){play('xgwm',.4,'word')}}
+    if(F){T.ft=F.t;T.dir=F.def.x>=F.att.x?1:-1}}
+  function events(t){const a=T.last;if(t<=a)return;T.last=t;const at=k=>k>a&&k<=t&&t-k<9;if(at(0)){play('xgws',.4,'word')}
+    ORD.forEach((i,n)=>{if(at(L[i].at))play('xgwl'+n%10,.2,'hit')});PU.forEach(k=>{if(at(k)){play('xgwx',.17,'hit');if(!reduceMotion)GL.barrelKick=Math.max(GL.barrelKick||0,.03)}});if(at(SL)){play('xgwx',.4,'hit');if(!reduceMotion)GL.barrelKick=.1}}
+  /* the heart: the same beats that are heard, lub and dub */
+  const beat=f=>{let v=0;for(const k of HB){const e=f-k;if(e>=-2&&e<40)v+=Math.exp(-((e-3)**2)/9)+.6*Math.exp(-((e-15)**2)/12)}return v};
+  const panic=f=>cl((f-250)/150);
+  function word(t,x){let s=1,y=0,r=0;if(t>=SL-5&&t<SL-1)s=1-.16*ez((t-SL+5)/4);else if(t>=SL&&t<SL+FRZ)s=1.085;else if(t>=SL+FRZ){const q=t-SL-FRZ;s=1+.085*spring(q,.42,6.5);r=.014*spring(q,.55,8)}
+    if(t>SL){const b=beat(T.ft),p=panic(T.ft);s+=(.03+.035*p)*b;r+=(h(T.ft,61)-.5)*.012*p*b}if(x>=0)s*=1-.06*ez(cl(x/4));return{s,y,r}}
+  function letter(i,t,x){const l=L[i],d=t-l.at;if(d<-FLY)return null;const p={x:l.x,y:0,sx:1,sy:1,r:0,d};
+    if(d<0){const u=1+d/FLY,k=1-Math.pow(u,1.55),sg=l.x<0?-1:1;p.x+=k*sg*(200+240*h(i,1));p.y+=k*(200+220*h(i,2));p.sx=p.sy=1+k*(2.6+1.2*h(i,3));p.r=k*sg*(.35+.7*h(i,4));return p}
+    const c=d<2?1:spring(d-2,.62,5.2);p.sx+=.24*c;p.sy-=.22*c;p.y+=8*c;p.r+=(h(i,5)-.5)*.26*spring(d-1,.8,6);
+    for(let n=0;n<L.length;n++){const e=t-L[n].at;if(n===i||e<0||L[n].at<=l.at||e>24)continue;const gap=i-n,f=8/Math.abs(gap)**1.2*Math.exp(-e/5)*Math.sin((e+1.2)*.62);p.x+=Math.sign(gap)*f;p.r+=Math.sign(gap)*f*.008}
+    /* each finished word is stamped once */
+    {const e=t-PU[l.wd];if(e>=0&&e<30&&t<SL){const f=e<2?1:spring(e-2,.55,5);p.sx+=.15*f;p.sy+=.15*f;p.y-=3*f}}
+    if(t>=SL){const e=t-SL,f=e<FRZ?1:spring(e-FRZ,.5,6);p.x+=l.x/470*10*f;p.r+=(h(i,7)-.5)*.2*f;p.y+=(h(i,8)-.5)*14*f}
+    if(t>SL+8){const w=cl((t-SL-8)/14),P=panic(T.ft),per=48+h(i,11)*44,c0=(t+h(i,12)*per)%per,n=Math.floor((t+h(i,12)*per)/per);p.y+=w*1.6*Math.sin(t*.075+i*1.7);p.r+=w*.012*Math.sin(t*.058+i*2.3);
+      if(h(i,20+n)<.6+.35*P){const f=Math.exp(-c0/4.5)*Math.sin(c0*1.25);p.r+=.07*f*(h(i,30+n)<.5?-1:1);p.y-=3*f}
+      if(P>0){p.x+=(h(i,t&1023)-.5)*3*P;p.y+=(h(i+40,t&1023)-.5)*3*P}
+      if(l.k==='O'){const b=beat(T.ft-1),y=-.20*b*(1+.4*P);p.sy+=y;p.sx-=y*.45;p.r+=.06*b*T.dir}}      /* the mouth snaps shut on every beat */
+    if(x>=0){const u=cl(x/4);p.x+=(h(i*7,x|0)-.5)*8*u;p.y+=(h(i*9,x|0)-.5)*8*u;p.sy+=.14*u}
+    return p}
+  const box=l=>{const m=M[l.k];return[m[4]*SC,m[5]*SC,m[2]*SC,m[3]*SC]};
+  const put=(g,c,b,p,al=1,e=0)=>{g.save();g.globalAlpha*=al;g.translate(p.x,p.y);if(p.r)g.rotate(p.r);g.scale(p.sx,p.sy);g.drawImage(c,b[0]-e,b[1]-e,b[2]+2*e,b[3]+2*e);g.restore()};
+  function flesh(g,l,p,t){const a=A.c[l.k].c,b=box(l),N=S.gfx==='medium'?6:9,sh=a.height/N,dh=b[3]/N,w=cl((t-SL-6)/12);g.save();g.translate(p.x,p.y);g.rotate(p.r);g.scale(p.sx,p.sy);
+    for(let n=0;n<N;n++){const v=n/N,k=1+w*(.07*beat(T.ft-v*5-Math.abs(l.x)/110)*Math.sin(Math.PI*(v*.9+.05))+.014*Math.sin(t*.11+v*7+l.x)),dx=w*Math.sin(t*.083+v*5.2+l.x);g.drawImage(a,0,n*sh,a.width,Math.min(sh+1.6,a.height-n*sh),b[0]*k+dx,b[1]+n*dh,b[2]*k,Math.min(dh+1.6/A.k,b[3]-n*dh))}g.restore()}
+  function gloss(g,l,p,t){const z=A.c[l.k].s,b=box(l),N=5,pos=((t-SL)*9.5)%1900-650;if(Math.abs(p.x-pos)>230)return;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.scale(p.sx,p.sy);for(let n=0;n<N;n++){const d=(p.x+((n+.5)/N-.5)*b[2]-pos)/80,a=.8*Math.exp(-d*d);if(a<.03)continue;g.globalAlpha=a;g.drawImage(z,n*z.width/N,0,z.width/N,z.height,b[0]+n*b[2]/N,b[1],b[2]/N+.3,b[3])}g.restore()}
+  const SPR=n=>{try{return FATAL.gword.A.sp[n]}catch(e){return null}};
+  const GUT=[[0,'gut1',.8,-.1],[2,'sinew1',.7,.2],[3,'bloodrope',.6,0],[4,'gut1',.95,.1],[5,'veins',.8,-.3],[6,'gut1',1,0],[7,'sinew2',.8,.3],[9,'bloodrope',.7,-.3],[9,'gut1',.75,.32],[10,'gut1',.9,.1],[11,'veins',.8,-.2],[12,'sinew1',.9,-.15]];
+  function guts(g,t,P){GUT.forEach(([li,nm,len,u],n)=>{const p=P[li],q=SPR(nm),l=L[li];if(!p||!q||p.d<0)return;const b=box(l),e=t-l.at,s2=t-SL,Z=q.h*len*.85*cl(.35+e/7),w=q.w*.72,N=8,om=.17/Math.sqrt(len+.25),dir=h(n,41)<.5?-1:1;let X=p.x+u*b[2]*p.sx,Y=p.y+(b[1]+b[3]*.86)*p.sy;
+    for(let k=0;k<N;k++){const s=k/N,lag=s*7,ph=.5+s*.8;let a=dir*.95*ph*Math.exp(-Math.max(0,e-lag)/26)*Math.sin(om*Math.max(0,e-lag)+.3)+.08*ph*Math.sin(t*om*.62+n*1.9-s*1.6);if(s2>lag)a+=dir*1.15*ph*Math.exp(-(s2-lag)/24)*Math.sin(om*(s2-lag));a+=.09*ph*beat(T.ft-lag*1.6-2)*dir;
+      const sg=Z/N,sh=q.c.height/N;g.save();g.translate(X,Y);g.rotate(a);g.drawImage(q.c,0,k*sh,q.c.width,Math.min(sh*1.22,q.c.height-k*sh),-w/2,0,w,sg*Math.min(1.22,(q.c.height-k*sh)/sh));g.restore();X-=Math.sin(a)*sg;Y+=Math.cos(a)*sg}})}
+  const CH=['o_meat1','o_meat6','meat2','bone1','o_meat8','tooth1','o_meat9','spine1','meat7','bone2','o_meat2','meat4','tooth2'];
+  function bits(g,x0,y0,e,n,seed,v,up=3){if(e<0||e>44)return;for(let k=0;k<n;k++){const nm=CH[Math.floor(h(seed,k)*CH.length)],q=SPR(nm);if(!q||!S.blood&&!/bone|tooth|spine/.test(nm))continue;const a=h(seed+1,k)*6.283,w=v*(.35+.9*h(seed+2,k)),f=(1-Math.exp(-.05*e))/.05,z=.35+.55*h(seed+3,k);
+    g.save();g.globalAlpha=1;g.translate(x0+Math.cos(a)*w*f*1.25,y0+Math.sin(a)*w*f-up*e+.58*e*e);g.rotate(h(seed+5,k)*6+(h(seed+6,k)-.5)*.62*e);g.drawImage(q.c,-q.w*z/2,-q.h*z/2,q.w*z,q.h*z);g.restore()}}
+  /* the eye under the hook of the question mark: it finds the loser, checks on you, and can't keep still at the end */
+  function eye(g,t,p){const b=A.c.eye,c=A.c.iris;if(!b||!c)return;const m=M.eye,q=M.iris,e=t-SL-4,f=T.ft,P=panic(f);let gx,gy;const n=Math.floor(f/(34-20*P)),r=h(n,77),k=out3(cl((f%(34-20*P))/4)),look=n=>{const r=h(n,77);return r<.5?[T.dir*.95,.55]:r<.78?[0,.05]:[-T.dir*.8,.6*h(n,78)]},a=look(n-1),z=look(n);
+    if(e<0){gx=gy=0}else{gx=a[0]+(z[0]-a[0])*k+.04*Math.sin(t*1.7);gy=a[1]+(z[1]-a[1])*k+.04*Math.sin(t*2.3)}
+    const o=(e>=0?1+.3*spring(e,.6,6):1)*(1+.16*beat(f)),cy=(m[5]+m[3]/2)*SC,w=m[2]*SC*1.12,hh=m[3]*SC*1.12;g.save();g.translate(p.x,p.y);g.rotate(p.r);g.scale(p.sx,p.sy);g.translate(0,cy);g.scale(o,o);g.drawImage(b.c,-w/2,-hh/2,w,hh);const R=w*.2,i=q[2]*SC*1.25*(1-.25*P*Math.abs(Math.sin(f*.3))),sq=1-.25*Math.abs(gx);g.drawImage(c.c,gx*R-i*sq/2,gy*R-i/2,i*sq,i);
+    const bl=(f%97);if(e>10&&(bl<5||r<.12&&bl>60&&bl<64)){const d=SPR('eyelid');if(d)g.drawImage(d.c,-w*.5,-hh*.5,w,hh*(bl===0||bl===4?.55:1))}g.restore()}
+  let dark=null;
+  /* returns true when it drew the word, so the old text stays away */
+  function draw(g){sync();if(!T.F)return false;if(!T.use){prep();if(tick-T.t0<90&&ready()){T.use=true;T.t0=tick;T.last=-1}else return false}const t=tick-T.t0;events(t);g.save();try{paint(g,t,-1)}catch(e){console.warn('fword',e);T.use=false}g.restore();g.globalAlpha=1;g.globalCompositeOperation='source-over';return true}
+  /* the tearing apart, drawn over whatever comes next */
+  function after(g){sync();if(T.x0<0)return;const x=tick-T.x0;if(x<0||x>=XN||G.mode!=='fight'){T.x0=-1;return}g.save();try{paint(g,Math.max(T.x0-T.t0,1)+x,x)}catch(e){T.x0=-1}g.restore();g.globalAlpha=1;g.globalCompositeOperation='source-over'}
+  function paint(g,t,x){const nb=!S.blood,lo=S.gfx==='lowend',rip=x>=3,ex=x-3,gb=FATAL.gb,jx=reduceMotion?0:1;
+    {const a=.6*ez(cl(t/7))*(x>=0?1-ez(cl(x/XN)):1);if(!dark){const[c,q]=mkc(8,256),l=q.createLinearGradient(0,0,0,256);l.addColorStop(0,'rgba(6,0,3,.8)');l.addColorStop(.5,'rgba(6,0,3,.8)');l.addColorStop(1,'rgba(6,0,3,0)');q.fillStyle=l;q.fillRect(0,0,8,256);dark=c}g.globalAlpha=a;g.drawImage(dark,0,0,960,330);g.globalAlpha=1}
+    if(!nb&&t<14&&x<0){const u=cl(t/9);gb.suck(g,CX,BY,1+1.7*(1-u),.33*(1-u)**.8+.016,sd+3)}
+    const W=word(t,x),P=L.map((l,i)=>letter(i,t,x));let sh=0;for(const l of L)if(t>=l.at)sh+=3.5*Math.exp(-(t-l.at)/2.6);for(const k of PU)if(t>=k)sh+=8*Math.exp(-(t-k)/4);if(t>=SL)sh+=18*Math.exp(-(t-SL)/5);sh+=2.5*panic(T.ft)*beat(T.ft);sh*=jx;const ox=(h(t,71)-.5)*sh,oy=(h(t,72)-.5)*sh,at=i=>[CX+L[i].x*W.s,BY];
+    if(!nb){
+      PU.forEach((k,n)=>{const e=t-k;if(e>=0&&e<18){const q=L.filter(l=>l.wd===n),m=(q[0].x+q[q.length-1].x)/2;gb.burst(g,CX+m,BY,2.1,(e+2)*1.5/60,sd+300+n);gb.burst(g,CX+m,BY,1.5,(e+2)*1.3/60,sd+310+n)}});
+      if(t>=SL&&t<SL+22){g.save();g.translate(CX,BY);g.scale(1.12,.8);gb.big(g,0,0,1.25,(t-SL+3.6)*2.1/60,sd);g.restore()}
+      ORD.forEach((i,n)=>{const e=t-L[i].at;if(e>=0&&e<20){const[X,Y]=at(i);gb.burst(g,X,Y,.95,(e+2.4)*1.35/60,sd+n*17)}});
+      if(t>=SL){const e=t-SL,k=e<3?.75+.5*out3((e+1)/4):1+.25*spring(e-3,.16,5),d=cl((e-5)/12),B=SPR('plate_blood'),D=SPR('plate_dark'),f=(.62-.2*ez(d))*(1+.05*beat(T.ft)),al=rip?1-cl(ex/10):1,z=(q,a)=>{if(!q||a<=0)return;g.globalAlpha=a*al;g.drawImage(q.c,...q.s,CX+ox*.5-q.w*k*.5,BY+4-q.h*k*f/2+(rip?ex*ex*.3:0),q.w*k,q.h*k*f);g.globalAlpha=1};if(d<1)z(B,1);z(D,d)}
+      if(rip&&ex<18)for(let n=0;n<5;n++)gb.burst(g,110+n*185,BY+ex*ex*.5,1.5,(ex+3)*1.5/60,sd+90+n)}
+    ORD.forEach((i,n)=>{const[X,Y]=at(i);bits(g,X,Y,t-L[i].at,3,560+n*11,11)});for(let k=0;k<5;k++)bits(g,110+k*185,BY,t-SL,6,740+k*9,19,5);
+    g.save();g.translate(CX+ox,BY+W.y+oy);g.rotate(W.r);g.scale(W.s,W.s);
+    if(!rip){guts(g,t,P);
+      if(!nb&&t>SL-4)L.forEach((l,i)=>{const p=P[i],b=box(l);if(!p)return;[-.24,.27].forEach((u,k)=>{if(k&&(lo||i%2))return;const j=i*3+k;gb.run(g,p.x+u*b[2],p.y+b[1]+b[3]*.9-7,24+46*h(j,54),6+6*h(j,53),(t-SL-h(i,92+k)*40)/60,sd+j*7)})});
+      const land=ORD.filter(i=>P[i]&&P[i].d>=0),fl=ORD.filter(i=>P[i]&&P[i].d<0).reverse();
+      for(const i of land)put(g,A.c[L[i].k].d,box(L[i]),P[i],1,20*.5*1.12*1.8);
+      for(const i of land){if(t>SL+5&&!lo)flesh(g,L[i],P[i],t);else put(g,A.c[L[i].k].c,box(L[i]),P[i]);if(L[i].k==='Q')eye(g,t,P[i])}
+      if(t>SL+8&&!lo){g.globalCompositeOperation='lighter';for(const i of land)gloss(g,L[i],P[i],t);g.globalCompositeOperation='source-over'}
+      for(const i of fl){for(const[b,al]of[[1.5,.2],[.8,.38]]){const p=letter(i,t-b,x);if(p)put(g,A.c[L[i].k].c,box(L[i]),p,al)}put(g,A.c[L[i].k].c,box(L[i]),P[i]);if(L[i].k==='Q')eye(g,t,P[i])}
+    }else{const e=ex,al=1-cl((x-XN+6)/6);g.globalAlpha=al;for(const n of[0,2,1])L.forEach((l,i)=>{const p=letter(i,t,3);if(!p||p.d<0)return;p.x+=(l.x/420*7+(h(i*3+n,101)-.5)*10)*e;p.y+=([-9,-3,1][n]-5*h(i*3+n,102))*e+1.5*e*e;p.r+=(h(i*3+n,103)-.5)*.2*e;const o=A.c[l.k].P;put(g,o[n],box(l),p);if(n===1&&l.k==='Q'){const q={...p};q.y+=e*3;eye(g,t,q)}})}
+    g.restore();
+    bits(g,CX,BY+30,t-SL,9,700,20,2);if(rip)for(let k=0;k<4;k++)bits(g,150+k*220,BY,ex,7,800+k*9,15,3);
+    if(!nb&&t>=SL&&!rip)gb.glass(g,(t-SL-1)/60,sd);
+    const fla=(t0,a)=>{const e=t-t0;if(e>=0&&e<7&&jx){g.globalCompositeOperation='lighter';g.globalAlpha=a*(1-e/7)**2;g.fillStyle='#ffb070';g.fillRect(0,0,960,540);g.globalAlpha=1;g.globalCompositeOperation='source-over'}};PU.forEach(k=>fla(k,.14));fla(SL,.38);
+    /* the last seconds: the edges of the screen redden with every beat */
+    {const p=panic(T.ft)*beat(T.ft);if(p>.03&&x<0&&!nb){const v=g.createRadialGradient(480,270,260,480,270,600);v.addColorStop(0,'rgba(120,0,8,0)');v.addColorStop(1,'rgba(120,0,8,.75)');g.globalAlpha=Math.min(1,p);g.fillStyle=v;g.fillRect(0,0,960,540);g.globalAlpha=1}}}
+  return{ask,prep,draw,after,T,dbg:()=>[ok,asked,A.k,A.q&&A.q.length,Object.keys(A.c).length,img.src,img.naturalWidth]}})();
+
 /* ---------- FINISH THEM OFF? in dripping blood: the words slam in, then blood runs down from the letters and drops fall ---------- */
 const BLOOD_FONT='"Creepster","Bangers","Impact",sans-serif',BLOOD_SZ=68;const BLOOD_LAY=new Map();
 try{document.fonts&&document.fonts.load(BLOOD_SZ+'px Creepster').then(()=>{for(const s of['FINISH THEM OFF?','GORETALITY'])bloodLayout(s)})}catch(e){}
@@ -21118,7 +21254,7 @@ function render(){
   if(stg.blackout&&G.f1&&G.mode==='fight'&&!G.demo&&S.fx!==false&&!G.paused){const B=stg.blackout;BLK.n++;const per=B.every||900,c=Math.floor(BLK.n/per),u=BLK.n%per-Math.floor(aH(c*1.7)*per*.5);
     if(u>=0&&u<(B.dur||60)&&aH(c*3.3)<.85){const f=Math.floor(u/3),on=u<6?(f%2):u>(B.dur||60)-12?(aH(f+c)<.5):1;if(on){screenT();ctx.fillStyle='#000';ctx.fillRect(0,0,W,H)}}}
   screenT();
-  if(G.f1&&!G.demo){drawHUD();drawBanner();drawRoundEnd()}
+  if(G.f1&&!G.demo){drawHUD();FWORD.after(ctx);if(G.mode==='fight'&&!G.finWin&&!G.fin&&S.finishers!==false){FWORD.ask();if(Math.min(G.f1.hp,G.f2.hp)<55)FWORD.prep()}drawBanner();drawRoundEnd()}
   if(G.paused){ctx.fillStyle='rgba(5,5,6,.5)';ctx.fillRect(0,0,W,H)}
   drawToast();
 }
@@ -21448,7 +21584,7 @@ function showMoves(ci){
   /* every move there is, for whichever fighter is up: [name, buttons, note]. The buttons are written once and shown for the keyboard and the pad */
   const K={P:'punch',K:'kick',S:'special',U:'ultra',F:'finish',H:'hpunch',G:'hkick',Q:'assist',u:'up',d:'down'},W={fw:'Toward',bk:'Back',up:'Jump'};
   const say=(t,f)=>t.replace(/\{(\w+)\}/g,(_,q)=>W[q]||f(K[q])),kb=t=>say(t,k),pd=t=>say(t,a=>a==='up'?'↑':a==='down'?'↓':p(a));
-  const s0=SUPS[supOf(c,0)][1],s1=SUPS[supOf(c,1)][1],pwn=PWR[pwrOf(c)][0],tc=x=>String(x).toLowerCase().replace(/(^|[\s-])[a-z]/g,m=>m.toUpperCase());
+  const s0=SUPS[supOf(c,0)][1],s1=SUPS[supOf(c,1)][1],pwn=pwrName(c,pwrOf(c)),tc=x=>String(x).toLowerCase().replace(/(^|[\s-])[a-z]/g,m=>m.toUpperCase());
   const sg=sigNames(c);
   const groups=[
     [`Only ${c.name}`,[[sg.p,'{S} + {P} or {H}','Half meter. Five hits, in an order only '+c.name+' has'],[sg.k,'{S} + {K} or {G}','Half meter. Five kicks of their own'],[sg.a,'{up}, {S} + {P} or {K}','Half meter. Four hits in the air'],[sg.u,'{U} + {P} or {K}','Full meter. Ten hits with everything they have']]],
@@ -22058,7 +22194,7 @@ async function netApi(){
   return null;
 }
 /* online play only pairs games with the same fighting rules (bumped whenever moves change) */
-const NET_RV=26;
+const NET_RV=27;
 const encIn=o=>{let m=0;ACTS.forEach((a,i)=>{if(o&&o[a])m|=1<<i});return m};
 const decIn=m=>{const o={};ACTS.forEach((a,i)=>o[a]=!!(m>>i&1));return o};
 function netRandom(){let t=NET.rng=(NET.rng+0x6D2B79F5)>>>0;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}
